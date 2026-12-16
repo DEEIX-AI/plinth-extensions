@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "extensions": [
+    {
+      "id": "plinth.icons-folio",
+      "name": "Folio",
+      "version": "1.0.0",
+      "official": true,
+      "repository": "DEEIX-AI/plinth-extensions",
+      "tag": "plinth.icons-folio-v1.0.0",
+      "asset": "plinth.icons-folio-v1.0.0.zip",
+      "sha256": "55fb4d2d16add1c39a19f741178c8914af01cdd9408d4fed514d2b57a3545221",
+      "minPlinth": "0.1.0-beta.5",
+      "summary": {
+        "en": "Blue folders, jade notebooks and lilac photographs for your file tree.",
+        "zh": "文件树图标。用蓝色文件夹、青绿色笔记本和淡紫色相片区分内容。"
+      },
+      "categories": [
+        "icons"
+      ],
+      "permissions": []
+    },
+    {
+      "id": "plinth.locale-de-de",
+      "name": "Deutsch",
+      "version": "0.1.0",
+      "official": true,
+      "repository": "DEEIX-AI/plinth-extensions",
+      "tag": "plinth.locale-de-de-v0.1.0",
+      "asset": "plinth.locale-de-de-v0.1.0.zip",
+      "sha256": "c2b1981bd486db7892c60c32213b133191d079fc76bb6d10f6473a597fe997e6",
+      "minPlinth": "0.1.0-beta.5",
+      "summary": {
+        "en": "German interface preview. Covers common actions and settings. Untranslated text falls back to English.",
+        "zh": "德语界面预览，已翻译常用操作和部分设置，其余文案回退到英文。"
+      },
+      "categories": [
+        "languages"
+      ],
+      "permissions": []
+    },
+    {
+      "id": "plinth.locale-fr-fr",
+      "name": "Français",
+      "version": "0.1.0",
+      "official": true,
+      "repository": "DEEIX-AI/plinth-extensions",
+      "tag": "plinth.locale-fr-fr-v0.1.0",
+      "asset": "plinth.locale-fr-fr-v0.1.0.zip",
+      "sha256": "b0f381da325a983bfafcd5c2d016a78cf544dd47d3a65b818990a807151281dc",
+      "minPlinth": "0.1.0-beta.5",
+      "summary": {
+        "en": "French interface preview. Covers common actions and settings. Untranslated text falls back to English.",
+        "zh": "法语界面预览，已翻译常用操作和部分设置，其余文案回退到英文。"
+      },
+      "categories": [
+        "languages"
+      ],
+      "permissions": []
+    },
+    {
+      "id": "plinth.locale-ja-jp",
+      "name": "日本語",
+      "version": "0.1.0",
+      "official": true,
+      "repository": "DEEIX-AI/plinth-extensions",
+      "tag": "plinth.locale-ja-jp-v0.1.0",
+      "asset": "plinth.locale-ja-jp-v0.1.0.zip",
+      "sha256": "8cef8d0417ccdb25042c73c60c383e264f0f4b5082e5742b4db1618c2898b171",
+      "minPlinth": "0.1.0-beta.5",
+      "summary": {
+        "en": "Japanese interface preview. Covers common actions and settings. Untranslated text falls back to English.",
+        "zh": "日语界面预览，已翻译常用操作和部分设置，其余文案回退到英文。"
+      },
+      "categories": [
+        "languages"
+      ],
+      "permissions": []
+    },
+    {
+      "id": "plinth.locale-ko-kr",
+      "name": "한국어",
+      "version": "0.1.0",
+      "official": true,
+      "repository": "DEEIX-AI/plinth-extensions",
+      "tag": "plinth.locale-ko-kr-v0.1.0",
+      "asset": "plinth.locale-ko-kr-v0.1.0.zip",
+      "sha256": "7ad508771ebb0fa9ed6898d3791caf299cc91e8e970aafa451f8bcc1a83d8d9c",
+      "minPlinth": "0.1.0-beta.5",
+      "summary": {
+        "en": "Korean interface preview. Covers common actions and settings. Untranslated text falls back to English.",
+        "zh": "韩语界面预览，已翻译常用操作和部分设置，其余文案回退到英文。"
+      },
+      "categories": [
+        "languages"
+      ],
+      "permissions": []
+    },
+    {
+      "id": "plinth.theme-oolong",
+      "name": "Oolong",
+      "version": "1.0.0",
+      "official": true,
+      "repository": "DEEIX-AI/plinth-extensions",
+      "tag": "plinth.theme-oolong-v1.0.0",
+      "asset": "plinth.theme-oolong-v1.0.0.zip",
+      "sha256": "dd970cd4ecd4658b85155c009867462aef212841fcfcf4946fd3eb2c1d77e6eb",
+      "minPlinth": "0.1.0-beta.5",
+      "summary": {
+        "en": "A warm light theme with ivory paper, dark tea ink and amber selections.",
+        "zh": "乌龙茶色浅色主题。象牙白纸面、深茶色正文和琥珀色选区。"
+      },
+      "categories": [
+        "themes"
+      ],
+      "permissions": []
+    }
+  ]
+}
