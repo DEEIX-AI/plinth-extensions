@@ -113,7 +113,42 @@
       "categories": [
         "themes"
       ],
-      "permissions": []
+      "permissions": [],
+      "themePreview": {
+        "frame": "#E9E0D0",
+        "card": "#FFFAEF",
+        "text": "#382D26",
+        "textMuted": "#6C5D50",
+        "accent": "#944729",
+        "selection": "#F3D5AB"
+      }
+    },
+    {
+      "id": "plinth.theme-tide",
+      "name": "Tide",
+      "version": "1.0.0",
+      "official": true,
+      "repository": "DEEIX-AI/plinth-extensions",
+      "tag": "plinth.theme-tide-v1.0.0",
+      "asset": "plinth.theme-tide-v1.0.0.zip",
+      "sha256": "077536d6f6682d46621af9e31795a9013470dd18f255a02e9ce82b684b0866ff",
+      "minPlinth": "0.1.0-beta.5",
+      "summary": {
+        "en": "A deep blue writing surface with pale sea-glass accents and soft ivory text.",
+        "zh": "潮汐深色主题。深海蓝底色配以浅青色标记和柔和的白色正文。"
+      },
+      "categories": [
+        "themes"
+      ],
+      "permissions": [],
+      "themePreview": {
+        "frame": "#12232B",
+        "card": "#192F39",
+        "text": "#DEEEED",
+        "textMuted": "#B6CBD1",
+        "accent": "#84D4C1",
+        "selection": "#305965"
+      }
     }
   ]
 }
