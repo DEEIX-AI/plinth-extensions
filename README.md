@@ -7,6 +7,7 @@ Official extensions and the reviewed community catalog for Plinth. This is a pre
 | Extension | Contents |
 | --- | --- |
 | [Oolong](official/theme-oolong) | Warm light theme · 乌龙茶色浅色主题 |
+| [Tide](official/theme-tide) | Deep blue dark theme · 潮汐深色主题 |
 | [Folio](official/icons-folio) | File and folder icons · 文件和文件夹图标 |
 | [日本語](official/language-ja-JP) · [한국어](official/language-ko-KR) · [Deutsch](official/language-de-DE) · [Français](official/language-fr-FR) | Interface previews · 界面语言预览 |
 

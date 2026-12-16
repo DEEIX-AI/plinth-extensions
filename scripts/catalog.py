@@ -91,6 +91,25 @@ def download(repo, tag, asset):
                                     "--max-filesize", str(2 * MAX), "--", url])
 
 
+def theme_preview(data, manifest):
+    # Only copy plain colors. Never embed code, CSS, or remote resources.
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        for path in manifest["contributes"]["themes"]:
+            if not isinstance(path, str) or path not in archive.namelist():
+                continue
+            if archive.getinfo(path).file_size > 256 * 1024:
+                continue
+            try:
+                theme = read_json(archive.read(path))
+            except ValueError:
+                continue
+            colors = theme.get("colors") if isinstance(theme, dict) else None
+            keys = ("frame", "card", "text", "textMuted", "accent", "selection")
+            if isinstance(colors, dict) and all(re.fullmatch(r"#[0-9A-Fa-f]{6}", str(colors.get(k))) for k in keys):
+                return {k: colors[k] for k in keys}
+    return None
+
+
 def entry(data, source, official):
     manifest = inspect(data)
     key = matches(ID, manifest["id"])
@@ -108,11 +127,14 @@ def entry(data, source, official):
         require(not permissions, "language packs cannot request process access")
     minimum = matches(VERSION + r"(?:-(?:alpha|beta|rc)\.(?:0|[1-9]\d{0,8}))?",
                       source.get("minPlinth", "0.1.0-beta.5"))
-    return dict(id=key, name=text(manifest["name"], 80), version=version,
+    row = dict(id=key, name=text(manifest["name"], 80), version=version,
                 official=official, repository=source["repository"], tag=source["tag"],
                 asset=source["asset"], sha256=source["sha256"], minPlinth=minimum,
                 summary={k: text(source["summary"][k], 240) for k in ("en", "zh")},
                 categories=groups, permissions=permissions)
+    if "themes" in groups and (preview := theme_preview(data, manifest)):
+        row["themePreview"] = preview
+    return row
 
 
 def community(path):

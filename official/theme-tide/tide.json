@@ -1,0 +1,18 @@
+{
+  "name": "Tide",
+  "base": "winc-night",
+  "dark": true,
+  "tintedTab": false,
+  "colors": {
+    "frame": "#12232B",
+    "card": "#192F39",
+    "popup": "#203944",
+    "text": "#DEEEED",
+    "textMuted": "#B6CBD1",
+    "textDim": "#92B1BA",
+    "accent": "#84D4C1",
+    "accentFill": "#336E68",
+    "selection": "#305965",
+    "syntax": { "keyword": "#F6BD89", "string": "#96DCC7" }
+  }
+}

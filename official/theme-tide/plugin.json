@@ -1,0 +1,7 @@
+{
+  "id": "plinth.theme-tide",
+  "name": "Tide",
+  "version": "1.0.0",
+  "winc": ">=0.3.0",
+  "contributes": { "themes": ["tide.json"] }
+}

@@ -25,6 +25,12 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             catalog.entry(data, {}, False)
 
+    def test_theme_preview_from_archive(self):
+        data = catalog.pack(Path("official/theme-tide"))
+        preview = catalog.theme_preview(data, catalog.inspect(data))
+        self.assertEqual("#192F39", preview["card"])
+        self.assertEqual(6, len(preview))
+
     def test_community(self):
         data = catalog.pack(Path("official/icons-folio"))
         manifest = {**catalog.inspect(data), "id": "writer.paper"}
