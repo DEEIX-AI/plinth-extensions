@@ -1,0 +1,51 @@
+name: Catalog
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts
+      - run: python3 scripts/catalog.py
+      - name: Keep the published index generated
+        if: github.event_name == 'pull_request'
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.pull_request.number }}/files" --paginate --jq '.[].filename' > /tmp/files; then
+            ! grep -Fx index.json /tmp/files || exit 1
+          else
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: publish-catalog
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Publish versioned packages and verify every digest
+        run: python3 scripts/catalog.py --publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Expose the index after all packages are available
+        run: |
+          cp dist/index.json index.json
+          git add index.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore: refresh extension catalog'
+            git push origin HEAD:main
+          fi

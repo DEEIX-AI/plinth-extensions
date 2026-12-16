@@ -1,0 +1,7 @@
+{
+  "id": "plinth.theme-oolong",
+  "name": "Oolong",
+  "version": "1.0.0",
+  "winc": ">=0.3.0",
+  "contributes": { "themes": ["oolong.json"] }
+}

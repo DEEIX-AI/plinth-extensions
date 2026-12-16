@@ -1,0 +1,9 @@
+{
+  "id": "plinth.icons-folio",
+  "name": "Folio",
+  "version": "1.0.0",
+  "winc": ">=0.3.0",
+  "contributes": {
+    "iconThemes": [{ "id": "folio", "label": "Folio", "path": "theme.json" }]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "defaults": {
+    "file": "page.svg",
+    "folder": "folder.svg",
+    "folderExpanded": "open.svg",
+    "fileExtensions": {
+      "md": "note.svg",
+      "markdown": "note.svg",
+      "jpg": "image.svg",
+      "jpeg": "image.svg",
+      "png": "image.svg",
+      "webp": "image.svg"
+    }
+  }
+}
