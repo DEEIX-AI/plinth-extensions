@@ -1,0 +1,28 @@
+name: Translation suggestion · 翻译建议
+description: Improve an interface message · 改进一条界面文案
+body:
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Language · 语种
+      options: [ja-JP, ko-KR, de-DE, fr-FR]
+    validations:
+      required: true
+  - type: input
+    id: message
+    attributes:
+      label: Screen or message ID · 界面位置或消息 ID
+      placeholder: workspace-find-count
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested text and reason · 建议译文及原因
+      description: Keep variables intact and remove private details from screenshots. 请保留变量，截图先移除私人内容。
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plinth or language pack version · 应用或语言包版本

@@ -14,7 +14,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s scripts
+      - name: Check translations against the public Fluent baseline
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes -r translations/requirements.txt
+          .venv/bin/python scripts/translations.py
+          .venv/bin/python -m unittest discover -s scripts
       - run: python3 scripts/catalog.py
       - name: Keep the published index generated
         if: github.event_name == 'pull_request'

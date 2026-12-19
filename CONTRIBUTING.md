@@ -1,5 +1,9 @@
 # Publish an extension · 发布扩展
 
+To improve an official language pack, use the [translation guide](translations/README.md). You can suggest one phrase without publishing your own package. The registry instructions below apply to independently maintained extensions.
+
+修正官方译文请走[翻译贡献流程](translations/README.md)，可以只提交一条措辞建议。下方登记流程适用于独立维护的扩展。
+
 1. Start with a unique ID such as `writer.paper`. The prefix `plinth.` is reserved. Use strict JSON with the manifest named `plugin.json` at the root. See the [French language pack](official/language-fr-FR) for the package structure. Use a Plinth CLI build with extension support.
 2. Build, inspect, test the ZIP locally and attach it to a GitHub Release in your public repository. Include a README and license. Never include secrets, personal data or unrelated files.
 3. Fork this repository. Submit **only** `registry/writer.paper.json` in a pull request. Replace the example values with real release metadata. Explain any process permissions. A maintainer checks authorship, compatibility, package contents and permission requests before merge.

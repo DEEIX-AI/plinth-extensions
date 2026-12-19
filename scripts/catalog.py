@@ -70,17 +70,25 @@ def inspect(data):
         return read_json(archive.read("plugin.json"))
 
 
+def package_files(folder):
+    require(not folder.is_symlink(), "symlink in package")
+    for path in sorted(folder.rglob("*")):
+        require(not path.is_symlink(), "symlink in package")
+        if path.is_file() and path.name != ".DS_Store":
+            yield path
+
+
 def pack(folder):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as archive:
-        for path in sorted(folder.rglob("*")):
-            require(not path.is_symlink(), "symlink in package")
-            if path.is_file() and path != folder / "listing.json":
-                # Fixed timestamps and stored bytes make release hashes reproducible.
-                entry = zipfile.ZipInfo(path.relative_to(folder).as_posix())
-                entry.create_system = 3
-                entry.external_attr = 0o100644 << 16
-                archive.writestr(entry, path.read_bytes())
+        for path in package_files(folder):
+            if path == folder / "listing.json":
+                continue
+            # Fixed timestamps and stored bytes make release hashes reproducible.
+            entry = zipfile.ZipInfo(path.relative_to(folder).as_posix())
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, path.read_bytes())
     return buf.getvalue()
 
 
@@ -152,6 +160,8 @@ def build():
     rows = []
     Path("dist").mkdir(exist_ok=True)
     for folder in sorted(Path("official").iterdir()):
+        if folder.name == ".DS_Store" and folder.is_file() and not folder.is_symlink():
+            continue
         require(folder.is_dir() and not folder.is_symlink(), "expected official folder")
         data = pack(folder)
         m = inspect(data)

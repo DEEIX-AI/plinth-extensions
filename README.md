@@ -6,11 +6,13 @@ Official extensions and the reviewed community catalog for Plinth. This is a pre
 
 [日本語](official/language-ja-JP) · [한국어](official/language-ko-KR) · [Deutsch](official/language-de-DE) · [Français](official/language-fr-FR)
 
+[Translate Plinth · 参与翻译](translations/README.md) · [Message reference · 词条基准](translations/baseline.json)
+
 ## Install · 安装
 
-Enable extensions and open Discover, or download an individual ZIP from [Releases](../../releases) and choose Install → ZIP. Review its publisher, version and permissions. Choose a language under General. Untranslated messages fall back to English.
+Enable extensions and open **Settings → General → Display Language**. Select a preview language or choose **Get More Language Packs** to browse the catalog. For a downloaded ZIP, use **Extensions → Install Manually**, enable the pack, then select it under General. Missing messages fall back to English.
 
-启用扩展后进入「发现」，也可在 [Releases](../../releases) 下载单个 ZIP，选择「安装 → ZIP」。检查发布者、版本和权限后确认。在「通用」里选择界面语言。未翻译的文案回退到英文。
+启用扩展后，进入「设置 → 通用 → 显示语言」添加预览语言，或选择「获取更多语言包」浏览目录。下载的 ZIP 可以在「扩展」中手动安装，启用后回到通用设置切换。缺失的译文会回退到英文。
 
 ## Publish · 发布
 
@@ -23,8 +25,11 @@ See [the submission guide](CONTRIBUTING.md). Community authors own their reposit
 [Machine-readable index](index.json) · [Release history](../../releases)
 
 ```sh
-python3 -m unittest discover -s scripts
-python3 scripts/catalog.py
+python3 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r translations/requirements.txt
+.venv/bin/python scripts/translations.py
+.venv/bin/python -m unittest discover -s scripts
+.venv/bin/python scripts/catalog.py
 ```
 
-Python 3.11+, curl and no third-party Python modules are needed. Inspect `dist/index.json` locally. Only the trusted main branch publishes versioned ZIPs and advances the live index after verifying checksums. Do not edit the generated index.
+Use Python 3.11+ and curl. Only the translation checks need the pinned Fluent parser. Inspect `dist/index.json` locally. Only the trusted main branch publishes versioned ZIPs and advances the live index after verifying checksums. Do not edit the generated index.
