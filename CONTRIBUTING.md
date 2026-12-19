@@ -1,6 +1,6 @@
 # Publish an extension · 发布扩展
 
-1. Start with a unique ID such as `writer.paper`. The prefix `plinth.` is reserved. Use strict JSON with the manifest named `plugin.json` at the root. For examples see [Folio](official/icons-folio) and [Oolong](official/theme-oolong). Use a Plinth CLI build with extension support.
+1. Start with a unique ID such as `writer.paper`. The prefix `plinth.` is reserved. Use strict JSON with the manifest named `plugin.json` at the root. See the [French language pack](official/language-fr-FR) for the package structure. Use a Plinth CLI build with extension support.
 2. Build, inspect, test the ZIP locally and attach it to a GitHub Release in your public repository. Include a README and license. Never include secrets, personal data or unrelated files.
 3. Fork this repository. Submit **only** `registry/writer.paper.json` in a pull request. Replace the example values with real release metadata. Explain any process permissions. A maintainer checks authorship, compatibility, package contents and permission requests before merge.
 4. To update, increment the version, publish a new asset and submit updated metadata. To withdraw, remove the entry by PR. Removing a listing does not uninstall local packages.
