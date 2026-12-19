@@ -2,25 +2,6 @@
   "schema": 1,
   "extensions": [
     {
-      "id": "plinth.icons-folio",
-      "name": "Folio",
-      "version": "1.0.0",
-      "official": true,
-      "repository": "DEEIX-AI/plinth-extensions",
-      "tag": "plinth.icons-folio-v1.0.0",
-      "asset": "plinth.icons-folio-v1.0.0.zip",
-      "sha256": "55fb4d2d16add1c39a19f741178c8914af01cdd9408d4fed514d2b57a3545221",
-      "minPlinth": "0.1.0-beta.5",
-      "summary": {
-        "en": "Blue folders, jade notebooks and lilac photographs for your file tree.",
-        "zh": "文件树图标。用蓝色文件夹、青绿色笔记本和淡紫色相片区分内容。"
-      },
-      "categories": [
-        "icons"
-      ],
-      "permissions": []
-    },
-    {
       "id": "plinth.locale-de-de",
       "name": "Deutsch",
       "version": "0.1.0",
@@ -95,60 +76,6 @@
         "languages"
       ],
       "permissions": []
-    },
-    {
-      "id": "plinth.theme-oolong",
-      "name": "Oolong",
-      "version": "1.0.0",
-      "official": true,
-      "repository": "DEEIX-AI/plinth-extensions",
-      "tag": "plinth.theme-oolong-v1.0.0",
-      "asset": "plinth.theme-oolong-v1.0.0.zip",
-      "sha256": "dd970cd4ecd4658b85155c009867462aef212841fcfcf4946fd3eb2c1d77e6eb",
-      "minPlinth": "0.1.0-beta.5",
-      "summary": {
-        "en": "A warm light theme with ivory paper, dark tea ink and amber selections.",
-        "zh": "乌龙茶色浅色主题。象牙白纸面、深茶色正文和琥珀色选区。"
-      },
-      "categories": [
-        "themes"
-      ],
-      "permissions": [],
-      "themePreview": {
-        "frame": "#E9E0D0",
-        "card": "#FFFAEF",
-        "text": "#382D26",
-        "textMuted": "#6C5D50",
-        "accent": "#944729",
-        "selection": "#F3D5AB"
-      }
-    },
-    {
-      "id": "plinth.theme-tide",
-      "name": "Tide",
-      "version": "1.0.0",
-      "official": true,
-      "repository": "DEEIX-AI/plinth-extensions",
-      "tag": "plinth.theme-tide-v1.0.0",
-      "asset": "plinth.theme-tide-v1.0.0.zip",
-      "sha256": "077536d6f6682d46621af9e31795a9013470dd18f255a02e9ce82b684b0866ff",
-      "minPlinth": "0.1.0-beta.5",
-      "summary": {
-        "en": "A deep blue writing surface with pale sea-glass accents and soft ivory text.",
-        "zh": "潮汐深色主题。深海蓝底色配以浅青色标记和柔和的白色正文。"
-      },
-      "categories": [
-        "themes"
-      ],
-      "permissions": [],
-      "themePreview": {
-        "frame": "#12232B",
-        "card": "#192F39",
-        "text": "#DEEEED",
-        "textMuted": "#B6CBD1",
-        "accent": "#84D4C1",
-        "selection": "#305965"
-      }
     }
   ]
 }
