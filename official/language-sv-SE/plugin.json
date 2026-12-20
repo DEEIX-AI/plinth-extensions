@@ -1,0 +1,15 @@
+{
+  "id": "plinth.locale-sv-se",
+  "name": "Svenska",
+  "version": "0.1.0",
+  "winc": ">=0.3.0",
+  "contributes": {
+    "localizations": [
+      {
+        "locale": "sv-SE",
+        "name": "Svenska",
+        "dir": "ui"
+      }
+    ]
+  }
+}

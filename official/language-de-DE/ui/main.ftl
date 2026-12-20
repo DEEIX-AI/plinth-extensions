@@ -375,7 +375,256 @@ workspace-links-confirm-button = Links aktualisieren
 workspace-links-confirm-detail = Verweise auf den bisherigen Pfad gefunden. Links: { $links }, Notizen: { $files }.
 workspace-links-confirm-title = Links zu „{ $name }“ aktualisieren?
 
+## config
+config-accent-color-invalid = { $name } muss ein Hex-Farbwert im Format #RRGGBB sein; ignoriert
+config-auto-save-invalid = { $name } muss off, onFocusChange oder afterDelay sein; ignoriert
+config-bullet-marker-invalid = { $name } muss "-", "*" oder "+" sein; ignoriert
+config-default-extension-invalid = { $name } muss "md", "markdown" oder "txt" sein; ignoriert
+config-default-file-name-invalid = { $name } muss "untitled" oder "heading" sein; ignoriert
+config-drop-file-action-invalid = { $name } muss "open", "insertLink" oder "ask" sein
+config-drop-folder-invalid = { $name } muss ask, add oder open sein; ignoriert
+config-duplicate-language = „{ $language }“ in { $name } verweist auf dieselbe Sprache wie ein anderer Eintrag; „{ $language }“ wird verwendet
+config-empty = { $name } ist leer; ignoriert
+config-eol-invalid = { $name } muss "lf" oder "crlf" sein; ignoriert
+config-export-after-action-invalid = { $name } muss "none", "reveal" oder "open" sein; ignoriert
+config-export-image-scale-invalid = { $name } muss "1x", "2x", "3x" oder 1..3 sein; ignoriert
+config-external-file-open-invalid = { $name } muss "standalone", "new-tab" oder "new-window" sein; ignoriert
+config-file-icons-invalid = { $name } muss "plinth" oder "system" sein und wurde ignoriert
+config-files-visibility-invalid = { $name } muss "all", "supported" oder "custom" sein; ignoriert
+config-focus-mode-invalid = { $name } muss "off", "sentence", "paragraph" oder ein boolescher Wert sein; ignoriert
+config-front-matter-export-invalid = { $name } muss "keep" oder "strip" sein; ignoriert
+config-front-matter-view-invalid = { $name } muss "properties", "source" oder "hidden" sein; ignoriert
+config-icon-style-invalid = { $name } muss "smart", "regular" oder "filled" sein; ignoriert
+config-image-insert-action-invalid = { $name } muss "copy-external", "copy-always" oder "keep-path" sein; ignoriert
+config-image-path-style-invalid = { $name } muss "relative", "dot-slash" oder "absolute" sein; ignoriert
+config-invalid-json = Die Konfigurationsdatei ist kein gültiges JSON; Standardeinstellungen werden verwendet
+config-item-not-string = Einträge in { $name } sollten Zeichenketten sein; ignoriert
+config-label-content-width = Inhaltsbreite
+config-label-contrast = Kontrast
+config-label-first-line-indent = Erstzeileneinzug
+config-label-font-size = Schriftgröße
+config-label-letter-spacing = Buchstabenabstand
+config-label-line-height = Zeilenhöhe
+config-label-lines = Zeilenanzahl
+config-label-paragraph-spacing = Absatzabstand
+config-label-sidebar-transparency = Glastransparenz
+config-label-tab-width = Tabulatorbreite
+config-label-zoom = Zoom
+config-language-invalid = { $name } muss auto, zh-CN oder en-US sein; ignoriert
+config-layout-preset-invalid = { $name } muss "minimal", "document" oder "workbench" sein; ignoriert
+config-link-click-invalid = { $name } muss "edit" oder "open" sein; ignoriert
+config-link-update-policy-invalid = { $name } muss "always", "ask" oder "never" sein; ignoriert
+config-math-align-invalid = { $name } muss "center" oder "left" sein; ignoriert
+config-not-array = { $name } sollte ein Array sein; ignoriert
+config-not-bool = { $name } sollte true oder false sein; ignoriert
+config-not-integer = { $name } sollte eine Ganzzahl sein (derzeit { $value }); ignoriert
+config-not-number = { $name } sollte eine Zahl sein; ignoriert
+config-not-object = { $name } sollte ein Objekt sein; ignoriert
+config-not-string = { $name } sollte eine Zeichenkette sein; ignoriert
+config-option-as-meta-invalid = { $name } sollte "left", "right", "both" oder "none" sein; ignoriert
+config-out-of-range = { $setting } liegt außerhalb des Bereichs für { $label } ({ $range }); ignoriert
+config-outline-side-invalid = { $name } muss "left" oder "right" sein; ignoriert
+config-pdf-page-size-invalid = { $name } muss "a4", "letter" oder "a5" sein; ignoriert
+config-project-invalid-json = Kein gültiges JSON-Objekt; ignoriert
+config-project-read-failed = Konnte nicht gelesen werden ({ $error }); ignoriert
+config-project-unsupported-key = { $key } wurde ignoriert. Projekteinstellungen unterstützen format und ausgewählte Markdown-Anhangsoptionen.
+config-read-failed = Die Konfigurationsdatei konnte nicht gelesen werden ({ $error }); Standardeinstellungen werden verwendet
+config-render-whitespace-invalid = { $name } muss none, selection, trailing oder all sein; ignoriert
+config-root-not-object = Die oberste Ebene der Konfigurationsdatei sollte ein Objekt sein; Standardeinstellungen werden verwendet
+config-shortcut-invalid-key = „{ $key }“ in keyboard.shortcuts.{ $name } ist keine gültige Taste; ignoriert
+config-shortcut-unknown-command = Unbekannter Befehl „{ $name }“ in keyboard.shortcuts; ignoriert
+config-shortcuts-invalid = { $name } sollte ein Objekt sein, dessen Werte Arrays von Tasten sind; ignoriert
+config-sort-order-invalid = { $name } muss "name-asc", "name-desc", "modified-desc" oder "created-desc" sein; ignoriert
+config-startup-behavior-invalid = { $name } muss "new-file", "restore-folders" oder "restore-files-and-folders" sein; ignoriert
+config-status-bar-date-format-invalid = { $name } muss "relative", "short", "full" oder "date" sein; ignoriert
+config-status-bar-mode-invalid = { $name } muss "hidden", "bar" oder "floating" sein; ignoriert
+config-surface-invalid = Für { $name } wurde "theme", "flat" oder "card" erwartet. Dieser Wert wurde ignoriert.
+config-sync-conflict-policy-invalid = { $name } muss "auto-merge" oder "always-ask" sein; ignoriert
+config-tab-bar-mode-invalid = { $name } muss "multi-only" oder "always" sein; ignoriert
+config-tab-style-invalid = { $name } muss "joined" oder "pill" sein; ignoriert
+config-terminal-position-invalid = { $name } sollte "bottom" oder "right" sein; ignoriert
+config-text-direction-invalid = { $name } muss "auto", "ltr" oder "rtl" sein; ignoriert
+config-text-width-invalid = { $name } muss standard, wide oder full sein; ignoriert
+config-theme-invalid = { $name } muss auto, dark oder light sein; ignoriert
+config-title-bar-style-invalid = { $name } sollte "custom" oder "native" sein; ignoriert
+config-trash-destination-invalid = { $name } muss "system-trash", "workspace-trash" oder "permanent" sein; ignoriert
+config-tree-menu-style-invalid = { $name } muss "note-first" oder "file-explorer" sein; ignoriert
+config-ui-density-invalid = { $name } muss "compact" oder "comfortable" sein; ignoriert
+config-unknown-key = Unbekannte Einstellung { $key }; ignoriert
+config-unknown-language = Unbekannte Sprache „{ $language }“ in { $name }; ignoriert
+config-update-channel-invalid = { $name } muss "stable" oder "beta" sein; ignoriert
+config-word-count-unit-invalid = { $name } muss "words", "characters" oder "characters-with-spaces" sein; ignoriert
+
 ## editor
+editor-bookmark-added = Lesezeichen hinzugefügt
+editor-bookmark-cleared = { $count ->
+        [one] { $count } Lesezeichen entfernt
+       *[other] { $count } Lesezeichen entfernt
+    }
+editor-bookmark-none = Keine Lesezeichen in dieser Datei
+editor-bookmark-removed = Lesezeichen entfernt
+editor-cjk-spacing-clean = Abstände sind bereits korrekt
+editor-cjk-spacing-formatted = Abstände zwischen CJK- und lateinischen Zeichen formatiert
+editor-diff-empty-file = Leere Datei
+editor-diff-identical = Keine Unterschiede
+editor-diff-identical-sides = Beide Seiten sind identisch
+editor-diff-no-next = Bereits bei der letzten Änderung
+editor-diff-no-previous = Bereits bei der ersten Änderung
+editor-diff-unchanged-lines = { $count ->
+        [one] { $count } unveränderte Zeile
+       *[other] { $count } unveränderte Zeilen
+    }
+editor-disk-conflict-auto-merged = Nicht überlappende Änderungen auf dem Datenträger automatisch in { $names } zusammengeführt
+editor-disk-conflict-choose-first = „{ $name }“ wurde von einer anderen App geändert. Wählen Sie zuerst im Konflikthinweis oben rechts aus, welche Version behalten werden soll
+editor-disk-conflict-compare = Vergleichen
+editor-disk-conflict-compare-title = Vergleichen: { $name }
+editor-disk-conflict-identical = „{ $name }“ entspricht der Version auf dem Datenträger; der Konflikt ist behoben
+editor-disk-conflict-keep-both = Beide behalten
+editor-disk-conflict-keep-both-failed = Konfliktkopie konnte nicht gesichert werden: { $error }
+editor-disk-conflict-keep-mine = Eigene Änderungen behalten
+editor-disk-conflict-kept-both = Ihre Änderungen wurden unter „{ $name }“ gesichert und die Version auf dem Datenträger wurde neu geladen
+editor-disk-conflict-kept-mine = Ihre Änderungen wurden beibehalten; beim nächsten Sichern wird die Version auf dem Datenträger überschrieben
+editor-disk-conflict-modified = „{ $name }“ wurde von einer anderen App geändert
+editor-disk-conflict-modified-detail = Beim Sichern wird die Version auf dem Datenträger durch den Inhalt dieses Fensters überschrieben. Vergleichen Sie beide Versionen am besten zuerst.
+editor-disk-conflict-overwrite = Überschreiben
+editor-disk-conflict-reloaded = „{ $name }“ wurde neu geladen; ungesicherte Änderungen wurden verworfen
+editor-disk-conflict-review-again = Sichern pausiert. Die Datei wurde möglicherweise erneut geändert. Vergleichen Sie die Versionen vor dem Sichern.
+editor-disk-conflict-side-disk = Version auf dem Datenträger
+editor-disk-conflict-side-unsaved = Ungesicherte Änderungen
+editor-disk-conflict-take-disk = Version auf dem Datenträger verwenden
+editor-disk-conflict-took-disk = „{ $name }“ verwendet jetzt die Version auf dem Datenträger. Machen Sie den Vorgang rückgängig, um Ihre ungesicherten Änderungen wiederherzustellen
+editor-disk-conflict-took-disk-key = „{ $name }“ verwendet jetzt die Version auf dem Datenträger. Drücken Sie { $key }, um Ihre ungesicherten Änderungen wiederherzustellen
+editor-encoding-big5 = Traditionelles Chinesisch (Big5)
+editor-encoding-binary = Binär
+editor-encoding-euc-jp = Japanisch (EUC-JP)
+editor-encoding-euc-kr = Koreanisch (EUC-KR)
+editor-encoding-gb18030 = Vereinfachtes Chinesisch (GB18030)
+editor-encoding-gbk = Vereinfachtes Chinesisch (GBK)
+editor-encoding-koi8-r = Kyrillisch (KOI8-R)
+editor-encoding-lossy = Nicht-UTF-8
+editor-encoding-mac-roman = Westeuropäisch (Mac Roman)
+editor-encoding-shift-jis = Japanisch (Shift JIS)
+editor-encoding-unencodable = „{ $char }“ kann nicht in { $encoding } gesichert werden; verwenden Sie „Mit Kodierung sichern“, um als UTF-8 zu sichern
+editor-encoding-windows-1250 = Mitteleuropäisch (Windows 1250)
+editor-encoding-windows-1251 = Kyrillisch (Windows 1251)
+editor-encoding-windows-1252 = Westeuropäisch (Windows 1252)
+editor-encoding-windows-1253 = Griechisch (Windows 1253)
+editor-encoding-windows-1254 = Türkisch (Windows 1254)
+editor-encoding-windows-1255 = Hebräisch (Windows 1255)
+editor-encoding-windows-1256 = Arabisch (Windows 1256)
+editor-encoding-windows-1257 = Baltisch (Windows 1257)
+editor-encoding-windows-1258 = Vietnamesisch (Windows 1258)
+editor-encoding-windows-874 = Thailändisch (Windows 874)
+editor-file-no-path = Die Datei hat noch keinen Pfad
+editor-file-read-only = Die Datei ist schreibgeschützt
+editor-find-large-filter = Die Datei ist zu groß, um nur übereinstimmende Zeilen anzuzeigen
+editor-find-large-multiline = Mehrzeilige Suche wird in großen Dateien nicht unterstützt
+editor-fold-large = Die Datei ist zu groß zum Falten
+editor-in-place-recovery = { $error }. Die Originaldatei konnte nicht wiederhergestellt werden. Eine Kopie ist unter { $path } verfügbar.
+editor-large-cannot-compare = Die Datei ist zu groß zum Vergleichen
+editor-large-handed-save = Große Dateien können nicht als Administrator gesichert werden
+editor-large-identity = Die Datei hat mehrere harte Links oder gehört einem anderen Benutzer. Beim Sichern einer großen Datei wird sie ersetzt, wodurch die Links getrennt oder der Eigentümer geändert würde
+editor-large-no-multi-cursor = Die Datei ist zu groß für die Suche mit mehreren Cursorn
+editor-large-original-truncated = Das Lesen der Originaldatei ist fehlgeschlagen oder sie wurde abgeschnitten; der Inhalt ist unvollständig
+editor-large-utf8-only = Die Datei ist zu groß; sie kann nur als UTF-8 geöffnet werden
+editor-large-whole-file = Die Datei ist zu groß für diesen Vorgang auf der gesamten Datei
+editor-line-show-whole = Ganze Zeile anzeigen
+editor-line-truncated = … Zeile zu lang; die ersten { $count } Zeichen werden angezeigt
+editor-moved-while-saving = Die Datei wurde während des Sicherns verschoben
+editor-no-comment = { $language } hat keine Kommentarsyntax
+editor-no-match = Keine Treffer
+editor-no-open-file = Keine geöffnete Datei
+editor-no-other-match = Keine weiteren Treffer
+editor-open-anyway = Als Text öffnen
+editor-open-binary = Diese Datei ist binär und kann nicht geöffnet werden
+editor-open-in-browser = Im Browser ansehen
+editor-open-too-large = Die Datei ist zu groß ({ $size } MB); das Limit liegt bei { $limit } GB
+editor-open-with-default-app = Mit Standard-App öffnen
+editor-original-changed = Die Datei auf dem Datenträger wurde nach dem Öffnen von einem anderen Programm geändert
+editor-paste-cannot-copy = Dieses Objekt kann nicht kopiert werden
+editor-paste-clipboard-empty = Die Zwischenablage ist leer
+editor-paste-clipboard-unavailable = In die Systemzwischenablage konnte nicht geschrieben werden
+editor-paste-copied-item = „{ $name }“ kopiert
+editor-paste-copied-items = { $count ->
+        [one] { $count } Objekt kopiert
+       *[other] { $count } Objekte kopiert
+    }
+editor-paste-copy-failed = „{ $name }“ konnte nicht kopiert werden: { $error }
+editor-paste-copy-name = { $stem } Kopie{ $ext }
+editor-paste-copy-name-numbered = { $stem } Kopie { $number }{ $ext }
+editor-paste-cut-item = „{ $name }“ ausgeschnitten
+editor-paste-cut-items = { $count ->
+        [one] { $count } Objekt ausgeschnitten
+       *[other] { $count } Objekte ausgeschnitten
+    }
+editor-paste-failed = „{ $name }“ konnte nicht eingefügt werden: { $error }
+editor-paste-image-markdown-only = Bilder können nur in Markdown-Dateien oder in den Dateibaum eingefügt werden
+editor-paste-image-save-failed = Bild konnte nicht gesichert werden: { $error }
+editor-paste-image-save-first = Sichern Sie diese Datei zuerst; das Bild wird in ihrem Ordner gesichert
+editor-paste-into-itself = Ein Objekt kann nicht in sich selbst kopiert werden
+editor-places-bookmarks = Lesezeichen
+editor-places-bookmarks-count = { $count ->
+        [one] { $count } Lesezeichen
+       *[other] { $count } Lesezeichen
+    }
+editor-places-no-match = Keine passenden Orte
+editor-preview-failed = Die Vorschau konnte nicht angezeigt werden: { $reason }
+editor-process-cancelled = Abgebrochen
+editor-process-timeout = Zeitüberschreitung
+editor-process-too-large = Zu viel Ausgabe
+editor-read-file-failed = „{ $name }“ konnte nicht gelesen werden: { $error }
+editor-reading = „{ $name }“ wird gelesen…
+editor-reading-failed = „{ $name }“ konnte nicht geladen werden
+editor-reading-progress = „{ $name }“ wird gelesen… { $percent } %
+editor-readonly-all = Alle Dateien sind schreibgeschützt
+editor-readonly-binary = Binärdatei; schreibgeschützt geöffnet
+editor-readonly-locked = Die Datei ist schreibgeschützt
+editor-readonly-long-lines = Die Datei enthält Zeilen, die länger als 16 MB sind; schreibgeschützt geöffnet
+editor-readonly-not-utf8 = Die Datei ist nicht UTF-8-kodiert; schreibgeschützt geöffnet
+editor-readonly-pending = Die Datei wurde noch nicht gelesen
+editor-readonly-previewing = Vorschau aktiv; wechseln Sie zum Quelltext, um zu bearbeiten
+editor-readonly-tab = Dieser Tab ist schreibgeschützt
+editor-readonly-unsupported = Die Datei kann weder in der Vorschau angezeigt noch bearbeitet werden
+editor-replace-all-gave-up = Der reguläre Ausdruck erfordert in einigen Zeilen zu viel Backtracking, sodass die Ergebnisse unvollständig sind; „Alle ersetzen“ ist nicht möglich
+editor-replace-all-pending = Die Suche ist noch nicht abgeschlossen; versuchen Sie „Alle ersetzen“ gleich noch einmal
+editor-replace-all-too-many = Mehr als 10.000 Treffer; „Alle ersetzen“ ist nicht möglich
+editor-replace-none = Keine Treffer zum Ersetzen
+editor-replace-too-long = Der übereinstimmende Text ist zu lang zum Ersetzen
+editor-replaced = { $count ->
+        [one] { $count } Stelle ersetzt
+       *[other] { $count } Stellen ersetzt
+    }
+editor-retry = Erneut versuchen
+editor-selection-copied = Auswahl kopiert
+editor-selection-too-large-to-copy = Die Auswahl ist größer als { $size } MB und kann nicht kopiert werden
+editor-selection-too-large-to-edit = Die Auswahl ist größer als 16 MB und kann nicht bearbeitet werden
+editor-show-source = Quelltext anzeigen
+editor-size-bytes = { $count ->
+        [one] { $count } Byte
+       *[other] { $count } Bytes
+    }
+editor-symbol-function = Funktion
+editor-symbol-heading = Überschrift
+editor-symbol-method = Methode
+editor-symbol-module = Modul
+editor-symbol-section = Abschnitt
+editor-symbol-type = Typ
+editor-symbol-variable = Variable
+editor-temp-file-failed = Temporäre Datei konnte nicht erstellt werden
+editor-too-many-cursors = Zu viele Cursor; nur { $count } behalten
+editor-too-many-matches = Zu viele Treffer; nur die ersten { $count } ausgewählt
+editor-unreadable-failed = Lesen fehlgeschlagen ({ $error })
+editor-unreadable-not-found = Die Datei existiert nicht
+editor-unreadable-permission = Keine Berechtigung zum Lesen der Datei
+editor-unsupported-binary = Binärdatei oder nicht unterstützte Textkodierung ({ $size }); Vorschau kann nicht angezeigt werden
+editor-unsupported-docx = Word-Dokument
+editor-unsupported-docxml = DocxXML-Dokument
+editor-unsupported-epub = EPUB-E-Book
+editor-unsupported-image = Bild
+editor-unsupported-pdf = PDF-Dokument
+editor-unsupported-too-large = Die Datei ist zu groß ({ $size } GB, Limit { $limit } GB), um eine Vorschau anzuzeigen
+editor-unsupported-unreadable = { $reason }; Vorschau kann nicht angezeigt werden
+editor-unsupported-workbook = Arbeitsmappe
 editor-welcome-find-in-files = In Dateien suchen
 editor-welcome-go-to-file = Gehe zu Datei
 editor-welcome-new-file = Neue Notiz
@@ -384,6 +633,53 @@ editor-welcome-open-file = Datei öffnen
 editor-welcome-open-folder = Ordner öffnen
 editor-welcome-settings = Einstellungen
 editor-welcome-toggle-sidebar = Seitenleiste ein- oder ausblenden
+editor-word-wrap-off = Zeilenumbruch aus
+editor-word-wrap-on = Zeilenumbruch ein
+editor-word-wrap-on-large = Datei zu groß für Zeilenumbruch
+editor-word-wrap-on-pending = Zeilenumbruch ein (Großdateimodus)
+editor-word-wrap-on-table = An Spalten ausgerichtete Tabellen können nicht umgebrochen werden
+spell-check-clean = Keine Rechtschreibfehler gefunden
+spell-check-found = { $count ->
+        [one] { $count } Rechtschreibfehler gefunden
+       *[other] { $count } Rechtschreibfehler gefunden
+    }
+
+## git
+editor-process-no-stdout = Standardausgabe konnte nicht abgerufen werden
+git-branch-no-upstream = „{ $name }“ hat keinen Upstream-Branch
+git-compare-no-fork = Es wurde kein Verzweigungspunkt zwischen den beiden Branches gefunden
+git-conflict-accept-both = Beide übernehmen
+git-conflict-accept-current = Aktuelle übernehmen
+git-conflict-accept-incoming = Eingehende übernehmen
+git-file-outside-repository = Datei befindet sich nicht in einem Git-Repository
+git-go-to-unresolved = Kein passender Commit, Branch oder Tag
+git-list-separator = { ", " }
+git-no-remote = Kein Remote-Repository konfiguriert
+git-not-a-repository = Der aktuelle Ordner ist kein Git-Repository
+git-operation-cherry-pick = Cherry-Pick
+git-operation-merge = Merge
+git-operation-rebase = Rebase
+git-operation-revert = Revert
+git-output-exit-code = Exit-Code: { $code }
+git-output-no-exit-code = Kein Exit-Code
+git-patch-merge = Git erstellt keine Patches für Merge-Commits
+git-push-no-remote = Für dieses Repository ist kein Remote-Repository konfiguriert
+git-rebase-has-merges = Nach diesem Commit gibt es Merge-Commits; der Verlauf kann daher nicht umgeschrieben werden
+git-rebase-moved = Der aktuelle Branch wurde inzwischen geändert. Versuchen Sie es erneut
+git-rebase-not-on-branch = Dieser Commit befindet sich nicht auf dem aktuellen Branch
+git-remote-head-missing = Das Repository hat keinen Standard-Branch gemeldet
+git-run-failed = Git fehlgeschlagen
+git-run-spawn-failed = Git konnte nicht ausgeführt werden ({ $error })
+git-stash-gone = Dieser Stash ist nicht mehr vorhanden
+git-stash-too-many = Unter Windows sind zu viele Dateien ausgewählt, um sie auf einmal in einem Stash zu sichern. Wählen Sie ganze Ordner aus oder teilen Sie die Auswahl auf mehrere Stashes auf.
+git-status-unreadable = Ausgabe von git status konnte nicht gelesen werden
+git-trust-config-unreadable = Konfiguration des Repositorys konnte nicht gelesen werden
+git-trust-required = Dieses Repository führt bei Git-Vorgängen automatisch Programme aus ({ $commands }). Vertrauen Sie dem Repository zuerst
+git-unavailable-no-developer-tools = Die Befehlszeilen-Entwicklertools sind nicht installiert
+git-unavailable-not-found = Das konfigurierte Git-Programm „{ $program }“ wurde nicht gefunden. Prüfen Sie den Pfad zur ausführbaren Datei
+git-unavailable-not-installed = Git nicht gefunden. Installieren Sie Git oder geben Sie den Pfad zur ausführbaren Datei an
+git-worktree-copy-failed = „{ $path }“ konnte nicht kopiert werden: { $error }
+git-worktree-copy-invalid-glob = Ungültiges Muster „{ $glob }“ in git.worktreeCopy: { $error }
 
 ## menu
 menu-add-bookmark = Lesezeichen hinzufügen
@@ -617,6 +913,171 @@ catalog-themes = Designs
 catalog-tools = Werkzeuge
 catalog-updates = Updates
 catalog-writing = Schreiben
+config-json-bad-escape = ungültige Escape-Sequenz in einer Zeichenkette
+config-json-bad-number = ungültige Zahl
+config-json-expected-colon = Doppelpunkt nach dem Schlüssel erwartet
+config-json-expected-comma-brace = Komma oder schließende geschweifte Klammer erwartet
+config-json-expected-comma-bracket = Komma oder schließende eckige Klammer erwartet
+config-json-expected-key = Schlüssel in Anführungszeichen erwartet
+config-json-expected-value = Wert erwartet
+config-json-too-deep = Verschachtelung ist zu tief
+config-json-trailing = unerwarteter Inhalt nach dem Dokumentende
+config-json-unclosed-comment = Blockkommentar ist nicht geschlossen
+config-json-unclosed-string = Zeichenkette hat kein schließendes Anführungszeichen
+config-plugin-absolute-inside = { $key } verwendet { $value } nach dem Anfang; eine Variable, die zu einem absoluten Pfad erweitert wird, muss jedoch am Anfang stehen
+config-plugin-apply-twice = { $key } enthält mehr als eine Schaltfläche „apply“
+config-plugin-bad-cwd = { $key } hat den Wert { $value }; erwartet wird ein relativer Pfad oder ein Pfad, der mit { "${file:dir}" }, { "${project:root}" }, { "${plugin:dir}" } oder { "${file:nearest:<name>}" } beginnt
+config-plugin-bad-env-name = Der Name der Umgebungsvariablen { $value } ist ungültig; ein Name darf nicht leer sein und kein „=“ enthalten
+config-plugin-bad-extension = { $key } hat den Wert { $value }; erwartet wird eine Dateiendung ohne führenden Punkt, z. B. „rs“ oder „blade.php“, ohne leere Segmente, ohne „/“ und ohne Zeichen, die unter Windows in Dateinamen nicht zulässig sind
+config-plugin-bad-file-name = { $key } hat den Wert { $value }; erwartet wird ein Dateiname ohne „/“, der auch unter Windows zulässig ist
+config-plugin-bad-host = { $key } hat den Wert { $value }; erwartet wird ein Hostmuster aus Kleinbuchstaben, Ziffern, „.“, „-“ und „*“ oder { "${setting:<key>}" }
+config-plugin-bad-id = { $key } hat den Wert { $value }; zulässig sind nur Kleinbuchstaben, Ziffern, „-“ und „_“
+config-plugin-bad-key = { $key } hat den Wert { $value }; erwartet wird ein Buchstabe, gefolgt von Buchstaben, Ziffern, „.“, „-“ oder „_“
+config-plugin-bad-language = { $key } hat den Wert { $value }; erwartet wird eine Sprach-ID aus Kleinbuchstaben, Ziffern, „.“, „-“ und „_“, die nicht mit „.“ endet
+config-plugin-bad-local-bin = { $key } hat den Wert { $value }; erwartet wird ein relativer Pfad wie „.venv/bin“, nach dem im Ordner der Datei und in jedem übergeordneten Ordner gesucht wird. Segmente werden durch „/“ getrennt und dürfen nicht leer, „.“, „..“ oder eine Variable sein und keine Namen oder Zeichen enthalten, die unter Windows nicht zulässig sind
+config-plugin-bad-nearest = { $key } sucht nach { $value }; dies ist kein einzelner Datei- oder Ordnername
+config-plugin-bad-path = { $key } hat den Wert { $value }; erwartet wird ein durch „/“ getrennter Pfad innerhalb des Plugin-Ordners ohne leere Segmente, „.“ oder „..“ und ohne Namen oder Zeichen, die unter Windows nicht zulässig sind
+config-plugin-bad-permission = { $key } hat den Wert { $value }; erwartet wird „process“ oder ein Objekt wie { "{" }"kind": "process", "command": "make"{ "}" }
+config-plugin-bad-platform-key = { $key } ist kein Systemname. Nach System getrennte Werte verwenden „macos“, „linux“, „windows“ und „default“
+config-plugin-bad-plugin-id = { $key } hat den Wert { $value }; zulässig sind nur Kleinbuchstaben, Ziffern, „.“, „-“ und „_“, ohne abschließenden Punkt und kein von Windows reservierter Name
+config-plugin-bad-program = { $key } hat den Wert { $value }; erwartet wird ein Programmname ohne Pfad oder Argumente, z. B. „cargo“
+config-plugin-bad-project-file = { $key } hat den Wert { $value }; erwartet wird ein Pfad relativ zum Projektordner mit höchstens { $limit } durch „/“ getrennten Segmenten, wobei „*“ beliebigen Text innerhalb eines Segments trifft, ohne leere Segmente, „.“ oder „..“
+config-plugin-bad-range = { $key } hat den Wert { $value }; erwartet werden Versionsgrenzen wie „>=0.2.441“ oder „>=0.2.441,<0.3.0“
+config-plugin-bad-regex = { $key } ist kein gültiger regulärer Ausdruck: { $error }
+config-plugin-bad-target = { $key } hat den Wert { $value }; erwartet wird eine Befehls-ID, „snippet:<Plugin-ID>.<Name>“ oder „dialog:<Plugin-ID>.<Dialog-ID>“
+config-plugin-bad-url = { $key } hat den Wert { $value }; erwartet wird eine https://-Adresse mit Hostnamen
+config-plugin-bad-version = { $key } hat den Wert { $value }; erwartet wird eine semantische Versionsnummer wie „1.2.0“
+config-plugin-broken-pattern = { $key } verweist auf das Problemmuster { $value }, das Fehler enthält. Siehe { $field }
+config-plugin-built-in-language = { $key } hat den Wert { $value } und ist eine integrierte Sprache. Fügen Sie ihr Dateitypen mit „language“ statt mit „id“ hinzu
+config-plugin-candidate-count = { $key } muss 1 bis { $limit } Kandidatenpfade auflisten
+config-plugin-candidate-path = { $key } hat den Wert { $value }; erwartet wird ein Pfad relativ zum Projektordner mit höchstens { $limit } durch „/“ getrennten Segmenten, ohne Variablen, ohne führendes „~“ und ohne leere Segmente, „.“ oder „..“
+config-plugin-confirm-run-on-save = { $key } wird ignoriert, da der Befehl „confirm“ verwendet
+config-plugin-default-setting = { $key } verweist auf die Einstellung { $value }, die nicht deklariert ist oder nicht zum Eingabetyp passt
+config-plugin-dialog-taken = { $key } hat den Wert { $value }, der bereits von einem früheren Dialog verwendet wird
+config-plugin-dialog-target = { $key } hat den Wert { $value }, eine Dialogschaltfläche kann jedoch nur einen Befehl ausführen
+config-plugin-direct-arguments = { $key } hat den Wert { $value }, aber bei "shell": false wird nur das Programm angegeben. Geben Sie die Argumente in „args“ an
+config-plugin-discover-auto = { $key } hat den Wert { $value }; erwartet wird ein Programmname, ein absoluter Pfad oder ein Pfad, der mit ~/ beginnt, ohne Variablen
+config-plugin-discover-name = { $key } hat den Wert { $value }; erwartet wird ein Programmname ohne Pfad, der * und ? enthalten darf
+config-plugin-discover-pattern = { $key } hat den Wert { $value }; erwartet wird ein Pfad relativ zum Projektordner oder ein Pfad, der mit ~/ beginnt, ohne .., Laufwerksbuchstaben oder Variablen
+config-plugin-discover-variable = { $key } kann { $value } nicht verwenden, da der Erkennungsbefehl beim Öffnen eines Menüs ausgeführt wird und dann nur nicht-geheime Einstellungen, ${ "{" }project:root{ "}" }, ${ "{" }plugin:dir{ "}" }, ${ "{" }host:os{ "}" } und ${ "{" }host:arch{ "}" } bekannt sind
+config-plugin-dotted-id = { $key } hat den Wert { $value }, aber Befehls- und Dialog-IDs dürfen kein „.“ enthalten. Verwenden Sie stattdessen „-“ oder „_“
+config-plugin-duplicate = { $key } führt { $value } mehrfach auf
+config-plugin-duplicate-key = { $key } kommt mehrfach vor; nur der letzte Eintrag wird verwendet
+config-plugin-empty = { $key } darf nicht leer sein
+config-plugin-empty-dialog = der Dialog enthält keine Felder und keine Befehlsschaltfläche
+config-plugin-entry = { $field }[{ $index }]: { $reason }
+config-plugin-entry-named = { $field }[{ $index }] ({ $name }): { $reason }
+config-plugin-exclusive = { $key } kann nicht zusammen mit „{ $other }“ verwendet werden
+config-plugin-expect-array = ein Array
+config-plugin-expect-bool = true oder false
+config-plugin-expect-bool-or-object = true, false oder ein Bedingungsobjekt
+config-plugin-expect-char = ein einzelnes Zeichen
+config-plugin-expect-number = eine Zahl
+config-plugin-expect-object = ein Objekt
+config-plugin-expect-pair = ein Array aus zwei nicht leeren Zeichenketten
+config-plugin-expect-scalars = ein boolescher Wert, eine Zahl, eine Zeichenkette oder ein Array daraus
+config-plugin-expect-string = eine Zeichenkette
+config-plugin-expect-string-or-object = eine Zeichenkette oder ein Objekt
+config-plugin-expect-string-or-strings = eine Zeichenkette oder ein Array aus Zeichenketten
+config-plugin-expect-strings = ein Array aus Zeichenketten
+config-plugin-expect-text = eine nicht leere Zeichenkette
+config-plugin-extension-mismatch = { $key } hat den Wert { $value }, dessen Dateiendung nicht in „extensions“ enthalten ist
+config-plugin-fallback-needs-setting = { $key } gilt nur, wenn „program“ auf eine Einstellung verweist
+config-plugin-files-reference = { $key } kann { $value } nicht verwenden; dies ist nur als vollständiges Element von „args“ zulässig
+config-plugin-flag-variable = { $key } kann nicht auf { $value } verweisen, da Flag-Argumente unverändert übergeben werden
+config-plugin-flags-condition = { $key } liest { $value }, eine Einstellung oder Eingabe vom Typ „flags“, die in Bedingungen nicht verwendet werden kann
+config-plugin-group = { $key } muss eine Nummer einer Erfassungsgruppe von 1 bis 9 sein, die in „regexp“ vorkommt
+config-plugin-host-setting = { $key } verweist auf { $value }, was keine deklarierte Zeichenketten-Einstellung ist
+config-plugin-in-file = { $file }: { $reason }
+config-plugin-indent = { $key } darf nur Leerzeichen und Tabulatoren enthalten
+config-plugin-input-reference = { $key } kann nicht auf eine Laufzeiteingabe verweisen
+config-plugin-invalid-command = { $key } hat den Wert { $value }, einen Befehl dieses Plugins mit Fehlern. Siehe { $field }
+config-plugin-invalid-dialog = { $key } hat den Wert { $value }, einen Dialog dieses Plugins mit Fehlern. Siehe { $field }
+config-plugin-invalid-input = { $key } verweist auf die Eingabe { $value }, die Fehler enthält. Siehe { $field }
+config-plugin-invalid-row = { $key } hat den Wert { $value }, eine Einstellung oder Eingabe mit Fehlern. Siehe { $field }
+config-plugin-invalid-setting = { $key } verweist auf die Einstellung { $value }, die Fehler enthält. Siehe { $field }
+config-plugin-invocation-args = { $key } startet { $value }, aber die zugehörige Berechtigung verlangt, dass „args“ mit { $args } beginnt
+config-plugin-invocation-shell = { $key } führt { $value } über eine Shell aus, aber die Berechtigung für { $value } deckt nur Befehle mit "shell": false ab
+config-plugin-key = „{ $key }“
+config-plugin-key-taken = { $key } hat den Wert { $value }, der bereits von einer früheren Einstellung oder Eingabe verwendet wird
+config-plugin-limit = überschreitet das Limit von { $limit } Einträgen und wird ignoriert
+config-plugin-line-break = { $key } muss nicht leerer Text in einer einzelnen Zeile sein
+config-plugin-list-or = { $head } oder { $last }
+config-plugin-list-separator = { ", " }
+config-plugin-locale-blank = Die Übersetzung von { $key } ist leer; stattdessen wird die Referenz angezeigt
+config-plugin-locale-missing-at = { $key } verwendet den Sprachschlüssel { $value }, der nicht in allen Sprachdateien der Benutzeroberfläche definiert ist. Wo er fehlt, wird die Referenz angezeigt
+config-plugin-locale-missing-key = Fehlender Sprachschlüssel: { $key }
+config-plugin-locale-too-long = Die Übersetzung von { $key } ist länger als { $limit } Zeichen; stattdessen wird die Referenz angezeigt
+config-plugin-lookup-env = { $key } setzt { $value }, wodurch sich ändert, wie Programme gefunden oder geladen werden, und erfordert die Berechtigung „process“
+config-plugin-menu-icon = { $key } muss ein integriertes Symbol wie „winc:run“ sein
+config-plugin-min-above-max = { $key } darf nicht größer als „max“ sein
+config-plugin-missing = Pflichtfeld { $key } fehlt
+config-plugin-missing-choice = Pflichtfeld { $key } fehlt; zulässig sind: { $values }
+config-plugin-missing-file = { $key } nennt { $value }, was im Plugin-Ordner nicht existiert
+config-plugin-needs-one = { $key } muss genau eines der folgenden Felder setzen: { $values }
+config-plugin-nested-pattern = { $key } verweist auf das benannte Problemmuster { $value }; ein benanntes Muster kann jedoch nicht auf ein anderes verweisen
+config-plugin-no-platform-value = { $key } hat keinen Wert für { $value } und kein „default“
+config-plugin-not-an-option = { $key } hat den Wert { $value }; erwartet wird eine der Optionen: { $values }
+config-plugin-not-built-in-language = { $key } hat den Wert { $value } und ist keine integrierte Sprache. „extends“ erwartet die ID einer integrierten Sprache
+config-plugin-not-for-secret = { $key } kann bei einer geheimen Einstellung oder Eingabe nicht gesetzt werden
+config-plugin-not-for-type = { $key } kann nicht mit { $value } verwendet werden
+config-plugin-not-global-path = { $key } hat den Wert { $value }; erwartet wird ein absoluter Pfad oder ein Pfad, der mit „~/“ beginnt
+config-plugin-not-increasing = { $key } muss streng aufsteigend sortiert sein
+config-plugin-not-integer = { $key } hat den Wert { $value }; erwartet wird eine ganze Zahl
+config-plugin-not-one-of = { $key } hat den Wert { $value }; zulässig sind: { $values }
+config-plugin-not-svg = { $key } muss eine SVG-Datei sein
+config-plugin-only-background = { $key } kann nur bei Befehlen mit "in": "background" gesetzt werden
+config-plugin-option-labels = { $key } muss { $count } Einträge enthalten, einen für jede Option
+config-plugin-out-of-range = { $key } hat den Wert { $value } und liegt außerhalb des zulässigen Bereichs { $range }
+config-plugin-pattern-mismatch = { $key } hat den Wert { $value } und entspricht nicht „pattern“
+config-plugin-permission-variable = { $key } verwendet { $value }, aber eine Berechtigung kann nur { "${plugin:dir}" } verwenden
+config-plugin-plugin-dir-field = { $key } verwendet { "${plugin:dir}" }, was nur in „command“, „args“ und „cwd“ zulässig ist
+config-plugin-program-arguments = { $key } hat den Wert { $value }, aber eine Berechtigung nennt nur das Programm, z. B. { $example }
+config-plugin-program-reference = { $key } hat den Wert { $value }; eine Referenz muss jedoch der gesamte Wert sein und auf eine Einstellung verweisen, z. B. "${ "{" }setting:interpreter{ "}" }"
+config-plugin-program-setting = { $key } verweist auf die Einstellung { $value }, die weder eine Dateieinstellung noch eine Auswahleinstellung ist, deren Optionen ausschließlich Programme oder Pfade sind
+config-plugin-range = { $key } muss eine ganze Zahl von { $min } bis { $max } sein
+config-plugin-repeated-program = { $key } hat den Wert { $value }, den bereits ein früherer Eintrag erfordert
+config-plugin-requires = { $key } erfordert zusätzlich „{ $other }“
+config-plugin-reserved-env = { $key } setzt { $value }, aber Namen mit dem Präfix „WINC_“ sind für Winc reserviert
+config-plugin-root-not-object = Die oberste Ebene von plugin.json muss ein Objekt sein
+config-plugin-row-only = { $key } darf nur in „when“ einer Dialogzeile verwendet werden
+config-plugin-save-conflict = { $key } kann nicht verwendet werden, wenn „{ $other }“ den Wert { $value } hat
+config-plugin-save-interactive = { $key } kann nicht bei einem Befehl verwendet werden, der auf eine Eingabe oder den markierten Text verweist
+config-plugin-secret-condition = { $key } liest die geheime Einstellung { $value }, die in Bedingungen nicht verwendet werden kann
+config-plugin-secret-reference = { $key } verweist auf einen geheimen Wert, was nur in „env“ zulässig ist
+config-plugin-server-variable = { $key } verwendet { $value }, was Sprachserver-Befehle nicht unterstützen. Dort ist nur { "${setting:<key>}" } verfügbar
+config-plugin-shadows-builtin = { $key } hat den Wert { $value } und führt den eigenen Befehl dieses Plugins statt des gleichnamigen integrierten Befehls aus. Benennen Sie den Plugin-Befehl um, um den integrierten Befehl auszuführen
+config-plugin-shell-text = { $key } darf { $value } nicht enthalten, solange auf Variablen verwiesen wird: Shells interpretieren es unterschiedlich, sodass Werte nicht unverändert übergeben werden können. Entfernen Sie es, setzen Sie „shell“ auf false und verwenden Sie „args“, oder legen Sie den Wert in „env“ ab und lesen Sie ihn in einem Skript aus
+config-plugin-snippet-location = { $key } hat den Wert { $value }, aber ein Snippet-Menüeintrag kann nur in „editor“ und „selection“ erscheinen
+config-plugin-syntax = plugin.json ist kein gültiges JSONC in Zeile { $line }, Spalte { $column }: { $reason }
+config-plugin-the-entry = der Eintrag
+config-plugin-too-long = { $key } ist länger als { $limit } Bytes
+config-plugin-too-many = { $key } enthält mehr als { $limit } Einträge
+config-plugin-too-many-chars = { $key } ist länger als { $limit } Zeichen
+config-plugin-tool-variable = { $key } verwendet { $value }, was Formatierungs- und Korrekturbefehle nicht unterstützen. Verwenden Sie { "{file}" } für den Dateipfad und { "${setting:<key>}" } für eine Einstellung
+config-plugin-type = { $key } muss { $expected } sein
+config-plugin-uncovered = { $key } führt { $value } aus, was von „permissions“ nicht abgedeckt ist. Fügen Sie „process“ hinzu oder { "{" }"kind": "process", "command": { $value }{ "}" } nur für dieses Programm
+config-plugin-uncovered-line = { $key } ist kein einzelner Programmaufruf und wird daher nur von der Berechtigung „process“ abgedeckt
+config-plugin-uncovered-path = { $key } führt { $value } aus, was von „permissions“ nicht abgedeckt ist. Ein Programmpfad erfordert die Berechtigung „process“. Ein Skript im Plugin-Ordner kann stattdessen über einen Interpreter wie „sh“ mit { "${plugin:dir}" } in „args“ gestartet werden
+config-plugin-uncovered-setting = { $key } führt { $value } aus, was von „permissions“ nicht abgedeckt ist. Ein aus einer Einstellung stammendes Programm erfordert die Berechtigung „process“
+config-plugin-undeclared-platform = { $key } führt { $value } auf, das nicht in den obersten „platforms“ enthalten ist
+config-plugin-unknown-command = { $key } hat den Wert { $value } und ist weder ein integrierter Befehl noch ein Befehl dieses Plugins
+config-plugin-unknown-dialog = { $key } hat den Wert { $value } und ist kein Dialog dieses Plugins
+config-plugin-unknown-icon = { $key } hat den Wert { $value } und ist kein integriertes Symbol. Integrierte Symbole: { $names }
+config-plugin-unknown-input = { $key } verweist auf die Eingabe { $value }, die das Plugin nicht deklariert
+config-plugin-unknown-install = { $key } hat den Wert { $value } und ist kein Befehl dieses Plugins
+config-plugin-unknown-key = unbekannter Schlüssel { $key } wird ignoriert; zulässig sind: { $values }
+config-plugin-unknown-key-suggest = unbekannter Schlüssel { $key } wird ignoriert; meinten Sie „{ $suggestion }“?
+config-plugin-unknown-pattern = { $key } verweist auf das Problemmuster { $value }, das nicht definiert ist. Verfügbar: { $names }
+config-plugin-unknown-row = { $key } hat den Wert { $value } und ist weder eine deklarierte Einstellung noch eine deklarierte Eingabe
+config-plugin-unknown-setting = { $key } verweist auf die Einstellung { $value }, die das Plugin nicht deklariert
+config-plugin-unknown-variable = { $key } verwendet die unbekannte Variable { $value }
+config-plugin-unshown-value = { $key } verweist auf { $value }, was in diesem Dialog nicht angezeigt wird
+config-plugin-unused-platform-value = { $key } wird auf keinem System verwendet, auf dem dieser Eintrag läuft
+config-plugin-upper-extension = { $key } hat den Wert { $value }; erwartet wird die Dateiendung in Kleinbuchstaben
+config-plugin-whole-argument = { $key } kann { $value } hier nicht verwenden; dies wird zu vollständigen Argumenten erweitert und ist nur als vollständiges Element von „args“ oder in einem über eine Shell ausgeführten „command“ als eigenes Wort zwischen Leerzeichen oder Tabulatoren außerhalb von Anführungszeichen zulässig
+format-command-unclosed-double-quote = Nicht geschlossenes doppeltes Anführungszeichen im Befehl
+format-command-unclosed-single-quote = Nicht geschlossenes einfaches Anführungszeichen im Befehl
 plugin-already-installed = { $id } ist bereits installiert. Wählen Sie auf der Karte „Aktualisieren“, um die Erweiterung zu ersetzen.
 plugin-applied = Ergebnis der Erweiterung übernommen. Sie können die Änderung widerrufen.
 plugin-asset-icons = Dateisymbole
@@ -689,29 +1150,497 @@ plugin-update = Aktualisieren
 plugin-update-id-mismatch = Wählen Sie ein Paket für { $expected }. Das ausgewählte Paket hat die ID { $found }.
 
 ## preview
+base-col-hide = Spalte ausblenden
+base-col-move-left = Spalte nach links verschieben
+base-col-move-right = Spalte nach rechts verschieben
+base-embed-more = +{ $count } weitere Notizen
+base-embed-not-found = Die referenzierte Base-Datei wurde nicht gefunden
+base-embed-open = Öffnen
+base-empty = Keine passenden Notizen
+base-filter = Filter
+base-filter-add = + Filter hinzufügen
+base-filter-all = Alle
+base-filter-any = Mindestens eine
+base-filter-clear = Leeren
+base-filter-empty = Keine Ansichtsfilter — fügen Sie unten einen hinzu
+base-filter-match = Erfüllt
+base-filter-placeholder = Zeilen filtern…
+base-filter-value-placeholder = Wert…
+base-group-by = Gruppieren
+base-group-empty = (Leer)
+base-group-none = Keine Gruppierung
+base-item-count = { $count ->
+    [one] { $count } Eintrag
+   *[other] { $count } Einträge
+    }
+base-new-note = + Neu
+base-op-contains = enthält
+base-op-gt = >
+base-op-gte = ≥
+base-op-in-folder = in Ordner
+base-op-is = ist
+base-op-is-empty = ist leer
+base-op-is-not = ist nicht
+base-op-is-not-empty = ist nicht leer
+base-op-lt = <
+base-op-lte = ≤
+base-op-not-contains = enthält nicht
+base-parse-error = Base-Datei kann nicht analysiert werden
+base-properties = Eigenschaften
+base-sort-asc = Aufsteigend sortieren
+base-sort-clear = Sortierung zurücksetzen
+base-sort-desc = Absteigend sortieren
+base-summary = Zusammenfassung
+base-summary-average = Durchschnitt
+base-summary-checked = Aktiviert
+base-summary-count = Anzahl
+base-summary-empty = Leer
+base-summary-filled = Ausgefüllt
+base-summary-max = Max.
+base-summary-median = Median
+base-summary-min = Min.
+base-summary-none = Keine
+base-summary-range = Spanne
+base-summary-sum = Summe
+base-summary-unchecked = Nicht aktiviert
+base-summary-unique = Eindeutig
 base-untitled = Ohne Titel
+base-view-cards = Kartenansicht
+base-view-delete = Ansicht löschen
+base-view-duplicate = Ansicht duplizieren
+base-view-list = Listenansicht
+base-view-table = Tabellenansicht
+popover-cancel = Abbrechen
+popover-link-apply = Übernehmen
+popover-link-copied = Link kopiert
+popover-link-remove = Link entfernen
+popover-link-text = Text
+popover-link-title = Link bearbeiten
+popover-link-url = URL
+popover-math-apply = Übernehmen
+popover-math-latex = LaTeX
+popover-math-placeholder = LaTeX-Ausdruck eingeben…
+popover-math-title = Formel bearbeiten
+preview-browser-failed = Browser konnte nicht geöffnet werden: { $error }
+preview-browser-open = Im Browser öffnen
+preview-browser-unsaved = Im Browser geöffnet. Angezeigt wird die zuletzt gesicherte Version; Sie haben ungesicherte Änderungen.
+preview-callout-plain = Normales Zitat
+preview-docx-chart = Diagramm
+preview-docx-chart-category = Kategorie
+preview-docx-chart-series = { $count ->
+    [one] { $count } Datenreihe: { $names }
+   *[other] { $count } Datenreihen: { $names }
+    }
+preview-docx-chart-titled = Diagramm: { $title }
+preview-docx-comment = Kommentar ({ $author }):
+preview-docx-image-unsupported = Das Bild „{ $name }“ liegt im { $format }-Format vor und kann nicht in der Vorschau angezeigt werden
+preview-docx-invalid = Keine gültige docx-Datei
+preview-docx-too-large = Die Datei ist zu groß
+preview-docx-unsupported = Verschlüsselte und zip64-formatierte docx-Dateien werden nicht unterstützt
+preview-epub-chapter-damaged = „{ $name }“ kann nicht gelesen werden: Die Datei ist beschädigt
+preview-epub-drm = DRM-geschützte Bücher können nicht in der Vorschau angezeigt werden
+preview-epub-invalid = Keine gültige EPUB-Datei
+preview-epub-too-large = Die Datei ist zu groß
+preview-epub-unsupported = Verschlüsselte und zip64-formatierte EPUB-Dateien werden nicht unterstützt
+preview-html-static = Statische HTML-Vorschau
+preview-image-bitmap-header-unknown = Unbekannter Bitmap-Header
+preview-image-bmp-compressed = Komprimierte BMP-Dateien werden nicht unterstützt
+preview-image-bmp-depth-unsupported = { $bits }-Bit-BMP wird nicht unterstützt
+preview-image-decode-failed = Bild kann nicht dekodiert werden ({ $error })
+preview-image-dimensions-too-large = { $width } × { $height }, Abmessungen zu groß
+preview-image-empty = Bild ist leer
+preview-image-format-unknown = Unbekanntes Bildformat
+preview-image-format-unsupported = Nicht unterstütztes Bildformat
+preview-image-icon-empty = Symbol enthält keine Bilder
+preview-image-no-frames = Bild enthält keine Frames
+preview-image-not-regular-file = Keine reguläre Datei
+preview-image-palette-incomplete = Palette ist unvollständig
+preview-image-palette-unexpanded = Palette nicht erweitert
+preview-image-preview = Bildvorschau
+preview-image-size-mismatch = Dekodierte Größe stimmt nicht mit der angegebenen Größe überein
+preview-image-size-unreadable = Bildabmessungen können nicht gelesen werden
+preview-image-too-large = Bild ist zu groß
+preview-image-truncated = Datei ist unvollständig
+preview-image-width-invalid = Ungültige Breite
+preview-json-fit = An Fenster anpassen
+preview-json-limit = Dieses JSON überschreitet die Grenzen der Diagrammvorschau. Verwenden Sie stattdessen die Quelltextansicht.
+preview-json-loading = JSON-Diagramm wird erstellt…
+preview-json-syntax = Gültiges JSON in Zeile { $line }, Spalte { $column } erwartet
+preview-markdown-cache-folder-invalid = Ungültiger Cache-Ordner
+preview-markdown-code-plain = Klartext
+preview-markdown-diagram-collapse = Weniger anzeigen
+preview-markdown-diagram-expand = Alle anzeigen
+preview-markdown-download-failed = Download fehlgeschlagen
+preview-markdown-embed-choose = Passende Notiz auswählen
+preview-markdown-embed-loading = Notiz wird gesucht
+preview-markdown-embed-missing = Notiz nicht gefunden
+preview-markdown-embed-root = Stammordner des Arbeitsbereichs
+preview-markdown-heading-not-found = Diese Überschrift ist nicht im Dokument enthalten
+preview-markdown-image-alt = Bild
+preview-markdown-link-ambiguous = Mehrere Notizen haben diesen Namen. Geben Sie den Ordner im Link an.
+preview-markdown-link-file-not-found = Die verlinkte Datei wurde nicht gefunden
+preview-markdown-link-hint = Zum Öffnen { $key }-Klick auf den Link oder hier klicken
+preview-markdown-link-open-failed = Link konnte nicht geöffnet werden: { $error }
+preview-mermaid-unsupported = Dieses Mermaid-Diagramm konnte nicht dargestellt werden
+preview-mode-preview = Vorschau
+preview-mode-source = Quelltext
+preview-mode-split = Geteilt
+preview-mode-unsupported = Nur SVG-, JSON-, Markdown-, CSV- und TSV-Dateien können in der Vorschau angezeigt werden
+preview-office-damaged = Die Datei ist beschädigt ({ $part })
+preview-pdf-empty = Das PDF enthält keine Seiten
+preview-pdf-encrypted = Verschlüsselte PDFs können nicht in der Vorschau angezeigt werden
+preview-pdf-invalid = Keine gültige PDF-Datei
+preview-pdf-page = Seite { $page } von { $total }
+preview-pdf-render-failed = Die Seite konnte nicht dargestellt werden
+preview-pdf-render-failed-code = Die Seite konnte nicht dargestellt werden (Fehler { $code })
+preview-pdf-unsupported = Die PDF-Vorschau wird auf diesem System nicht unterstützt
+preview-pdf-zoom = PDF-Zoom { $zoom } %
+preview-picture-zoom = Bildzoom { $zoom } %
+preview-slash-bullet = Aufzählungsliste
+preview-slash-callout = Hinweisblock
+preview-slash-code = Codeblock
+preview-slash-date = Datum
+preview-slash-details = Ausklappbarer Abschnitt
+preview-slash-diagram = Diagramm
+preview-slash-divider = Trennlinie
+preview-slash-file = Dateien anhängen…
+preview-slash-heading-1 = Überschrift 1
+preview-slash-heading-2 = Überschrift 2
+preview-slash-heading-3 = Überschrift 3
+preview-slash-image = Medien einfügen…
+preview-slash-math = LaTeX-Formelblock
+preview-slash-ordered = Nummerierte Liste
+preview-slash-quote = Blockzitat
+preview-slash-table = Tabelle
+preview-slash-task = Checkliste
+preview-source-copy = Quelltext kopieren
+preview-source-hide = Quelltext ausblenden
+preview-source-show = Quelltext
+preview-svg-entities-too-large = Entitäten erzeugen beim Erweitern zu viel Inhalt
+preview-svg-missing-animation = Animationen
+preview-svg-missing-clip-text = Text in Beschneidungspfaden
+preview-svg-missing-filter-effects = einige Filtereffekte
+preview-svg-missing-foreign-object = eingebettete Webinhalte
+preview-svg-missing-image-not-found = fehlende Bilder
+preview-svg-missing-image-undecodable = nicht dekodierbare Bilder
+preview-svg-missing-images-too-large = zu viele eingebettete Bilder
+preview-svg-missing-markers = Markierungen
+preview-svg-missing-nested-svg = eingebettete SVG-Bilder
+preview-svg-missing-remote-images = externe Bilder
+preview-svg-missing-selectors = einige CSS-Selektoren
+preview-svg-missing-text = Text
+preview-svg-missing-text-path = Text entlang von Pfaden
+preview-svg-missing-too-many-effects = zu viele Beschneidungspfade, Masken, Muster und Filter
+preview-svg-nesting-too-deep = Elemente sind tiefer als { $max } Ebenen verschachtelt
+preview-svg-not-svg = Keine SVG-Datei
+preview-svg-xml-error = Fehlerhaftes XML ({ $error })
+preview-syntax-hidden-off = Live-Vorschaumodus: Syntax am Cursor anzeigen
+preview-syntax-hidden-on = Reiner Schreibmodus: Markdown-Syntax ausgeblendet
+preview-table-column-copied = Spalte kopiert
+preview-table-column-cut = Spalte ausgeschnitten
+preview-table-copied = Tabelle kopiert
+preview-table-delete = Tabelle entfernen
+preview-table-delete-column = Spalte löschen
+preview-table-delete-row = Zeile löschen
+preview-table-empty = Dieses Arbeitsblatt ist leer
+preview-table-insert-column = Spalte einfügen
+preview-table-insert-row = Zeile einfügen
+preview-table-invalid = Keine gültige xlsx-Datei
+preview-table-no-sheets = Die Arbeitsmappe enthält keine anzeigbaren Arbeitsblätter
+preview-table-row-copied = Zeile kopiert
+preview-table-row-cut = Zeile ausgeschnitten
+preview-table-sheet = Arbeitsblatt { $number }
+preview-table-too-large = Die Datei ist zu groß
+preview-table-truncated = Die Tabelle ist zu groß; nur der erste Teil wird angezeigt
+preview-table-unsupported = Verschlüsselte xlsx-Dateien und das zip64-Format werden nicht unterstützt
+preview-tool-bold = Fett
+preview-tool-code = Inline-Code
+preview-tool-highlight = Hervorheben
+preview-tool-italic = Kursiv
+preview-tool-link = Link
+preview-tool-strike = Durchgestrichen
 
 ## settings
+export-copied-html = HTML-Quelltext kopiert
+export-copied-plain = Reintext kopiert
+export-copied-rich = Formatierten Rich Text kopiert
+export-done = „{ $name }“ exportiert
+export-failed = Export fehlgeschlagen: { $error }
+export-in-progress = Ein Export läuft bereits
+export-no-document = Öffnen Sie vor dem Export eine Notiz
+export-pandoc-failed = Pandoc-Export fehlgeschlagen: { $error }
+export-pandoc-missing = Pandoc-Programmdatei „{ $path }“ wurde nicht gefunden. Installieren Sie Pandoc oder legen Sie den Pfad unter „Einstellungen → Import & Export“ fest.
+export-pdf-raster-continue = Export fortsetzen
+export-pdf-raster-notice = Der PDF-Export erfolgt derzeit gerastert; Text in der exportierten PDF-Datei kann nicht ausgewählt werden.
+export-pdf-raster-title = Als PDF exportieren
+export-preset-compact = Kompaktes Lesen
+export-preset-default = Standard
+export-preset-share = Schlicht teilen
+export-presets-unavailable = Konfigurationsordner für Exportvorgaben konnte nicht gefunden werden
+export-started = „{ $name }“ wird exportiert…
+export-web-unsupported = Dateiexport ist in der Webvorschau nicht verfügbar
+import-done = { $docs } Notizen, { $assets } Ressourcen und { $links } umgeschriebene Links importiert
+import-done-warnings = { $docs } Notizen und { $assets } Ressourcen importiert ({ $warnings } Einträge müssen in import-report.md geprüft werden)
+import-failed = Import fehlgeschlagen: { $error }
+import-in-progress = Ein Import läuft bereits
+import-started = Notizen werden importiert…
+import-web-unsupported = Stapelimport ist in der Webvorschau nicht verfügbar
+performance-active = Aktiv
+performance-draw = Zeichnen
+performance-frame = Render P95
+performance-gaps = Lange Lücken
+performance-idle = Leerlauf
+performance-input = Eingabe P95
+performance-interval = Abstand P95
+performance-last-input = Letzte Eingabe bis Übermittlung
+performance-last-slow = Letzter langsamer Frame
+performance-layout = Layout
+performance-parse = Parsen
+performance-present = Übermitteln
+performance-reuse = Wiederverwendung
+performance-scroll = Scrollen
+performance-skipped = Übersprungen
+performance-slow = Langsam
+performance-typing = Tippen
+settings-app-menu-button = Menüschaltfläche anzeigen
+settings-app-menu-button-desc = Menüschaltfläche ☰ oben links anzeigen (wenn ausgeblendet, öffnet Alt sie weiterhin)
+settings-appearance-alias = Erscheinungsbild
+settings-auto-pair-cjk = CJK-Satzzeichen automatisch schließen
+settings-auto-pair-cjk-desc = CJK-Klammern, Buchtitel- und Anführungszeichen automatisch schließen
 settings-auto-save = Automatisch sichern
+settings-auto-save-delay = Verzögerung
+settings-auto-save-desc = Geänderte Dateien nach einer Inaktivitätsverzögerung oder beim Fokusverlust automatisch sichern
+settings-auto-save-focus = Bei Fokusverlust
+settings-auto-save-off = Aus
+settings-auto-space-cjk = Abstände zwischen CJK- und lateinischen Zeichen
+settings-auto-space-cjk-desc = Abstände zwischen CJK-Text und lateinischen Wörtern oder Zahlen einfügen
+settings-auto-update-links = Links beim Umbenennen aktualisieren
+settings-auto-update-links-always = Immer
+settings-auto-update-links-ask = Fragen
+settings-auto-update-links-desc = Wiki- und relative Markdown-Links beim Umbenennen von Notizen aktualisieren
+settings-auto-update-links-never = Nie
 settings-badge-beta = Beta
+settings-body-font = Textschriftart
 settings-check-now = Jetzt suchen
 settings-check-updates = Automatisch nach Updates suchen
+settings-cjk-shortcuts = Vollbreiten-Kurzbefehle
+settings-cjk-shortcuts-desc = Am Zeilenanfang ＃, ＞ oder 1、 eingeben und dann die Leertaste drücken
+settings-clean-unused-images = Unbenutzte Bilder bereinigen
+settings-clean-unused-images-btn = Scannen & bereinigen
+settings-clean-unused-images-desc = Notizen scannen und nicht referenzierte lokale Bilder in den Papierkorb verschieben
+settings-clear-recent = Zuletzt geöffnet löschen
+settings-clear-recent-btn = Löschen…
+settings-clear-recent-desc = Alle zuletzt geöffneten Ordner und Dateien aus dem Verlauf entfernen
 settings-cli-installed = Installiert
+settings-code-font = Codeschriftart
+settings-collapse-tall-blocks = Hohe Blöcke & Medien einklappen
+settings-collapse-tall-blocks-desc = Sehr hohe Codeblöcke, Bilder und Diagramme auf Fensterhöhe begrenzen (zum Aufklappen klicken)
+settings-compact-folders = Kompakte Ordner
+settings-compact-folders-desc = Ketten einzelner Unterordner in der Dateiansicht in einer Zeile anzeigen
+settings-config-backed-up = Die Konfigurationsdatei konnte nicht gelesen werden; sie wurde als { $path } gesichert und die neuen Einstellungen wurden geschrieben
+settings-config-comments-backed-up = Kommentare in der Konfigurationsdatei können beim Schreiben der Einstellungen nicht erhalten bleiben; das Original wurde als { $path } gesichert
+settings-config-write-failed = Konfigurationsdatei konnte nicht geschrieben werden: { $error }
+settings-confirm-close = Vor dem Schließen bestätigen
+settings-confirm-close-desc = Vor dem Schließen eines Fensters oder Beenden nachfragen
+settings-confirm-delete = Vor dem Löschen bestätigen
+settings-confirm-delete-desc = Vor dem Löschen von Dateien oder Ordnern um Bestätigung bitten
+settings-confirm-drag = Vor dem Verschieben per Ziehen bestätigen
+settings-confirm-drag-desc = Vor dem Verschieben von Dateien oder Ordnern in der Seitenleiste um Bestätigung bitten
+settings-content-width = Inhaltsbreite
+settings-content-width-2xl = 2XL
+settings-content-width-desc = Wirkt sich nur auf das Editorfenster aus, nicht auf exportierte Dateien.
+settings-content-width-full = Voll
+settings-content-width-lg = LG
+settings-content-width-md = MD
+settings-content-width-sm = SM
+settings-content-width-xl = XL
 settings-copied = In die Zwischenablage kopiert
 settings-copy = Kopieren
+settings-copy-as-markdown = Als Markdown kopieren
+settings-copy-as-markdown-desc = Rohe Markdown-Syntax beim Kopieren von Text beibehalten
 settings-copy-diagnostics = Diagnosedaten kopieren
 settings-copy-diagnostics-desc = App-Version, Systembuild, Design und Modulstatus kopieren, ohne lokale Pfade
+settings-corner-quotes = Eckige Anführungszeichen (「」) verwenden
+settings-corner-quotes-desc = Chinesische Anführungszeichen in 「」 und 『』 umwandeln
+settings-custom-value = Benutzerdefiniert…
+settings-dark-theme = Dunkles Design
+settings-default-eol = Zeilenende
+settings-default-eol-crlf = CRLF (\r\n)
+settings-default-eol-desc = Standard-Zeilenende für neue Dokumente
+settings-default-eol-lf = LF (\n)
+settings-default-ext-markdown = .markdown
+settings-default-ext-md = .md
+settings-default-ext-txt = .txt
+settings-default-file-extension = Standarderweiterung
+settings-default-file-extension-desc = Standarderweiterung beim Erstellen neuer Notizen oder Sichern unbenannter Dateien
+settings-default-file-location = Standard-Speicherort
+settings-default-file-location-choose = Ordner auswählen…
+settings-default-file-location-desc = Die Startseite öffnet diesen Ordner beim Start in der Seitenleiste. Öffnen- und Sichern-Dialoge verwenden ebenfalls diesen Ort.
+settings-default-file-location-none = Keiner
+settings-default-file-name = Standard-Dateiname
+settings-default-file-name-desc = Vorgeschlagener Dateiname beim ersten Sichern einer unbenannten Markdown-Notiz
+settings-default-file-name-heading = Dokumenttitel
+settings-default-file-name-untitled = Unbenannt
 settings-default-markdown-app = Standard-App
 settings-default-markdown-app-desc = Plinth als Standard-App für .md-Dateien verwenden
 settings-default-markdown-app-done = Plinth ist bereits die Standard-App für .md-Dateien
 settings-default-markdown-app-failed = Standard-App konnte nicht festgelegt werden: { $error }
 settings-default-markdown-app-missing = Verschiebe Plinth zuerst in den Ordner „Programme“
 settings-default-markdown-app-toast = Plinth ist jetzt die Standard-App für .md-Dateien
+settings-demo-callout = > [!NOTE]
+    > Ein Skizzenbuch mitnehmen.
+settings-demo-clipboard = **Film** einpacken
+settings-demo-comment = Treffen um Mittag%%bestätigen%%.
+settings-demo-emoji = Alles erledigt :tada:
+settings-demo-empty-properties = ---
+    { "{}" }
+    ---
+    Reisenotizen
+settings-demo-equation = Satz des Pythagoras
+    $$a^2 + b^2 = c^2$$
+settings-demo-flow = ```mermaid
+    flowchart LR
+    A[Entwurf] --> B[Veröffentlichen]
+    ```
+settings-demo-footnote = Der Leuchtturm[^1]
+    
+    { "[^1]:" } Erbaut 1892.
+settings-demo-heading-word = Reisenotizen
+settings-demo-hide-syntax = Ein **ruhiger** Abend
+settings-demo-highlight = Einen ==Regenschirm== mitnehmen
+settings-demo-image-copied = Kopiert
+settings-demo-image-downloaded = Heruntergeladen
+settings-demo-image-linked = Ursprungspfad
+settings-demo-key-space = Leertaste
+settings-demo-line-1 = Der Regen hatte aufgehört.
+settings-demo-line-2 = Wasser tropfte von den Dachtraufen.
+settings-demo-line-3 = Ich öffnete das Fenster.
+settings-demo-line-4 = Eine Brise blätterte die Seite um.
+settings-demo-line-5 = In der Ferne läutete eine Glocke.
+settings-demo-line-6 = Ein Radfahrer fuhr vorbei.
+settings-demo-line-7 = Dämmerung legte sich über die Dächer.
+settings-demo-line-8 = Im Eckladen ging das Licht an.
+settings-demo-line-break = Eine Meeresbrise.
+    Der Leuchtturm leuchtet.
+settings-demo-link = Reiseliste
+settings-demo-long-flow = ```mermaid
+    flowchart TD
+    A[Entwurf] --> B[Prüfen]
+    B --> C[Formatieren]
+    C --> D[Veröffentlichen]
+    ```
+settings-demo-page = Der Regen hatte aufgehört. Eine Fahrradklingel läutete in der Gasse.
+    
+    Ich öffnete das Fenster.
+settings-demo-properties = ---
+    Stadt: Kyoto
+    ---
+    Reisenotizen
+settings-demo-rename = Frühling
+settings-demo-rename-to = Frühlingsausflug
+settings-demo-selection = Das **Mondlicht** füllte den Raum.
+settings-demo-shore = Küstennotizen
+settings-demo-shore-line = Wir brachen im Morgengrauen auf.
+settings-demo-task-first = Fotos sortieren
+settings-demo-task-second = Postkarte abschicken
+settings-demo-tides = Gezeiten
+settings-demo-tides-line = Die Felsen tauchten auf.
+settings-demo-toc = [TOC]
+    # Küstennotizen
+    ## Gezeiten
+    ## Leuchtturm
+settings-demo-tower = Leuchtturm
+settings-demo-tower-line = Ein Licht in der Dämmerung.
+settings-demo-train = | Zug | Von | Nach | Abfahrt | Ankunft | Platz |
+    | --- | --- | --- | --- | --- | --- |
+    | IC 23 | Berlin | Hamburg | 08:00 | 09:48 | 06A |
+    | IC 42 | Leipzig | Dresden | 09:15 | 10:28 | 12F |
+settings-demo-tree-child = Kyoto
+settings-demo-tree-map = Karte
+settings-demo-tree-note = Reiseplan
+settings-demo-tree-root = Reisen
+settings-demo-update = Aktualisieren
+settings-demo-update-links = Links aktualisieren?
+settings-demo-wiki = Siehe [[Packliste]]
 settings-developer-mode = Entwicklermodus
 settings-developer-mode-desc = Bildrate, Renderzeit und Eingabeverzögerung oben rechts im Editor anzeigen
 settings-diagnostics-copied = Diagnoseübersicht in die Zwischenablage kopiert
+settings-diff-inline = Einspaltige Diff-Ansicht
+settings-diff-inline-desc = Alten und neuen Inhalt untereinander anzeigen; deaktiviert werden sie nebeneinander dargestellt
+settings-discarded-drafts-folder = Verworfene Entwürfe
+settings-discarded-drafts-folder-btn = Entwürfe öffnen…
+settings-discarded-drafts-folder-desc = Nicht gesicherte Inhalte, die mit „Nicht sichern“ verworfen wurden, werden hier 30 Tage lang aufbewahrt
+settings-documentation = Dokumentation
+settings-documentation-open = Anleitung lesen
+settings-drop-file-action = Dateien in Text ziehen
+settings-drop-file-action-ask = Immer fragen
+settings-drop-file-action-desc = Aktion beim Ziehen einer Nicht-Bilddatei (Alt oder Shift gedrückt halten, um einen Link einzufügen)
+settings-drop-file-action-insert-link = Relativen Link einfügen
+settings-drop-file-action-open = Datei öffnen
+settings-drop-folder = Abgelegte Ordner
+settings-drop-folder-add = Zum Fenster hinzufügen
+settings-drop-folder-ask = Immer fragen
+settings-drop-folder-desc = Umgang mit externen Ordnern, die aus dem System gezogen werden
+settings-drop-folder-open = Nicht hinzufügen
+settings-editor-font = Quelltext-Schriftart
+settings-editor-size = Quelltext-Schriftgröße
+settings-editor-surface = Editor-Fläche
+settings-editor-surface-desc = Den Editorbereich vollständig ausfüllen oder als eingerückte Karte mit abgerundeten Ecken darstellen
 settings-enable-terminal-module = Integriertes Terminal aktivieren
 settings-experimental-extensions = Erweiterungen aktivieren
+settings-export-after-action = Nach dem Export
+settings-export-after-action-desc = Standardaktion nach Abschluss des Exports
+settings-export-after-none = Benachrichtigen
+settings-export-after-open = Öffnen
+settings-export-after-reveal = Im Ordner anzeigen
+settings-export-front-matter-keep = Behalten
+settings-export-front-matter-strip = Entfernen
+settings-export-html-inline-assets = HTML-Ressourcen einbetten
+settings-export-html-inline-assets-desc = Stile und lokale Bilder in eine eigenständige HTML-Datei einbetten
+settings-export-image-scale = PNG-Skalierung
+settings-export-image-scale-1x = 1x
+settings-export-image-scale-2x = 2x
+settings-export-image-scale-3x = 3x
+settings-export-image-scale-desc = Auflösungsfaktor beim Exportieren langer PNG-Bilder (1x / 2x / 3x)
+settings-export-markdown-front-matter = YAML-Frontmatter beim Export
+settings-export-markdown-front-matter-desc = YAML-Eigenschaften beim Exportieren von Standard-Markdown behalten oder entfernen
+settings-export-markdown-wikilinks = [[WikiLinks]] beim Export umwandeln
+settings-export-markdown-wikilinks-desc = [[WikiLinks]] beim Exportieren in relative Standardlinks umschreiben
+settings-export-pandoc-path = Pandoc-Pfad
+settings-export-pandoc-path-desc = Pfad zu Pandoc für den Export nach DOCX, EPUB und LaTeX (leer lassen für automatische Erkennung)
+settings-export-pandoc-placeholder = pandoc (PATH)
+settings-export-pdf-a4 = A4
+settings-export-pdf-a5 = A5
+settings-export-pdf-header-footer = PDF-Kopfzeilen und Seitenzahlen
+settings-export-pdf-header-footer-desc = Laufende Kopfzeilen und Seitenzahlen in exportierten PDFs zeichnen
+settings-export-pdf-letter = Letter
+settings-export-pdf-outline = PDF-Gliederungslesezeichen
+settings-export-pdf-outline-desc = Anklickbare Überschriften-Lesezeichen in exportierte PDFs einbetten
+settings-export-pdf-page-size = PDF-Seitengröße
+settings-export-pdf-page-size-desc = Standardpapierformat für PDF-Export und Druck (exportierte PDFs werden gerastert; Text ist nicht auswählbar)
+settings-export-preset = Exportvoreinstellung
+settings-export-preset-desc = Zwischen gespeicherten PDF-, HTML- und Markdown-Exportprofilen wechseln
+settings-export-presets-file = Datei mit Exportvoreinstellungen
+settings-export-presets-file-btn = Voreinstellungen bearbeiten…
+settings-export-presets-file-desc = export-presets.json bearbeiten, um Voreinstellungen und Standards anzupassen
+settings-export-presets-manager = Exportvoreinstellungen verwalten
+settings-export-presets-manager-btn = Verwalten…
+settings-export-presets-manager-desc = Wiederverwendbare Exportprofile erstellen, duplizieren und bearbeiten
+settings-export-subpage-applied = Aktive Exportvoreinstellung wurde zu „{ $name }“ gewechselt
+settings-export-subpage-apply = Als aktive Voreinstellung verwenden
+settings-export-subpage-apply-btn = Aktivieren
+settings-export-subpage-apply-desc = Die Standard-Exporteinstellungen auf dieses Voreinstellungsprofil umstellen
+settings-export-subpage-copy-suffix = Kopie
+settings-export-subpage-delete = Benutzerdefinierte Voreinstellung löschen
+settings-export-subpage-delete-btn = Löschen
+settings-export-subpage-deleted = Benutzerdefinierte Voreinstellung gelöscht
+settings-export-subpage-duplicate = Voreinstellung duplizieren
+settings-export-subpage-duplicate-btn = Duplizieren
+settings-export-subpage-duplicated = Voreinstellung dupliziert
+settings-export-subpage-name = Name der Voreinstellung
+settings-export-subpage-name-placeholder = Benutzerdefinierte Voreinstellung
+settings-export-subpage-preset = Zu bearbeitende Voreinstellung
+settings-export-subpage-preset-desc = Wählen Sie unten eine integrierte oder benutzerdefinierte Voreinstellung zum Bearbeiten aus
 settings-extensions-directory = Erweiterungsordner
 settings-extensions-directory-desc = Lokalen Erweiterungsordner öffnen
 settings-extensions-empty-title = Keine Erweiterungen installiert
@@ -726,24 +1655,341 @@ settings-external-file-open-desc = Einzelne Dateien aus dem Dateimanager öffnen
 settings-external-file-open-new-tab = Aktuelles Fenster
 settings-external-file-open-new-window = Neues Fenster
 settings-external-file-open-standalone = Eigenes Fenster
+settings-file-icons = Dateisymbole
+settings-file-icons-desc = Wählen Sie eine Quelle für Dateisymbole. Fehlende Symbole fallen auf Plinth zurück.
+settings-file-icons-plinth = Plinth
+settings-file-icons-system = System
+settings-files-exclude = Ausschlussmuster
+settings-files-exclude-desc = Durch Kommas getrennte Glob-Muster, die in Baumansicht und Suche ausgeblendet werden
+settings-files-exclude-paused = Muster werden gespeichert, sind aber inaktiv, solange „Alle“ ausgewählt ist
+settings-files-exclude-placeholder = z. B. node_modules, *.tmp
+settings-files-show-hidden-desc = Versteckte Elemente wie .env anzeigen. Wählen Sie „Alle“, um auch Systemordner wie .git anzuzeigen
+settings-files-visibility = Sichtbare Dateien
+settings-files-visibility-all = Alle
+settings-files-visibility-custom = Benutzerdefiniert
+settings-files-visibility-desc = Sowohl „Unterstützt“ als auch „Benutzerdefiniert“ wenden Ausschlussmuster an
+settings-files-visibility-supported = Unterstützt
 settings-finder-service = Finder-Dienste
 settings-finder-service-btn = Systemeinstellungen…
 settings-finder-service-desc = „In Plinth öffnen“ im Menü „Dienste“ des Finders verwalten
+settings-first-line-indent = Erstzeileneinzug für Absätze
+settings-first-line-indent-chars = { $count ->
+    [one] 1 Zeichen
+   *[other] { $count } Zeichen
+    }
+settings-first-line-indent-desc = Nur die erste Zeile von Fließtextabsätzen auf oberster Ebene einrücken (überspringt Überschriften, Listen, Zitate, Tabellen, Codeblöcke und alleinstehende Bilder); gilt auch beim Export
+settings-first-line-indent-off = Aus
+settings-follow-theme = Auto (Design folgen)
+settings-font-browse = Online-Schriften durchsuchen
+settings-font-catalog-empty = Keine passenden installierten Schriften
+settings-font-chain-full = Die Fallback-Kette unterstützt bis zu { $max } Schriften
+settings-font-chain-order = Ausgewählte Schriften · Zum Sortieren ziehen, die erste Schrift hat Vorrang
+settings-font-default = Systemstandard
+settings-font-delete = Löschen
+settings-font-delete-failed = Die Schriftart konnte nicht gelöscht werden. Prüfen Sie die Dateiberechtigungen.
+settings-font-download = Herunterladen
+settings-font-download-empty = Noch keine Schriften hinzugefügt. Importieren Sie eine TTF-, OTF- oder ZIP-Datei.
+settings-font-downloaded = Heruntergeladen
+settings-font-downloaded-summary = Heruntergeladene und importierte Schriften bleiben in Plinth. Die Originaldateien bleiben unverändert.
+settings-font-existing = Alle diese Schriften sind bereits verfügbar.
+settings-font-failure-archive = Entpacken fehlgeschlagen. Prüfen Sie, ob bsdtar, unzip oder 7z verfügbar ist.
+settings-font-failure-disk = Prüfen Sie Speicherplatz und Berechtigungen.
+settings-font-failure-format = Nicht unterstütztes Schriftformat
+settings-font-failure-integrity = Dateiüberprüfung fehlgeschlagen. Nichts installiert.
+settings-font-failure-network = Download fehlgeschlagen. Prüfen Sie Verbindung oder Proxy.
+settings-font-fallbacks = Ersatzschriftarten
+settings-font-file-not-found = Schriftdatei „{ $name }“ nicht gefunden
+settings-font-filter-all = Filter löschen
+settings-font-filter-any = Beliebig
+settings-font-filter-book = Buch
+settings-font-filter-code = Code
+settings-font-filter-complete = Vollständiges Muster
+settings-font-filter-cyrillic = Kyrillisch
+settings-font-filter-geo = Geometrisch
+settings-font-filter-greek = Griechisch
+settings-font-filter-hand = Handschrift
+settings-font-filter-heading = Überschrift
+settings-font-filter-ja = Japanisch
+settings-font-filter-ko = Koreanisch
+settings-font-filter-language = Sprache
+settings-font-filter-latin = Lateinisch
+settings-font-filter-legible = Gut lesbar
+settings-font-filter-monospace = Monospace
+settings-font-filter-other = Nicht-System
+settings-font-filter-pixel = Pixel
+settings-font-filter-proportional = Proportional
+settings-font-filter-reading = Fließtext
+settings-font-filter-recommended = Empfohlen
+settings-font-filter-round = Abgerundet
+settings-font-filter-sans = Serifenlos
+settings-font-filter-sc = Chinesisch (vereinfacht)
+settings-font-filter-serif = Serifen
+settings-font-filter-shape = Schriftform
+settings-font-filter-source = Quelle
+settings-font-filter-style = Stil
+settings-font-filter-system = System
+settings-font-filter-tc = Chinesisch (traditionell)
+settings-font-filter-terminal = Terminal
+settings-font-filter-ui = Oberfläche
+settings-font-filter-usage = Verwendung
+settings-font-filter-width = Breite
+settings-font-filters = Filter
+settings-font-follow-theme = Automatisch (Design folgen)
+settings-font-here = Installiert
+settings-font-import = Importieren…
+settings-font-import-error = Wählen Sie eine gültige TTF-, OTF- oder unverschlüsselte ZIP-Datei mit Schriftarten aus.
+settings-font-imported = Importiert
+settings-font-imported-count = { $count ->
+    [one] { $count } neue Schriftfamilie importiert. Klicken Sie auf eine Schriftart, um sie zu verwenden.
+   *[other] { $count } neue Schriftfamilien importiert. Klicken Sie auf eine Schriftart, um sie zu verwenden.
+    }
+settings-font-importing = Importieren…
+settings-font-library = Schriftbibliothek
+settings-font-local = Lokal
+settings-font-mine = Meine Schriften
+settings-font-missing = Fehlend: { $count }
+settings-font-more = Mehr
+settings-font-not-installed = Schriftart „{ $name }“ ist nicht installiert
+settings-font-online = Online
+settings-font-online-empty = Keine passenden Online-Schriften
+settings-font-online-hint = Downloadgröße angezeigt. Normalschnitte und Lizenzen bleiben erhalten.
+settings-font-online-search = Online-Schriften suchen
+settings-font-online-summary = Nach dem Download „Hinzufügen“ wählen. Kopien in „Meine Schriften“ verwalten.
+settings-font-others = Weitere Schriften
+settings-font-preparing = Wird überprüft
+settings-font-protected = Entfernen Sie die Schriftart zuerst aus den Einstellungen oder dem Design, bevor Sie sie löschen.
+settings-font-refreshed = Installierte Schriften neu eingelesen
+settings-font-reset = Zurücksetzen
+settings-font-reset-filters = Zurücksetzen
+settings-font-results = { $count ->
+    [one] { $count } Schriftart
+   *[other] { $count } Schriftarten
+    }
+settings-font-retry = Erneut versuchen
+settings-font-sample-default = Plinth. Ein Ort für Ihre Gedanken.
+settings-font-sample-hint = Ausgegrauter Text nutzt Ersatzschrift
+settings-font-sample-label = Vorschau
+settings-font-search-placeholder = Schriften suchen oder Pfad eingeben
+settings-font-see-results = { $count ->
+    [one] { $count } Schriftart anzeigen
+   *[other] { $count } Schriftarten anzeigen
+    }
+settings-font-size = Schriftgröße im Editor: { $size }
+settings-font-size-2xl = 2XL
+settings-font-size-base = Standard
+settings-font-size-lg = LG
+settings-font-size-limit = Die Schriftgröße im Editor ist bereits { $size } und lässt sich nicht weiter anpassen
+settings-font-size-sm = SM
+settings-font-size-xl = XL
+settings-font-size-xs = XS
+settings-font-tag-mono = Monospace
+settings-font-tag-serif = Serife
+settings-font-tags-error = Schrift-Tags konnten nicht gespeichert werden. Prüfen Sie den Ordner und die Datei der Schriftbibliothek.
+settings-font-tags-hint = Rechtsklick auf eine Schriftart, um Tags zu bearbeiten
+settings-font-tags-reset = Automatische Tags wiederherstellen
+settings-font-unsupported = Das Glyphenformat der Schriftart „{ $name }“ wird nicht unterstützt
+settings-font-unuse = Entfernen
+settings-font-use = Hinzufügen
+settings-heading-font = Überschriftenschrift
+settings-heading-shortcuts-typora = Typora-Überschriften-Kurzbefehle (⌘1–⌘6)
+settings-heading-shortcuts-typora-desc = Erlaubt ⌘1–⌘6 (Strg+1–6), um Überschriftenebenen auch im Markdown-Quelltext zuzuweisen
+settings-hide-markdown-ext = .md-Dateiendungen ausblenden
+settings-hide-markdown-ext-desc = Endungen .md und .markdown in der Seitenleiste ausblenden
+settings-hot-exit = Ungesicherte Änderungen wiederherstellen
+settings-hot-exit-desc = Ohne Rückfrage pro Datei beenden und ungesicherte Änderungen beim nächsten Start wiederherstellen (Hot Exit)
+settings-icon-style = Symbolstil
+settings-icon-style-desc = „Intelligent“ nutzt Konturen für Aktionen und füllt Ordner, aktive Zustände und Statusabzeichen
+settings-icon-style-filled = Gefüllt
+settings-icon-style-regular = Kontur
+settings-icon-style-smart = Intelligent
+settings-image-escape-url = Bild-URLs maskieren
+settings-image-escape-url-desc = Leerzeichen, Klammern, # und % beim Schreiben von Bild- oder Anhangspfaden prozentkodieren
+settings-image-folder = Standard-Bildordner
+settings-image-folder-desc = Relativ zum Dokument; { "${filename}" } steht für den Notiznamen
+settings-image-insert-action = Lokale Bilder
+settings-image-insert-action-desc = Externe Bilder kopieren, immer kopieren oder Originalpfad verlinken
+settings-image-insert-always = Immer
+settings-image-insert-external = Extern
+settings-image-insert-keep = Pfad behalten
+settings-image-localize-remote = Entfernte Bilder automatisch laden
+settings-image-localize-remote-desc = Eingefügte Webbilder in den Anhangsordner laden und lokal verlinken
+settings-image-name = Bildbenennung
+settings-image-name-desc = { "${filename}" } für den Notiznamen und { "${date}" } für den Zeitstempel verwenden
+settings-image-path-absolute = Absolut
+settings-image-path-dot-slash = ./-Präfix
+settings-image-path-relative = Relativ
+settings-image-path-style = Bildpfadformat
+settings-image-path-style-desc = Linkformat beim Einfügen lokaler Bilder
+settings-import-localize-images = Entfernte Bilder beim Import laden
+settings-import-localize-images-desc = Verlinkte Webbilder beim Import in den Anhangsordner des Arbeitsbereichs sichern
+settings-import-open-after = Ordner nach Import öffnen
+settings-import-open-after-desc = Zielordner nach Abschluss des Imports automatisch öffnen
+settings-insert-final-newline = Abschließenden Zeilenumbruch einfügen
+settings-insert-final-newline-desc = Beim Sichern einen Zeilenumbruch am Dateiende ergänzen
 settings-install-cli = Installieren
+settings-install-theme = Design importieren…
 settings-is-default = Standard
+settings-key-search = Kurzbefehle suchen
+settings-keys-cancel = Abbrechen
+settings-keys-conflict = { $key } wird bereits von { $names } verwendet. Ersetzen?
+settings-keys-no-command = Kein Befehl nutzt diesen Kurzbefehl
+settings-keys-no-match = Keine passenden Befehle
+settings-keys-press = Kurzbefehl drücken…
+settings-keys-recording = Drücken Sie einen Kurzbefehl, um den Befehl zu finden
+settings-keys-replace = Ersetzen
+settings-keys-reset = Zurücksetzen
+settings-keys-reset-all = Alle zurücksetzen
+settings-keys-save = Sichern
+settings-keys-search = Kurzbefehle suchen
+settings-keys-takes-typing = { $key } ohne Modifikatortaste ersetzt die Texteingabe im Editor und in Eingabefeldern
+settings-keys-unset = Nicht festgelegt
 settings-language = Anzeigesprache
 settings-language-auto = Systemsprache
 settings-language-menu-desc = Starte Plinth neu, um die Sprache der macOS-Menüleiste zu ändern.
+settings-layout-preset = Layout-Voreinstellung
+settings-layout-preset-desc = Zwischen „Minimal“, „Dokument“ und „Workbench“ wechseln
+settings-layout-preset-document = Dokument
+settings-layout-preset-minimal = Minimal
+settings-layout-preset-workbench = Workbench
+settings-letter-spacing = Zeichenabstand
+settings-letter-spacing-desc = Abstand zwischen Zeichen im formatierten Fließtext anpassen
+settings-letter-spacing-normal = Normal
+settings-letter-spacing-tight = Eng
+settings-letter-spacing-tighter = Sehr eng
+settings-letter-spacing-wide = Weit
+settings-letter-spacing-wider = Weiter
+settings-letter-spacing-widest = Sehr weit
+settings-light-theme = Helles Design
+settings-line-height = Zeilenhöhe
+settings-line-height-loose = Locker
+settings-line-height-none = Keine
+settings-line-height-normal = Normal
+settings-line-height-relaxed = Entspannt
+settings-line-height-snug = Kompakt
+settings-line-height-tight = Eng
+settings-line-numbers = Zeilennummern
+settings-line-numbers-desc = Zeilennummern neben dem Editor anzeigen; in Diff-Ansichten immer sichtbar
+settings-link-click = Links anklicken
+settings-link-click-desc = Links beim Klicken bearbeiten oder öffnen; Cmd/Strg gedrückt halten zum Umkehren
+settings-link-click-edit = Bearbeiten
+settings-link-click-open = Öffnen
+settings-link-open-failed = Link konnte nicht geöffnet werden: { $error }
 settings-logs-dir-unavailable = Der lokale Protokollordner ist hier nicht verfügbar
+settings-markdown-auto-pair = Markdown-Syntax automatisch schließen
+settings-markdown-auto-pair-desc = Schließt *, _, `, ~ und $ beim Tippen automatisch
+settings-markdown-bullet-asterisk = * Sternchen
+settings-markdown-bullet-dash = - Bindestrich
+settings-markdown-bullet-marker = Aufzählungszeichen
+settings-markdown-bullet-marker-desc = Standardpräfix beim Erstellen ungeordneter Listen
+settings-markdown-bullet-plus = + Plus
+settings-markdown-code-line-numbers = Zeilennummern im Code
+settings-markdown-code-line-numbers-desc = Zeilennummern und Trennlinie in Codeblöcken anzeigen
+settings-markdown-code-word-wrap = Codezeilen umbrechen
+settings-markdown-code-word-wrap-desc = Lange Zeilen in Codeblöcken weich umbrechen statt horizontal zu scrollen
+settings-markdown-diagram-collapse-tall = Hohe Diagramme einklappen
+settings-markdown-diagram-collapse-tall-desc = Hohe Mermaid-Diagramme standardmäßig einklappen; zum Aufklappen klicken
+settings-markdown-ext-autolink = URLs & E-Mails automatisch verlinken
+settings-markdown-ext-autolink-desc = Reine Web-URLs und E-Mail-Adressen in anklickbare Links umwandeln
+settings-markdown-ext-callouts = Hinweisblöcke (> [!NOTE])
+settings-markdown-ext-callouts-desc = Zitate mit [!NOTE] und [!WARNING] als gestaltete Hinweisblöcke darstellen
+settings-markdown-ext-comments = Versteckte Kommentare (%%Kommentar%%)
+settings-markdown-ext-comments-desc = Obsidian-Kommentare mit %%...%% beim Rendern ausblenden
+settings-markdown-ext-emoji = Emoji-Kurzcodes (:tada:)
+settings-markdown-ext-emoji-desc = :emoji:-Kurzcodes in Unicode-Emojis umwandeln
+settings-markdown-ext-footnotes = Fußnoten ([^id])
+settings-markdown-ext-footnotes-desc = Inline-Fußnotenverweise und Definitionen am Dokumentende aktivieren
+settings-markdown-ext-highlight = Hervorheben (==Text==)
+settings-markdown-ext-highlight-desc = Text zwischen doppelten Gleichheitszeichen hervorheben
+settings-markdown-ext-super-sub = Hoch- & Tiefstellung (^hoch^ / ~tief~)
+settings-markdown-ext-super-sub-desc = Syntax für ^Hochstellung^ und ~Tiefstellung~ unterstützen
+settings-markdown-ext-toc = Inhaltsverzeichnis ([TOC])
+settings-markdown-ext-toc-desc = Alleinstehende [TOC]-Markierungen zu einer anklickbaren Überschriftengliederung erweitern
+settings-markdown-ext-wiki-links = Wiki-Links ([[Notiz]])
+settings-markdown-ext-wiki-links-desc = [[Wiki-Links]] und ![[Einbettungen]] im gesamten Arbeitsbereich unterstützen
+settings-markdown-focus = Fokusmodus
+settings-markdown-focus-desc = Text außerhalb des aktiven Satzes oder Absatzes abblenden
+settings-markdown-focus-off = Aus
+settings-markdown-focus-paragraph = Absatz
+settings-markdown-focus-sentence = Satz
+settings-markdown-font-size = Schriftgröße (Fließtext)
+settings-markdown-front-matter-hidden = Ausgeblendet
+settings-markdown-front-matter-properties = Eigenschaften
+settings-markdown-front-matter-source = YAML-Quelltext
+settings-markdown-front-matter-view = Frontmatter-Anzeige
+settings-markdown-front-matter-view-desc = Darstellung des YAML-Frontmatters am Anfang einer Notiz
+settings-markdown-hide-empty-front-matter = Leere Eigenschaften ausblenden
+settings-markdown-hide-empty-front-matter-desc = Das obere Panel ausblenden, wenn das YAML-Frontmatter keine Felder enthält
+settings-markdown-hide-syntax = Markdown-Syntax ausblenden
+settings-markdown-hide-syntax-desc = Rohe Syntaxzeichen (*, #, Link-URLs) beim Schreiben im Rich-Text ausblenden; Links und Formeln über Popover bearbeiten
+settings-markdown-line-numbers = Markdown-Zeilennummern
+settings-markdown-line-numbers-desc = Zeilennummern beim Schreiben von Markdown am linken Rand anzeigen
+settings-markdown-math-align = Formelausrichtung
+settings-markdown-math-align-center = Zentriert
+settings-markdown-math-align-desc = Horizontale Ausrichtung für eigenständige Formelblöcke
+settings-markdown-math-align-left = Links
+settings-markdown-math-enabled = Mathematische Formeln
+settings-markdown-math-enabled-desc = LaTeX-Inline-Formeln und $$...$$-Formelblöcke darstellen
+settings-markdown-math-latex-delimiters = LaTeX-Trennzeichen (\(..\) / \[..\])
+settings-markdown-math-latex-delimiters-desc = Auch \(...\)-Inline-Formeln und \[...\]-Blöcke erkennen
+settings-markdown-math-single-dollar = Einzelnes Dollarzeichen ($x$)
+settings-markdown-math-single-dollar-desc = Einzelne $-Trennzeichen als Inline-Formel interpretieren (deaktivieren, um Konflikte mit Währungsangaben zu vermeiden)
+settings-markdown-mermaid-enabled = Mermaid-Diagramme
+settings-markdown-mermaid-enabled-desc = ```mermaid-Blöcke als Fluss- und Sequenzdiagramme darstellen
+settings-markdown-preserve-line-breaks = Zeilenumbrüche beibehalten
+settings-markdown-preserve-line-breaks-desc = Einzelne Zeilenumbrüche direkt anzeigen; deaktiviert werden sie gemäß CommonMark zusammengeführt
+settings-markdown-shortcuts = Kurzbefehle im Quelltextmodus
+settings-markdown-shortcuts-desc = Kurzbefehle für Überschriften, Listen und Links im Markdown-Quelltextmodus aktivieren
+settings-markdown-smart-dashes = Intelligente Gedankenstriche
+settings-markdown-smart-dashes-desc = -- und --- automatisch in Halbgeviert- (–) und Geviertstriche (—) umwandeln
+settings-markdown-smart-quotes = Intelligente Anführungszeichen
+settings-markdown-smart-quotes-desc = Gerade ASCII-Anführungszeichen beim Tippen automatisch in typografische Anführungszeichen umwandeln
+settings-markdown-strict-mode = Striktes CommonMark / GFM
+settings-markdown-strict-mode-desc = Standardregeln von CommonMark + GFM befolgen und die Erweiterungen unten deaktivieren
+settings-markdown-tab-escape = Mit Tab Formatierung verlassen
+settings-markdown-tab-escape-desc = Mit Tab über schließende Formatierungszeichen oder Zeichenpaare springen
+settings-markdown-table-horizontal-scroll = Breite Tabellen scrollen
+settings-markdown-table-horizontal-scroll-desc = Breite Tabellen horizontal scrollen, statt Spalten zusammenzustauchen
+settings-markdown-task-strikethrough = Erledigte Aufgaben durchstreichen
+settings-markdown-task-strikethrough-desc = Abgehakte - [x]-Aufgaben abblenden und durchstreichen
+settings-markdown-text-replacements = Textersetzungen
+settings-markdown-text-replacements-desc = Kurze Sequenzen wie ..., ->, != und (c) automatisch durch Symbole ersetzen
+settings-markdown-typewriter = Schreibmaschinenmodus
+settings-motion-caret-glide = Beim Klicken gleiten
+settings-motion-caret-glide-desc = Den Textcursor beim Klicken im Editor geschmeidig bewegen
+settings-motion-fold = Ein- und Ausklappen
+settings-motion-fold-desc = Ordner, Suchergebnisse und eingeklappten Text beim Öffnen oder Schließen animieren
+settings-motion-highlight = Auswahlhervorhebung
+settings-motion-highlight-desc = Die Hervorhebung in Seitenleiste und Menüs gleitend zwischen Einträgen verschieben
+settings-motion-reorder = Durch Ziehen neu anordnen
+settings-motion-reorder-desc = Tabs, Dateien, Notizkarten und Textblöcke beim Neuanordnen gleitend verschieben
+settings-motion-reset = Standard wiederherstellen
+settings-motion-scroll-bounce = Scroll-Rückfederung
+settings-motion-scroll-bounce-desc = Inhalte am Rand beim Scrollen mit dem Trackpad leicht zurückfedern lassen
+settings-motion-sidebar = Seitenleisten-Übergänge
+settings-motion-sidebar-desc = Einblenden, Ausblenden und Wechseln von Seitenleisten-Ansichten animieren
+settings-motion-smooth-scroll = Weiches Scrollen
+settings-motion-smooth-scroll-desc = Beim Scrollen mit dem Mausrad oder Springen im Dokument geschmeidig gleiten
+settings-motion-table-drag = Tabellen ziehen
+settings-motion-table-drag-desc = Zellen beim Ziehen einer Zeile oder Spalte gleitend zur Seite schieben
 settings-network-proxy = Netzwerkproxy
 settings-network-proxy-custom = Eigener Proxy…
 settings-network-proxy-desc = Für Updates, externe Bilder und die Synchronisierung
 settings-network-proxy-direct = Direkt (ohne Proxy)
 settings-network-proxy-invalid = Gültige Proxy-Adresse eingeben (z. B. 127.0.0.1:7890)
+settings-network-proxy-placeholder = http://127.0.0.1:7890
 settings-network-proxy-system = Systemeinstellung
+settings-new-doc-default-h1 = Neue Dokumente mit H1 beginnen
+settings-new-doc-default-h1-desc = Beim Erstellen einer leeren Markdown-Notiz automatisch eine führende `# `-Überschrift einfügen
+settings-open-folder = Weiteren Ordner öffnen
+settings-open-folder-ask = Immer fragen
+settings-open-folder-current = Aktuelles Fenster
+settings-open-folder-desc = Verhalten beim Öffnen eines weiteren Ordners, wenn im aktuellen Fenster bereits einer geöffnet ist
+settings-open-folder-new = Neues Fenster
 settings-open-logs-dir = Protokollordner öffnen
 settings-open-logs-dir-btn = Ordner öffnen
 settings-open-logs-dir-desc = Lokalen Ordner mit den App-Protokollen anzeigen
+settings-outline = Gliederung
+settings-outline-desc = Am linken Rand von Markdown-Dokumenten eine einblendbare und anheftbare Überschriftengliederung anzeigen
 settings-page-about = Über Plinth
 settings-page-appearance = Designs & Schrift
 settings-page-editor = Editor und Schreiben
@@ -758,7 +2004,23 @@ settings-page-keys = Tastenkürzel
 settings-page-markdown = Markdown
 settings-page-terminal = Terminal
 settings-page-workspaces = Arbeitsbereiche
+settings-palette = Farbpalette
+settings-paragraph-spacing = Absatzabstand
+settings-paragraph-spacing-loose = Sehr großzügig
+settings-paragraph-spacing-none = Keiner
+settings-paragraph-spacing-normal = Standard
+settings-paragraph-spacing-relaxed = Großzügig
+settings-paragraph-spacing-snug = Eng
+settings-paragraph-spacing-tight = Kompakt
+settings-paste-html-as-markdown = HTML als Markdown einfügen
+settings-paste-html-as-markdown-desc = Eingefügte Webseiten und Rich-Text in Markdown umwandeln
 settings-quit-on-last-window = Beim Schließen des letzten Fensters beenden
+settings-release-notes = Versionshinweise
+settings-release-notes-view = Anzeigen
+settings-remember-recent-files = Letzte Einträge merken
+settings-remember-recent-files-desc = Zuletzt geöffnete Ordner und Dateien unter „Zuletzt geöffnet“ behalten
+settings-remote-images = Externe Bilder laden
+settings-remote-images-desc = Online-Bilder anzeigen, auf die in Markdown-Notizen verwiesen wird
 settings-reset-warnings = Warnungen zurücksetzen
 settings-reset-warnings-btn = Zurücksetzen
 settings-reset-warnings-desc = Mit „Nicht erneut fragen“ ausgeblendete Dialoge wieder anzeigen
@@ -769,37 +2031,488 @@ settings-search-placeholder = Einstellungen suchen
 settings-search-results = Suchergebnisse
 settings-section-advanced = Erweitert & Diagnose
 settings-section-application = Sprache & Fenster
+settings-section-attachments = Ordner & Benennung
+settings-section-cjk-typography = CJK-Typografie
+settings-section-clipboard = Zwischenablage & Drag-and-Drop
+settings-section-export-defaults = Exportvorgaben
+settings-section-export-html-md = HTML & Markdown
+settings-section-export-pdf-image = PDF & Bild
+settings-section-export-subpage-preset = Ausgewählte Vorgabe
+settings-section-external-tools = Externe Werkzeuge
+settings-section-focus-flow = Fokus & Schreibmaschine
 settings-section-fonts = Schriften
+settings-section-image-insert = Einfügen & Pfade
+settings-section-import-defaults = Importvorgaben
+settings-section-input-assistance = Eingabehilfe
 settings-section-interface = Fenster und Oberfläche
+settings-section-markdown-code-table = Code & Tabellen
+settings-section-markdown-diagrams = Diagramme & Medien
+settings-section-markdown-extensions = Inline-Syntax
+settings-section-markdown-front-matter = YAML-Frontmatter
+settings-section-markdown-math = Formeln
+settings-section-markdown-structure = Links & Dokumentstruktur
+settings-section-markdown-syntax = Syntax & Formatierung
+settings-section-motion = Animationen
+settings-section-new-files = Neue Dateien & Formatierung
 settings-section-os = Betriebssystem
+settings-section-remote-images = Netzwerk & Bereinigung
+settings-section-save-restore = Sichern & Wiederherstellung
+settings-section-smart-punctuation = Intelligente Zeichensetzung & Ersetzungen
+settings-section-source-diff = Quelltext & Vergleich
+settings-section-spell-check = Rechtschreibprüfung
+settings-section-status-bar = Statusleiste
+settings-section-sync-folders = Meine Arbeitsbereiche
+settings-section-sync-form-channel = Arbeitsbereich & Kanal
+settings-section-sync-form-endpoint = Remote-Ziel & Verschlüsselung
+settings-section-sync-policy = Konflikte & Status
+settings-section-sync-status = Remote-Synchronisierung
+settings-section-tabs-icons = Tabs & Symbole
+settings-section-terminal-input = Eingabe & Schließen
+settings-section-terminal-layout = Layout & Schriftarten
+settings-section-terminal-shell = Shell
 settings-section-theme = Design
+settings-section-theme-files = Designdateien
+settings-section-tree-filters = Dateibaum & Filter
+settings-section-tree-outline = Seitenleiste & Gliederung
+settings-section-typography = Typografie
 settings-section-updates = Updates
+settings-section-workspace-safety = Dateisicherheit & Links
+settings-section-workspace-startup = Start
+settings-section-writing-interaction = Bearbeiten
+settings-selection-toolbar = Auswahl-Symbolleiste
+settings-selection-toolbar-desc = Formatierungsoptionen beim Markieren von Text anzeigen
 settings-set-default = Als Standard festlegen
 settings-shell-command = Startbefehl (plinth)
 settings-shell-command-desc = Installiere den Befehl plinth, um Dateien und Ordner im Terminal zu öffnen
 settings-shell-command-installed = Der Befehl plinth ist installiert und einsatzbereit
 settings-shell-command-managed = Der Systeminstaller verwaltet den Befehl plinth
 settings-shell-command-unbundled = Verschiebe Plinth vor der Installation des Befehls in den Ordner „Programme“
+settings-sidebar-density = Dichte von Seitenleiste & Gliederung
+settings-sidebar-density-comfortable = Komfortabel
+settings-sidebar-density-compact = Kompakt
+settings-sidebar-density-desc = Vertikalen Abstand im Dateibaum der Seitenleiste und in der Dokumentgliederung anpassen
+settings-sidebar-surface = Seitenleisten-Darstellung
+settings-sidebar-surface-desc = Darstellung der angedockten Seitenleiste wählen. Die temporäre Seitenleiste bleibt schwebend
+settings-sidebar-transparency = Glas-Transparenz
+settings-sidebar-transparency-reset = Zurücksetzen
+settings-sidebar-vibrancy = Milchglas
+settings-sidebar-vibrancy-desc = Arbeitsbereich-Seitenleiste, Fensterrahmen und Einstellungs-Seitenleiste mit Milchglaseffekt versehen. Wird im Vollbildmodus oder bei aktivierter Option „Transparenz reduzieren“ deaktiviert.
+settings-spell-auto-correct = Rechtschreibung automatisch korrigieren
+settings-spell-auto-correct-desc = Häufige englische Tippfehler beim Tippen automatisch korrigieren (in einem Schritt widerrufbar)
+settings-spell-check = Englische Rechtschreibprüfung
+settings-spell-check-desc = Falsch geschriebene englische Wörter unterstreichen; überspringt Code, Links und CJK
+settings-spell-dict = Benutzerdefiniertes Wörterbuch
+settings-spell-dict-desc = Wörter, die immer als gültig akzeptiert werden, getrennt durch Kommas
+settings-spell-dict-placeholder = z. B. Plinth, typst, zed
 settings-startup-behavior = Beim Start
+settings-startup-behavior-desc = Festlegen, was beim Start ohne Datei- oder Ordnerargument geöffnet wird
+settings-startup-behavior-restore-files-and-folders = Letzte Dateien und Ordner wiederherstellen
+settings-startup-behavior-restore-folders = Letzte Ordner wiederherstellen
+settings-startup-behavior-start-page = Startseite anzeigen
+settings-status-bar-auto-fade = Bei Inaktivität abblenden
+settings-status-bar-auto-fade-desc = Bewegen Sie den Zeiger über die schwebende Leiste, um sie wieder hervorzuheben
+settings-status-bar-mode = Stil der Statusleiste
+settings-status-bar-mode-bar = Angedockt
+settings-status-bar-mode-floating = Schwebend
+settings-status-bar-mode-hidden = Ausgeblendet
+settings-status-bar-read-time = Lesezeit anzeigen
+settings-status-bar-read-time-desc = Wird ab einer Minute angezeigt. Bei ausgewähltem Text ausgeblendet.
+settings-status-bar-reset = Standardwerte wiederherstellen
+settings-status-bar-word-count-display = Zähleinheit
+settings-status-bar-word-count-display-desc = Klicken Sie auf die Anzahl für Details. Bei einer Auswahl werden beide Werte angezeigt.
+settings-studio-bullet-twin = Zwei Punkte
+settings-studio-err-empty = Wert darf nicht leer sein
+settings-studio-err-gradient-color = Geben Sie eine gültige Verlaufsfarbe ein
+settings-studio-err-id = Die ID darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten
+settings-studio-font-body = Fließtext-Schriftart
+settings-studio-font-body-cjk = CJK-Fließtext-Schriftart
+settings-studio-font-emphasis = Hervorhebungs-Schriftart
+settings-studio-font-heading = Überschriften-Schriftart
+settings-studio-font-heading-cjk = CJK-Überschriften-Schriftart
+settings-studio-font-mono = Code-Schriftart
+settings-studio-font-mono-cjk = CJK-Code-Schriftart
+settings-studio-font-ui = Oberflächen-Schriftart
+settings-studio-font-ui-cjk = CJK-Oberflächen-Schriftart
+settings-studio-heading-all = Alle Ebenen
+settings-studio-lock = Sperren
+settings-studio-locked = Gesperrt
+settings-studio-meta-heading = Metadaten
+settings-studio-open-editor = Im Editor öffnen
+settings-studio-reroll = Neu mischen
+settings-studio-save = Design sichern
+settings-studio-saved = Design „{ $name }“ gesichert
+settings-studio-section-alerts = Farben für Warn- und Hinweisblöcke
+settings-studio-section-ansi = Terminal: ANSI-16-Farben
+settings-studio-section-builtins = Integrierte Voreinstellungen
+settings-studio-section-code = Codeblöcke & Inline-Code
+settings-studio-section-fonts = Schriftart-Slots
+settings-studio-section-headings = Überschriften (H1 - H6)
+settings-studio-section-inline = Inline-Links, Fett & Kursiv
+settings-studio-section-layers = Mehrschichtiger Harmonie-Mixer
+settings-studio-section-metrics = Grundlegende Typografie-Werte
+settings-studio-section-palette = Kernfarbpalette
+settings-studio-section-quote = Blockzitat
+settings-studio-section-styles = Typografie-Stilvorlagen
+settings-studio-section-syntax = Tokens für Syntaxhervorhebung
+settings-studio-section-table-list = Tabellen, Listen & Linien
+settings-studio-source-applied = theme.toml auf Live-Vorschau angewendet
+settings-studio-source-apply = TOML anwenden
+settings-studio-source-sync = Aus Studio zurücksetzen
+settings-studio-tab-colors = Farben
+settings-studio-tab-elements = Elemente
+settings-studio-tab-interface = Oberfläche
+settings-studio-tab-recipes = Rezepte
+settings-studio-tab-source = TOML-Quelltext
+settings-studio-tab-typography = Typografie
+settings-studio-tinted-tab = Eingefärbter aktiver Tab
+settings-studio-ui-controls = Karten, Schaltflächen & Pop-ups
+settings-studio-ui-editor = Hover, Auswahl, Zeilennummernleiste & Editor
+settings-studio-ui-fonts = Schriftart-Slots für Oberfläche & Code
+settings-studio-ui-frame = Fensterrahmen, Leisten & Tabs
+settings-studio-ui-heading = UI-Tokens der Oberfläche
+settings-surface-card = Karte
+settings-surface-flat = Flach
+settings-surface-theme = Design
+settings-sync-add-folder = Lokalen Ordner öffnen
+settings-sync-add-folder-btn = Ordner öffnen…
+settings-sync-add-folder-desc = Öffnen Sie einen beliebigen Ordner auf Ihrem Computer direkt als Arbeitsbereich, ohne Dateien zu kopieren oder versteckte Konfigurationen zu schreiben
+settings-sync-add-icloud = iCloud
+settings-sync-add-icloud-btn = iCloud-Ordner hinzufügen
+settings-sync-add-icloud-desc = Erstellen oder öffnen Sie einen Plinth-Ordner in iCloud Drive, der automatisch vom System synchronisiert wird
+settings-sync-channel-git = Git
+settings-sync-channel-github = GitHub
+settings-sync-channel-s3 = S3 / R2
+settings-sync-channel-webdav = WebDAV
+settings-sync-conflict-ask = Immer fragen
+settings-sync-conflict-ask-short = Immer fragen
+settings-sync-conflict-auto = Automatisch zusammenführen (empfohlen)
+settings-sync-conflict-auto-short = Auto-Zusammenführen
+settings-sync-conflict-policy = Konfliktbehandlung
+settings-sync-conflict-policy-desc = Nicht überlappende Änderungen auf dem Datenträger oder bei der Synchronisation nach Möglichkeit automatisch zusammenführen
+settings-sync-demo-no-workspace = Kein Arbeitsbereich geöffnet
+settings-sync-folder-added = „{ $name }“ hinzugefügt ({ $provider })
+settings-sync-folder-removed = „{ $name }“ aus den Favoriten entfernt (Dateien auf dem Datenträger bleiben erhalten)
+settings-sync-folders-empty = Noch keine Favoritenordner. Fügen Sie unten iCloud Drive oder einen lokalen Ordner hinzu.
+settings-sync-form-bucket-or-repo = Bucket oder owner/repo
+settings-sync-form-bucket-placeholder = my-bucket oder owner/repo
+settings-sync-form-channel = Synchronisations-Backend
+settings-sync-form-channel-desc = Wählen Sie ein lokales Git-Repository, die GitHub API, S3/R2-Speicher oder WebDAV
+settings-sync-form-e2ee = Clientseitige E2EE
+settings-sync-form-e2ee-desc = Objekte vor dem Hochladen in den entfernten Speicher lokal verschlüsseln
+settings-sync-form-enabled = Remote-Synchronisation aktivieren
+settings-sync-form-enabled-desc = Diesen Arbeitsbereich bei manueller oder geplanter Synchronisation einbeziehen
+settings-sync-form-prefix-or-branch = Präfix oder Branch
+settings-sync-form-prefix-placeholder = main oder notes/
+settings-sync-form-region = Region (S3)
+settings-sync-form-region-placeholder = auto
+settings-sync-form-remote-url = Endpunkt / Basis-URL
+settings-sync-form-remote-url-placeholder = https://s3.example.com oder WebDAV-URL
+settings-sync-form-remove = Bindung entfernen
+settings-sync-form-remove-btn = Entfernen
+settings-sync-form-removed = Synchronisationskanal-Bindung entfernt
+settings-sync-form-save = Profil sichern
+settings-sync-form-save-btn = Sichern
+settings-sync-form-saved = Synchronisationskanal-Profil gesichert
+settings-sync-form-workspace = Aktiver Arbeitsbereich
+settings-sync-form-workspace-cloud = { $name } (verwaltet von { $provider })
+settings-sync-form-workspace-desc = Die Synchronisationsbindung gilt für den aktuell geöffneten Ordner; zum Kopieren des Status klicken
+settings-sync-icloud-failed = iCloud-Ordner konnte nicht erstellt werden: { $error }
+settings-sync-icloud-unavailable = iCloud Drive ist auf diesem Gerät nicht aktiviert. Aktivieren Sie es zuerst in den Systemeinstellungen.
+settings-sync-now = Aktuellen Arbeitsbereich synchronisieren
+settings-sync-now-btn = Jetzt synchronisieren
+settings-sync-now-desc = Den konfigurierten Git- oder E2EE-Synchronisationskanal für diesen Ordner ausführen
+settings-sync-pin-label = Anheften
+settings-sync-profile-form = Synchronisationskanal-Konfiguration
+settings-sync-profile-form-btn = Konfigurieren…
+settings-sync-profile-form-desc = Repository-, Objektspeicher- und WebDAV-Synchronisationsbindungen für den aktiven Ordner konfigurieren
+settings-sync-profiles-file = Synchronisations-Konfigurationsdatei
+settings-sync-profiles-file-btn = Konfiguration bearbeiten…
+settings-sync-profiles-file-desc = sync-profiles.json für Git-, S3/R2- oder WebDAV-Kanäle bearbeiten
+settings-sync-provider-dropbox = Synchronisiert über Dropbox
+settings-sync-provider-google-drive = Synchronisiert über Google Drive
+settings-sync-provider-icloud = Synchronisiert über iCloud
+settings-sync-provider-local = Lokaler Ordner
+settings-sync-provider-onedrive = Synchronisiert über OneDrive
+settings-sync-remove-label = Entfernen
+settings-sync-status-active = { $provider } · { $count } gespeichert
+settings-sync-status-copied = Zusammenfassung des Synchronisationsstatus kopiert
+settings-sync-status-none = Kein Arbeitsbereich · { $count } gespeichert
+settings-sync-status-overview = Synchronisationsstatus
+settings-sync-status-overview-desc = Cloud-Speicher-Erkennung und Favoritenordner anzeigen; zum Kopieren der Zusammenfassung klicken
+settings-sync-unpin-label = Angeheftet
+settings-tab-bar-mode = Tableiste
+settings-tab-bar-mode-always = Immer anzeigen
+settings-tab-bar-mode-always-short = Immer
+settings-tab-bar-mode-desc = Pfadnavigation für eine einzelne Datei anzeigen oder die Tableiste immer einblenden
+settings-tab-bar-mode-multi-only = Nur bei mehreren Tabs
+settings-tab-bar-mode-multi-only-short = Mehrere Tabs
+settings-tab-style = Tab-Stil
+settings-tab-style-desc = Darstellung der Tabs bei mehreren geöffneten Dokumenten: mit der Editor-Karte verbunden oder als sanfte Pillen in deren oberer Leiste
+settings-tab-style-joined = Verbunden
+settings-tab-style-pill = Pillen
+settings-tab-width = Tabulatorbreite
+settings-tab-width-desc = Anzahl der Leerzeichen pro Einrückungsebene im Quelltextmodus und in Markdown-Codeblöcken
+settings-terminal-application-priority = Priorität für Terminal-Anwendung
+settings-terminal-application-priority-desc = Kurzbefehle an die Terminal-Anwendung weitergeben; Terminal-Verwaltung sowie Kopieren und Einfügen bleiben erhalten
+settings-terminal-confirm-close = Vor dem Schließen bestätigen
+settings-terminal-confirm-close-desc = Vor dem Schließen eines Tabs nachfragen, in dem noch ein Programm läuft
+settings-terminal-copy-on-select = Beim Auswählen kopieren
+settings-terminal-copy-on-select-desc = Ausgewählten Text automatisch in die Zwischenablage kopieren
+settings-terminal-font = Schriftart
+settings-terminal-font-default = Wie Editor
+settings-terminal-font-size = Terminal-Schriftgröße { $size }
+settings-terminal-font-size-limit = Die Terminal-Schriftgröße beträgt bereits { $size } und kann nicht weiter angepasst werden
+settings-terminal-module = Terminal
 settings-terminal-module-desc = Terminal mit Befehlen und Einstellungen einblenden
+settings-terminal-option-as-meta = Meta-Taste
+settings-terminal-option-as-meta-both = Beide ⌥
+settings-terminal-option-as-meta-desc = Ein Esc-Präfix senden, statt mit der gewählten ⌥-Taste Sonderzeichen einzugeben
+settings-terminal-option-as-meta-left = Linke ⌥
+settings-terminal-option-as-meta-none = Keine
+settings-terminal-option-as-meta-right = Rechte ⌥
+settings-terminal-position = Panel-Position
+settings-terminal-position-bottom = Unten
+settings-terminal-position-right = Rechts
+settings-terminal-prompt = Plinth-Eingabeaufforderung
+settings-terminal-prompt-desc = Standard-Eingabeaufforderung durch Ordner, Git-Branch und Exit-Status ersetzen
+settings-terminal-shell = Standard-Shell
+settings-terminal-shell-custom = Eigener Befehl…
+settings-terminal-shell-default = Systemstandard
+settings-terminal-shell-desc = Shell für neue Terminals; Pfade mit Leerzeichen in Anführungszeichen setzen
+settings-terminal-shell-integration = Shell-Integration
+settings-terminal-shell-integration-desc = { $platform ->
+    [windows] WSL-Ausgabe nach Befehl gruppieren und Python-Umgebungen automatisch laden
+   *[other] Ausgabe nach Befehl gruppieren und Python-Umgebungen automatisch laden
+    }
+settings-terminal-shell-placeholder = Befehl eingeben
+settings-terminal-size = Schriftgröße
+settings-terminal-tab-position = Tab-Position
+settings-terminal-tab-position-right = Rechts
+settings-terminal-tab-position-top = Oben
+settings-text-direction = Textrichtung
+settings-text-direction-auto = Automatisch
+settings-text-direction-desc = Basisrichtung für Absätze und Blockspiegelung (Zitate, Listen, Überschriften) festlegen; wird beim Export übernommen
+settings-text-direction-ltr = Links nach rechts
+settings-text-direction-rtl = Rechts nach links
+settings-text-width-full = Vollständig
+settings-text-width-narrow = Schmal
+settings-text-width-standard = Standard
+settings-text-width-wide = Breit
 settings-theme = Darstellung
 settings-theme-auto = Automatisch
+settings-theme-colorway = Farbschema
 settings-theme-dark = Dunkel
+settings-theme-delete-confirm = „{ $name }“ löschen?
+settings-theme-delete-detail = Dadurch wird das lokale Designpaket { $id } dauerhaft gelöscht. Jedes Erscheinungsbild, das es verwendet, wird auf Standard zurückgesetzt. Dokumente bleiben unverändert.
+settings-theme-error-already-exists = Design { $id } ist bereits installiert.
+settings-theme-error-cannot-remove = Integriertes oder ungültiges Design { $id } kann nicht entfernt werden.
+settings-theme-error-dir-not-found = Designverzeichnis nicht gefunden.
+settings-theme-error-invalid-id = Ungültige benutzerdefinierte Design-ID: { $id }.
+settings-theme-error-missing-dir = theme.toml hat kein Paketverzeichnis.
+settings-theme-error-not-package-dir = { $id } ist kein gültiges Designpaket-Verzeichnis.
+settings-theme-error-select-package = Wählen Sie eine theme.toml-Datei oder den zugehörigen Paketordner aus.
+settings-theme-install-failed = Design konnte nicht installiert werden: { $error }
+settings-theme-installed = Design { $id } installiert
 settings-theme-light = Hell
+settings-theme-mix-previewing = Adaptive Vorschau
+settings-theme-mix-reset = Zurücksetzen
+settings-theme-mix-save = Sichern
+settings-theme-mix-saved = Benutzerdefiniertes Design „{ $name }“ gesichert
+settings-theme-mix-shuffle = Zufälliges Design
+settings-theme-option-default = Designstandard
+settings-theme-package = Lokales Designpaket
+settings-theme-palette-copy = { $name } · Benutzerdefiniert
+settings-theme-reload-failed = Design konnte nicht neu geladen werden: { $error }
+settings-theme-remove = Design löschen
+settings-theme-remove-failed = Design konnte nicht entfernt werden: { $error }
+settings-theme-removed = Design { $id } entfernt
+settings-theme-replace-button = Ersetzen
+settings-theme-replace-confirm = Design „{ $id }“ ist bereits installiert. Ersetzen?
+settings-theme-replace-detail = Das vorhandene Designpaket wird durch die neu importierten Dateien ersetzt.
+settings-theme-replaced = Design { $id } ersetzt
+settings-theme-reveal = Im Ordner anzeigen
+settings-theme-rhythm = Leserhythmus
+settings-theme-rhythm-desc = Passt Zeilenabstand, Absatzabstände und Breite an. Ihre manuellen Einstellungen haben Vorrang.
+settings-theme-shared = Hell & dunkel
+settings-theme-studio = Design anpassen
+settings-theme-studio-btn = Anpassen
+settings-theme-studio-desc = Oberflächenfarben, Typografie, Elementstile und theme.toml anpassen
+settings-theme-used-when-dark = { $name } wird im dunklen Erscheinungsbild verwendet
+settings-theme-used-when-light = { $name } wird im hellen Erscheinungsbild verwendet
+settings-themes-directory = Designverzeichnis
+settings-themes-open = Ordner öffnen
 settings-title = Einstellungen
+settings-trash-dest-permanent = Löschen
+settings-trash-dest-system = Papierkorb
+settings-trash-dest-workspace = .trash/
+settings-trash-destination = Löschziel
+settings-trash-destination-desc = Gelöschte Dateien in den System-Papierkorb oder nach .trash/ verschieben oder dauerhaft löschen
+settings-tree-menu-style = Kontextmenü-Stil
+settings-tree-menu-style-desc = „Notizen zuerst“ stellt Notizaktionen voran; „Datei-Explorer“ zeigt Dateiaktionen
+settings-tree-menu-style-file-explorer = Datei-Explorer
+settings-tree-menu-style-note-first = Notizen zuerst
+settings-tree-sort-created-desc = Erstellungszeit
+settings-tree-sort-modified-desc = Änderungszeit
+settings-tree-sort-name-asc = Name (A–Z)
+settings-tree-sort-name-desc = Name (Z–A)
+settings-tree-sort-order = Sortierreihenfolge
+settings-tree-sort-order-desc = Wie Ordner und Notizen in der Seitenleiste sortiert werden
+settings-typewriter-sync-focus = Mit Fokusmodus koppeln
+settings-typewriter-sync-focus-desc = Fokusmodus gemeinsam mit dem Schreibmaschinenmodus umschalten
+settings-typography-reset = Standardwerte wiederherstellen
+settings-ui-animations = Oberflächenanimationen
+settings-ui-animations-desc = Animationen deaktivieren, ohne die folgenden Einstellungen zu ändern
+settings-ui-font = Oberflächenschrift
+settings-ui-zoom = Oberflächenzoom
+settings-uninstall-cli = Deinstallieren
 settings-update-channel = Update-Kanal
 settings-update-channel-beta = Beta
 settings-update-channel-desc = Beta bietet Vorabversionen. Für die letzte stabile Version wähle „Stabil“ und suche nach Updates.
 settings-update-channel-stable = Stabil
+settings-update-channel-stable-confirm = Zum stabilen Update-Kanal wechseln?
+settings-update-channel-stable-confirm-btn = Zu Stabil wechseln
+settings-update-channel-stable-confirm-detail = Ihre lokalen Notizen und Einstellungen bleiben erhalten; lediglich die App-Version wird nach der Suche nach Updates auf das neueste stabile Release zurückgesetzt.
+settings-update-manual-rollback-btn = Releases öffnen
+settings-update-manual-rollback-detail = Um zu einer früheren stabilen Version zurückzukehren, laden Sie das Installationsprogramm von der offiziellen Releases-Seite herunter und ersetzen Plinth nach dem Beenden. Ihre lokalen Notizen und Einstellungen bleiben erhalten.
+settings-update-manual-rollback-title = Stabile Version { $version } ist verfügbar
 settings-updates = Nach Updates suchen
 settings-updates-checking = Updates werden gesucht…
+settings-updates-downloading = { $version } wird heruntergeladen: { $percent } %
+settings-updates-failed = Nach Updates konnte nicht gesucht werden. Versuchen Sie es später erneut.
+settings-updates-failed-because = Nach Updates konnte nicht gesucht werden: { $reason }
 settings-updates-found = Neue Version verfügbar – { $version }
+settings-updates-found-download = Version { $version } ist verfügbar. Klicken Sie in der Statusleiste auf „Update“, um die Download-Seite zu öffnen
+settings-updates-found-pacman = Version { $version } ist verfügbar. Führen Sie sudo pacman -Syu aus, um zu aktualisieren
+settings-updates-found-scoop = Version { $version } ist verfügbar. Führen Sie scoop update plinth aus, um zu aktualisieren
 settings-updates-idle = Noch nicht geprüft
+settings-updates-install-failed = Das Update konnte nicht installiert werden: { $error }
 settings-updates-latest = Plinth ist auf dem neuesten Stand
 settings-updates-off = In dieser Version sind keine In-App-Updates verfügbar
+settings-updates-ready = { $platform ->
+    [windows] { $version } wurde heruntergeladen und wird beim Neustart oder Beenden von Plinth installiert.
+   *[other] { $version } ist installiert. Starten Sie Plinth neu, um die Version zu nutzen.
+    }
+settings-version = Version
+settings-version-copied = Version { $version } kopiert
+settings-website = Website
+settings-word-count-chars = Zeichen (ohne Leerzeichen)
+settings-word-count-chars-spaces = Zeichen (mit Leerzeichen)
+settings-word-count-words = Wörter
+settings-word-wrap = Zeilenumbruch
+settings-word-wrap-desc = Lange Zeilen an der Editorbreite umbrechen, ohne die Datei zu ändern
+settings-workspace-active-badge = Aktiv
+settings-workspace-config = Arbeitsbereichskonfiguration
+settings-workspace-config-missing = Keine Arbeitsbereichskonfiguration unter { $path }
+settings-workspace-config-no-folder = Öffnen Sie einen Ordner, um die Arbeitsbereichskonfiguration zu bearbeiten
+settings-workspace-config-open = Datei öffnen
+settings-workspace-config-path = .plinth/config.json des aktuellen Arbeitsbereichs öffnen
+settings-workspace-create-label = Erstellen
+settings-workspace-image-folder = Arbeitsbereichs-Anhänge
+settings-workspace-image-folder-desc = Standardordner für Bilder in diesem Arbeitsbereich (leer lassen, um der globalen Einstellung zu folgen)
+settings-workspace-image-folder-no-workspace = Öffnen Sie einen Ordner zur Konfiguration
+settings-workspace-image-folder-placeholder = Globaler Einstellung folgen
+settings-workspace-kind-managed = Integriert
+settings-workspace-new-managed = Neuer Arbeitsbereich
+settings-workspace-new-managed-btn = Neuer Arbeitsbereich…
+settings-workspace-new-managed-desc = Einen neuen Arbeitsbereich in Plinth mit einer Willkommensnotiz erstellen
+settings-workspace-new-placeholder = z. B. Lesenotizen, Arbeit
+settings-workspace-new-title = Neuer Arbeitsbereich
+settings-workspace-rename-field = Name des Arbeitsbereichs
+settings-workspace-rename-label = Umbenennen
+settings-workspace-rename-placeholder = Neuen Namen für den Arbeitsbereich eingeben
+settings-workspace-rename-title = Arbeitsbereich umbenennen
+settings-workspace-renamed = Arbeitsbereich in „{ $name }“ umbenannt
+settings-zoom = Zoom { $zoom } %
+settings-zoom-limit = Zoom ist bereits bei { $zoom } % und kann nicht weiter angepasst werden
+sync-disabled = Synchronisierung für dieses Ordnerprofil in sync-profiles.json pausiert
+sync-done = Synchronisierung abgeschlossen ({ $up } hochgeladen, { $down } heruntergeladen, { $merged } zusammengeführt)
+sync-done-warnings = Synchronisierung mit Warnungen abgeschlossen ({ $up } hoch, { $down } runter, { $merged } zusammengeführt, { $conflicts } Konflikte, { $collisions } Groß-/Kleinschreibungskonflikte)
+sync-double-sync-blocked = „{ $provider }“ verwaltet diesen Ordner bereits. Um Doppelsynchronisierungskonflikte zu vermeiden, kann die integrierte Synchronisierung keine System-Cloud-Ordner einbinden.
+sync-e2ee-passphrase-missing = Für dieses Profil fehlt die E2EE-Passphrase in sync-credentials.json
+sync-failed = Synchronisierung des Arbeitsbereichs fehlgeschlagen: { $error }
+sync-git-clean = Das Git-Repository des Arbeitsbereichs ist bereits aktuell
+sync-git-committed-local = Änderungen des Arbeitsbereichs im lokalen Git-Repository committet (kein Upstream-Push-Ziel)
+sync-git-pushed = Änderungen des Arbeitsbereichs committet und an das Git-Remote gepusht
+sync-in-progress = Arbeitsbereich wird bereits synchronisiert
+sync-no-workspace = Öffnen Sie einen Ordner, bevor Sie die Synchronisierung starten
+sync-not-configured = Für diesen Ordner wurde kein benutzerdefiniertes Synchronisierungsprofil gefunden. Bearbeiten Sie sync-profiles.json oder binden Sie ein lokales Git-Repository ein.
+sync-profiles-unavailable = Konfigurationsverzeichnis für Synchronisierungsprofile konnte nicht gefunden werden
+sync-started = Arbeitsbereich wird synchronisiert…
+sync-web-unsupported = Die Arbeitsbereichs-Synchronisierung ist in der Webvorschau nicht verfügbar
 
 ## terminal
+terminal-close-confirm = „{ $name }“ beenden?
+terminal-close-confirm-detail = Wenn Sie diesen Terminal-Tab schließen, wird das darin laufende Programm beendet.
+terminal-close-folder-confirm-detail = Im Terminal laufen noch Programme. Durch das Schließen des Ordners werden sie beendet.
+terminal-close-folder-confirm-many = { $count ->
+        [one] Ordner schließen und { $count } laufendes Programm beenden?
+       *[other] Ordner schließen und { $count } laufende Programme beenden?
+    }
+terminal-close-folder-confirm-one = Ordner schließen und „{ $name }“ beenden?
+terminal-close-window-confirm-detail = Im Terminal dieses Fensters laufen noch Programme. Durch das Schließen des Fensters werden sie beendet.
+terminal-close-window-confirm-many = { $count ->
+        [one] Fenster schließen und { $count } laufendes Programm beenden?
+       *[other] Fenster schließen und { $count } laufende Programme beenden?
+    }
+terminal-close-window-confirm-one = Fenster schließen und „{ $name }“ beenden?
+terminal-command-copied = Befehl kopiert
+terminal-command-failed = { $name } ist mit Exit-Code { $code } fehlgeschlagen ({ $duration })
+terminal-command-fallback = Befehl
+terminal-command-finished = { $name } abgeschlossen ({ $duration })
+terminal-disconnected = Terminalverbindung unterbrochen
+terminal-dock-bottom = Unten andocken
+terminal-dock-right = Rechts andocken
+terminal-dock-right-narrow = Fenster ist zu schmal zum Andocken rechts; bleibt unten angedockt
 terminal-error-position = Fehler { $index }/{ $total } · { common-key-enter } Öffnen
+terminal-find-no-results = Keine Ergebnisse
+terminal-find-placeholder = Im Terminal suchen
+terminal-find-searching = Suche läuft…
+terminal-folded-lines-unit = { $count ->
+        [one] Zeile
+       *[other] Zeilen
+    }
+terminal-helper-exited = Das Terminal-Hilfsprogramm wurde beendet
+terminal-helper-missing = Das Terminal-Hilfsprogramm wurde nicht gefunden; installieren Sie Plinth neu
+terminal-helper-start-failed = Terminal-Hilfsprogramm konnte nicht gestartet werden: { $error }
+terminal-helper-version-mismatch = Die Version des Terminal-Hilfsprogramms stimmt nicht mit Plinth überein; installieren Sie Plinth neu
+terminal-link-open-failed = Link konnte nicht geöffnet werden: { $error }
+terminal-module-disabled = Das Terminalmodul ist nicht aktiviert
+terminal-needs-conpty = Das Terminal erfordert Windows 10 Version 1809 oder neuer
+terminal-new = Neues Terminal
+terminal-no-error-location = In der Ausgabe des letzten fehlgeschlagenen Befehls wurden keine Dateipositionen gefunden
+terminal-no-failed-commands = Keine fehlgeschlagenen Befehle
+terminal-notification = { $title }: { $body }
+terminal-paste-confirm = { $count ->
+        [one] { $count } Zeile in das Terminal einfügen?
+       *[other] { $count } Zeilen in das Terminal einfügen?
+    }
+terminal-paste-confirm-detail = Das Programm im Terminal hat Bracketed Paste nicht aktiviert, daher wird jede Zeile sofort als eigener Befehl ausgeführt.
+terminal-process-exited = Prozess beendet (Exit-Code { $code })
+terminal-python-confirm = Python-Umgebung dieses Projekts in Terminals laden?
+terminal-python-confirm-action = Laden
+terminal-python-confirm-decline = Nicht laden
+terminal-python-confirm-detail = Die Umgebung befindet sich unter { $path }. Nach dem Laden haben ihre Programme Vorrang vor gleichnamigen Systembefehlen. Laden Sie sie nur, wenn Sie diesem Projekt vertrauen.
+terminal-quit-confirm-detail = Im Terminal laufen noch Programme. Durch das Beenden von Plinth werden sie beendet.
+terminal-quit-confirm-many = { $count ->
+        [one] Beenden und { $count } laufendes Programm stoppen?
+       *[other] Beenden und { $count } laufende Programme stoppen?
+    }
+terminal-quit-confirm-one = Beenden und „{ $name }“ stoppen?
+terminal-quoted-command = „{ $command }“
+terminal-restart = Neu starten
+terminal-restart-confirm = Dieses Terminal neu starten?
+terminal-restart-confirm-action = Neu starten
+terminal-restart-confirm-detail = Die Verbindung zu diesem Terminal wurde unterbrochen. Beim Neustart werden alle darin noch laufenden Programme beendet.
+terminal-selection-copied = Auswahl kopiert
+terminal-shell-select = Shell auswählen
+terminal-switch-folder-confirm-button = Öffnen
+terminal-switch-folder-confirm-detail = Im Terminal laufen noch Programme. Wenn Sie einen anderen Ordner in diesem Fenster öffnen, werden die Terminals des aktuellen Ordners geschlossen und die Programme beendet.
+terminal-switch-folder-confirm-many = { $count ->
+        [one] Anderen Ordner öffnen und { $count } laufendes Programm beenden?
+       *[other] Anderen Ordner öffnen und { $count } laufende Programme beenden?
+    }
+terminal-switch-folder-confirm-one = Anderen Ordner öffnen und „{ $name }“ beenden?
+terminal-tab-default-name = Terminal
 
 ## workspace
 menu-copy-folder-prompt = Ordnerinhalt als Markdown kopieren
@@ -809,6 +2522,125 @@ menu-copy-link-address = Link-Adresse kopieren
 menu-copy-link-text = Linktext kopieren
 menu-image-pixels-copied = Bild kopiert
 menu-open-default-app = Mit Standard-App öffnen
+properties-add = Eigenschaft hinzufügen
+properties-add-item = Eintrag hinzufügen
+properties-apply = Anwenden
+properties-array = Array
+properties-boolean = Boolescher Wert
+properties-calendar-month = { $month }.{ $year }
+properties-cannot-edit = Diese Änderung kann nicht sicher auf das vorhandene YAML angewendet werden.
+properties-check = Markieren
+properties-checkbox = Kontrollkästchen
+properties-choice-caption = Option auswählen oder erstellen
+properties-choice-create = ＋  „{ $name }“ erstellen
+properties-choice-empty = Namen eingeben, um die erste Option zu erstellen
+properties-choice-placeholder = Option suchen oder erstellen…
+properties-clear = Leeren
+properties-conversion-resets = Erfordert das Zurücksetzen des Werts
+properties-convert-to = Umwandeln in
+properties-copy-yaml = Als YAML-Codeblock kopieren
+properties-date = Datum
+properties-date-display = { $day }.{ $month }.{ $year }
+properties-delete-field = Eigenschaft löschen
+properties-edit = Eigenschaft bearbeiten
+properties-empty-value = Leer
+properties-inline-flow = Inline (einzeilig)
+properties-insert-above = Darüber einfügen
+properties-insert-below = Darunter einfügen
+properties-invalid-value = Dieser Wert entspricht nicht dem Eigenschaftstyp
+properties-invalid-yaml = Geben Sie gültige YAML-Eigenschaften ein, bevor Sie den Editor verlassen.
+properties-item-placeholder = Eintrag hinzufügen
+properties-link = Link
+properties-list = Textliste
+properties-list-to-block = Zur Blockliste wechseln
+properties-list-to-inline = Zur Inline-Liste wechseln
+properties-move-down = Nach unten verschieben
+properties-move-up = Nach oben verschieben
+properties-multi-select = Mehrfachauswahl
+properties-name = Name
+properties-name-placeholder = z. B. Autor
+properties-null = Null
+properties-number = Zahl
+properties-object = Objekt
+properties-options = Optionen
+properties-paste-yaml = YAML-Codeblock einfügen
+properties-remove-item = Eintrag entfernen
+properties-reset-to = Zurücksetzen auf
+properties-reset-warning = Der aktuelle Wert kann nicht verlustfrei umgewandelt werden und wird beim Anwenden zurückgesetzt.
+properties-select = Einfachauswahl
+properties-source-cancel = Abbrechen
+properties-source-done = Fertig
+properties-tab-fields = Felder
+properties-tab-yaml = YAML
+properties-text = Text
+properties-title = Eigenschaften
+properties-today = Heute
+properties-toggle-list-style = Listenstil umschalten (Inline / Block)
+properties-type = Typ
+properties-uncheck = Markierung aufheben
+properties-unsupported-value = Komplexes YAML (beibehalten)
+properties-url = URL
+properties-value = Wert
+properties-view-source = YAML-Quelltext
+properties-weekdays = So|Mo|Di|Mi|Do|Fr|Sa
+workspace-add-folder-failed = „{ $name }“ konnte nicht hinzugefügt werden: { $error }
+workspace-add-folder-none = Öffnen Sie zuerst einen Ordner
+workspace-add-folder-overlaps = Dieser Ordner ist bereits im Fenster geöffnet oder enthält einen bereits geöffneten Ordner
+workspace-add-folder-remote = Das Hinzufügen von Ordnern wird für Remote-Ordner noch nicht unterstützt
+workspace-add-folder-skipped = Diese Ordner sind nicht mehr verfügbar und wurden nicht wiederhergestellt: { $names }
+workspace-add-notebook = Ordner öffnen…
+workspace-backup-failed = Backup für ungesicherte Änderungen konnte nicht erstellt werden: { $error }
+workspace-backup-interrupted = Die Backup-Aufgabe wurde beendet, bevor der Schreibvorgang bestätigt wurde.
+workspace-backup-locked = Dieser Ordner ist in einem anderen Plinth-Fenster geöffnet; ungesicherte Änderungen in diesem Fenster werden nicht automatisch als Backup gesichert
+workspace-backup-unreadable = Einige Entwürfe konnten nicht wiederhergestellt werden. Prüfen Sie die Backup-Dateien unter { $paths }.
+workspace-breadcrumb-empty = Leerer Ordner
+workspace-breadcrumb-more = { $count ->
+    [one] { $count } weiteres Objekt nicht angezeigt
+   *[other] { $count } weitere Objekte nicht angezeigt
+    }
+workspace-breadcrumb-read-failed = Konnte nicht gelesen werden: { $error }
+workspace-close-dont-save = Nicht sichern
+workspace-close-more-files = { $count ->
+    [one] …und { $count } weitere Datei
+   *[other] …und { $count } weitere Dateien
+    }
+workspace-close-save = Sichern
+workspace-close-save-all = Alle sichern
+workspace-close-save-detail = Ihre Änderungen gehen verloren, wenn Sie sie nicht sichern.
+workspace-close-save-many = { $count ->
+    [one] Möchten Sie die Änderungen an der folgenden Datei ({ $count }) sichern?
+   *[other] Möchten Sie die Änderungen an den folgenden { $count } Dateien sichern?
+    }
+workspace-close-save-one = Möchten Sie die Änderungen an „{ $name }“ sichern?
+workspace-compare-binary = „{ $name }“ ist eine Binärdatei und kann nicht verglichen werden
+workspace-compare-identical = „{ $left }“ und „{ $right }“ sind identisch
+workspace-compare-read-failed = „{ $name }“ konnte nicht gelesen werden: { $error }
+workspace-compare-too-large = „{ $name }“ ist zu groß für einen Vergleich
+workspace-conflict-modified = „{ $name }“ wurde von einer anderen App geändert
+workspace-deleted-banner = „{ $name }“ wurde auf dem Datenträger gelöscht
+workspace-deleted-close = Tab schließen
+workspace-deleted-on-disk = „{ $name }“ wurde auf dem Datenträger gelöscht und nicht automatisch gesichert; sichern Sie sie, um sie neu zu erstellen
+workspace-deleted-on-disk-key = „{ $name }“ wurde auf dem Datenträger gelöscht und nicht automatisch gesichert; drücken Sie { $key }, um sie neu zu erstellen
+workspace-deleted-recreate = Neu erstellen
+workspace-deleted-recreate-confirm = Datei neu erstellen
+workspace-deleted-recreate-detail = Diese Datei und eventuell entfernte übergeordnete Ordner existieren nicht mehr auf dem Datenträger. Mit dem Inhalt dieses Tabs neu erstellen?
+workspace-deleted-recreate-title = „{ $name }“ neu erstellen?
+workspace-deleted-tabs = { $names } wurden auf dem Datenträger gelöscht
+workspace-disk-conflicts = { $names } wurden auf dem Datenträger geändert und stehen im Konflikt mit ungesicherten Änderungen; wechseln Sie zum jeweiligen Tab, um zu wählen, welche Version behalten werden soll
+workspace-doc-outline-pin = Gliederung anheften
+workspace-doc-outline-unpin = Gliederung lösen
+workspace-drop-file-ask = „{ $name }“ als Link einfügen oder öffnen?
+workspace-drop-file-ask-detail = Sie können das Standardverhalten unter Einstellungen → Arbeitsbereich → Dateien in den Text ziehen ändern.
+workspace-drop-file-insert-link = Relativen Link einfügen
+workspace-drop-file-open = Datei öffnen
+workspace-drop-folder-add = Hinzufügen
+workspace-drop-folder-ask = „{ $name }“ als Ordner hinzufügen oder öffnen?
+workspace-drop-folder-ask-copy = „{ $name }“ als Ordner hinzufügen oder in „{ $folder }“ kopieren?
+workspace-drop-folder-ask-detail = Ein hinzugefügter Ordner wird neben dem aktuellen aufgeführt; Öffnen ersetzt den aktuellen Ordner.
+workspace-drop-folder-copy = Kopieren
+workspace-drop-folder-copy-detail = Ein hinzugefügter Ordner wird neben dem aktuellen aufgeführt, und auf dem Datenträger ändert sich nichts.
+workspace-drop-folder-open = Öffnen
+workspace-drop-to-open = Ziehen Sie eine Datei oder einen Ordner in das Fenster zum Öffnen
 workspace-find-close = Schließen
 workspace-find-count = { $count }{ $more } Treffer
 workspace-find-filter-lines = Nur passende Zeilen anzeigen
@@ -824,24 +2656,288 @@ workspace-find-replace-placeholder = Ersetzen
 workspace-find-searching = Suche läuft…
 workspace-find-use-regex = Regulären Ausdruck verwenden
 workspace-find-whole-word = Nur ganze Wörter
+workspace-folder-missing = „{ $path }“ wurde nicht gefunden
+workspace-font-missing = Die konfigurierten Schriften { $fonts } konnten nicht verwendet werden; es wird stattdessen die Standardschrift verwendet
+workspace-font-missing-item = { $key } „{ $name }“
+workspace-font-missing-key = Die konfigurierten Schriften { $fonts } konnten nicht verwendet werden; es wird stattdessen die Standardschrift verwendet (drücken Sie { $key }, um die Einstellungen zu öffnen)
+workspace-font-unusable = Diese Schrift kann nicht verwendet werden; wählen Sie eine andere Schrift
+workspace-goto-placeholder = Zeile:Spalte
+workspace-goto-title = Gehe zu Zeile
+workspace-goto-total = { $count ->
+    [one] { $count } Zeile
+   *[other] { $count } Zeilen
+    }
+workspace-group-count = { $name } +{ $count }
+workspace-group-rename-button = Umbenennen
+workspace-group-rename-label = Name
+workspace-group-rename-placeholder = Leer lassen, um den Ordnernamen zu verwenden
+workspace-group-rename-title = Diese Ordnergruppe umbenennen
+workspace-hidden-toast = „{ $name }“ wurde aus der Arbeitsbereichsliste entfernt (lokale Dateien bleiben unverändert)
+workspace-hide-from-list = Aus Liste entfernen
+workspace-history-author-external = Extern
+workspace-history-author-human = Sie
+workspace-icloud-downloading = Wird aus iCloud geladen
+workspace-icloud-error = iCloud-Synchronisierung erfordert Aufmerksamkeit
+workspace-icloud-online-only = Nur in iCloud. Wird beim Öffnen geladen.
+workspace-icloud-uploading = Wird in iCloud hochgeladen
+workspace-indent-detected = Einzug aus dem Inhalt erkannt: { $indent }
+workspace-jump-list-recent = Zuletzt geöffnete Ordner
+workspace-jump-list-recent-files = Zuletzt geöffnete Dateien
+workspace-key-path-copied = { $path } kopiert
+workspace-key-path-none = Der Cursor befindet sich nicht in einem JSON-, YAML- oder TOML-Schlüssel
+workspace-library-create-failed = Notiz konnte nicht erstellt werden: { $error }
+workspace-library-notes = Meine Dokumente
+workspace-links-skipped = { $files } Notizen übersprungen, die geändert wurden oder nicht sicher geschrieben werden konnten. Prüfen Sie deren Links.
+workspace-links-updated = { $links } Links in { $files } Notizen aktualisiert
+workspace-list-separator = { ", " }
+workspace-local-history-count = { $count ->
+    [1] 1 Version
+   *[other] { $count } Versionen
+    }
+workspace-local-history-empty = Noch keine lokalen Schnappschüsse für diese Datei (werden beim Sichern erstellt)
+workspace-local-history-move-failed = Das Objekt wurde verschoben, aber ein Teil des Versionsverlaufs konnte nicht verschoben werden. Prüfen Sie die Datei, bevor Sie eine Version wiederherstellen. { $error }
+workspace-local-history-no-file = Sichern Sie das Dokument, bevor Sie den lokalen Versionsverlauf anzeigen
+workspace-local-history-placeholder = Lokale Schnappschüsse nach Zeit oder Ausschnitt filtern…
+workspace-local-history-restored = Lokaler Schnappschuss von { $time } wiederhergestellt
+workspace-manage-workspaces = Arbeitsbereiche verwalten…
+workspace-merged-note-stem = Zusammengeführte Notizen
+workspace-new-managed = Neuer Arbeitsbereich…
+workspace-new-tab = Neuer Tab
+workspace-no-open-file = Keine Datei geöffnet
+workspace-note-link-choose = Notiz für diesen Link auswählen…
+workspace-note-links-loading = Notizlinks werden geladen…
+workspace-notebook-flat-empty = Noch keine Notizen in diesem Ordner
+workspace-notebook-more-folders = Weitere Ordner…
 workspace-notebook-new-tab = Neuer Tab
+workspace-notebook-open-folder = Ordner öffnen…
+workspace-notebook-open-tabs = Geöffnete Dokumente
+workspace-notebook-recent-folders = Zuletzt geöffnete Ordner
+workspace-notebook-search-empty = Keine passenden Notizen
+workspace-notebook-search-keys = ↑ ↓  Auswählen      ↵  Öffnen      Esc  Schließen
+workspace-notebook-search-limited = In langen Notizen oder großen Bibliotheken wurden Teile des Inhalts übersprungen
+workspace-notebook-search-placeholder = Notiztitel oder Inhalte durchsuchen…
+workspace-notebook-search-results = Suchergebnisse
+workspace-notebook-switch-unsaved = Dokumente konnten nicht gewechselt werden. Sichern Sie zuerst „{ $name }“.
+workspace-notebook-time-days = { $count ->
+    [one] Vor { $count } Tag
+   *[other] Vor { $count } Tagen
+    }
+workspace-notebook-time-hours = Vor { $count } Std.
+workspace-notebook-time-just-now = Gerade eben
+workspace-notebook-time-minutes = Vor { $count } Min.
+workspace-notebook-time-yesterday = Gestern
+workspace-notebook-titles-only = Nur Titel
+workspace-notes-merged = { $count ->
+    [one] { $count } Notiz in „{ $name }“ zusammengeführt
+   *[other] { $count } Notizen in „{ $name }“ zusammengeführt
+    }
+workspace-notice-cancel = Abbrechen
+workspace-notice-release-notes = Versionshinweise anzeigen
+workspace-notice-save-as = Sichern unter…
+workspace-open-app-failed = „{ $app }“ konnte nicht geöffnet werden: { $error }
+workspace-open-default-app-failed = Öffnen mit der Standard-App fehlgeschlagen: { $error }
+workspace-open-folder-failed = Ordner „{ $name }“ konnte nicht geöffnet werden: { $error }
+workspace-open-folder-first = Öffnen Sie zuerst einen Ordner
+workspace-open-folder-new-window = Neues Fenster
+workspace-open-folder-this-window = Dieses Fenster
+workspace-open-folder-where = Wo möchten Sie „{ $name }“ öffnen?
+workspace-open-folder-where-detail = Beim Öffnen in diesem Fenster werden „{ $current }“ sowie die zugehörigen Tabs und Terminals geschlossen.
+workspace-open-overlaps-window = { $name } überschneidet sich mit { $other } (in diesem Fenster geöffnet) und wurde nicht erneut geöffnet
 workspace-outline-off = Die Gliederung ist in den Einstellungen deaktiviert
 workspace-outline-title = Gliederung
+workspace-personal-name = Persönlich
+workspace-picker-commands = { $count ->
+    [one] { $count } Befehl
+   *[other] { $count } Befehle
+    }
+workspace-picker-confirm-enter = Drücken Sie erneut ↩ zum Bestätigen
+workspace-picker-failed = Dateiauswahl konnte nicht geöffnet werden: { $error }
+workspace-picker-files = { $count ->
+    [one] { $count } Datei
+   *[other] { $count } Dateien
+    }
+workspace-picker-files-matched = { $total ->
+    [one] { $matched } / { $total } Datei
+   *[other] { $matched } / { $total } Dateien
+    }
+workspace-picker-folder-count = { $count ->
+    [one] { $count } Ordner
+   *[other] { $count } Ordner
+    }
+workspace-picker-folder-empty = Keine Dateien in diesem Ordner
+workspace-picker-folders-new-window = { $platform ->
+    [macos] ⌥↩
+   *[other] Alt+Eingabe
+    } In neuem Fenster öffnen
+workspace-picker-folders-placeholder = Nach Name oder Pfad suchen…
+workspace-picker-goto-line = Zu Zeile { $line } springen
+workspace-picker-goto-line-column = Zu Zeile { $line }, Spalte { $column } springen
+workspace-picker-group-files = Dokument
+workspace-picker-headings = { $count ->
+    [one] { $count } Überschrift
+   *[other] { $count } Überschriften
+    }
+workspace-picker-indexing = Dateien werden indiziert…
+workspace-picker-languages = { $count ->
+    [one] { $count } Sprache
+   *[other] { $count } Sprachen
+    }
+workspace-picker-languages-placeholder = Sprache auswählen…
+workspace-picker-no-folder = Öffnen Sie zuerst einen Ordner
+workspace-picker-no-matching-commands = Keine passenden Befehle
+workspace-picker-no-matching-files = Keine passenden Dateien. Ignorierte Dateien werden nicht durchsucht.
+workspace-picker-no-matching-folders = Keine passenden Ordner oder Dateien
+workspace-picker-no-matching-languages = Keine passenden Sprachen
+workspace-picker-no-matching-symbols = Keine passenden Symbole
+workspace-picker-no-matching-themes = Keine passenden Designs
+workspace-picker-no-recent-folders = Keine zuletzt geöffneten Ordner oder Dateien
+workspace-picker-no-results = Keine passenden Ergebnisse
+workspace-picker-no-symbols = Keine Symbole in dieser Datei gefunden
+workspace-picker-path-not-found = Unter diesem Pfad existiert keine Datei
+workspace-picker-placeholder = Dateien suchen…
+workspace-picker-recently-opened = Zuletzt geöffnet
+workspace-picker-recently-used = Zuletzt verwendet
+workspace-picker-symbols = { $count ->
+    [one] { $count } Symbol
+   *[other] { $count } Symbole
+    }
+workspace-picker-symbols-too-large = Datei zu groß, um Symbole aufzulisten
+workspace-picker-theme-builtin = Integriert
+workspace-picker-theme-custom = Benutzerdefiniert
+workspace-picker-themes = { $count ->
+    [one] { $count } Design
+   *[other] { $count } Designs
+    }
+workspace-picker-themes-placeholder = Designnamen eingeben…
+workspace-picker-unavailable = Keine Dateiauswahl verfügbar. Installieren Sie xdg-desktop-portal oder ziehen Sie Dateien und Ordner zum Öffnen in das Fenster
+workspace-picker-unified-results = { $count ->
+    [one] { $count } Ergebnis
+   *[other] { $count } Ergebnisse
+    }
+workspace-pin = Arbeitsbereich anheften
+workspace-prompt-copied = { $count ->
+    [one] { $count } Textdatei kopiert
+   *[other] { $count } Textdateien kopiert
+    }
+workspace-prompt-copied-limited = { $count ->
+    [one] { $count } Textdatei kopiert und Limit für den Zwischenablage-Export erreicht
+   *[other] { $count } Textdateien kopiert und Limit für den Zwischenablage-Export erreicht
+    }
+workspace-prompt-no-files = Dieser Ordner enthält keine geeigneten Textdateien
+workspace-quoted-name = „{ $name }“
+workspace-recent-cleared = Zuletzt geöffnete Dateien und Ordner geleert
+workspace-recent-missing = „{ $path }“ konnte nicht gefunden werden und wurde aus der Liste der zuletzt geöffneten Objekte entfernt
+workspace-release-notes-missing = Für { $version } gibt es noch keine Versionshinweise. Frühere Versionen werden unten angezeigt.
+workspace-release-notes-title = Versionshinweise
+workspace-release-notes-updated = Plinth wurde auf { $version } aktualisiert
+workspace-reload-all-detail = { $count ->
+    [one] { $count } geöffnete Datei enthält ungesicherte Änderungen. Durch das erneute Laden werden diese Änderungen verworfen.
+   *[other] { $count } geöffnete Dateien enthalten ungesicherte Änderungen. Durch das erneute Laden werden diese Änderungen verworfen.
+    }
+workspace-reload-all-discard = Änderungen verwerfen und neu laden
+workspace-reloaded = Neu geladen: { $names }
+workspace-reopen-confirm = Änderungen verwerfen und mit anderer Kodierung erneut öffnen?
+workspace-reopen-confirm-detail = Alle ungesicherten Änderungen gehen verloren.
+workspace-reopen-dirty = Es gibt ungesicherte Änderungen; sichern Sie sie oder machen Sie sie rückgängig, bevor Sie die Datei erneut öffnen
+workspace-reopen-discard = Änderungen verwerfen und erneut öffnen
+workspace-reopen-failed = Erneutes Öffnen fehlgeschlagen: { $error }
+workspace-reopen-lossy = Ein Teil des Inhalts konnte nicht als { $encoding } dekodiert werden; schreibgeschützt geöffnet
+workspace-reopen-tab-none = Keine geschlossenen Tabs zum erneuten Öffnen
+workspace-replace-all-busy = Der vorherige Vorgang „Alle ersetzen“ ist noch nicht abgeschlossen; versuchen Sie es später erneut
+workspace-replace-all-button = Ersetzen
+workspace-replace-all-changed = Die Suchergebnisse haben sich geändert; führen Sie „Alle ersetzen“ erneut aus
+workspace-replace-all-confirm = { $total ->
+    [one] { $total } Treffer
+   *[other] { $total } Treffer
+    } in { $files ->
+    [one] { $files } Datei
+   *[other] { $files } Dateien
+    } durch „{ $replacement }“ ersetzen?
+workspace-replace-all-confirm-delete = { $total ->
+    [one] { $total } Treffer
+   *[other] { $total } Treffer
+    } in { $files ->
+    [one] { $files } Datei
+   *[other] { $files } Dateien
+    } löschen?
+workspace-replace-all-done = { $count ->
+    [one] { $count } Stelle
+   *[other] { $count } Stellen
+    } in { $files ->
+    [one] { $files } Datei
+   *[other] { $files } Dateien
+    } ersetzt
+workspace-replace-all-failed = { $count ->
+    [one] ; { $count } Datei wurde nicht ersetzt ({ $error })
+   *[other] ; { $count } Dateien wurden nicht ersetzt ({ $error })
+    }
+workspace-replace-all-nothing = Keine Ergebnisse zum Ersetzen
+workspace-replace-all-searching = Die Suche ist noch nicht abgeschlossen; versuchen Sie „Alle ersetzen“ später erneut
+workspace-replace-all-stale = { $stale ->
+    [one] ; { $stale } wurde nach der Suche geändert und nicht ersetzt
+   *[other] ; { $stale } wurden nach der Suche geändert und nicht ersetzt
+    }
+workspace-replace-all-too-many = Mehr als { $max } Ergebnisse; grenzen Sie die Suche ein, bevor Sie alle ersetzen
+workspace-replace-all-unsaved = , davon { $opened } geöffnet und noch nicht gesichert
+workspace-replace-all-warning = Nicht geöffnete Dateien werden direkt geändert. Dies kann nicht rückgängig gemacht werden.
+workspace-replace-failed = Ersetzen fehlgeschlagen: { $error }
+workspace-replace-failed-file = { $name }: { $error }
+workspace-replace-stale = Die Datei wurde nach der Suche geändert und dies stimmt nicht mehr überein; suchen Sie erneut
+workspace-reveal-failed = { $action } fehlgeschlagen: { $error }
+workspace-save-all-conflicts = { $count ->
+    [one] { $count } Datei weist Konflikte auf. Lösen Sie diese vor dem Sichern.
+   *[other] { $count } Dateien weisen Konflikte auf. Lösen Sie diese vor dem Sichern.
+    }
+workspace-save-as-dirty-elsewhere = Konnte nicht unter „{ $name }“ gesichert werden: Diese Datei hat in einem anderen Tab ungesicherte Änderungen
+workspace-save-conflict = „{ $name }“ konnte nicht gesichert werden: Die Datei wurde von einer anderen App geändert; wählen Sie zuerst aus, welche Version behalten werden soll
+workspace-save-failed = „{ $name }“ konnte nicht gesichert werden: { $error }
+workspace-save-locked = In diesem Arbeitsbereich läuft bereits ein anderer Speichervorgang. Versuchen Sie es in einem Moment erneut.
+workspace-saved = Gesichert: { $name }
+workspace-search-dialog-copied-path = Pfad kopiert: { $path }
+workspace-search-dialog-current-doc = Aktuell
+workspace-search-dialog-footer-new-tab = Neuer Tab
+workspace-search-dialog-footer-open = Öffnen
+workspace-search-dialog-footer-select = Auswählen
+workspace-search-dialog-placeholder = { $workspace } durchsuchen…
+workspace-search-dialog-placeholder-commands = Befehle suchen…
+workspace-search-dialog-placeholder-empty = Dokumente suchen…
+workspace-search-dialog-placeholder-home = Zuletzt geöffnete Arbeitsbereiche und Dateien suchen…
+workspace-search-dialog-scope-all = Gesamter Arbeitsbereich
+workspace-search-dialog-scope-no-folders = Keine passenden Ordner
+workspace-search-dialog-scope-search-placeholder = Ordner suchen…
+workspace-search-dialog-scope-workspace = In { $workspace }
+workspace-search-dialog-title-only = Nur Titel
 workspace-search-exclude = Ausschließen
+workspace-search-exclude-error = Ungültiges Ausschlussmuster: { $error }
+workspace-search-exclude-example = z. B. *.min.js, docs
 workspace-search-filter-files = Dateien filtern
 workspace-search-hide-filters = Filter ausblenden
 workspace-search-include = Einschließen
+workspace-search-include-error = Ungültiges Einschlussmuster: { $error }
+workspace-search-include-example = z. B. src, *.rs
 workspace-search-include-ignored = Ignorierte Dateien durchsuchen (z. B. durch .gitignore ausgeschlossen)
 workspace-search-line-copied = Zeile kopiert
+workspace-search-name-results = { $files ->
+    [one] { $files }{ $more } übereinstimmende Datei
+   *[other] { $files }{ $more } übereinstimmende Dateien
+    }
 workspace-search-no-results = Keine Ergebnisse gefunden
 workspace-search-no-results-hint = Versuche andere Suchbegriffe oder ändere die Suchoptionen und Filter
+workspace-search-no-results-hint-ignored = Versuchen Sie andere Suchbegriffe oder Suchoptionen. Ignorierte Dateien werden nicht durchsucht; aktivieren Sie diese neben „Ausschließen“.
+workspace-search-not-utf8 = Nicht UTF-8-kodiert; Ersetzen nicht möglich
 workspace-search-placeholder = Suche
 workspace-search-regex-error = Ungültiger regulärer Ausdruck: { $error }
 workspace-search-replace-placeholder = Ersetzen
 workspace-search-row-dismiss = Aus Ergebnissen entfernen
 workspace-search-row-replace = Ersetzen
 workspace-search-row-replace-all = Alle ersetzen
+workspace-search-scope = Suchbereich
+workspace-search-scope-content = Volltext
+workspace-search-scope-name = Dateiname
 workspace-search-searching = Suche läuft…
+workspace-search-show-more = { $count } weitere anzeigen
+workspace-search-start-content = Notizinhalte durchsuchen
+workspace-search-start-name = Dateinamen der Notizen durchsuchen
 workspace-search-summary = { $total }{ $more } Treffer in { $files ->
     [one] { $files } Datei
    *[other] { $files } Dateien
@@ -852,6 +2948,7 @@ workspace-search-summary-searching = { $total }{ $more } Treffer in { $files ->
     }, Suche läuft…
 workspace-search-tool-clear = Suchergebnisse löschen
 workspace-search-tool-refresh = Erneut suchen
+workspace-show-in-finder = Im Finder anzeigen
 workspace-sidebar-documents = Dokumente
 workspace-sidebar-files = Dateien
 workspace-sidebar-no-folder = Kein Ordner geöffnet
@@ -864,24 +2961,195 @@ workspace-start-quick-open = Schnell öffnen
 workspace-start-section-recent = Zuletzt geöffnet
 workspace-start-settings = Einstellungen
 workspace-start-version = Version { $version }
+workspace-status-backlinks = { $count ->
+    [one] 1 Backlink
+   *[other] { $count } Backlinks
+    }
+workspace-status-backlinks-tip = Backlinks in der Seitenleiste anzeigen
+workspace-status-chars = { $count ->
+    [one] { $count } Zeichen
+   *[other] { $count } Zeichen
+    }
+workspace-status-chars-selected = { $selected } / { $count } Zeichen
 workspace-status-created = Erstellt
+workspace-status-date-just-now = Gerade eben
+workspace-status-date-minutes-ago = vor { $minutes } Min.
+workspace-status-date-today = Heute { $time }
+workspace-status-date-yesterday = Gestern { $time }
+workspace-status-direction-auto = Automatisch
+workspace-status-direction-ltr = LTR
+workspace-status-direction-rtl = RTL
 workspace-status-editing = In Bearbeitung
+workspace-status-encoding-header = Zeichenkodierung: { $encoding }
 workspace-status-encoding-tip = Zeichenkodierung und Zeilenenden
+workspace-status-eol-crlf = Windows-Zeilenende (CRLF)
+workspace-status-eol-lf = Unix-Zeilenende (LF)
+workspace-status-focus-tip = Fokusmodus durchschalten
 workspace-status-large-file = Große Datei
+workspace-status-lines = { $count ->
+    [one] { $count } Zeile
+   *[other] { $count } Zeilen
+    }
 workspace-status-modified = Zuletzt geändert
+workspace-status-no-document = Kein Dokument geöffnet
+workspace-status-not-shown = Nicht angezeigt: { $features }
 workspace-status-open-history = Versionsverlauf anzeigen…
 workspace-status-outline-empty = Keine Überschriften im Dokument
 workspace-status-outline-tip = Zu einer Überschrift im Dokument springen
+workspace-status-position-selected = { $position } ({ $count } ausgewählt)
 workspace-status-position-tip = Gehe zu Zeile
+workspace-status-read-time = ~{ $minutes } Min. Lesezeit
 workspace-status-readonly = Schreibgeschützt
+workspace-status-reopen-encoding = Mit Zeichenkodierung erneut öffnen
+workspace-status-save-encoding = Mit Zeichenkodierung sichern
 workspace-status-save-saved-title = Auf dem Datenträger gesichert
 workspace-status-save-state-tip = Dateistatus, Versionsverlauf und Speicherort anzeigen
 workspace-status-save-unsaved-local = Ungesichertes Dokument (noch nicht auf dem Datenträger)
 workspace-status-save-unsaved-title = Ungesicherte Änderungen
 workspace-status-saved = Gesichert
 workspace-status-saving = Wird gesichert…
+workspace-status-selections = { $count ->
+    [one] { $count } Auswahl
+   *[other] { $count } Auswahlen
+    }
+workspace-status-selections-chars = { $count ->
+    [one] { $count } Auswahl ({ $chars } ausgewählt)
+   *[other] { $count } Auswahlen ({ $chars } ausgewählt)
+    }
+workspace-status-spaces = Leerzeichen: { $size }
+workspace-status-spell-as-you-type = Rechtschreibung während der Eingabe prüfen
+workspace-status-spell-check-now = Dokument erneut prüfen
+workspace-status-spell-clean = Keine Rechtschreibfehler
+workspace-status-spell-issues = { $count ->
+    [one] 1 Problem
+   *[other] { $count } Probleme
+    }
+workspace-status-spell-jump-first = Zum ersten Problem springen
+workspace-status-spell-tip = Aktionen der Rechtschreibprüfung
+workspace-status-stats-chars = Zeichen (ohne Leerzeichen): { $value }
+workspace-status-stats-chars-spaces = Zeichen (mit Leerzeichen): { $value }
+workspace-status-stats-lines = Zeilen: { $value }
+workspace-status-stats-read-time = Lesezeit: ~{ $minutes } Min.
+workspace-status-stats-words = Wörter: { $value }
+workspace-status-text-direction-tip = Textrichtung wählen
 workspace-status-toggle-readonly = Schreibgeschützt
+workspace-status-typewriter-tip = Schreibmaschinenmodus ein- oder ausschalten
 workspace-status-unsaved = Ungesichert
+workspace-status-update = Aktualisieren
+workspace-status-update-pacman = Führen Sie sudo pacman -Syu aus, um Plinth zu aktualisieren
+workspace-status-update-restart = Neu starten
+workspace-status-update-retry = Erneut versuchen
+workspace-status-update-scoop = Führen Sie scoop update plinth aus, um Plinth zu aktualisieren
+workspace-status-words = { $count ->
+    [one] { $count } Wort
+   *[other] { $count } Wörter
+    }
+workspace-status-words-selected = { $selected } / { $count } Wörter
+workspace-status-words-tip = Dokumentstatistik anzeigen und Zähleinheit ändern
+workspace-status-zoom-tip = Zoomstufe anpassen
+workspace-stdin-read-failed = Standardeingabe konnte nicht gelesen werden: { $error }
+workspace-stdin-title = Standardeingabe
+workspace-stdin-truncated = Nur die ersten { $size } MB der Standardeingabe wurden gelesen
+workspace-terminal-app-fallback = Terminal
+workspace-tip-all-tabs = Alle Tabs
+workspace-tip-collapse = Einklappen
+workspace-tip-collapse-all = Alle einklappen
+workspace-tip-collapse-unchanged = Einklappen
+workspace-tip-diff-inline = Inline
+workspace-tip-diff-side-by-side = Nebeneinander
+workspace-tip-expand = Ausklappen
+workspace-tip-expand-all = Alle ausklappen
+workspace-tip-expand-unchanged = Ausklappen
+workspace-tip-files = Dateien
+workspace-tip-flat = Flach
+workspace-tip-hide-replace = Ersetzen ausblenden
+workspace-tip-maximize = Maximieren
+workspace-tip-menu = Menü
+workspace-tip-more = Mehr
+workspace-tip-new-folder = Neuer Ordner
 workspace-tip-new-note = Neue Notiz
+workspace-tip-next-change = Nächste
+workspace-tip-previous-change = Vorherige
+workspace-tip-readonly = Schreibgeschützt
+workspace-tip-replace = Ersetzen
+workspace-tip-restore = Wiederherstellen
 workspace-tip-search = Suche
 workspace-tip-settings = Einstellungen
+workspace-tip-sort = Sortierung und Anzeige
+workspace-tip-terminal-hide = Terminal ausblenden
+workspace-tip-terminal-show = Terminal
+workspace-tip-tree = Baum
+workspace-tree-cannot-copy = Dieses Objekt kann nicht kopiert werden
+workspace-tree-cannot-move = Dieses Objekt kann nicht verschoben werden
+workspace-tree-cannot-rename = Dieses Objekt kann nicht umbenannt werden
+workspace-tree-copy-canceled = Kopieren abgebrochen
+workspace-tree-copy-failed = „{ $name }“ konnte nicht kopiert werden: { $error }
+workspace-tree-copy-into-itself = Ein Objekt kann nicht in sich selbst kopiert werden
+workspace-tree-copying-file = „{ $name }“ wird kopiert … { $done } von { $total }
+workspace-tree-copying-folder = „{ $name }“ wird kopiert … { $done } kopiert
+workspace-tree-create-placeholder = Name (mit / Unterordner erstellen)
+workspace-tree-created-order = Nach Erstellungsdatum sortieren
+workspace-tree-dont-ask = Nicht erneut fragen
+workspace-tree-drag-copy = { $name } kopieren
+workspace-tree-drag-items = { $count ->
+    [one] { $count } Objekt
+   *[other] { $count } Objekte
+    }
+workspace-tree-empty = Dieser Ordner ist leer
+workspace-tree-empty-hint = Hier doppelklicken, um eine Datei zu erstellen
+workspace-tree-expand-limit = Zu viele Ordner. Nur die ersten { $count } wurden ausgeklappt.
+workspace-tree-invalid-name = Ungültiger Name
+workspace-tree-modified-order = Änderungsdatum (neueste zuerst)
+workspace-tree-move = Verschieben
+workspace-tree-move-confirm-many = { $count ->
+    [one] { $count } Objekt nach „{ $folder }“ verschieben?
+   *[other] { $count } Objekte nach „{ $folder }“ verschieben?
+    }
+workspace-tree-move-confirm-one = „{ $name }“ nach „{ $folder }“ verschieben?
+workspace-tree-move-failed = „{ $name }“ konnte nicht verschoben werden: { $error }
+workspace-tree-move-into-itself = Ein Objekt kann nicht in sich selbst verschoben werden
+workspace-tree-name-ascending = Name · A bis Z
+workspace-tree-name-descending = Name · Z bis A
+workspace-tree-name-taken = Ein Objekt mit diesem Namen existiert bereits
+workspace-tree-name-taken-in = „{ $folder }“ enthält bereits ein Objekt mit diesem Namen
+workspace-tree-open-folder-hint = Ordner öffnen
+workspace-tree-open-folder-hint-key = { $key }, um einen Ordner zu öffnen
+workspace-tree-open-hint = Datei oder Ordner öffnen
+workspace-tree-open-hint-key = { $key }, um eine Datei oder einen Ordner zu öffnen
+workspace-tree-rename-button = Umbenennen
+workspace-tree-rename-file-title = Datei umbenennen
+workspace-tree-rename-folder-title = Ordner umbenennen
+workspace-tree-rename-label = Name
+workspace-tree-rename-placeholder = Neuer Name
+workspace-tree-show-hidden = Versteckte Dateien anzeigen
+workspace-tree-target-outside = Das Ziel befindet sich nicht im aktuellen Ordner
+workspace-tree-tool-collapse-all = Alle einklappen
+workspace-tree-tool-locate = Auffinden
+workspace-tree-tool-new-file = Neue Datei
+workspace-tree-tool-new-folder = Neuer Ordner
+workspace-tree-tool-refresh = Aktualisieren
+workspace-unpin = Arbeitsbereich lösen
+workspace-unused-image-changed = Das Bild wurde geändert und blieb unverändert an seinem Ort.
+workspace-unused-images-changed = Die Liste nicht verwendeter Bilder oder der Arbeitsbereich hat sich geändert. Es wurden keine Bilder entfernt. Scannen Sie erneut.
+workspace-unused-images-confirm = { $count ->
+    [one] { $count } nicht verwendetes Bild
+   *[other] { $count } nicht verwendete Bilder
+    } in den Papierkorb legen?
+workspace-unused-images-detail =
+    Nur Bilder im gescannten Ordner werden verschoben. Brechen Sie ab, falls Notizen an anderer Stelle diese Bilder ebenfalls verwenden.
+    Gesamtgröße: { $size }
+
+    { $list }
+workspace-unused-images-incomplete = Einige Notizen, Ordner oder Bilder konnten nicht gelesen werden. Die Bereinigung wurde gestoppt. Prüfen Sie Berechtigungen, Offlinedateien und Textkodierung und versuchen Sie es erneut.
+workspace-unused-images-more = und { $count } weitere
+workspace-unused-images-no-scope = Öffnen Sie zuerst einen Arbeitsbereichsordner oder eine gesicherte Markdown-Notiz
+workspace-unused-images-none = Keine nicht verwendeten lokalen Bilder gefunden
+workspace-unused-images-none-skipped-shared = Keine sicher entfernbaren Bilder gefunden ({ $count ->
+    [one] { $count } Bild
+   *[other] { $count } Bilder
+    } in gemeinsamen Anhangordnern übersprungen, um versehentliches Löschen zu verhindern)
+workspace-unused-images-skipped-shared-note = { $count ->
+    [one] { $count } Bild
+   *[other] { $count } Bilder
+    } in gemeinsamen Anhangordnern übersprungen, um versehentliches Löschen zu verhindern.
+workspace-watch-limit = „{ $name }“ enthält zu viele Ordner für die Live-Überwachung und wird aktualisiert, wenn Sie zum Fenster zurückkehren; erhöhen Sie fs.inotify.max_user_watches in Ihrer Distribution

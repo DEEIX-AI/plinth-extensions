@@ -5,7 +5,7 @@ body:
     id: locale
     attributes:
       label: Language · 语种
-      options: [ja-JP, ko-KR, de-DE, fr-FR]
+      options: [ja-JP, ko-KR, de-DE, fr-FR, zh-TW, es-ES, pt-BR, it-IT, nl-NL, pl-PL, sv-SE, hi-IN]
     validations:
       required: true
   - type: input

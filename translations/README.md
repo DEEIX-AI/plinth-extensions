@@ -1,8 +1,8 @@
 # Translate Plinth · 翻译 Plinth
 
-The four official preview packs live in [official/](../official/). Plinth uses the same versioned packages for its extension catalog and offline builds. Contributions here reach both after review and release. No access to the application repository is needed.
+The 12 official language packs live in [official/](../official/), covering every website language outside built-in Simplified Chinese and English. Plinth uses the same versioned packages for its extension catalog and offline builds. Contributions here reach both after review and release. No access to the application repository is needed.
 
-日、韩、德、法四个预览包只在本仓库维护。目录下载和桌面离线包共用同一版本的发布文件。修正一条翻译也欢迎，贡献者无需获取应用源码。
+12 个官方语言包只在本仓库维护（覆盖官网除内置简中与英文外的全部语种）。目录下载和桌面离线包共用同一版本的发布文件。修正一条翻译也欢迎，贡献者无需获取应用源码。
 
 ## Suggest one correction · 改一条译文
 
@@ -18,6 +18,14 @@ The four official preview packs live in [official/](../official/). Plinth uses t
 | 한국어 | [ko-KR](../official/language-ko-KR/ui/main.ftl) |
 | Deutsch | [de-DE](../official/language-de-DE/ui/main.ftl) |
 | Français | [fr-FR](../official/language-fr-FR/ui/main.ftl) |
+| 繁體中文 | [zh-TW](../official/language-zh-TW/ui/main.ftl) |
+| Español | [es-ES](../official/language-es-ES/ui/main.ftl) |
+| Português (Brasil) | [pt-BR](../official/language-pt-BR/ui/main.ftl) |
+| Italiano | [it-IT](../official/language-it-IT/ui/main.ftl) |
+| Nederlands | [nl-NL](../official/language-nl-NL/ui/main.ftl) |
+| Polski | [pl-PL](../official/language-pl-PL/ui/main.ftl) |
+| Svenska | [sv-SE](../official/language-sv-SE/ui/main.ftl) |
+| हिन्दी | [hi-IN](../official/language-hi-IN/ui/main.ftl) |
 
 1. Look up the ID in [baseline.json](baseline.json). Each entry gives the interface area, English and Simplified Chinese Fluent patterns, and exact variable names. The `plinth` field identifies the baseline version.
 2. Edit the matching `ui/main.ftl`. Keep IDs and variables unchanged. Omit untranslated keys so the app falls back to English. Use the language’s own plural rules. References resolve within that pack. The host supplies `$platform`. Keys reserved for host confirmations are omitted.

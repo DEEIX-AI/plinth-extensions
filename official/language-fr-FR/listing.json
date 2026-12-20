@@ -1,4 +1,4 @@
 {
-  "en": "French interface preview. Covers common actions and settings. Untranslated text falls back to English.",
-  "zh": "法语界面预览，已翻译常用操作和部分设置，其余文案回退到英文。"
+  "en": "French interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+  "zh": "Plinth 法语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
 }

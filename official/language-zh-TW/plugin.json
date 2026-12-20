@@ -1,0 +1,15 @@
+{
+  "id": "plinth.locale-zh-tw",
+  "name": "繁體中文",
+  "version": "0.1.0",
+  "winc": ">=0.3.0",
+  "contributes": {
+    "localizations": [
+      {
+        "locale": "zh-TW",
+        "name": "繁體中文",
+        "dir": "ui"
+      }
+    ]
+  }
+}

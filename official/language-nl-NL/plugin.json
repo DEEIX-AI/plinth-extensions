@@ -1,0 +1,15 @@
+{
+  "id": "plinth.locale-nl-nl",
+  "name": "Nederlands",
+  "version": "0.1.0",
+  "winc": ">=0.3.0",
+  "contributes": {
+    "localizations": [
+      {
+        "locale": "nl-NL",
+        "name": "Nederlands",
+        "dir": "ui"
+      }
+    ]
+  }
+}

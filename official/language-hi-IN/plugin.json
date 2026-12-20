@@ -1,0 +1,15 @@
+{
+  "id": "plinth.locale-hi-in",
+  "name": "हिन्दी",
+  "version": "0.1.0",
+  "winc": ">=0.3.0",
+  "contributes": {
+    "localizations": [
+      {
+        "locale": "hi-IN",
+        "name": "हिन्दी",
+        "dir": "ui"
+      }
+    ]
+  }
+}

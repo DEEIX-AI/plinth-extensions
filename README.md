@@ -2,9 +2,9 @@
 
 Official extensions and the reviewed community catalog for Plinth. This is a preview for desktop builds with experimental extensions enabled. Check your build for **Settings → Extensions** before downloading.
 
-这里是 Plinth 官方扩展和社区目录。当前面向支持实验性扩展的桌面构建。请先确认你的版本有「设置 → 扩展」。日、韩、德、法四种语言包均为部分翻译预览。
+这里是 Plinth 官方扩展和社区目录。当前面向支持实验性扩展的桌面构建。请先确认你的版本有「设置 → 扩展」。目前提供官网全部 12 个外部语种的官方完整翻译包（简中与英文已内置）。
 
-[日本語](official/language-ja-JP) · [한국어](official/language-ko-KR) · [Deutsch](official/language-de-DE) · [Français](official/language-fr-FR)
+[日本語](official/language-ja-JP) · [한국어](official/language-ko-KR) · [Deutsch](official/language-de-DE) · [Français](official/language-fr-FR) · [繁體中文](official/language-zh-TW) · [Español](official/language-es-ES) · [Português (Brasil)](official/language-pt-BR) · [Italiano](official/language-it-IT) · [Nederlands](official/language-nl-NL) · [Polski](official/language-pl-PL) · [Svenska](official/language-sv-SE) · [हिन्दी](official/language-hi-IN)
 
 [Translate Plinth · 参与翻译](translations/README.md) · [Message reference · 词条基准](translations/baseline.json)
 
