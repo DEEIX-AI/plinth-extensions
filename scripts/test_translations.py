@@ -34,7 +34,7 @@ class TranslationTests(unittest.TestCase):
 
     def test_protected_and_invalid_messages_are_rejected(self):
         for value in ("plugin-confirm-install = Trust me", "settings-extensions-beta-notice = OK",
-                      "common-delete-button = Delete", "abc-nonexistent = Test", "common-save = {", "common-save = { $unexpected }",
+                      "workspace-unused-images-confirm = Clean", "abc-nonexistent = Test", "common-save = {", "common-save = { $unexpected }",
                       "common-save = A\ncommon-save = B", "workspace-find-count = { $count }",
                       "cmd-save = { common-save }", "common-save = { cmd-save }\ncmd-save = { common-save }",
                       "common-save = { settings-updates-found }\nsettings-updates-found = { $version }",

@@ -1,5 +1,5 @@
 {
-  "hostTotal": 2921,
+  "hostTotal": 2955,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -2371,6 +2371,12 @@
       "en-US": "Close the open dialog first",
       "zh-CN": "请先关闭当前对话框"
     },
+    "common-delete-button": {
+      "args": [],
+      "domain": "common",
+      "en-US": "Delete Permanently",
+      "zh-CN": "永久删除"
+    },
     "common-deleted-item": {
       "args": [
         "name"
@@ -2496,6 +2502,18 @@
       "en-US": "Invalid path",
       "zh-CN": "路径无效"
     },
+    "common-trash-item-changed": {
+      "args": [],
+      "domain": "common",
+      "en-US": "The item changed. Confirm deletion again.",
+      "zh-CN": "条目已变化，请重新确认删除。"
+    },
+    "common-trash-mixed": {
+      "args": [],
+      "domain": "common",
+      "en-US": "Select items inside and outside .trash/ separately. Permanent deletion requires confirmation.",
+      "zh-CN": "请分别处理 .trash/ 内外的条目，回收站内的条目需要确认永久删除。"
+    },
     "common-trash-move": {
       "args": [],
       "domain": "common",
@@ -2529,6 +2547,20 @@
       "domain": "common",
       "en-US": "Moving to the Recycle Bin isn’t supported on this platform",
       "zh-CN": "此平台不支持移到回收站"
+    },
+    "common-trash-workspace-changed": {
+      "args": [],
+      "domain": "common",
+      "en-US": "The workspace changed. Select the items to delete again.",
+      "zh-CN": "工作区已更改，请重新选择要删除的条目。"
+    },
+    "common-trash-workspace-moved": {
+      "args": [
+        "count"
+      ],
+      "domain": "common",
+      "en-US": "Moved { $count } to workspace .trash/",
+      "zh-CN": "已将 { $count } 项移到工作区 .trash/"
     },
     "config-accent-color-invalid": {
       "args": [
@@ -7641,8 +7673,8 @@
     "plugin-off-detail": {
       "args": [],
       "domain": "plugins",
-      "en-US": "Turn on extensions to install extensions and manage existing ones.",
-      "zh-CN": "启用后可以安装扩展，管理本机已有的扩展。"
+      "en-US": "Enable extensions to open the extensions folder, install or reload extensions.",
+      "zh-CN": "启用后可打开扩展目录、安装或重新加载扩展。"
     },
     "plugin-palette-label": {
       "args": [
@@ -9380,8 +9412,8 @@
     "settings-confirm-delete-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Ask for confirmation before deleting files or folders",
-      "zh-CN": "删除文件或文件夹前弹出确认框，避免误删"
+      "en-US": "Ask before moving files or folders to trash. Permanent deletion always requires confirmation.",
+      "zh-CN": "将文件或文件夹移到回收站前询问。永久删除始终需要确认。"
     },
     "settings-confirm-drag": {
       "args": [],
@@ -10006,8 +10038,14 @@
     "settings-drop-file-action-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Action when dropping a non-image file (hold Alt or Shift to insert a link)",
-      "zh-CN": "将非图片文件拖入正文时的默认操作（按住 Alt 或 Shift 插入链接）"
+      "en-US": "Hold Alt or Shift to insert a link when dropping a non-image file",
+      "zh-CN": "拖入非图片文件时，按住 Alt 或 Shift 可插入链接"
+    },
+    "settings-drop-file-action-desc-macos": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Hold ⌥ or ⇧ to insert a link when dropping a non-image file",
+      "zh-CN": "拖入非图片文件时，按住 ⌥ 或 ⇧ 可插入链接"
     },
     "settings-drop-file-action-insert-link": {
       "args": [],
@@ -10407,6 +10445,12 @@
       "en-US": "Choose any built-in or custom preset profile to edit below",
       "zh-CN": "选择要编辑的内置或自定义导出预设"
     },
+    "settings-extensions-alias": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Plugins",
+      "zh-CN": "插件"
+    },
     "settings-extensions-directory": {
       "args": [],
       "domain": "settings",
@@ -10610,8 +10654,8 @@
     "settings-first-line-indent-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Indent the first line of top-level prose paragraphs only (skips headings, lists, quotes, tables, code blocks, and standalone images); also applied on export",
-      "zh-CN": "仅为正文纯文本段落增加首行缩进（不影响标题、列表、引用、表格、代码块和独段图片），导出同步生效"
+      "en-US": "Indent only the first line of regular paragraphs, including on export",
+      "zh-CN": "仅缩进普通正文段落的首行，导出时保留"
     },
     "settings-first-line-indent-off": {
       "args": [],
@@ -11260,14 +11304,20 @@
     "settings-heading-shortcuts-typora": {
       "args": [],
       "domain": "settings",
-      "en-US": "Typora Heading Shortcuts (⌘1–⌘6)",
-      "zh-CN": "Typora 风格标题快捷键（⌘1–⌘6）"
+      "en-US": "Typora Heading Shortcuts",
+      "zh-CN": "Typora 风格标题快捷键"
     },
     "settings-heading-shortcuts-typora-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Allow ⌘1–⌘6 (Ctrl+1–6) to apply heading levels even while editing raw Markdown source",
-      "zh-CN": "在源码编辑态下同样支持通过 ⌘1–⌘6（Ctrl+1–6）快速切换 1–6 级标题"
+      "en-US": "Use Ctrl+1–6 for heading levels in source mode too",
+      "zh-CN": "在源码模式下也可用 Ctrl+1–6 切换标题级别"
+    },
+    "settings-heading-shortcuts-typora-desc-macos": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Use ⌘1–⌘6 for heading levels in source mode too",
+      "zh-CN": "在源码模式下也可用 ⌘1–⌘6 切换标题级别"
     },
     "settings-hide-markdown-ext": {
       "args": [],
@@ -11344,8 +11394,8 @@
     "settings-image-folder-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Relative to the document; use { \"${filename}\" } for the note name",
-      "zh-CN": "相对于当前文档的路径，可用 { \"${filename}\" } 表示文件名"
+      "en-US": "Relative to the note. Use { \"${filename}\" } for its name",
+      "zh-CN": "相对文档路径，{ \"${filename}\" } 代表文件名"
     },
     "settings-image-insert-action": {
       "args": [],
@@ -11739,8 +11789,14 @@
     "settings-link-click-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Edit or open a link on click; hold Cmd/Ctrl to invert",
-      "zh-CN": "单击链接进入编辑或直接打开（按住 Cmd/Ctrl 反转）"
+      "en-US": "Click to edit or open a link. Hold Ctrl to reverse the action",
+      "zh-CN": "单击链接编辑或打开，按住 Ctrl 切换行为"
+    },
+    "settings-link-click-desc-macos": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Click to edit or open a link. Hold ⌘ to reverse the action",
+      "zh-CN": "单击链接编辑或打开，按住 ⌘ 切换行为"
     },
     "settings-link-click-edit": {
       "args": [],
@@ -12125,8 +12181,8 @@
     "settings-markdown-mermaid-enabled-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Render ```mermaid blocks as flowcharts and sequence diagrams",
-      "zh-CN": "将 ```mermaid 代码块渲染为流程图或时序图"
+      "en-US": "Preview Mermaid code blocks as flowcharts, sequence diagrams, C4 context diagrams and more",
+      "zh-CN": "预览 Mermaid 代码块，支持流程图、时序图、C4 上下文图等"
     },
     "settings-markdown-preserve-line-breaks": {
       "args": [],
@@ -14236,8 +14292,8 @@
     "settings-terminal-size": {
       "args": [],
       "domain": "settings",
-      "en-US": "Font Size",
-      "zh-CN": "字号"
+      "en-US": "Terminal Font Size",
+      "zh-CN": "终端字号"
     },
     "settings-terminal-tab-position": {
       "args": [],
@@ -14762,8 +14818,8 @@
     "settings-update-channel-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Beta delivers preview builds early; switch back to Stable and check for updates to return to the latest stable release — your local notes and settings stay intact",
-      "zh-CN": "测试版可提前体验新功能；切回稳定版后检查更新即可退回最新正式版，本地笔记与设置会完整保留"
+      "en-US": "Beta offers early access to new features. After switching channels, check for updates and choose whether to install.",
+      "zh-CN": "测试版可提前体验新功能。切换通道后，请重新检查更新并选择是否安装。"
     },
     "settings-update-channel-stable": {
       "args": [],
@@ -14786,8 +14842,8 @@
     "settings-update-channel-stable-confirm-detail": {
       "args": [],
       "domain": "settings",
-      "en-US": "Your local notes and settings will be preserved; only the app version will roll back to the latest stable release after checking for updates.",
-      "zh-CN": "你的本地笔记与设置会完整保留，仅应用程序版本会在检查更新后退回至最新正式版。"
+      "en-US": "To return to Stable, check for updates after switching and follow the installation prompts. Checking alone won’t install anything. Your local notes and settings will be preserved.",
+      "zh-CN": "要退回正式版，请在切换后检查更新，再按提示安装。检查更新不会自动安装。你的本地笔记和设置会保留。"
     },
     "settings-update-manual-rollback-btn": {
       "args": [],
@@ -14821,6 +14877,20 @@
       "en-US": "Checking for updates…",
       "zh-CN": "正在检查更新…"
     },
+    "settings-updates-download-because": {
+      "args": [
+        "reason"
+      ],
+      "domain": "settings",
+      "en-US": "Download failed. { $reason }",
+      "zh-CN": "无法下载更新包，{ $reason }"
+    },
+    "settings-updates-download-failed": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Couldn’t download the update. Try again.",
+      "zh-CN": "无法下载更新包，请重试"
+    },
     "settings-updates-downloading": {
       "args": [
         "percent",
@@ -14844,21 +14914,27 @@
       "en-US": "Couldn’t check for updates: { $reason }",
       "zh-CN": "无法检查更新：{ $reason }"
     },
+    "settings-updates-failed-title": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Couldn’t check for updates",
+      "zh-CN": "无法检查更新"
+    },
     "settings-updates-found": {
       "args": [
         "version"
       ],
       "domain": "settings",
-      "en-US": "A new version is available: { $version }",
-      "zh-CN": "有可用的新版本：{ $version }"
+      "en-US": "Version { $version } is available",
+      "zh-CN": "有可用版本 { $version }"
     },
     "settings-updates-found-download": {
       "args": [
         "version"
       ],
       "domain": "settings",
-      "en-US": "Version { $version } is available. Click Update in the status bar to open the downloads page",
-      "zh-CN": "有可用的新版本：{ $version }，点击状态栏的「更新」打开下载页"
+      "en-US": "{ $version } available. Select Update to open downloads.",
+      "zh-CN": "可用版本 { $version }，点击「更新」打开下载页"
     },
     "settings-updates-found-pacman": {
       "args": [
@@ -14882,14 +14958,6 @@
       "en-US": "Not checked yet",
       "zh-CN": "尚未检查更新"
     },
-    "settings-updates-install-failed": {
-      "args": [
-        "error"
-      ],
-      "domain": "settings",
-      "en-US": "Couldn’t install the update: { $error }",
-      "zh-CN": "无法安装更新：{ $error }"
-    },
     "settings-updates-latest": {
       "args": [],
       "domain": "settings",
@@ -14902,14 +14970,51 @@
       "en-US": "In-app updates aren’t available in this build",
       "zh-CN": "此版本不支持应用内更新"
     },
+    "settings-updates-package-installation": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Unknown installer type. Check the installation folder.",
+      "zh-CN": "无法识别安装类型，请检查安装目录"
+    },
+    "settings-updates-package-signature": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Update blocked. Couldn’t verify the package signature.",
+      "zh-CN": "更新包签名验证失败，已停止更新"
+    },
+    "settings-updates-package-size": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Update blocked. The package size doesn’t match the feed.",
+      "zh-CN": "更新包大小与清单不符，已停止更新"
+    },
+    "settings-updates-package-storage": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Can’t save the update. Check disk space and permissions.",
+      "zh-CN": "无法暂存更新包，请检查磁盘空间和文件权限"
+    },
     "settings-updates-ready": {
       "args": [
-        "platform",
         "version"
       ],
       "domain": "settings",
-      "en-US": "{ $platform ->\n        [windows] { $version } is downloaded. It installs when you restart or quit Plinth.\n       *[other] { $version } is installed. Restart Plinth to use it.\n    }",
-      "zh-CN": "{ $platform ->\n        [windows] { $version } 已下载，重新启动或退出 Plinth 时安装\n       *[other] { $version } 已安装，重新启动 Plinth 后生效\n    }"
+      "en-US": "Downloaded { $version }. Restart or quit Plinth to install.",
+      "zh-CN": "{ $version } 已下载，重启或退出 Plinth 时安装"
+    },
+    "settings-updates-signature": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Plinth couldn’t verify the update feed’s signature and blocked the update. Try again later.",
+      "zh-CN": "无法验证更新清单的签名。已阻止本次更新，请稍后重试。"
+    },
+    "settings-updates-verifying": {
+      "args": [
+        "version"
+      ],
+      "domain": "settings",
+      "en-US": "Verifying the { $version } update…",
+      "zh-CN": "正在验证 { $version } 更新包…"
     },
     "settings-version": {
       "args": [],
@@ -15687,6 +15792,12 @@
       "en-US": "Open Folder…",
       "zh-CN": "打开文件夹…"
     },
+    "workspace-backlinks-incomplete": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Backlink scan incomplete. Reference counts are unavailable.",
+      "zh-CN": "反向链接扫描不完整，暂时无法统计引用。"
+    },
     "workspace-backup-failed": {
       "args": [
         "error"
@@ -15714,6 +15825,12 @@
       "domain": "workspace",
       "en-US": "Some drafts could not be restored. Check the backup files at { $paths }.",
       "zh-CN": "部分草稿无法恢复，请检查以下备份文件 { $paths }。"
+    },
+    "workspace-base-incomplete": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "The table only shows notes that could be read.",
+      "zh-CN": "表格只显示已成功读取的笔记。"
     },
     "workspace-breadcrumb-empty": {
       "args": [],
@@ -16203,6 +16320,20 @@
       "en-US": "You",
       "zh-CN": "你"
     },
+    "workspace-history-required": {
+      "args": [
+        "error"
+      ],
+      "domain": "workspace",
+      "en-US": "Could not save or verify the previous version. The file was left unchanged. { $error }",
+      "zh-CN": "无法保存或验证修改前的历史版本，未写入文件。{ $error }"
+    },
+    "workspace-history-unavailable": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Local history is unavailable. The file was left unchanged.",
+      "zh-CN": "无法访问本地历史，未写入文件。"
+    },
     "workspace-icloud-downloading": {
       "args": [],
       "domain": "workspace",
@@ -16297,6 +16428,12 @@
       "domain": "common",
       "en-US": "Update links to “{ $name }”?",
       "zh-CN": "更新指向「{ $name }」的链接吗？"
+    },
+    "workspace-links-incomplete": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Link scan incomplete. Some references may still need updating.",
+      "zh-CN": "链接扫描不完整，部分引用可能未更新。"
     },
     "workspace-links-skipped": {
       "args": [
@@ -16753,12 +16890,6 @@
       "en-US": "Select a language…",
       "zh-CN": "选择语言…"
     },
-    "workspace-picker-no-folder": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Open a folder first",
-      "zh-CN": "请先打开一个目录"
-    },
     "workspace-picker-no-matching-commands": {
       "args": [],
       "domain": "workspace",
@@ -16822,8 +16953,8 @@
     "workspace-picker-placeholder": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Search files…",
-      "zh-CN": "搜索文件…"
+      "en-US": "Search files, workspaces, settings or commands…",
+      "zh-CN": "搜索文件、工作区、设置或命令…"
     },
     "workspace-picker-recently-opened": {
       "args": [],
@@ -17207,6 +17338,65 @@
       "en-US": "Saved { $name }",
       "zh-CN": "已保存 { $name }"
     },
+    "workspace-scan-cloud": {
+      "args": [
+        "count",
+        "path"
+      ],
+      "domain": "workspace",
+      "en-US": "{ $count } notes need downloading, including { $path }.",
+      "zh-CN": "{ $count } 篇笔记尚未从云端下载，包括 { $path }。"
+    },
+    "workspace-scan-decode": {
+      "args": [
+        "count",
+        "path"
+      ],
+      "domain": "workspace",
+      "en-US": "{ $count } notes could not be decoded without loss, including { $path }.",
+      "zh-CN": "{ $count } 篇笔记无法无损解码，包括 { $path }。"
+    },
+    "workspace-scan-large": {
+      "args": [
+        "count",
+        "path"
+      ],
+      "domain": "workspace",
+      "en-US": "{ $count } notes exceeded the size limit, including { $path }.",
+      "zh-CN": "{ $count } 篇笔记过大，包括 { $path }。"
+    },
+    "workspace-scan-limit": {
+      "args": [
+        "limit"
+      ],
+      "domain": "workspace",
+      "en-US": "Only the first { $limit } notes were scanned.",
+      "zh-CN": "笔记超过 { $limit } 篇，只扫描了前 { $limit } 篇。"
+    },
+    "workspace-scan-permission": {
+      "args": [
+        "count",
+        "path"
+      ],
+      "domain": "workspace",
+      "en-US": "Access denied for { $count } entries, including { $path }.",
+      "zh-CN": "没有权限读取 { $count } 项，包括 { $path }。"
+    },
+    "workspace-scan-read": {
+      "args": [
+        "count",
+        "path"
+      ],
+      "domain": "workspace",
+      "en-US": "{ $count } entries could not be read, including { $path }.",
+      "zh-CN": "{ $count } 项无法读取，包括 { $path }。"
+    },
+    "workspace-search-command": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Command",
+      "zh-CN": "命令"
+    },
     "workspace-search-dialog-copied-path": {
       "args": [
         "path"
@@ -17244,8 +17434,8 @@
         "workspace"
       ],
       "domain": "workspace",
-      "en-US": "Search { $workspace }…",
-      "zh-CN": "搜索 { $workspace }…"
+      "en-US": "Search files in { $workspace }, workspaces, settings or commands…",
+      "zh-CN": "搜索 { $workspace } 中的文件、工作区、设置或命令…"
     },
     "workspace-search-dialog-placeholder-commands": {
       "args": [],
@@ -17256,14 +17446,14 @@
     "workspace-search-dialog-placeholder-empty": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Search documents…",
-      "zh-CN": "搜索文档…"
+      "en-US": "Search files…",
+      "zh-CN": "搜索文件…"
     },
     "workspace-search-dialog-placeholder-home": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Search recent workspaces and files…",
-      "zh-CN": "搜索最近的工作区和文件…"
+      "en-US": "Search files, workspaces, settings or commands…",
+      "zh-CN": "搜索文件、工作区、设置或命令…"
     },
     "workspace-search-dialog-scope-all": {
       "args": [],
@@ -17355,6 +17545,12 @@
       "en-US": "Search Ignored Files (excluded by .gitignore and similar rules)",
       "zh-CN": "搜索被忽略的文件（.gitignore 等规则排除的文件）"
     },
+    "workspace-search-incomplete": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Some folders or files could not be searched. Check permissions, file sizes and offline files, then search again.",
+      "zh-CN": "部分目录或文件无法搜索，请检查权限、文件大小及云端下载状态后重新搜索。"
+    },
     "workspace-search-line-copied": {
       "args": [],
       "domain": "workspace",
@@ -17394,6 +17590,12 @@
       "en-US": "Not UTF-8 encoded; can’t replace",
       "zh-CN": "非 UTF-8 编码，无法替换"
     },
+    "workspace-search-open-document": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open document",
+      "zh-CN": "已打开的文档"
+    },
     "workspace-search-placeholder": {
       "args": [],
       "domain": "workspace",
@@ -17431,6 +17633,12 @@
       "domain": "workspace",
       "en-US": "Replace all",
       "zh-CN": "全部替换"
+    },
+    "workspace-search-run": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Run",
+      "zh-CN": "运行"
     },
     "workspace-search-scope": {
       "args": [],
@@ -17507,6 +17715,12 @@
       "domain": "workspace",
       "en-US": "Search again",
       "zh-CN": "重新搜索"
+    },
+    "workspace-search-workspace": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Workspace",
+      "zh-CN": "工作区"
     },
     "workspace-show-in-finder": {
       "args": [],
@@ -17997,6 +18211,12 @@
       "en-US": "Run scoop update plinth to update Plinth",
       "zh-CN": "运行 scoop update plinth 更新 Plinth"
     },
+    "workspace-status-update-verifying": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Verifying",
+      "zh-CN": "验证中"
+    },
     "workspace-status-words": {
       "args": [
         "count"
@@ -18260,6 +18480,15 @@
       "domain": "workspace",
       "en-US": "Can’t copy an item into itself",
       "zh-CN": "无法复制到其自身内部"
+    },
+    "workspace-tree-copy-retained": {
+      "args": [
+        "error",
+        "path"
+      ],
+      "domain": "workspace",
+      "en-US": "Copy published at { $path }. Could not finish moving the original to trash. Check both locations. { $error }",
+      "zh-CN": "跨卷副本已写入 { $path }，未完成原件回收。请检查两处文件。{ $error }"
     },
     "workspace-tree-copying-file": {
       "args": [
@@ -18528,14 +18757,6 @@
       "domain": "workspace",
       "en-US": "The list of unused images or the workspace changed. No images were removed. Scan again.",
       "zh-CN": "图片引用或清理范围已变化，本次未清理。请重新扫描。"
-    },
-    "workspace-unused-images-confirm": {
-      "args": [
-        "count"
-      ],
-      "domain": "workspace",
-      "en-US": "Move { $count ->\n        [one] { $count } unused image\n       *[other] { $count } unused images\n    } to Trash?",
-      "zh-CN": "要将 { $count } 张未使用的本地图片移到废纸篓吗？"
     },
     "workspace-unused-images-detail": {
       "args": [

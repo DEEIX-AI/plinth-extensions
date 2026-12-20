@@ -326,6 +326,7 @@ close-confirm-window = ¿Cerrar esta ventana?
 common-cancel = Cancelar
 common-close = Cerrar
 common-close-dialog-first = Cierra primero el cuadro de diálogo abierto
+common-delete-button = Eliminar permanentemente
 common-deleted-item = Eliminado: { $name }
 common-deleted-items =
     { $count ->
@@ -360,6 +361,8 @@ common-trash-failed = No se ha podido mover a la { common-trash }
 common-trash-failed-code = No se ha podido mover a la { common-trash } (error { $code })
 common-trash-in-progress = Ya hay una eliminación en curso ({ common-trash })
 common-trash-invalid-path = Ruta no válida ({ common-trash })
+common-trash-item-changed = El elemento ha cambiado. Vuelve a confirmar la eliminación.
+common-trash-mixed = Selecciona por separado los elementos dentro y fuera de .trash/. La eliminación permanente requiere confirmación.
 common-trash-move = Mover a la { common-trash }
 common-trash-moved-item = Movido a la { common-trash }: { $name }
 common-trash-moved-items =
@@ -369,6 +372,12 @@ common-trash-moved-items =
     }
 common-trash-no-file-manager = El servicio de archivos del sistema no está disponible ({ common-trash })
 common-trash-unsupported = No se admite mover a la { common-trash } en esta plataforma
+common-trash-workspace-changed = El espacio de trabajo ha cambiado. Vuelve a seleccionar los elementos que quieras eliminar.
+common-trash-workspace-moved =
+    { $count ->
+        [one] Se ha movido { $count } elemento a .trash/ del espacio de trabajo
+       *[other] Se han movido { $count } elementos a .trash/ del espacio de trabajo
+    }
 net-certificate = No se ha podido verificar el certificado del servidor
 net-invalid = La respuesta no es válida
 net-network = No se ha podido conectar con el servidor
@@ -1128,7 +1137,7 @@ plugin-lsp-unsupported = Este servidor de lenguaje no admite la acción solicita
 plugin-manager = Gestionar extensiones
 plugin-no-supported-assets = Este complemento no tiene recursos compatibles con esta versión de Plinth.
 plugin-nothing-supported = { $id } no tiene recursos ni comandos compatibles con esta versión de Plinth.
-plugin-off-detail = Activa las extensiones para instalar extensiones y gestionar las existentes.
+plugin-off-detail = Activa las extensiones para abrir la carpeta de extensiones, instalarlas o recargarlas.
 plugin-palette-label = Complemento · { $id }
 plugin-permissions = Permisos
 plugin-preview-language = { $name } (vista previa)
@@ -1454,7 +1463,7 @@ settings-config-write-failed = No se pudo escribir el archivo de configuración:
 settings-confirm-close = Confirmar antes de cerrar
 settings-confirm-close-desc = Preguntar antes de cerrar una ventana o salir
 settings-confirm-delete = Confirmar antes de eliminar
-settings-confirm-delete-desc = Pedir confirmación antes de eliminar archivos o carpetas
+settings-confirm-delete-desc = Preguntar antes de mover archivos o carpetas a la papelera. La eliminación permanente siempre requiere confirmación.
 settings-confirm-drag = Confirmar antes de mover arrastrando
 settings-confirm-drag-desc = Pedir confirmación antes de mover archivos o carpetas en la barra lateral
 settings-content-width = Ancho del contenido
@@ -1590,7 +1599,8 @@ settings-documentation = Documentación
 settings-documentation-open = Leer la guía
 settings-drop-file-action = Al soltar archivos en el texto
 settings-drop-file-action-ask = Preguntar siempre
-settings-drop-file-action-desc = Acción al soltar un archivo que no sea de imagen (mantén Alt o Shift para insertar un enlace)
+settings-drop-file-action-desc = Mantén pulsado Alt o Shift para insertar un enlace al soltar un archivo que no sea una imagen
+settings-drop-file-action-desc-macos = Mantén pulsado ⌥ o ⇧ para insertar un enlace al soltar un archivo que no sea una imagen
 settings-drop-file-action-insert-link = Insertar enlace relativo
 settings-drop-file-action-open = Abrir archivo
 settings-drop-folder = Carpetas arrastradas
@@ -1657,6 +1667,7 @@ settings-export-subpage-name = Nombre del preajuste
 settings-export-subpage-name-placeholder = Preajuste personalizado
 settings-export-subpage-preset = Preajuste que editar
 settings-export-subpage-preset-desc = Elige cualquier preajuste integrado o personalizado para editarlo a continuación
+settings-extensions-alias = Complementos
 settings-extensions-directory = Carpeta de extensiones
 settings-extensions-directory-desc = Abrir la carpeta local de extensiones
 settings-extensions-empty-title = No hay extensiones instaladas
@@ -1693,7 +1704,7 @@ settings-first-line-indent-chars = { $count ->
         [one] 1 carácter
        *[other] { $count } caracteres
     }
-settings-first-line-indent-desc = Aplicar sangría a la primera línea solo en los párrafos de texto de nivel superior (omite títulos, listas, citas, tablas, bloques de código e imágenes independientes); también se aplica al exportar
+settings-first-line-indent-desc = Aplica sangría solo a la primera línea de los párrafos normales, también al exportar
 settings-first-line-indent-off = Desactivado
 settings-follow-theme = Automático (seguir tema)
 settings-font-browse = Explorar fuentes en línea
@@ -1814,8 +1825,9 @@ settings-font-unsupported = El formato de glifos de la fuente «{ $name }» no e
 settings-font-unuse = Quitar
 settings-font-use = Añadir
 settings-heading-font = Fuente de títulos
-settings-heading-shortcuts-typora = Atajos de título de Typora (⌘1–⌘6)
-settings-heading-shortcuts-typora-desc = Permite que ⌘1–⌘6 (Ctrl+1–6) apliquen niveles de título incluso al editar código fuente Markdown
+settings-heading-shortcuts-typora = Atajos de título de Typora
+settings-heading-shortcuts-typora-desc = Usa Ctrl+1–6 para los niveles de título también en el modo código fuente
+settings-heading-shortcuts-typora-desc-macos = Usa ⌘1–⌘6 para los niveles de título también en el modo código fuente
 settings-hide-markdown-ext = Ocultar extensiones .md
 settings-hide-markdown-ext-desc = Oculta las extensiones .md y .markdown en la barra lateral
 settings-hot-exit = Restaurar cambios sin guardar
@@ -1828,7 +1840,7 @@ settings-icon-style-smart = Inteligente
 settings-image-escape-url = Escapar URL de imágenes
 settings-image-escape-url-desc = Codifica con porcentaje los espacios, paréntesis, # y % al escribir rutas de enlaces de imágenes o adjuntos
 settings-image-folder = Carpeta de imágenes predeterminada
-settings-image-folder-desc = Relativa al documento; usa { "${filename}" } para el nombre de la nota
+settings-image-folder-desc = Relativa a la nota. Usa { "${filename}" } para su nombre
 settings-image-insert-action = Imágenes locales
 settings-image-insert-action-desc = Copia las imágenes externas, cópialas siempre o enlaza la ruta original
 settings-image-insert-always = Siempre
@@ -1893,7 +1905,8 @@ settings-line-height-tight = Estrecho
 settings-line-numbers = Números de línea
 settings-line-numbers-desc = Muestra números de línea junto al editor; las vistas de diferencias siempre los muestran
 settings-link-click = Clic en enlaces
-settings-link-click-desc = Edita o abre un enlace al hacer clic; mantén pulsada Cmd/Ctrl para invertirlo
+settings-link-click-desc = Haz clic para editar o abrir un enlace. Mantén pulsado Ctrl para invertir la acción
+settings-link-click-desc-macos = Haz clic para editar o abrir un enlace. Mantén pulsado ⌘ para invertir la acción
 settings-link-click-edit = Editar
 settings-link-click-open = Abrir
 settings-link-open-failed = No se pudo abrir el enlace: { $error }
@@ -1957,7 +1970,7 @@ settings-markdown-math-latex-delimiters-desc = Reconoce también las fórmulas e
 settings-markdown-math-single-dollar = Fórmulas con un dólar ($x$)
 settings-markdown-math-single-dollar-desc = Interpreta los delimitadores $ simples como fórmulas en línea (desactívalo para evitar conflictos con precios)
 settings-markdown-mermaid-enabled = Diagramas Mermaid
-settings-markdown-mermaid-enabled-desc = Muestra los bloques ```mermaid como diagramas de flujo y de secuencia
+settings-markdown-mermaid-enabled-desc = Previsualiza los bloques de código Mermaid como diagramas de flujo, de secuencia, de contexto C4 y más
 settings-markdown-preserve-line-breaks = Conservar saltos de línea
 settings-markdown-preserve-line-breaks-desc = Muestra los saltos de línea simples como tales; al desactivarlo, los agrupa según CommonMark
 settings-markdown-shortcuts = Atajos del modo de código fuente
@@ -2309,7 +2322,7 @@ settings-terminal-shell-integration-desc =
        *[other] Agrupar la salida por comando y cargar entornos de Python automáticamente
     }
 settings-terminal-shell-placeholder = Introduce un comando
-settings-terminal-size = Tamaño de fuente
+settings-terminal-size = Tamaño de fuente del terminal
 settings-terminal-tab-position = Posición de las pestañas
 settings-terminal-tab-position-right = Derecha
 settings-terminal-tab-position-top = Arriba
@@ -2391,31 +2404,36 @@ settings-ui-zoom = Zoom de la interfaz
 settings-uninstall-cli = Desinstalar
 settings-update-channel = Canal de actualizaciones
 settings-update-channel-beta = Beta
-settings-update-channel-desc = Beta ofrece compilaciones preliminares con antelación; vuelve a Estable y busca actualizaciones para regresar a la última versión estable; tus notas y ajustes locales se conservan intactos
+settings-update-channel-desc = Beta ofrece acceso anticipado a nuevas funciones. Después de cambiar de canal, busca actualizaciones y elige si quieres instalarlas.
 settings-update-channel-stable = Estable
 settings-update-channel-stable-confirm = ¿Cambiar al canal de actualizaciones Estable?
 settings-update-channel-stable-confirm-btn = Cambiar a Estable
-settings-update-channel-stable-confirm-detail = Tus notas y ajustes locales se conservarán; solo la versión de la aplicación volverá a la última versión estable tras buscar actualizaciones.
+settings-update-channel-stable-confirm-detail = Para volver a Estable, busca actualizaciones tras cambiar de canal y sigue las indicaciones de instalación. Buscar actualizaciones no instala nada por sí solo. Se conservarán tus notas y tu configuración local.
 settings-update-manual-rollback-btn = Abrir lanzamientos
 settings-update-manual-rollback-detail = Para volver a una versión estable anterior debes descargar el instalador desde la página oficial de lanzamientos y reemplazar Plinth después de cerrarlo. Tus notas y ajustes locales se mantendrán intactos.
 settings-update-manual-rollback-title = La versión estable { $version } está disponible
 settings-updates = Buscar actualizaciones
 settings-updates-checking = Buscando actualizaciones…
+settings-updates-download-because = Error en la descarga. { $reason }
+settings-updates-download-failed = No se pudo descargar la actualización. Inténtalo de nuevo.
 settings-updates-downloading = Descargando { $version }: { $percent } %
 settings-updates-failed = No se pudieron buscar actualizaciones. Inténtalo de nuevo más tarde.
 settings-updates-failed-because = No se pudieron buscar actualizaciones: { $reason }
-settings-updates-found = Hay una nueva versión disponible: { $version }
-settings-updates-found-download = La versión { $version } está disponible. Haz clic en «Actualizar» en la barra de estado para abrir la página de descargas
+settings-updates-failed-title = No se pudieron buscar actualizaciones
+settings-updates-found = La versión { $version } está disponible
+settings-updates-found-download = La versión { $version } está disponible. Selecciona «Actualizar» para abrir las descargas.
 settings-updates-found-pacman = La versión { $version } está disponible. Ejecuta sudo pacman -Syu para actualizar
 settings-updates-found-scoop = La versión { $version } está disponible. Ejecuta scoop update plinth para actualizar
 settings-updates-idle = Aún no se ha comprobado
-settings-updates-install-failed = No se pudo instalar la actualización: { $error }
 settings-updates-latest = Plinth está actualizado
 settings-updates-off = Las actualizaciones dentro de la aplicación no están disponibles en esta compilación
-settings-updates-ready = { $platform ->
-        [windows] { $version } se ha descargado. Se instalará al reiniciar o cerrar Plinth.
-       *[other] { $version } está instalado. Reinicia Plinth para usarlo.
-    }
+settings-updates-package-installation = Tipo de instalador desconocido. Revisa la carpeta de instalación.
+settings-updates-package-signature = Actualización bloqueada. No se pudo verificar la firma del paquete.
+settings-updates-package-size = Actualización bloqueada. El tamaño del paquete no coincide con la fuente de actualizaciones.
+settings-updates-package-storage = No se puede guardar la actualización. Comprueba el espacio en disco y los permisos.
+settings-updates-ready = Se ha descargado { $version }. Reinicia o cierra Plinth para instalarla.
+settings-updates-signature = Plinth no pudo verificar la firma de la fuente de actualizaciones y bloqueó la actualización. Inténtalo de nuevo más tarde.
+settings-updates-verifying = Verificando la actualización { $version }…
 settings-version = Versión
 settings-version-copied = Versión { $version } copiada
 settings-website = Sitio web
@@ -2619,10 +2637,12 @@ workspace-add-folder-overlaps = Esa carpeta ya está en la ventana o contiene un
 workspace-add-folder-remote = Todavía no se admite añadir carpetas para carpetas remotas
 workspace-add-folder-skipped = Estas carpetas ya no están disponibles y no se han restaurado: { $names }
 workspace-add-notebook = Abrir carpeta…
+workspace-backlinks-incomplete = Análisis de retroenlaces incompleto. El recuento de referencias no está disponible.
 workspace-backup-failed = No se han podido guardar en la copia de seguridad los cambios sin guardar: { $error }
 workspace-backup-interrupted = La tarea de copia de seguridad se detuvo antes de confirmar la escritura.
 workspace-backup-locked = Esta carpeta está abierta en otra ventana de Plinth; los cambios sin guardar de esta ventana no se respaldarán automáticamente
 workspace-backup-unreadable = Algunos borradores no se han podido restaurar. Comprueba los archivos de copia de seguridad en { $paths }.
+workspace-base-incomplete = La tabla solo muestra las notas que se pudieron leer.
 workspace-breadcrumb-empty = Carpeta vacía
 workspace-breadcrumb-more = { $count ->
         [one] { $count } elemento más sin mostrar
@@ -2709,6 +2729,8 @@ workspace-hidden-toast = Se ha quitado «{ $name }» de la lista del espacio de 
 workspace-hide-from-list = Quitar de la lista
 workspace-history-author-external = Externo
 workspace-history-author-human = Tú
+workspace-history-required = No se pudo guardar ni verificar la versión anterior. El archivo no se ha modificado. { $error }
+workspace-history-unavailable = El historial local no está disponible. El archivo no se ha modificado.
 workspace-icloud-downloading = Descargando de iCloud
 workspace-icloud-error = La sincronización de iCloud requiere atención
 workspace-icloud-online-only = Solo en iCloud. Se descargará al abrirlo.
@@ -2720,6 +2742,7 @@ workspace-key-path-copied = Se ha copiado { $path }
 workspace-key-path-none = El cursor no está en una clave de JSON, YAML o TOML
 workspace-library-create-failed = No se ha podido crear la nota: { $error }
 workspace-library-notes = Mis documentos
+workspace-links-incomplete = Análisis de enlaces incompleto. Es posible que algunas referencias sigan sin actualizarse.
 workspace-links-skipped = Se han omitido { $files } notas que han cambiado o no se han podido escribir de forma segura. Comprueba sus enlaces.
 workspace-links-updated = Se han actualizado { $links } enlaces en { $files } notas
 workspace-list-separator = { ", " }
@@ -2813,7 +2836,6 @@ workspace-picker-languages = { $count ->
        *[other] { $count } idiomas
     }
 workspace-picker-languages-placeholder = Selecciona un idioma…
-workspace-picker-no-folder = Abre primero una carpeta
 workspace-picker-no-matching-commands = No hay comandos coincidentes
 workspace-picker-no-matching-files = No hay archivos coincidentes. Los archivos ignorados no se buscan.
 workspace-picker-no-matching-folders = No hay carpetas ni archivos coincidentes
@@ -2824,7 +2846,7 @@ workspace-picker-no-recent-folders = No hay carpetas ni archivos abiertos recien
 workspace-picker-no-results = No hay resultados coincidentes
 workspace-picker-no-symbols = No se encontraron símbolos en este archivo
 workspace-picker-path-not-found = No existe ningún archivo en esa ruta
-workspace-picker-placeholder = Buscar archivos…
+workspace-picker-placeholder = Buscar archivos, espacios de trabajo, configuración o comandos…
 workspace-picker-recently-opened = Abiertos recientemente
 workspace-picker-recently-used = Usados recientemente
 workspace-picker-symbols = { $count ->
@@ -2926,15 +2948,42 @@ workspace-save-conflict = No se pudo guardar «{ $name }»: el archivo fue modif
 workspace-save-failed = No se pudo guardar «{ $name }»: { $error }
 workspace-save-locked = Hay otro guardado en curso en este espacio de trabajo. Vuelve a intentarlo en unos instantes.
 workspace-saved = Se ha guardado { $name }
+workspace-scan-cloud =
+    { $count ->
+        [one] { $count } nota debe descargarse, incluida { $path }.
+       *[other] { $count } notas deben descargarse, incluida { $path }.
+    }
+workspace-scan-decode =
+    { $count ->
+        [one] No se pudo descodificar { $count } nota sin pérdida, incluida { $path }.
+       *[other] No se pudieron descodificar { $count } notas sin pérdida, incluida { $path }.
+    }
+workspace-scan-large =
+    { $count ->
+        [one] { $count } nota superó el límite de tamaño, incluida { $path }.
+       *[other] { $count } notas superaron el límite de tamaño, incluida { $path }.
+    }
+workspace-scan-limit = Solo se analizaron las primeras { $limit } notas.
+workspace-scan-permission =
+    { $count ->
+        [one] Acceso denegado a { $count } elemento, incluido { $path }.
+       *[other] Acceso denegado a { $count } elementos, incluido { $path }.
+    }
+workspace-scan-read =
+    { $count ->
+        [one] No se pudo leer { $count } elemento, incluido { $path }.
+       *[other] No se pudieron leer { $count } elementos, incluido { $path }.
+    }
+workspace-search-command = Comando
 workspace-search-dialog-copied-path = Ruta copiada: { $path }
 workspace-search-dialog-current-doc = Actual
 workspace-search-dialog-footer-new-tab = Nueva pestaña
 workspace-search-dialog-footer-open = Abrir
 workspace-search-dialog-footer-select = Seleccionar
-workspace-search-dialog-placeholder = Buscar en { $workspace }…
+workspace-search-dialog-placeholder = Buscar archivos en { $workspace }, espacios de trabajo, configuración o comandos…
 workspace-search-dialog-placeholder-commands = Buscar comandos…
-workspace-search-dialog-placeholder-empty = Buscar documentos…
-workspace-search-dialog-placeholder-home = Buscar espacios de trabajo y archivos recientes…
+workspace-search-dialog-placeholder-empty = Buscar archivos…
+workspace-search-dialog-placeholder-home = Buscar archivos, espacios de trabajo, configuración o comandos…
 workspace-search-dialog-scope-all = Todo el espacio de trabajo
 workspace-search-dialog-scope-no-folders = No hay carpetas coincidentes
 workspace-search-dialog-scope-search-placeholder = Buscar carpetas…
@@ -2949,6 +2998,7 @@ workspace-search-include = Incluir
 workspace-search-include-error = Patrón de inclusión no válido: { $error }
 workspace-search-include-example = p. ej., src, *.rs
 workspace-search-include-ignored = Buscar en archivos ignorados (excluidos por .gitignore y reglas similares)
+workspace-search-incomplete = No se pudo buscar en algunas carpetas o archivos. Comprueba los permisos, el tamaño de los archivos y los archivos sin conexión, y vuelve a buscar.
 workspace-search-line-copied = Línea copiada
 workspace-search-name-results = { $files ->
         [one] { $files }{ $more } archivo coincidente
@@ -2958,12 +3008,14 @@ workspace-search-no-results = No se encontraron resultados
 workspace-search-no-results-hint = Prueba con otras palabras clave o ajusta las opciones de coincidencia y los filtros
 workspace-search-no-results-hint-ignored = Prueba con otras palabras clave u opciones de coincidencia. Los archivos ignorados no se buscan; actívalos junto a Excluir.
 workspace-search-not-utf8 = No está codificado en UTF-8; no se puede reemplazar
+workspace-search-open-document = Documento abierto
 workspace-search-placeholder = Buscar
 workspace-search-regex-error = Expresión regular no válida: { $error }
 workspace-search-replace-placeholder = Reemplazar
 workspace-search-row-dismiss = Quitar de los resultados
 workspace-search-row-replace = Reemplazar
 workspace-search-row-replace-all = Reemplazar todo
+workspace-search-run = Ejecutar
 workspace-search-scope = Ámbito
 workspace-search-scope-content = Texto completo
 workspace-search-scope-name = Nombre de archivo
@@ -2987,6 +3039,7 @@ workspace-search-summary-searching = { $total ->
     }, buscando…
 workspace-search-tool-clear = Borrar resultados de búsqueda
 workspace-search-tool-refresh = Buscar de nuevo
+workspace-search-workspace = Espacio de trabajo
 workspace-show-in-finder = Mostrar en el Finder
 workspace-sidebar-documents = Documentos
 workspace-sidebar-files = Archivos
@@ -3082,6 +3135,7 @@ workspace-status-update-pacman = Ejecuta sudo pacman -Syu para actualizar Plinth
 workspace-status-update-restart = Reiniciar
 workspace-status-update-retry = Reintentar
 workspace-status-update-scoop = Ejecuta scoop update plinth para actualizar Plinth
+workspace-status-update-verifying = Verificando
 workspace-status-words = { $count ->
         [one] { $count } palabra
        *[other] { $count } palabras
@@ -3127,6 +3181,7 @@ workspace-tree-cannot-rename = Este elemento no se puede renombrar
 workspace-tree-copy-canceled = Copia cancelada
 workspace-tree-copy-failed = No se pudo copiar «{ $name }»: { $error }
 workspace-tree-copy-into-itself = No se puede copiar un elemento dentro de sí mismo
+workspace-tree-copy-retained = Copia guardada en { $path }. No se pudo terminar de mover el original a la papelera. Comprueba ambas ubicaciones. { $error }
 workspace-tree-copying-file = Copiando «{ $name }»… { $done } de { $total }
 workspace-tree-copying-folder = Copiando «{ $name }»… { $done } copiados
 workspace-tree-create-placeholder = Nombre (usa / para crear subcarpetas)
@@ -3173,10 +3228,6 @@ workspace-tree-tool-refresh = Actualizar
 workspace-unpin = Desfijar espacio de trabajo
 workspace-unused-image-changed = La imagen ha cambiado. Se ha dejado en su sitio.
 workspace-unused-images-changed = La lista de imágenes sin usar o el espacio de trabajo ha cambiado. No se ha eliminado ninguna imagen. Vuelve a escanear.
-workspace-unused-images-confirm = ¿Mover { $count ->
-        [one] { $count } imagen sin usar
-       *[other] { $count } imágenes sin usar
-    } a la Papelera?
 workspace-unused-images-detail =
     Solo se moverán las imágenes de la carpeta escaneada. Cancela si otras notas fuera de ella también usan estas imágenes.
     Tamaño total: { $size }

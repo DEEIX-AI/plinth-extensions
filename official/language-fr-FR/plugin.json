@@ -1,7 +1,7 @@
 {
   "id": "plinth.locale-fr-fr",
   "name": "Français",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "winc": ">=0.3.0",
   "contributes": {
     "localizations": [

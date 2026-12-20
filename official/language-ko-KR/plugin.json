@@ -1,7 +1,7 @@
 {
   "id": "plinth.locale-ko-kr",
   "name": "한국어",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "winc": ">=0.3.0",
   "contributes": {
     "localizations": [
