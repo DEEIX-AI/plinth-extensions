@@ -1,8 +1,8 @@
 # Plinth Extensions
 
-Official extensions and the reviewed community catalog for Plinth. This is a preview for desktop builds with experimental extensions enabled. Check your build for **Settings → Extensions** before downloading.
+Official extensions and the reviewed community catalog for Plinth. Enable **Settings → Extensions** on desktop for resource packages. Commands that run local programs require a build with `experimental-modules`.
 
-这里是 Plinth 官方扩展和社区目录。当前面向支持实验性扩展的桌面构建。请先确认你的版本有「设置 → 扩展」。目前提供官网全部 12 个外部语种的官方完整翻译包（简中与英文已内置）。
+这里是 Plinth 官方扩展和社区目录。桌面版可在「设置 → 扩展」中启用资源包。运行本机命令需要启用 `experimental-modules` 的构建。目前提供官网全部 12 个外部语种的官方完整翻译包（简中与英文已内置）。
 
 [日本語](official/language-ja-JP) · [한국어](official/language-ko-KR) · [Deutsch](official/language-de-DE) · [Français](official/language-fr-FR) · [繁體中文](official/language-zh-TW) · [Español](official/language-es-ES) · [Português (Brasil)](official/language-pt-BR) · [Italiano](official/language-it-IT) · [Nederlands](official/language-nl-NL) · [Polski](official/language-pl-PL) · [Svenska](official/language-sv-SE) · [हिन्दी](official/language-hi-IN)
 
@@ -14,6 +14,12 @@ Enable extensions and open **Settings → General → Display Language**. Select
 
 启用扩展后，进入「设置 → 通用 → 显示语言」添加预览语言，或选择「获取更多语言包」浏览目录。下载的 ZIP 可以在「扩展」中手动安装，启用后回到通用设置切换。缺失的译文会回退到英文。
 
+## Examples · 开发示例
+
+[Themes · 主题](examples/themes) · [Plugins · 插件](examples/plugins) · [主题清单](docs/zh-CN/themes.md) · [扩展开发与安装](docs/zh-CN/plugins.md)
+
+The examples come from [Plinth](https://github.com/DEEIX-AI/plinth) under [GPL-3.0-or-later](https://github.com/DEEIX-AI/plinth/blob/dev/LICENSE), with [Dracula’s license](examples/themes/dracula-theme.theme-dracula/LICENSE) included separately. The catalog excludes examples. Review commands before granting an extension permission to run them.
+
 ## Publish · 发布
 
 See [the submission guide](CONTRIBUTING.md). Community authors own their repositories and releases. The optional [plinth-plugin topic](https://github.com/topics/plinth-plugin) helps discovery on GitHub. Listing in Plinth requires a reviewed submission.
@@ -22,7 +28,7 @@ See [the submission guide](CONTRIBUTING.md). Community authors own their reposit
 
 ## Catalog
 
-[Machine-readable index](index.json) · [Release history](../../releases)
+[Machine-readable index](index.json) · [Release history](https://github.com/DEEIX-AI/plinth-extensions/releases)
 
 ```sh
 python3 -m venv .venv
