@@ -2,25 +2,6 @@
   "schema": 1,
   "extensions": [
     {
-      "id": "plinth.icons-files",
-      "name": "Plinth File Icons",
-      "version": "1.0.0",
-      "official": true,
-      "repository": "DEEIX-AI/plinth-extensions",
-      "tag": "plinth.icons-files-v1.0.0",
-      "asset": "plinth.icons-files-v1.0.0.zip",
-      "sha256": "73aa0a9f3110fb98e927f6b2f973fb0b3ce761a977635dd41d7687fe8e1c0545",
-      "minPlinth": "0.1.0-beta.7",
-      "summary": {
-        "en": "File icons for Markdown, images, PDFs and folders, with a dark palette tuned for Dracula.",
-        "zh": "覆盖 Markdown、图片、PDF 和文件夹，深色配色适配 Dracula。"
-      },
-      "categories": [
-        "icons"
-      ],
-      "permissions": []
-    },
-    {
       "id": "plinth.locale-de-de",
       "name": "Deutsch",
       "version": "0.3.1",
@@ -245,106 +226,6 @@
       },
       "categories": [
         "languages"
-      ],
-      "permissions": []
-    },
-    {
-      "id": "plinth.theme-catppuccin",
-      "name": "Catppuccin",
-      "version": "1.0.0",
-      "official": true,
-      "repository": "DEEIX-AI/plinth-extensions",
-      "tag": "plinth.theme-catppuccin-v1.0.0",
-      "asset": "plinth.theme-catppuccin-v1.0.0.zip",
-      "sha256": "28df1499d43ce8939c3ca993fe0022977e298f0e287802fabc89766355c19b4d",
-      "minPlinth": "0.1.0-beta.7",
-      "summary": {
-        "en": "Catppuccin Latte (light) and Mocha (dark) palettes for the Plinth editor, Markdown preview and terminal.",
-        "zh": "为 Plinth 编辑器、Markdown 预览和终端带来 Catppuccin Latte（浅色）与 Mocha（深色）配色。"
-      },
-      "categories": [
-        "themes"
-      ],
-      "permissions": [],
-      "themePreview": {
-        "frame": "#181825",
-        "card": "#1e1e2e",
-        "text": "#cdd6f4",
-        "textMuted": "#a6adc8",
-        "accent": "#cba6f7",
-        "selection": "#45475a"
-      }
-    },
-    {
-      "id": "plinth.theme-dracula",
-      "name": "Dracula",
-      "version": "1.0.0",
-      "official": true,
-      "repository": "DEEIX-AI/plinth-extensions",
-      "tag": "plinth.theme-dracula-v1.0.0",
-      "asset": "plinth.theme-dracula-v1.0.0.zip",
-      "sha256": "71d9d1611d6c9e70365a94d6384c3659f0c21d7e5df71de8303bdcb65a2e2f63",
-      "minPlinth": "0.1.0-beta.7",
-      "summary": {
-        "en": "Dracula’s dark palette for the Plinth editor, Markdown preview and terminal.",
-        "zh": "将 Dracula 的经典深色配色用于 Plinth 编辑器、Markdown 预览和终端。"
-      },
-      "categories": [
-        "themes"
-      ],
-      "permissions": [],
-      "themePreview": {
-        "frame": "#21222c",
-        "card": "#282a36",
-        "text": "#f8f8f2",
-        "textMuted": "#8f9abb",
-        "accent": "#bd93f9",
-        "selection": "#44475a"
-      }
-    },
-    {
-      "id": "plinth.theme-tokyo-night",
-      "name": "Tokyo Night",
-      "version": "1.0.0",
-      "official": true,
-      "repository": "DEEIX-AI/plinth-extensions",
-      "tag": "plinth.theme-tokyo-night-v1.0.0",
-      "asset": "plinth.theme-tokyo-night-v1.0.0.zip",
-      "sha256": "fdc295697fe722043b52ba360c89a250821f36226965a9f27791e22dfc39439b",
-      "minPlinth": "0.1.0-beta.7",
-      "summary": {
-        "en": "Tokyo Night Day (light) and Tokyo Night (dark) palettes for the Plinth editor, Markdown preview and terminal.",
-        "zh": "为 Plinth 编辑器、Markdown 预览和终端带来 Tokyo Night Day（浅色）与 Tokyo Night（深色）配色。"
-      },
-      "categories": [
-        "themes"
-      ],
-      "permissions": [],
-      "themePreview": {
-        "frame": "#16161e",
-        "card": "#1a1b26",
-        "text": "#c0caf5",
-        "textMuted": "#9aa5ce",
-        "accent": "#7aa2f7",
-        "selection": "#283457"
-      }
-    },
-    {
-      "id": "plinth.writing-essentials",
-      "name": "Writing Essentials",
-      "version": "1.0.0",
-      "official": true,
-      "repository": "DEEIX-AI/plinth-extensions",
-      "tag": "plinth.writing-essentials-v1.0.0",
-      "asset": "plinth.writing-essentials-v1.0.0.zip",
-      "sha256": "e4c4d46b1da69e530d010abd639b229117b519a63f62daae9733b093e27d8711",
-      "minPlinth": "0.1.0-beta.7",
-      "summary": {
-        "en": "Chinese Markdown snippets for meetings, weekly updates, reading notes and excerpts. Search with Chinese or English shortcuts.",
-        "zh": "四个中文 Markdown 片段，包含会议纪要、周报、读书笔记和摘录。支持中英文触发词，可按 Tab 逐项填写。"
-      },
-      "categories": [
-        "writing"
       ],
       "permissions": []
     }
