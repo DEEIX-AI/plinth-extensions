@@ -1,49 +1,46 @@
 # Plinth Extensions
 
-[Quickstart](docs/quickstart.md) ([中文](docs/zh-CN/quickstart.md)) · [Catalog Spec](docs/catalog.md) ([中文](docs/zh-CN/catalog.md)) · [Themes](docs/zh-CN/themes.md) · [Plugins](docs/zh-CN/plugins.md) · [Publish](CONTRIBUTING.md) · [Schemas](schemas)
+English · [简体中文](README.zh-CN.md)
 
-Official extensions and the reviewed community catalog for Plinth. Enable **Settings → Extensions** on desktop for resource packages. Commands that run local programs require a build with `experimental-modules`.
+Official extensions and the community extension catalog for [Plinth](https://github.com/DEEIX-AI/plinth) — themes, icon packs, writing snippets, plugins, and language packs.
 
-这里是 Plinth 官方扩展和社区目录。桌面版可在「设置 → 扩展」中启用资源包。运行本机命令需要启用 `experimental-modules` 的构建。目前提供官网全部 12 个外部语种的官方完整翻译包（简中与英文已内置）。
+## Official Extensions
 
-[日本語](official/language-ja-JP) · [한국어](official/language-ko-KR) · [Deutsch](official/language-de-DE) · [Français](official/language-fr-FR) · [繁體中文](official/language-zh-TW) · [Español](official/language-es-ES) · [Português (Brasil)](official/language-pt-BR) · [Italiano](official/language-it-IT) · [Nederlands](official/language-nl-NL) · [Polski](official/language-pl-PL) · [Svenska](official/language-sv-SE) · [हिन्दी](official/language-hi-IN)
+| Category | Packages |
+| --- | --- |
+| Themes | [Catppuccin](official/theme-catppuccin), [Dracula](official/theme-dracula), [Tokyo Night](official/theme-tokyo-night) |
+| Icons | [Plinth File Icons](official/icons-plinth) |
+| Writing | [Writing Essentials](official/writing-essentials) |
+| Languages | 12 official UI language packs (`ja`, `ko`, `zh-TW`, `de`, `fr`, `es`, `pt-BR`, `it`, `nl`, `pl`, `sv`, `hi`) in [`official/`](official/) — Simplified Chinese and English are built in |
 
-[Translate Plinth · 参与翻译](translations/README.md) · [Message reference · 词条基准](translations/baseline.json)
+## Install
 
-## Install · 安装
+In Plinth desktop, open **Settings → Extensions** to browse and install packages from the catalog, or choose **Install Manually** for a downloaded `.zip`.
 
-Enable extensions and open **Settings → General → Display Language**. Select a preview language or choose **Get More Language Packs** to browse the catalog. For a downloaded ZIP, use **Extensions → Install Manually**, enable the pack, then select it under General. Missing messages fall back to English.
+Switch display languages under **Settings → General → Display Language** (missing keys fall back to English). Commands that run local programs require a build with `experimental-modules`.
 
-启用扩展后，进入「设置 → 通用 → 显示语言」添加预览语言，或选择「获取更多语言包」浏览目录。下载的 ZIP 可以在「扩展」中手动安装，启用后回到通用设置切换。缺失的译文会回退到英文。
+Report Plinth app issues in [DEEIX-AI/plinth](https://github.com/DEEIX-AI/plinth). Report issues with community extensions in their respective author repositories.
 
-## Examples · 开发示例
+## Build & Submit
 
-[Theme extension template · 主题扩展示例](examples/plugins/warm-paper) · [Themes · 纯主题](examples/themes) · [Plugins · 插件](examples/plugins) · [主题清单](docs/zh-CN/themes.md) · [扩展开发与安装](docs/zh-CN/plugins.md)
+1. Start from a template: [examples/plugins/warm-paper](examples/plugins/warm-paper) (themes) or [examples/plugins/notebook](examples/plugins/notebook) (icons & snippets).
+2. Validate and pack locally with Python 3.11+ (no Rust required):
+   ```sh
+   python3 scripts/check.py path/to/your-extension --pack your-extension.zip
+   ```
+3. Publish the `.zip` as a GitHub Release asset in your public repository.
+4. Fork this repository and open a PR adding `registry/<id>.json` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
-Validate and pack locally with Python 3.11+ (no Rust required):
+[Quickstart](docs/quickstart.md) · [Catalog Spec](docs/catalog.md) · [JSON Schemas](schemas/) · [Releases](https://github.com/DEEIX-AI/plinth-extensions/releases)
 
-```sh
-python3 scripts/check.py examples/plugins/warm-paper --pack warm-paper.zip
-```
+## Repository Layout
 
-The examples come from [Plinth](https://github.com/DEEIX-AI/plinth) under [GPL-3.0-or-later](https://github.com/DEEIX-AI/plinth/blob/dev/LICENSE), with [Dracula’s license](examples/themes/dracula-theme.theme-dracula/LICENSE) included separately. The catalog excludes examples. Review commands before granting an extension permission to run them.
+| Path | Description |
+| --- | --- |
+| `official/` | Official extensions maintained and published from this repository |
+| `registry/` | Community extension entries (`<id>.json`) pointing to public GitHub Releases |
+| `examples/` | Reference themes and plugins (excluded from the catalog) |
+| `schemas/` | JSON Schemas for manifests, registrations, and the catalog index |
+| `docs/` | Quickstart guides, catalog spec, and authoring docs |
 
-## Publish · 发布
-
-See [the submission guide](CONTRIBUTING.md), [catalog specification](docs/catalog.md) ([中文](docs/zh-CN/catalog.md)), and [JSON Schemas](schemas). Community authors own their repositories and releases. The optional [plinth-plugin topic](https://github.com/topics/plinth-plugin) helps discovery on GitHub. Listing in Plinth requires a reviewed submission.
-
-社区作者自行管理仓库和发行包，按[提交指南](CONTRIBUTING.md)登记。可添加 GitHub 话题 `plinth-plugin` 方便搜索。话题不会自动授予上架资格。
-
-## Catalog
-
-[Machine-readable index](index.json) · [Release history](https://github.com/DEEIX-AI/plinth-extensions/releases)
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install --require-hashes -r translations/requirements.txt
-.venv/bin/python scripts/translations.py
-.venv/bin/python -m unittest discover -s scripts
-.venv/bin/python scripts/catalog.py
-```
-
-Use Python 3.11+ and curl. Only the translation checks need the pinned Fluent parser. Inspect `dist/index.json` locally. Only the trusted main branch publishes versioned ZIPs and advances the live index after verifying checksums. Do not edit the generated index.
+`index.json` is generated by CI after review and merge — do not edit it manually.

@@ -114,13 +114,13 @@ cargo xtask plugin pack crates/plinth-app/language-packs/fr-FR french.zip
 
 ### 官方包的唯一来源
 
-[公开扩展仓库](https://github.com/DEEIX-AI/plinth-extensions)的 `official/language-<tag>/ui/main.ftl` 是全部 12 个官方在线语言包的唯一编辑入口（详见[目录与审核规范](catalog.md)）。社区可提交单条翻译建议，或在该仓库向原语言包提 PR。包 ID 保持不变。修改后递增包版本，应用版本仍由根目录 `VERSION` 管理。
+[公开扩展仓库](https://github.com/DEEIX-AI/plinth-extensions)的 `official/language-<tag>/ui/main.ftl` 是全部 12 个官方在线语言包的唯一编辑入口（详见[目录与审核规范](catalog.md)），由官方团队直接维护与同步。包 ID 保持不变；内容变更时递增包版本，应用版本仍由根目录 `VERSION` 管理。
 
 应用仓库的 `crates/plinth-app/language-packs/` 保存从同一批官方 ZIP 导入的离线快照。编译和安装内置语言都不访问网络，也无需旁边有公开仓库。请勿在此手工改译文。每个包的 ID、版本、附件名和 SHA-256 保存在 `lock.json`。脚本按目录构建器固定的 ZIP 格式重建摘要。CI 和发版预检都执行离线检查。
 
 ### 维护与发布
 
-以下命令从应用仓库运行，`EXT` 指向本地的扩展仓库。翻译基准导出界面分组、中英文 Fluent 原文与变量，排除仅用于宿主可信提示的消息。标记为 `referenceOnly` 的词条须与引用它的消息一起翻译。应用按全部内置消息统计覆盖率，社区按开放消息统计。译者可以在扩展仓库独立运行检查，详见该仓库的 `translations/README.md`。
+以下命令从应用仓库运行，`EXT` 指向本地的扩展仓库。翻译基准导出界面分组、中英文 Fluent 原文与变量，排除仅用于宿主可信提示的消息。标记为 `referenceOnly` 的词条须与引用它的消息一起翻译。应用按全部内置消息统计覆盖率，扩展仓库校验脚本按开放消息统计，详见 `translations/README.md`。
 
 ```sh
 export EXT=../plinth-extensions

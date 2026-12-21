@@ -11,7 +11,7 @@
 | `official/` | 由本仓库构建和发布的官方扩展包 |
 | `registry/` | 社区扩展登记文件（`<id>.json`），指向公开 GitHub Release |
 | `schemas/` | 目录元数据与索引的 JSON Schema（Draft 2020-12） |
-| `translations/` | 开放 Fluent 词条基准（`baseline.json`）与翻译贡献指南 |
+| `translations/` | 开放 Fluent 词条基准（`baseline.json`）与校验依赖 |
 | `examples/` | 可编辑的开发示例主题与插件（不进入目录） |
 | `index.json` | 由 CI 自动生成的目录索引，禁止手工修改 |
 

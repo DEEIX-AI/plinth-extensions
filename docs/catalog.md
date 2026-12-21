@@ -11,7 +11,7 @@ This document defines the package, security, lifecycle, and maintainer rules for
 | `official/` | Official Plinth packages built and published from this repository |
 | `registry/` | Community registration files (`<id>.json`) pointing to public GitHub Releases |
 | `schemas/` | Draft 2020-12 JSON Schemas for catalog metadata and the generated index |
-| `translations/` | Public Fluent message baseline (`baseline.json`) and translator guide |
+| `translations/` | Public Fluent message baseline (`baseline.json`) and validation dependencies |
 | `examples/` | Editable reference themes and plugins (excluded from the catalog) |
 | `index.json` | Generated machine-readable catalog index — never edit manually |
 

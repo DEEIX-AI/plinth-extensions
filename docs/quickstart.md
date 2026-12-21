@@ -11,7 +11,7 @@ This guide covers building, validating, and submitting a theme, icon theme, snip
 | Theme extension (recommended for publishing) | [examples/plugins/warm-paper](../examples/plugins/warm-paper) | `plugin.json`, `theme.toml`, `README.md`, `LICENSE` |
 | Standalone local theme (Appearance import only) | [examples/themes/plinth.ash](../examples/themes/plinth.ash) | `theme.toml`, optional `cover.webp` & `fonts/` |
 | Icon theme / Markdown snippets | [examples/plugins/notebook](../examples/plugins/notebook) | `plugin.json`, asset JSON, `README.md`, `LICENSE` |
-| Interface language pack | [translations/README.md](../translations/README.md) | `plugin.json`, `listing.json`, `ui/main.ftl` |
+| Interface language pack | [official/language-fr-FR](../official/language-fr-FR) | `plugin.json`, `ui/main.ftl`, `README.md`, `LICENSE` |
 
 ## 2. Create your theme extension
 

@@ -11,7 +11,7 @@
 | 主题扩展（推荐上架商店） | [examples/plugins/warm-paper](../../examples/plugins/warm-paper) | `plugin.json`、`theme.toml`、`README.md`、`LICENSE` |
 | 纯本地主题（仅外观导入） | [examples/themes/plinth.ash](../../examples/themes/plinth.ash) | `theme.toml`、可选 `cover.webp` 与 `fonts/` |
 | 图标主题 / Markdown 片段 | [examples/plugins/notebook](../../examples/plugins/notebook) | `plugin.json`、资源 JSON、`README.md`、`LICENSE` |
-| 界面语言包 | [translations/README.md](../../translations/README.md) | `plugin.json`、`listing.json`、`ui/main.ftl` |
+| 界面语言包 | [official/language-fr-FR](../../official/language-fr-FR) | `plugin.json`、`ui/main.ftl`、`README.md`、`LICENSE` |
 
 ## 2. 编写主题扩展
 
