@@ -55,6 +55,25 @@ class CatalogTests(unittest.TestCase):
         preview = catalog.theme_preview(data, catalog.inspect(data))
         self.assertEqual(colors, preview)
 
+    def test_native_theme_preview_uses_plain_palette_colors(self):
+        palette = '''frame = "#21222c"
+card = "#282a36"
+text = "#f8f8f2"
+text_muted = "#8f9abb"
+accent = "#bd93f9"
+selection = "#44475a"
+'''
+        for scheme, table in (("dark", "palette"), ("auto", "dark.palette")):
+            with self.subTest(scheme=scheme):
+                theme = f'color_scheme = "{scheme}"\n[{table}]\n' + palette
+                data = sample_zip({"themes": ["theme.toml"]}, {"theme.toml": theme})
+                self.assertEqual(catalog.theme_preview(data, catalog.inspect(data)), {
+                    "frame": "#21222c", "card": "#282a36", "text": "#f8f8f2",
+                    "textMuted": "#8f9abb", "accent": "#bd93f9", "selection": "#44475a",
+                })
+        data = sample_zip({"themes": ["theme.toml"]}, {"theme.toml": "[palette"})
+        self.assertIsNone(catalog.theme_preview(data, catalog.inspect(data)))
+
     def test_community(self):
         data = sample_zip({"iconThemes": [{"id": "paper", "label": "Paper", "path": "icons.json"}]},
                           {"icons.json": {}, "README.md": "Paper", "LICENSE": "MIT"})
