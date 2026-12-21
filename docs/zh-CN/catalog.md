@@ -2,7 +2,7 @@
 
 [English](../catalog.md) · 简体中文
 
-本文档定义 `plinth-extensions` 目录的包结构、校验规则、安全审核红线、生命周期治理以及维护者发布流程。清单与主题字段说明见[扩展开发指南](plugins.md)、[主题清单 v1](themes.md)，以及 Plinth 上游的 [plugin.schema.json](https://github.com/DEEIX-AI/plinth/blob/dev/docs/schemas/plugin.schema.json) 与 [theme-v1.schema.json](https://github.com/DEEIX-AI/plinth/blob/dev/docs/schemas/theme-v1.schema.json)。
+本文档定义 `plinth-extensions` 目录的包结构、校验规则、安全审核红线、生命周期治理以及维护者发布流程。清单与主题字段说明见[快速上手](quickstart.md)、[扩展开发指南](plugins.md)、[主题清单 v1](themes.md)，以及已同步在本仓的 [plugin.schema.json](../../schemas/plugin.schema.json) 与 [theme-v1.schema.json](../../schemas/theme-v1.schema.json)。
 
 ## 仓库目录与 Schema
 
@@ -20,6 +20,8 @@
 - [registration.schema.json](../../schemas/registration.schema.json) — 社区登记文件 `registry/<id>.json`
 - [listing.schema.json](../../schemas/listing.schema.json) — 官方目录信息 `official/<目录>/listing.json`
 - [index.schema.json](../../schemas/index.schema.json) — 自动发布的 `index.json`
+- [plugin.schema.json](../../schemas/plugin.schema.json) — `plugin.json` 扩展清单（同步自 `DEEIX-AI/plinth`）
+- [theme-v1.schema.json](../../schemas/theme-v1.schema.json) — `theme.toml` v1 主题清单（同步自 `DEEIX-AI/plinth`）
 
 ## 打包与归档约束
 

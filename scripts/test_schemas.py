@@ -18,7 +18,7 @@ def load_schema(name):
 def iter_patterns(node, path="$"):
     if isinstance(node, dict):
         for key, value in node.items():
-            if key == "pattern":
+            if key == "pattern" and isinstance(value, str):
                 yield path + ".pattern", value
             else:
                 yield from iter_patterns(value, f"{path}.{key}")
@@ -86,7 +86,13 @@ def check_value(value, schema, where="$"):
 
 class SchemaTests(unittest.TestCase):
     def test_all_schemas_parse_and_compile_patterns(self):
-        names = ("registration.schema.json", "listing.schema.json", "index.schema.json")
+        names = (
+            "registration.schema.json",
+            "listing.schema.json",
+            "index.schema.json",
+            "plugin.schema.json",
+            "theme-v1.schema.json",
+        )
         for name in names:
             with self.subTest(schema=name):
                 schema = load_schema(name)
@@ -95,7 +101,9 @@ class SchemaTests(unittest.TestCase):
                 for path, pattern in iter_patterns(schema):
                     with self.subTest(path=path, pattern=pattern):
                         self.assertNotIn("(?i", pattern, "use ECMA-262 compatible regexes")
-                        re.compile(pattern)
+                        # Python's stdlib re does not support ECMA-262 \p{...} Unicode property escapes.
+                        if r"\p{" not in pattern:
+                            re.compile(pattern)
 
     def test_official_listings_match_schema(self):
         schema = load_schema("listing.schema.json")

@@ -1,0 +1,21 @@
+schema_version = 1
+id = "example.warm-paper"
+name = "Warm Paper"
+version = "1.0.0"
+author = "Plinth Examples"
+description = "A warm light paper palette suited for daytime reading and long-form writing."
+color_scheme = "light"
+
+[palette]
+frame = "#f3efe7"
+card = "#faf7f1"
+text = "#2e2a25"
+text_muted = "#6f685f"
+accent = "#3b6e9c"
+selection = "#dce8f4"
+
+[typography]
+font_size = 16
+line_height = 1.65
+paragraph_gap = 0.55
+content_width = 720

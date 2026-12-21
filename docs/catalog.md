@@ -2,7 +2,7 @@
 
 English · [简体中文](zh-CN/catalog.md)
 
-This document defines the package, security, lifecycle, and maintainer rules for the `plinth-extensions` catalog. For manifest authoring details, see the [plugin guide](zh-CN/plugins.md), [theme guide](zh-CN/themes.md), and Plinth’s upstream [plugin schema](https://github.com/DEEIX-AI/plinth/blob/dev/docs/schemas/plugin.schema.json) and [theme schema](https://github.com/DEEIX-AI/plinth/blob/dev/docs/schemas/theme-v1.schema.json).
+This document defines the package, security, lifecycle, and maintainer rules for the `plinth-extensions` catalog. For manifest authoring details, see the [quickstart](quickstart.md), [plugin guide](zh-CN/plugins.md), [theme guide](zh-CN/themes.md), and the synced [plugin schema](../schemas/plugin.schema.json) and [theme schema](../schemas/theme-v1.schema.json).
 
 ## Repository layout and schemas
 
@@ -20,6 +20,8 @@ Catalog schemas:
 - [registration.schema.json](../schemas/registration.schema.json) — community submissions at `registry/<id>.json`
 - [listing.schema.json](../schemas/listing.schema.json) — official catalog metadata at `official/<folder>/listing.json`
 - [index.schema.json](../schemas/index.schema.json) — published `index.json`
+- [plugin.schema.json](../schemas/plugin.schema.json) — `plugin.json` manifest (synced from `DEEIX-AI/plinth`)
+- [theme-v1.schema.json](../schemas/theme-v1.schema.json) — `theme.toml` v1 manifest (synced from `DEEIX-AI/plinth`)
 
 ## Package and archive constraints
 

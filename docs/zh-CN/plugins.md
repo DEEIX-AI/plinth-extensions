@@ -2,7 +2,7 @@
 
 以下 `cargo xtask` 命令从 [Plinth 源码目录](https://github.com/DEEIX-AI/plinth)运行。示例路径假定 `plinth` 与 `plinth-extensions` 位于同一父目录下。
 
-[示例](../../examples/plugins) · [JSON Schema](https://github.com/DEEIX-AI/plinth/blob/dev/docs/schemas/plugin.schema.json) · [桌面安装流程](https://github.com/DEEIX-AI/plinth/blob/dev/crates/plinth-app/src/app/plugins/manager.rs)
+[示例](../../examples/plugins) · [快速上手](quickstart.md) · [JSON Schema](../../schemas/plugin.schema.json) · [桌面安装流程](https://github.com/DEEIX-AI/plinth/blob/dev/crates/plinth-app/src/app/plugins/manager.rs)
 
 桌面程序默认提供「设置 → 扩展」，总开关（`experimental.extensions`）默认关闭。开启后可手动安装本地 ZIP 或文件夹，也可点击「发现扩展」访问在线目录。选择目录条目只显示预览，安装和更新仍需单独确认。网页预览不提供扩展入口。
 
@@ -38,7 +38,7 @@ cargo run --locked -p plinth -- --new-instance
 
 ## 清单与兼容性
 
-`plugin.json` 允许注释和末尾逗号。字段定义见 [JSON Schema](https://github.com/DEEIX-AI/plinth/blob/dev/docs/schemas/plugin.schema.json)，也可用 `cargo xtask plugin schema` 导出。以 Winc `d39271e33` 的清单解析、诊断和补全规则为基线。`winc` 版本范围与兼容基线 `0.3.601` 比较，独立于 Plinth 的发行版本。
+`plugin.json` 允许注释和末尾逗号。字段定义见 [JSON Schema](../../schemas/plugin.schema.json)（同步自 `DEEIX-AI/plinth`），也可用 `cargo xtask plugin schema` 导出。以 Winc `d39271e33` 的清单解析、诊断和补全规则为基线。`winc` 版本范围与兼容基线 `0.3.601` 比较，独立于 Plinth 的发行版本。
 
 ```json
 {
