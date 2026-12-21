@@ -1,0 +1,46 @@
+{
+  "defaults": {
+    "folder": "light/folder.svg",
+    "folderExpanded": "light/folder-open.svg",
+    "fileExtensions": {
+      "md": "light/markdown.svg",
+      "markdown": "light/markdown.svg",
+      "png": "light/image.svg",
+      "jpg": "light/image.svg",
+      "jpeg": "light/image.svg",
+      "gif": "light/image.svg",
+      "webp": "light/image.svg",
+      "svg": "light/image.svg",
+      "avif": "light/image.svg",
+      "heic": "light/image.svg",
+      "heif": "light/image.svg",
+      "bmp": "light/image.svg",
+      "tif": "light/image.svg",
+      "tiff": "light/image.svg",
+      "ico": "light/image.svg",
+      "pdf": "light/pdf.svg"
+    }
+  },
+  "dark": {
+    "folder": "dark/folder.svg",
+    "folderExpanded": "dark/folder-open.svg",
+    "fileExtensions": {
+      "md": "dark/markdown.svg",
+      "markdown": "dark/markdown.svg",
+      "png": "dark/image.svg",
+      "jpg": "dark/image.svg",
+      "jpeg": "dark/image.svg",
+      "gif": "dark/image.svg",
+      "webp": "dark/image.svg",
+      "svg": "dark/image.svg",
+      "avif": "dark/image.svg",
+      "heic": "dark/image.svg",
+      "heif": "dark/image.svg",
+      "bmp": "dark/image.svg",
+      "tif": "dark/image.svg",
+      "tiff": "dark/image.svg",
+      "ico": "dark/image.svg",
+      "pdf": "dark/pdf.svg"
+    }
+  }
+}

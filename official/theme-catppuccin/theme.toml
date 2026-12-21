@@ -1,0 +1,326 @@
+schema_version = 1
+id = "plinth.theme-catppuccin"
+name = "Catppuccin"
+version = "1.0.0"
+author = "Catppuccin"
+description = "Catppuccin Latte (light) and Mocha (dark) colors for the Plinth editor, Markdown preview, and terminal."
+color_scheme = "auto"
+
+[typography]
+body_latin_font = ["Inter", "SF Pro", "Segoe UI"]
+body_cjk_font = ["PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC"]
+heading_latin_font = ["Inter", "SF Pro", "Segoe UI"]
+heading_cjk_font = ["PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC"]
+mono_latin_font = ["JetBrains Mono", "SF Mono", "Cascadia Code", "Fira Code", "Menlo"]
+mono_cjk_font = ["PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC"]
+font_size = 16
+line_height = 1.65
+paragraph_gap = 1.0
+content_width = 740
+
+[elements.headings]
+weight = 600
+line_height = 1.35
+
+[elements.h1]
+scale = 1.85
+rule = "below"
+
+[elements.h2]
+scale = 1.45
+rule = "none"
+
+[elements.blockquote]
+style = "tinted"
+bar_width = 3
+indent = 24
+radius = 4
+
+[elements.inline_code]
+radius = 4
+
+[elements.code_block]
+style = "outline"
+radius = 6
+
+[elements.table]
+style = "grid_striped"
+scale = 0.9
+radius = 6
+
+[elements.list]
+bullet = "disc"
+
+[elements.hr]
+height = 1.5
+
+[elements.link]
+underline = "hover"
+
+[elements.strong]
+weight = 600
+
+[elements.em]
+style = "italic"
+
+# ---------------------------------------------------------------------------
+# Light variant — Catppuccin Latte
+# ---------------------------------------------------------------------------
+
+[light]
+ansi = [
+  "#5c5f77",
+  "#d20f39",
+  "#40a02b",
+  "#df8e1d",
+  "#1e66f5",
+  "#ea76cb",
+  "#179299",
+  "#acb0be",
+  "#6c6f85",
+  "#d20f39",
+  "#40a02b",
+  "#df8e1d",
+  "#1e66f5",
+  "#ea76cb",
+  "#179299",
+  "#bcc0cc",
+]
+
+[light.palette]
+frame = "#e6e9ef"
+card = "#eff1f5"
+popup = "#dce0e8"
+text = "#4c4f69"
+text_muted = "#5c5f77"
+text_dim = "#8c8fa1"
+accent = "#8839ef"
+accent_fill = "#8839ef"
+selection = "#ccd0da"
+error = "#d20f39"
+warning = "#df8e1d"
+tinted_tab = false
+gutter = ["#8c8fa1", "#4c4f69"]
+git = ["#1e66f5", "#40a02b", "#d20f39", "#fe640b"]
+
+[light.chrome]
+top_bar_bg = "#dce0e8"
+sidebar_bg = "#e6e9ef"
+editor_bg = "#eff1f5"
+status_bar_bg = "#dce0e8"
+tab_fill = "#eff1f5"
+tab_divider = "#dce0e8"
+group_bg = "#e6e9ef"
+group_border = "#ccd0da"
+separator = "rgba(76, 79, 105, 0.10)"
+control_bg = "#e6e9ef"
+control_border = "#bcc0cc"
+border = "#ccd0da"
+popup_border = "#bcc0cc"
+hover = "#ccd0da75"
+selected = "#ccd0da"
+selected_inactive = "#ccd0da75"
+selected_unfocused = "#ccd0da99"
+folder = "$text_muted"
+current_line = "#ccd0da45"
+indent_guide = "#4c4f691a"
+indent_guide_active = "#8839ef66"
+match_brace = "#bcc0cc"
+search_match = "#1e66f533"
+search_current = "#fe640b55"
+caret = "#dc8a78"
+
+[light.syntax]
+text = "#4c4f69"
+keyword = "#8839ef"
+builtin = "#d20f39"
+string = "#40a02b"
+number = "#fe640b"
+comment = "#6c6f85"
+function = "#1e66f5"
+decorator = "#df8e1d"
+property = "#179299"
+
+[light.elements.headings]
+color = "#8839ef"
+
+[light.elements.h1]
+rule_color = "#ccd0da"
+
+[light.elements.blockquote]
+bar_color = "#8839ef"
+bg = "#e6e9ef"
+color = "$text_muted"
+
+[light.elements.inline_code]
+color = "#179299"
+bg = "#e6e9ef"
+border = "#ccd0da"
+
+[light.elements.code_block]
+bg = "#e6e9ef"
+border = "#ccd0da"
+
+[light.elements.table]
+header_bg = "#dce0e8"
+header_color = "#8839ef"
+stripe_bg = "#e6e9ef"
+border = "#bcc0cc"
+line = "#ccd0da"
+
+[light.elements.list]
+color = "#1e66f5"
+
+[light.elements.hr]
+color = "#ccd0da"
+
+[light.elements.link]
+color = "#1e66f5"
+
+[light.elements.strong]
+color = "#d20f39"
+
+[light.elements.em]
+color = "#179299"
+
+[light.elements.mark]
+bg = "#f5e3b8"
+color = "#4c4f69"
+
+[light.elements.alerts]
+note = "#1e66f5"
+tip = "#40a02b"
+important = "#8839ef"
+warning = "#fe640b"
+caution = "#d20f39"
+
+# ---------------------------------------------------------------------------
+# Dark variant — Catppuccin Mocha
+# ---------------------------------------------------------------------------
+
+[dark]
+ansi = [
+  "#45475a",
+  "#f38ba8",
+  "#a6e3a1",
+  "#f9e2af",
+  "#89b4fa",
+  "#f5c2e7",
+  "#94e2d5",
+  "#bac2de",
+  "#585b70",
+  "#f38ba8",
+  "#a6e3a1",
+  "#f9e2af",
+  "#89b4fa",
+  "#f5c2e7",
+  "#94e2d5",
+  "#a6adc8",
+]
+
+[dark.palette]
+frame = "#181825"
+card = "#1e1e2e"
+popup = "#313244"
+text = "#cdd6f4"
+text_muted = "#a6adc8"
+text_dim = "#6c7086"
+accent = "#cba6f7"
+accent_fill = "#8839ef"
+selection = "#45475a"
+error = "#f38ba8"
+warning = "#f9e2af"
+tinted_tab = false
+gutter = ["#6c7086", "#cdd6f4"]
+git = ["#89b4fa", "#a6e3a1", "#f38ba8", "#fab387"]
+
+[dark.chrome]
+top_bar_bg = "#11111b"
+sidebar_bg = "#181825"
+editor_bg = "#1e1e2e"
+status_bar_bg = "#11111b"
+tab_fill = "#1e1e2e"
+tab_divider = "#11111b"
+group_bg = "#252637"
+group_border = "#45475a"
+separator = "rgba(205, 214, 244, 0.08)"
+control_bg = "#181825"
+control_border = "#45475a"
+border = "#313244"
+popup_border = "#45475a"
+hover = "#45475a75"
+selected = "#45475a"
+selected_inactive = "#45475a75"
+selected_unfocused = "#45475a99"
+folder = "$text_muted"
+current_line = "#31324466"
+indent_guide = "#cdd6f41a"
+indent_guide_active = "#cba6f773"
+match_brace = "#585b70"
+search_match = "#89b4fa40"
+search_current = "#fab38766"
+caret = "#f5e0dc"
+
+[dark.syntax]
+text = "#cdd6f4"
+keyword = "#cba6f7"
+builtin = "#f38ba8"
+string = "#a6e3a1"
+number = "#fab387"
+comment = "#7f849c"
+function = "#89b4fa"
+decorator = "#f9e2af"
+property = "#94e2d5"
+
+[dark.elements.headings]
+color = "#cba6f7"
+
+[dark.elements.h1]
+rule_color = "#45475a"
+
+[dark.elements.blockquote]
+bar_color = "#cba6f7"
+bg = "#252637"
+color = "$text_muted"
+
+[dark.elements.inline_code]
+color = "#a6e3a1"
+bg = "#313244"
+border = "#45475a"
+
+[dark.elements.code_block]
+bg = "#181825"
+border = "#313244"
+
+[dark.elements.table]
+header_bg = "#181825"
+header_color = "#cba6f7"
+stripe_bg = "#252637"
+border = "#45475a"
+line = "#313244"
+
+[dark.elements.list]
+color = "#89b4fa"
+
+[dark.elements.hr]
+color = "#45475a"
+
+[dark.elements.link]
+color = "#89b4fa"
+
+[dark.elements.strong]
+color = "#fab387"
+
+[dark.elements.em]
+color = "#f9e2af"
+
+[dark.elements.mark]
+bg = "#4b4330"
+color = "#f9e2af"
+
+[dark.elements.alerts]
+note = "#89b4fa"
+tip = "#a6e3a1"
+important = "#cba6f7"
+warning = "#fab387"
+caution = "#f38ba8"

@@ -1,0 +1,15 @@
+{
+  "id": "plinth.icons-files",
+  "name": "Plinth File Icons",
+  "version": "1.0.0",
+  "winc": ">=0.3.0",
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "files",
+        "label": "%file-icons%",
+        "path": "theme.json"
+      }
+    ]
+  }
+}
