@@ -22,7 +22,7 @@ The examples come from [Plinth](https://github.com/DEEIX-AI/plinth) under [GPL-3
 
 ## Publish · 发布
 
-See [the submission guide](CONTRIBUTING.md). Community authors own their repositories and releases. The optional [plinth-plugin topic](https://github.com/topics/plinth-plugin) helps discovery on GitHub. Listing in Plinth requires a reviewed submission.
+See [the submission guide](CONTRIBUTING.md), [catalog specification](docs/catalog.md) ([中文](docs/zh-CN/catalog.md)), and [JSON Schemas](schemas). Community authors own their repositories and releases. The optional [plinth-plugin topic](https://github.com/topics/plinth-plugin) helps discovery on GitHub. Listing in Plinth requires a reviewed submission.
 
 社区作者自行管理仓库和发行包，按[提交指南](CONTRIBUTING.md)登记。可添加 GitHub 话题 `plinth-plugin` 方便搜索。话题不会自动授予上架资格。
 

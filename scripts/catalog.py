@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import stat
 import subprocess
+import time
 import zipfile
 
 REPO = "DEEIX-AI/plinth-extensions"
@@ -18,6 +19,15 @@ CATEGORIES = {
 ID = r"[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+"
 SEGMENT = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}"
 VERSION = r"(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}"
+README_NAMES = {"readme", "readme.md", "readme.txt"}
+LICENSE_NAMES = {"license", "license.md", "license.txt", "copying", "copying.md", "copying.txt"}
+SHELLS = {"sh", "bash", "zsh", "cmd", "cmd.exe", "powershell", "pwsh"}
+SHELL_FLAGS = {"-c", "-command", "/c"}
+RESERVED_ENV_PREFIXES = ("WINC_", "PLINTH_")
+VAR_RE = re.compile(
+    r"\$\{(?:file|folder|workspace|input|setting|selection|cursor|env|line|word)(?::[^}]+)?\}"
+    r"|\{(?:file|dir|filename|stem|line|project)\}"
+)
 
 
 def require(ok, message):
@@ -118,6 +128,70 @@ def theme_preview(data, manifest):
     return None
 
 
+def download_published(repo, tag, asset, attempts=4, delay=2.0):
+    for attempt in range(1, attempts + 1):
+        try:
+            return download(repo, tag, asset)
+        except subprocess.CalledProcessError:
+            if attempt == attempts:
+                raise
+            time.sleep(delay * attempt)
+
+
+def check_docs(data, groups):
+    # Standalone language packs have a strict 3-file allowlist without README/LICENSE.
+    if groups == ["languages"]:
+        return
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        root_files = {
+            f.filename.casefold()
+            for f in archive.infolist()
+            if "/" not in f.filename and f.file_size > 0
+        }
+    require(bool(root_files & README_NAMES) and bool(root_files & LICENSE_NAMES),
+            "missing README or LICENSE")
+
+
+def check_security(manifest):
+    contributes = manifest.get("contributes", {})
+    for field in ("commands", "formatters", "fixers", "languageServers"):
+        items = contributes.get(field)
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            env = item.get("env")
+            if isinstance(env, dict):
+                groups = [env, *(v for v in env.values() if isinstance(v, dict))]
+                reserved = sorted({
+                    k for group in groups for k in group
+                    if isinstance(k, str) and k.startswith(RESERVED_ENV_PREFIXES)
+                })
+                require(not reserved, f"reserved host environment variable {reserved}")
+            command = item.get("command")
+            programs = list(command.values()) if isinstance(command, dict) else [command]
+            args = item.get("args")
+            arg_lists = list(args.values()) if isinstance(args, dict) else [args]
+            if item.get("shell") is True:
+                texts = [p for p in programs if isinstance(p, str)]
+                for values in arg_lists:
+                    if isinstance(values, list):
+                        texts.extend(v for v in values if isinstance(v, str))
+                require(not any(VAR_RE.search(t) for t in texts),
+                        "shell command interpolates variables")
+            is_shell = any(isinstance(p, str) and Path(p).name.casefold() in SHELLS for p in programs)
+            if is_shell:
+                for values in arg_lists:
+                    if not isinstance(values, list):
+                        continue
+                    for i, script in enumerate(values):
+                        if (i > 0 and isinstance(values[i - 1], str)
+                                and values[i - 1].casefold() in SHELL_FLAGS
+                                and isinstance(script, str) and VAR_RE.search(script)):
+                            raise ValueError("shell command interpolates variables")
+
+
 def entry(data, source, official):
     manifest = inspect(data)
     key = matches(ID, manifest["id"])
@@ -133,6 +207,8 @@ def entry(data, source, official):
             "invalid permissions")
     if "languages" in groups:
         require(not permissions, "language packs cannot request process access")
+    check_docs(data, groups)
+    check_security(manifest)
     minimum = matches(VERSION + r"(?:-(?:alpha|beta|rc)\.(?:0|[1-9]\d{0,8}))?",
                       source.get("minPlinth", "0.1.0-beta.5"))
     row = dict(id=key, name=text(manifest["name"], 80), version=version,
@@ -201,7 +277,7 @@ def publish(row):
                         "--title", f'{row["name"]} {row["version"]}', "--notes", row["summary"]["en"]
                         + "\n\n" + row["summary"]["zh"] + "\n\nSHA-256 \x60" + row["sha256"] + "\x60"],
                        check=True)
-    require(digest(download(REPO, tag, asset)) == row["sha256"], "published ZIP mismatch")
+    require(digest(download_published(REPO, tag, asset)) == row["sha256"], "published ZIP mismatch")
 
 
 if __name__ == "__main__":

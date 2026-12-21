@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plinth Extensions · Official listing / 官方扩展目录信息",
+  "description": "Catalog listing metadata stored at official/<folder>/listing.json. Excluded from the packaged release ZIP. / 存放在 official/<目录>/listing.json 的官方目录元数据，不会打入发行 ZIP。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "en",
+    "zh"
+  ],
+  "properties": {
+    "en": {
+      "description": "English summary displayed in the catalog (1–240 printable characters, no leading/trailing whitespace). / 英文简介（1–240 个可打印字符，首尾无空白）。",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "not": {
+        "pattern": "[\\u0000-\\u001f\\u007f]"
+      }
+    },
+    "zh": {
+      "description": "Simplified Chinese summary displayed in the catalog (1–240 printable characters, no leading/trailing whitespace). / 简体中文简介（1–240 个可打印字符，首尾无空白）。",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "not": {
+        "pattern": "[\\u0000-\\u001f\\u007f]"
+      }
+    },
+    "minPlinth": {
+      "description": "Minimum compatible Plinth version, checked independently from the manifest's winc field. Defaults to 0.1.0-beta.5. / 最低兼容 Plinth 版本，与清单中的 winc 字段独立校验；默认 0.1.0-beta.5。",
+      "type": "string",
+      "default": "0.1.0-beta.5",
+      "pattern": "^(?:0|[1-9][0-9]{0,8})(?:\\.(?:0|[1-9][0-9]{0,8})){2}(?:-(?:alpha|beta|rc)\\.(?:0|[1-9][0-9]{0,8}))?$"
+    }
+  }
+}
