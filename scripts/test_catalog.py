@@ -1,20 +1,32 @@
 import io
 import json
+import subprocess
 import unittest
+from unittest import mock
 import zipfile
 from pathlib import Path
 import catalog
 
 
-def sample_zip(contributions, resources):
+def sample_zip(contributions, resources, permissions=None):
     manifest = dict(id="writer.paper", name="Paper", version="1.0.0",
                     winc=">=0.3.0", contributes=contributions)
+    if permissions is not None:
+        manifest["permissions"] = permissions
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as archive:
         archive.writestr("plugin.json", json.dumps(manifest))
         for path, value in resources.items():
-            archive.writestr(path, json.dumps(value))
+            archive.writestr(path, value if isinstance(value, str) else json.dumps(value))
     return buf.getvalue()
+
+
+def sample_meta(data, **overrides):
+    return {
+        "id": "writer.paper", "version": "1.0.0", "sha256": catalog.digest(data),
+        "summary": {"en": "Paper", "zh": "纸"}, "repository": "writer/paper",
+        "tag": "v1", "asset": "paper.zip", **overrides,
+    }
 
 
 class CatalogTests(unittest.TestCase):
@@ -45,10 +57,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_community(self):
         data = sample_zip({"iconThemes": [{"id": "paper", "label": "Paper", "path": "icons.json"}]},
-                          {"icons.json": {}})
-        meta = dict(id="writer.paper", version="1.0.0", sha256=catalog.digest(data),
-                    summary={"en": "Paper", "zh": "纸"}, repository="writer/paper",
-                    tag="v1", asset="paper.zip")
+                          {"icons.json": {}, "README.md": "Paper", "LICENSE": "MIT"})
+        meta = sample_meta(data)
         row = catalog.entry(data, meta, False)
         self.assertEqual(["icons"], row["categories"])
         with self.assertRaises(ValueError):
@@ -57,3 +67,55 @@ class CatalogTests(unittest.TestCase):
             catalog.entry(data, {**meta, "version": "2.0.0"}, False)
         with self.assertRaises(ValueError):
             catalog.validate([row, row])
+
+    def test_requires_readme_and_license_for_non_language_packs(self):
+        icons = {"iconThemes": [{"id": "paper", "label": "Paper", "path": "icons.json"}]}
+        for resources in ({"icons.json": {}},
+                          {"icons.json": {}, "README.md": "Paper"},
+                          {"icons.json": {}, "LICENSE": "MIT"},
+                          {"icons.json": {}, "README.md": "Paper", "LICENSE": ""}):
+            with self.subTest(resources=sorted(resources)):
+                data = sample_zip(icons, resources)
+                with self.assertRaisesRegex(ValueError, "README or LICENSE"):
+                    catalog.entry(data, sample_meta(data), False)
+        lang_data = sample_zip({"localizations": [{"locale": "fr-FR", "name": "Français", "dir": "ui"}]},
+                               {"ui/main.ftl": "common-save = Enregistrer\n"})
+        self.assertEqual(catalog.entry(lang_data, sample_meta(lang_data), False)["categories"], ["languages"])
+
+    def test_security_rejects_shell_interpolation_and_reserved_env(self):
+        bad_cases = [
+            {"commands": [{"id": "x", "command": "sh", "args": ["-c", "echo ${file}"]}]},
+            {"commands": [{"id": "x", "command": "pwsh", "args": ["-Command", "cat {file}"]}]},
+            {"commands": [{"id": "x", "command": "echo", "args": ["${file}"], "shell": True}]},
+            {"commands": [{"id": "x", "command": "git", "env": {"WINC_FOO": "1"}}]},
+            {"commands": [{"id": "x", "command": "git", "env": {"linux": {"PLINTH_HOME": "/tmp"}}}]},
+        ]
+        for contributes in bad_cases:
+            with self.subTest(contributes=contributes):
+                data = sample_zip(contributes, {"README.md": "Tool", "LICENSE": "MIT"},
+                                  permissions=[{"kind": "process", "command": "sh"}])
+                with self.assertRaises(ValueError):
+                    catalog.entry(data, sample_meta(data), False)
+
+        safe_cases = [
+            {"commands": [{"id": "open", "command": "open", "args": ["-a", "Safari", "{file}"], "shell": False}]},
+            {"formatters": [{"language": "markdown", "command": "prettier --stdin-filepath \"{file}\""}]},
+        ]
+        for contributes in safe_cases:
+            with self.subTest(safe=contributes):
+                data = sample_zip(contributes, {"README.md": "Tool", "LICENSE": "MIT"},
+                                  permissions=[{"kind": "process", "command": "prettier"}])
+                self.assertEqual(catalog.entry(data, sample_meta(data), False)["categories"], ["tools"])
+
+    def test_publish_retries_transient_download_error(self):
+        err = subprocess.CalledProcessError(22, "curl")
+        with mock.patch.object(catalog, "download", side_effect=[err, err, b"ok"]) as dl, \
+                mock.patch.object(catalog.time, "sleep") as sleep:
+            self.assertEqual(catalog.download_published("o/r", "v1", "a.zip", attempts=3, delay=1.0), b"ok")
+            self.assertEqual(dl.call_count, 3)
+            self.assertEqual([c.args for c in sleep.call_args_list], [(1.0,), (2.0,)])
+        with mock.patch.object(catalog, "download", side_effect=[err, err]) as dl, \
+                mock.patch.object(catalog.time, "sleep"):
+            with self.assertRaises(subprocess.CalledProcessError):
+                catalog.download_published("o/r", "v1", "a.zip", attempts=2, delay=0.5)
+            self.assertEqual(dl.call_count, 2)

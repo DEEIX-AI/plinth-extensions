@@ -72,11 +72,15 @@ The checker counts public messages. The desktop coverage indicator counts all bu
 
 ## Updating the baseline · 更新基准
 
-Maintainers replace the generated baseline from a reviewed Plinth build. Compare two revisions and review the affected translations before packaging. Keep the old release ZIPs intact.
+Maintainers replace the generated baseline from a reviewed Plinth build. Compare two revisions and review the affected translations (especially changed variables and host-only key moves checked by `scripts/test_translations.py`) before packaging. Keep the old release ZIPs intact.
 
-维护者使用已审核的 Plinth 构建导出基准。对比版本时先检查增删和原文变化，复核受影响的译文，保留旧版本的发行包。
+维护者使用已审核的 Plinth 构建导出基准。对比版本时先检查增删、参数变化和宿主保留键变动（如变化须同步更新 `scripts/test_translations.py`），复核受影响的译文，保留旧版本的发行包。
 
 ```sh
+# From the Plinth repository (EXT points to plinth-extensions)
+cargo run --locked -p plinth-i18n --example translation-baseline -- "$EXT/translations/baseline.json"
+
+# From plinth-extensions
 git show HEAD:translations/baseline.json > .venv/previous.json
 .venv/bin/python scripts/translations.py --diff .venv/previous.json
 .venv/bin/python -m unittest discover -s scripts

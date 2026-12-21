@@ -1,5 +1,7 @@
 # Plinth Extensions
 
+[Quickstart](docs/quickstart.md) ([中文](docs/zh-CN/quickstart.md)) · [Catalog Spec](docs/catalog.md) ([中文](docs/zh-CN/catalog.md)) · [Themes](docs/zh-CN/themes.md) · [Plugins](docs/zh-CN/plugins.md) · [Publish](CONTRIBUTING.md) · [Schemas](schemas)
+
 Official extensions and the reviewed community catalog for Plinth. Enable **Settings → Extensions** on desktop for resource packages. Commands that run local programs require a build with `experimental-modules`.
 
 这里是 Plinth 官方扩展和社区目录。桌面版可在「设置 → 扩展」中启用资源包。运行本机命令需要启用 `experimental-modules` 的构建。目前提供官网全部 12 个外部语种的官方完整翻译包（简中与英文已内置）。
@@ -16,13 +18,19 @@ Enable extensions and open **Settings → General → Display Language**. Select
 
 ## Examples · 开发示例
 
-[Themes · 主题](examples/themes) · [Plugins · 插件](examples/plugins) · [主题清单](docs/zh-CN/themes.md) · [扩展开发与安装](docs/zh-CN/plugins.md)
+[Theme extension template · 主题扩展示例](examples/plugins/warm-paper) · [Themes · 纯主题](examples/themes) · [Plugins · 插件](examples/plugins) · [主题清单](docs/zh-CN/themes.md) · [扩展开发与安装](docs/zh-CN/plugins.md)
+
+Validate and pack locally with Python 3.11+ (no Rust required):
+
+```sh
+python3 scripts/check.py examples/plugins/warm-paper --pack warm-paper.zip
+```
 
 The examples come from [Plinth](https://github.com/DEEIX-AI/plinth) under [GPL-3.0-or-later](https://github.com/DEEIX-AI/plinth/blob/dev/LICENSE), with [Dracula’s license](examples/themes/dracula-theme.theme-dracula/LICENSE) included separately. The catalog excludes examples. Review commands before granting an extension permission to run them.
 
 ## Publish · 发布
 
-See [the submission guide](CONTRIBUTING.md). Community authors own their repositories and releases. The optional [plinth-plugin topic](https://github.com/topics/plinth-plugin) helps discovery on GitHub. Listing in Plinth requires a reviewed submission.
+See [the submission guide](CONTRIBUTING.md), [catalog specification](docs/catalog.md) ([中文](docs/zh-CN/catalog.md)), and [JSON Schemas](schemas). Community authors own their repositories and releases. The optional [plinth-plugin topic](https://github.com/topics/plinth-plugin) helps discovery on GitHub. Listing in Plinth requires a reviewed submission.
 
 社区作者自行管理仓库和发行包，按[提交指南](CONTRIBUTING.md)登记。可添加 GitHub 话题 `plinth-plugin` 方便搜索。话题不会自动授予上架资格。
 

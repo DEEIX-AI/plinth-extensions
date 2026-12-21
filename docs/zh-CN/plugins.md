@@ -2,7 +2,7 @@
 
 以下 `cargo xtask` 命令从 [Plinth 源码目录](https://github.com/DEEIX-AI/plinth)运行。示例路径假定 `plinth` 与 `plinth-extensions` 位于同一父目录下。
 
-[示例](../../examples/plugins) · [JSON Schema](https://github.com/DEEIX-AI/plinth/blob/dev/docs/schemas/plugin.schema.json) · [桌面安装流程](https://github.com/DEEIX-AI/plinth/blob/dev/crates/plinth-app/src/app/plugins/manager.rs)
+[示例](../../examples/plugins) · [快速上手](quickstart.md) · [JSON Schema](../../schemas/plugin.schema.json) · [桌面安装流程](https://github.com/DEEIX-AI/plinth/blob/dev/crates/plinth-app/src/app/plugins/manager.rs)
 
 桌面程序默认提供「设置 → 扩展」，总开关（`experimental.extensions`）默认关闭。开启后可手动安装本地 ZIP 或文件夹，也可点击「发现扩展」访问在线目录。选择目录条目只显示预览，安装和更新仍需单独确认。网页预览不提供扩展入口。
 
@@ -38,7 +38,7 @@ cargo run --locked -p plinth -- --new-instance
 
 ## 清单与兼容性
 
-`plugin.json` 允许注释和末尾逗号。字段定义见 [JSON Schema](https://github.com/DEEIX-AI/plinth/blob/dev/docs/schemas/plugin.schema.json)，也可用 `cargo xtask plugin schema` 导出。以 Winc `d39271e33` 的清单解析、诊断和补全规则为基线。`winc` 版本范围与兼容基线 `0.3.601` 比较，独立于 Plinth 的发行版本。
+`plugin.json` 允许注释和末尾逗号。字段定义见 [JSON Schema](../../schemas/plugin.schema.json)（同步自 `DEEIX-AI/plinth`），也可用 `cargo xtask plugin schema` 导出。以 Winc `d39271e33` 的清单解析、诊断和补全规则为基线。`winc` 版本范围与兼容基线 `0.3.601` 比较，独立于 Plinth 的发行版本。
 
 ```json
 {
@@ -114,7 +114,7 @@ cargo xtask plugin pack crates/plinth-app/language-packs/fr-FR french.zip
 
 ### 官方包的唯一来源
 
-[公开扩展仓库](https://github.com/DEEIX-AI/plinth-extensions)的 `official/language-<tag>/ui/main.ftl` 是日、韩、德、法四种预览翻译的编辑入口。社区可提交单条翻译建议，或在该仓库向原语言包提 PR。包 ID 保持不变。修改后递增包版本，应用版本仍由根目录 `VERSION` 管理。
+[公开扩展仓库](https://github.com/DEEIX-AI/plinth-extensions)的 `official/language-<tag>/ui/main.ftl` 是全部 12 个官方在线语言包的唯一编辑入口（详见[目录与审核规范](catalog.md)）。社区可提交单条翻译建议，或在该仓库向原语言包提 PR。包 ID 保持不变。修改后递增包版本，应用版本仍由根目录 `VERSION` 管理。
 
 应用仓库的 `crates/plinth-app/language-packs/` 保存从同一批官方 ZIP 导入的离线快照。编译和安装内置语言都不访问网络，也无需旁边有公开仓库。请勿在此手工改译文。每个包的 ID、版本、附件名和 SHA-256 保存在 `lock.json`。脚本按目录构建器固定的 ZIP 格式重建摘要。CI 和发版预检都执行离线检查。
 
@@ -259,7 +259,7 @@ Plinth 可以直接预览 `.html`、`.htm` 和 `.xhtml` 的标题、段落、列
 Plinth 的用户界面统一使用「扩展」（Extensions）。主题、图标、语言包、写作辅助和工具可作为同一扩展提供的不同能力。清单、命令和社区话题沿用 `plugin.json`、`cargo xtask plugin` 和 `plinth-plugin`。
 
 - 「已安装」和「扩展商店」共用搜索框。用 ⌘F（Windows 和 Linux 上用 Ctrl+F）聚焦，输入只在本机筛选。点击「已安装」可折叠或展开列表，搜索时会临时显示匹配项。商店分类只筛选商店列表，已经安装的扩展在上方管理。
-- 点击商店列表中的名称或说明，在弹窗中查看版本、来源仓库和扩展 ID。关闭弹窗会保留筛选条件和滚动位置。可以在列表或弹窗中点击安装或更新。四个官方语言包用应用随附的菜单文案与当前界面对照，在线版本的实际译文可能不同。主题可以通过目录中的 `themePreview` 提供六个 RGB 色样。预览不会下载扩展包、加载远程说明或切换当前语言与主题。
+- 点击商店列表中的名称或说明，在弹窗中查看版本、来源仓库和扩展 ID。关闭弹窗会保留筛选条件和滚动位置。可以在列表或弹窗中点击安装或更新。桌面端内置的四个离线语言包用应用随附的菜单文案与当前界面对照，在线目录提供全部 12 个官方语言包，实际译文以在线版本为准。主题可以通过目录中的 `themePreview` 提供六个 RGB 色样。预览不会下载扩展包、加载远程说明或切换当前语言与主题。
 - 已安装扩展的开关独立于详情，点名称可查看权限、显示所在文件夹、更新、恢复和移除。已授权的命令扩展若声明设置，可直接点开关旁的齿轮逐项修改，确认后统一保存。此流程不会运行命令。
 - 点击「发现扩展」「可用更新」或从外观、语言菜单进入特定分类时，桌面端才访问 [GitHub 目录](https://github.com/DEEIX-AI/plinth-extensions/blob/main/index.json)。只发送目录请求，不上传本地扩展清单和搜索词。在同一窗口中，成功获取的索引复用 24 小时，点击「刷新」可立即重新获取。刷新失败会保留已有目录，仍可管理本地扩展。
 - 更新按扩展 ID 和语义化版本比较。下载仅限索引中指定的 GitHub Release。桌面端验证 ZIP 的 SHA-256、最低 Plinth 版本、ID、版本和权限声明，再复用本地安装的解包、确认和备份流程。摘要校验用于识别被替换的文件，仍应核对发布者和申请的权限。更新不会自动安装。

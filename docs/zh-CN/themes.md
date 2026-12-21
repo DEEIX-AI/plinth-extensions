@@ -5,7 +5,7 @@
 Plinth 用 `theme.toml` 声明窗口配色、Markdown 排版和字体。桌面程序与 `cargo xtask` 共用
 `plinth-theme` 的清单解析和对比度校验。网页版本使用同一组内置主题。
 
-从[可编辑示例](../../examples/themes)开始，对照 [主题 Schema](https://github.com/DEEIX-AI/plinth/blob/dev/docs/schemas/theme-v1.schema.json) 检查字段。运行 `cargo xtask theme check ../plinth-extensions/examples/themes/plinth.ash --json` 可在安装前检查示例。
+从[可编辑示例](../../examples/themes)开始，对照 [主题 Schema](../../schemas/theme-v1.schema.json)（同步自 `DEEIX-AI/plinth`）检查字段。运行 `python3 scripts/check.py examples/themes/plinth.ash` 即可免编译检查基础字段；若本机有 Plinth 源码，也可用 `cargo xtask theme check ../plinth-extensions/examples/themes/plinth.ash --json` 做完整对比度校验。
 
 ## 内置主题
 
@@ -49,7 +49,7 @@ Plinth 提供 Default 和「文人书房」系列的四个主题。五个主题�
 
 ## 清单字段
 
-[JSON Schema](https://github.com/DEEIX-AI/plinth/blob/dev/docs/schemas/theme-v1.schema.json) 定义字段、枚举和数值范围。
+[JSON Schema](../../schemas/theme-v1.schema.json) 定义字段、枚举和数值范围。
 [Han](../../examples/themes/plinth.han/theme.toml) 展示中文单模式排版，
 [Ash](../../examples/themes/plinth.ash/theme.toml) 展示共享排版和明暗颜色覆盖。
 
@@ -277,3 +277,23 @@ content_width = 792
 cargo xtask theme-preview builtin:plinth.pastel --sample crates/plinth-app/testdata/theme-reading.md --out lavender.png
 cargo xtask theme-preview builtin:plinth.pastel --colorway rose --sample crates/plinth-app/testdata/theme-reading.md --out rose.png
 ```
+
+## 打包并发布到扩展商店
+
+纯主题目录（仅有 `theme.toml`）适合本地「设置 → 外观」导入；如果要发布到 Plinth 在线扩展商店，只需在主题目录外层补上 `plugin.json`、`README.md` 与 `LICENSE`（可直接复制 [examples/plugins/warm-paper](../../examples/plugins/warm-paper) 修改）：
+
+```text
+my-theme/
+├── plugin.json     # 声明 contributes.themes: ["theme.toml"]
+├── theme.toml      # 主题清单
+├── README.md       # 简介与明暗模式说明
+└── LICENSE         # 许可证文本
+```
+
+然后运行免编译校验与打包脚本：
+
+```sh
+python3 scripts/check.py /path/to/my-theme --pack my-theme.zip
+```
+
+将生成的 ZIP 上传到公开仓库的 GitHub Release，再按[快速上手](quickstart.md)、[目录与审核规范](catalog.md)与[提交指南](../../CONTRIBUTING.md)提交 `registry/<id>.json` PR 即可。
