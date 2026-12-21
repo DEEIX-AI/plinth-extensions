@@ -6,12 +6,7 @@
 
 ## 官方扩展
 
-| 分类 | 扩展包 |
-| --- | --- |
-| 主题 | [Catppuccin](official/theme-catppuccin)、[Dracula](official/theme-dracula)、[Tokyo Night](official/theme-tokyo-night) |
-| 图标 | [Plinth File Icons](official/icons-plinth) |
-| 写作 | [Writing Essentials](official/writing-essentials) |
-| 语言 | 12 个官方界面语言包（`ja`、`ko`、`zh-TW`、`de`、`fr`、`es`、`pt-BR`、`it`、`nl`、`pl`、`sv`、`hi`），位于 [`official/`](official/)；简中与英文已内置 |
+- **界面语言包**：12 个官方界面语言包（`ja`、`ko`、`zh-TW`、`de`、`fr`、`es`、`pt-BR`、`it`、`nl`、`pl`、`sv`、`hi`），位于 [`official/`](official/)；简中与英文已内置。
 
 ## 安装
 

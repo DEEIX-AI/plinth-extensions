@@ -6,12 +6,7 @@ Official extensions and the community extension catalog for [Plinth](https://git
 
 ## Official Extensions
 
-| Category | Packages |
-| --- | --- |
-| Themes | [Catppuccin](official/theme-catppuccin), [Dracula](official/theme-dracula), [Tokyo Night](official/theme-tokyo-night) |
-| Icons | [Plinth File Icons](official/icons-plinth) |
-| Writing | [Writing Essentials](official/writing-essentials) |
-| Languages | 12 official UI language packs (`ja`, `ko`, `zh-TW`, `de`, `fr`, `es`, `pt-BR`, `it`, `nl`, `pl`, `sv`, `hi`) in [`official/`](official/) — Simplified Chinese and English are built in |
+- **Language Packs**: 12 official UI language packs (`ja`, `ko`, `zh-TW`, `de`, `fr`, `es`, `pt-BR`, `it`, `nl`, `pl`, `sv`, `hi`) in [`official/`](official/) — Simplified Chinese and English are built in.
 
 ## Install
 
