@@ -1,0 +1,11 @@
+{
+  "id": "plinth.theme-dracula",
+  "name": "Dracula",
+  "version": "1.0.0",
+  "winc": ">=0.3.0",
+  "contributes": {
+    "themes": [
+      "theme.toml"
+    ]
+  }
+}

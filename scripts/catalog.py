@@ -8,6 +8,7 @@ import re
 import stat
 import subprocess
 import time
+import tomllib
 import zipfile
 
 REPO = "DEEIX-AI/plinth-extensions"
@@ -118,12 +119,23 @@ def theme_preview(data, manifest):
             if archive.getinfo(path).file_size > 256 * 1024:
                 continue
             try:
-                theme = read_json(archive.read(path))
-            except ValueError:
+                source = archive.read(path)
+                if Path(path).suffix == ".toml":
+                    theme = tomllib.loads(source.decode("utf-8"))
+                    palette = theme.get("palette")
+                    if theme.get("color_scheme") == "auto":
+                        dark = theme.get("dark")
+                        palette = dark.get("palette") if isinstance(dark, dict) else None
+                    colors = dict(palette, textMuted=palette.get("text_muted")) if isinstance(palette, dict) else None
+                else:
+                    theme = read_json(source)
+                    colors = theme.get("colors") if isinstance(theme, dict) else None
+            except (ValueError, RecursionError):
                 continue
-            colors = theme.get("colors") if isinstance(theme, dict) else None
             keys = ("frame", "card", "text", "textMuted", "accent", "selection")
-            if isinstance(colors, dict) and all(re.fullmatch(r"#[0-9A-Fa-f]{6}", str(colors.get(k))) for k in keys):
+            if isinstance(colors, dict) and all(isinstance(colors.get(k), str)
+                                               and re.fullmatch(r"#[0-9A-Fa-f]{6}", colors[k])
+                                               for k in keys):
                 return {k: colors[k] for k in keys}
     return None
 
