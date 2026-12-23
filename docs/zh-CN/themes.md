@@ -66,19 +66,20 @@ Plinth 提供 Default 和「文人书房」系列的四个主题。五个主题�
 - 颜色支持 `#RRGGBB`、`#RRGGBBAA` 和 `rgba(r, g, b, a)`。
   界面、语法和元素颜色也可引用同一变体中的 `$frame`、`$card`、`$popup`、
   `$text`、`$text_muted`、`$text_dim`、`$accent`、`$accent_fill`、`$border`。
-- `[typography]` 设置界面、正文、标题、等宽和强调字体候选，以及字号、行高、字间距
+- `[typography]` 设置界面、正文、标题、等宽、数学公式和强调字体候选，以及字号、行高、字间距
   （`letter_spacing`，单位 em）、段距和最大正文宽度。除 `ui_font` / `body_font` / `heading_font` /
-  `mono_font` 外，也可分别声明 `*_latin_font` 与 `*_cjk_font` 显式拆分西文和中日韩文字族；
+  `mono_font` / `math_font` 外，也可分别声明 `*_latin_font`（含 `math_latin_font`）与 `*_cjk_font` 显式拆分西文和中日韩文字族；
   字族可以写成一个字符串或按优先级排列的数组。外部主题的默认字号、行高、段距和内容宽度
   分别为 16、1.5、0.5 em 和 720 逻辑像素。
-- `[elements]` 配置标题、引用、行内代码、代码块、表格、列表、分割线、链接、加粗、强调、
-  高亮和提示块。`[elements.headings]` 提供各级标题的共同参数（含 `align = "left" | "center"`），
-  `[elements.h1]` 至 `[elements.h6]` 可覆盖 `scale`、`weight`、`line_height`、`align`、`uppercase`（仅改变 ASCII 字母的显示，保留原文和锚点）、
-  `rule = "none" | "below" | "double" | "left_bar"` 等。`[elements.table]` 支持
+- 顶层可选 `style_preset`（`editorial` / `technical` / `academic` / `compact` / `modern` / `minimal`）与最多 8 组 `[[option_groups]]`（每组支持开关 `default_enabled` 或最多 8 项 `choices`，用于叠加 `layout`、`typography`、`elements` 与 `syntax`）。
+- `[syntax]` 现已支持 21 个词法键（除原有 9 个外新增 `type`、`variable`、`tag`、`attribute`、`escape`、`heading`、`emphasis`、`strong`、`link`、`inserted`、`deleted`、`warning`），且每一项均可写为颜色或 `{ color, bold, italic }` 对象。
+- `[elements]` 配置标题、段落（`paragraph`）、引用、行内代码、代码块（含 `header_style = "default" | "none" | "label" | "bar" | "mac_dots"` 与头栏/行号槽/间距）、表格（含字体、字重、内外框线宽、行高与边距）、列表、任务复选框（`checkbox`）、分割线、链接、双链（`wikilink`）、语法标记（`syntax_marker`）、数学公式（`math`）、Mermaid 图表（`mermaid`）、加粗、强调、高亮和提示块。`[elements.headings]` 提供各级标题的共同参数（含 `align = "left" | "center"`），
+  `[elements.h1]` 至 `[elements.h6]` 可覆盖 `scale`、`weight`、`line_height`、`align`、`font`、`letter_spacing`、`uppercase`（仅改变 ASCII 字母的显示，保留原文和锚点）、
+  `rule = "none" | "below" | "double" | "left_bar"`、`rule_width`、`badge`（`none` / `prefix` / `gutter`）及底色/边框/圆角/内边距等。`[elements.table]` 支持
   `style = "grid" | "horizontal" | "striped" | "grid_striped"`、`header_color`、
   `stripe_bg`；`[elements.list]` 支持 `bullet = "disc" | "dash" | "square" | "twin"`、`color`、
   `indent`、`gap`；`[elements.inline_code]` 支持 `scale`；`[elements.blockquote]` 支持
-  `radius`。明暗变体的 `elements` 只接受颜色字段。
+  `radius`、`padding_x` / `padding_y`、`margin_top` / `margin_bottom`。明暗变体的 `elements` 只接受颜色字段。
 - 每个 `[[fonts]]` 声明 `family` 和 `src`，可另外声明 `weight`、`style`、
   `license`。`src` 是包内 `.ttf`、`.otf` 或 `.ttc`，同名字族的随包字体优先，
   缺字时继续尝试后续候选和系统字体。`em.style = "font"` 使用强调字族，缺字时回退斜体。
@@ -110,6 +111,12 @@ Plinth 提供 Default 和「文人书房」系列的四个主题。五个主题�
 | `tree_selection_shadow` | 布尔值 | 当前文档选中条显示阴影 |
 | `tree_row_height` | 24–48 | 写作文件树行高 34，紧凑密度优先 |
 | `page_padding` | 0–100 | 文稿单侧内边距 48，最大为当前宽度的 12% |
+| `control_radius`、`tab_radius`、`popup_radius`、`selection_radius` | 0–16 / 0–16 / 0–24 / 0–10 | 控件、标签、弹层与选中态圆角 |
+| `density` | `"compact"` / `"comfortable"` / `"spacious"` | 界面控件与面板留白密度 |
+| `status_height` | 20–40 | 底部状态栏高度 |
+| `card_shadow` | `"none"` / `"subtle"` / `"elevated"` | 卡片阴影层级 |
+| `card_border_width` | 0–3 | 卡片边框线宽 |
+| `tab_style` | `"joined"` / `"pill"` | 主题默认标签栏风格（用户显式设置优先） |
 
 `[elements.table]` 的 `frame = true` 给横线表格加外框。上下内边距 `padding_y` 为 0–2 em，默认 0.5，按表格字号计算。`[elements.link]` 的 `external_icon = false` 去掉外链图标并释放占用的行宽，链接仍可点击。
 
