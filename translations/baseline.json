@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3129,
+  "hostTotal": 3127,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -11249,12 +11249,6 @@
       "en-US": "Download failed. Check the connection or proxy.",
       "zh-CN": "下载失败，请检查网络或代理"
     },
-    "settings-font-fallbacks": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Fallback Fonts",
-      "zh-CN": "后备字体"
-    },
     "settings-font-file-not-found": {
       "args": [
         "name"
@@ -11616,12 +11610,6 @@
       "domain": "settings",
       "en-US": "Select Add after downloading. Manage your copies in My fonts.",
       "zh-CN": "下载后点「添加」即可使用，也可以在「我的字体」中管理。"
-    },
-    "settings-font-others": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Other Fonts",
-      "zh-CN": "其他字体"
     },
     "settings-font-picker-search-placeholder": {
       "args": [],
@@ -19904,6 +19892,6 @@
       "zh-CN": "「{ $name }」中的目录过多，无法实时监视，切换回窗口时更新；可提高发行版的 fs.inotify.max_user_watches"
     }
   },
-  "plinth": "0.1.1",
+  "plinth": "0.1.2",
   "schema": 1
 }
