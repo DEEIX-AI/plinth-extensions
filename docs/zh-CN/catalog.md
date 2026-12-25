@@ -2,7 +2,7 @@
 
 [English](../catalog.md) · 简体中文
 
-本文档定义 `plinth-extensions` 目录的包结构、校验规则、安全审核红线、生命周期治理以及维护者发布流程。清单与主题字段说明见[快速上手](quickstart.md)、[扩展开发指南](plugins.md)、[主题清单 v1](themes.md)，以及已同步在本仓的 [plugin.schema.json](../../schemas/plugin.schema.json) 与 [theme-v1.schema.json](../../schemas/theme-v1.schema.json)。
+本文档定义 `plinth-extensions` 目录的包结构、校验规则、纯资源安全策略、生命周期治理以及维护者发布流程。清单与主题字段说明见[快速上手](quickstart.md)、[扩展开发指南](plugins.md)、[主题清单 v1](themes.md)，以及已同步在本仓的 [plugin.schema.json](../../schemas/plugin.schema.json) 与 [theme-v1.schema.json](../../schemas/theme-v1.schema.json)。
 
 ## 仓库目录与 Schema
 
@@ -37,9 +37,9 @@
 
 | 类型 | 目录与文件要求 |
 | --- | --- |
-| 官方语言包（`localizations`） | `official/language-<BCP47>/` 内严格只包含 `plugin.json`、`listing.json`、`ui/main.ftl`。ID 须为 `plinth.locale-<tag_lower>`，仅声明单个 `localizations` 贡献且不得申请任何权限。 |
-| 主题包（`themes`） | 应包含 `theme.toml`（或 JSON 主题）、`README.md` 与 `LICENSE`（保留上游配色/字体许可证），建议附带 `cover.webp`。提供 `frame`、`card`、`text`、`text_muted`/`textMuted`、`accent`、`selection` 六个纯 RGB 十六进制色时，目录会自动生成 `themePreview`。 |
-| 图标、片段与工具扩展 | 应包含 `README.md`（说明用途、依赖的外部程序与平台支持）、`LICENSE` 以及清单引用的全部资源文件。 |
+| 官方语言包（`localizations`） | `official/language-<BCP47>/` 内严格只包含 `plugin.json`、`listing.json`、`ui/main.ftl`。ID 须为 `plinth.locale-<tag_lower>`，仅声明单个 `localizations` 贡献且不含权限声明。 |
+| 主题包（`themes`、`styleOverlays`） | 应包含 `theme.toml`（或 JSONC 主题 / 样式覆盖层 TOML）、`README.md` 与 `LICENSE`（保留上游配色/字体许可证），建议附带 `cover.webp`。提供 `frame`、`card`、`text`、`text_muted`/`textMuted`、`accent`、`selection` 六个纯 RGB 十六进制色时，目录会自动生成 `themePreview`。 |
+| 文件图标主题（`iconThemes`） | 应包含 `README.md`、`LICENSE`、图标映射 JSON 以及清单引用的全部 PNG/SVG 资源文件。 |
 
 `official/<目录>/listing.json` 不会被打入发行 ZIP。
 
@@ -49,25 +49,18 @@
 - `plinth.*` 前缀与仓库 `DEEIX-AI/plinth-extensions` 保留给官方扩展。
 - 社区登记文件名必须为 `<id>.json`。ZIP 内清单的 `id`、`version` 以及 SHA-256 必须与登记文件完全一致。
 - 版本号采用严格三段式 SemVer（`MAJOR.MINOR.PATCH`）。只要包内容字节发生变化就必须递增版本；禁止版本回退或覆盖已发布的 GitHub Release 附件。
-- `minPlinth`（默认 `0.1.0-beta.5`）声明最低兼容 Plinth 版本，与 `plugin.json` 中的 `winc` 兼容字段独立校验。
-- 目录最多收录 1,000 个扩展，ID 必须唯一。分类由清单 `contributes` 自动推导：`themes`、`iconThemes` → `icons`、`localizations` → `languages`、`snippets` → `writing`、`commands`/`formatters` → `tools`。
+- `minPlinth`（默认 `0.1.0-beta.5`）声明最低兼容 Plinth 版本。
+- 目录最多收录 1,000 个扩展，ID 必须唯一。分类由清单 `contributes` 自动推导：`themes` / `styleOverlays` → `themes`、`iconThemes` → `icons`、`localizations` → `languages`。
 
-## 安全与权限审核红线
+## 安全与纯资源策略
 
-Plinth 将扩展分为两个信任级别：
+Plinth 扩展统一为**声明式纯资源包**（`themes`、`styleOverlays`、`iconThemes`、`localizations`）：
 
-- **L0 资源包**（`themes`、`iconThemes`、`localizations`、`snippets`）：不申请 `process` 权限。桌面资源版只要发现包内声明了命令、额外能力或进程权限，会拒绝加载整个包。
-- **L1 进程扩展**（`commands`、`formatters` 或任何声明 `permissions: [{ "kind": "process", ... }]` 的包）：仅在实验构建可用，默认停用，需用户显式启用并在每次运行前单独确认。
+1. **不支持可执行代码或进程权限。** 任何声明命令、工具、代码片段或非空 `permissions` 的包都会被目录校验与桌面端拒绝。
+2. **语言包须独立打包。** 含 `localizations` 的扩展包只能包含单个语言声明，不得混用其他贡献类型。
+3. **禁止夹带密钥或隐私数据。** 严禁包含令牌、私钥或个人数据，并须在 `LICENSE` 中完整保留上游配色、图标和字体许可证。
 
-审核红线：
-
-1. **界面语言包严禁申请进程权限。**
-2. **禁止静默下载或安装可执行文件。** 扩展只能调用用户本机已安装的程序，不得在安装或运行期间悄悄拉取二进制或远程脚本。
-3. **禁止在 shell 字符串中直接插值变量。** 不要将文档、路径或用户输入拼入 `sh`、`bash`、`zsh`、`powershell`、`pwsh` 的 `-c`/`-Command` 字符串；应通过结构化 `args` 数组传参。
-4. **禁止覆盖宿主保留环境变量。**
-5. **最小权限与透明披露。** 仅申请必要权限，严禁包含密钥、令牌或个人数据；须在 `README.md` 与 PR 说明中完整列出依赖的外部程序、许可证和支持的操作系统。
-
-自动化检查（`catalog.py`、`translations.py`、`unittest`）仅验证结构与摘要，不代表扩展已通过安全性或授权合规认定。
+自动化检查（`catalog.py`、`translations.py`、`unittest`）仅验证结构与摘要，不代表扩展已通过授权合规认定。
 
 ## 生命周期与治理规则
 
@@ -75,7 +68,7 @@ Plinth 将扩展分为两个信任级别：
 - **版本更新**：递增 `version`，在公开仓库发布新 Release 附件，再提交 PR 更新 `registry/<id>.json`。
 - **主动撤下**：通过 PR 删除 `registry/<id>.json` 并说明原因。撤下仅停止新发现与更新提示，不会卸载用户本机已安装的副本。
 - **弃用与替代**：建议在撤下前或同时，在扩展仓库 `README.md` 与 Release 说明中标明弃用状态和替代方案。
-- **安全紧急下架**：若扩展存在恶意行为、严重安全漏洞、侵权或危及宿主安全，维护者可直接移除登记并在对应 Issue/PR 中留档说明。
+- **安全紧急下架**：若扩展存在恶意内容、侵权或危及宿主安全，维护者可直接移除登记并在对应 Issue/PR 中留档说明。
 - **仓库改名或维护权转交**：`scripts/catalog.py` 默认禁止变更已收录扩展的 `repository` 字段。合法的仓库迁移或转交须由原仓库维护者公开确认，并经目录维护者人工审核后方可更新基准。
 
 ## 维护者发布与同步手册
@@ -111,5 +104,5 @@ git show HEAD:translations/baseline.json > .venv/previous.json
 .venv/bin/python scripts/translations.py --diff .venv/previous.json
 ```
 
-2. 重点检查参数变化（如移除 `$platform`）以及宿主保留键变动（必要时同步更新 `scripts/test_translations.py` 中的断言）。
+2. 重点检查参数变化以及宿主保留键变动（必要时同步更新 `scripts/test_translations.py` 中的断言）。
 3. 更新受影响的官方语言包并递增补丁版本，确认相对 Plinth 内置 `en-US` 目录无未知键、无参数不匹配后再合入发布。

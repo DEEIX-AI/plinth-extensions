@@ -8,9 +8,11 @@ from pathlib import Path
 import catalog
 
 
-def sample_zip(contributions, resources, permissions=None):
+def sample_zip(contributions, resources, permissions=None, winc=None):
     manifest = dict(id="writer.paper", name="Paper", version="1.0.0",
-                    winc=">=0.3.0", contributes=contributions)
+                    contributes=contributions)
+    if winc is not None:
+        manifest["winc"] = winc
     if permissions is not None:
         manifest["permissions"] = permissions
     buf = io.BytesIO()
@@ -101,30 +103,30 @@ selection = "#44475a"
                                {"ui/main.ftl": "common-save = Enregistrer\n"})
         self.assertEqual(catalog.entry(lang_data, sample_meta(lang_data), False)["categories"], ["languages"])
 
-    def test_security_rejects_shell_interpolation_and_reserved_env(self):
+    def test_resource_policy_rejects_permissions_and_unsupported_contributions(self):
         bad_cases = [
-            {"commands": [{"id": "x", "command": "sh", "args": ["-c", "echo ${file}"]}]},
-            {"commands": [{"id": "x", "command": "pwsh", "args": ["-Command", "cat {file}"]}]},
-            {"commands": [{"id": "x", "command": "echo", "args": ["${file}"], "shell": True}]},
-            {"commands": [{"id": "x", "command": "git", "env": {"WINC_FOO": "1"}}]},
-            {"commands": [{"id": "x", "command": "git", "env": {"linux": {"PLINTH_HOME": "/tmp"}}}]},
+            ({"commands": [{"id": "x", "command": "echo", "args": ["hi"]}]}, [{"kind": "process", "command": "echo"}]),
+            ({"formatters": [{"language": "markdown", "command": "prettier"}]}, [{"kind": "process", "command": "prettier"}]),
+            ({"snippets": [{"language": "markdown", "path": "a.json"}]}, None),
+            ({"themes": ["theme.toml"]}, [{"kind": "process", "command": "sh"}]),
+            ({"localizations": [{"locale": "fr-FR", "name": "Français", "dir": "ui"}], "themes": ["theme.toml"]}, None),
         ]
-        for contributes in bad_cases:
-            with self.subTest(contributes=contributes):
-                data = sample_zip(contributes, {"README.md": "Tool", "LICENSE": "MIT"},
-                                  permissions=[{"kind": "process", "command": "sh"}])
+        for contributes, permissions in bad_cases:
+            with self.subTest(contributes=contributes, permissions=permissions):
+                data = sample_zip(contributes, {"README.md": "Ext", "LICENSE": "MIT"}, permissions=permissions)
                 with self.assertRaises(ValueError):
                     catalog.entry(data, sample_meta(data), False)
 
-        safe_cases = [
-            {"commands": [{"id": "open", "command": "open", "args": ["-a", "Safari", "{file}"], "shell": False}]},
-            {"formatters": [{"language": "markdown", "command": "prettier --stdin-filepath \"{file}\""}]},
-        ]
-        for contributes in safe_cases:
-            with self.subTest(safe=contributes):
-                data = sample_zip(contributes, {"README.md": "Tool", "LICENSE": "MIT"},
-                                  permissions=[{"kind": "process", "command": "prettier"}])
-                self.assertEqual(catalog.entry(data, sample_meta(data), False)["categories"], ["tools"])
+        legacy = sample_zip({"themes": ["theme.toml"]},
+                            {"theme.toml": "", "README.md": "Theme", "LICENSE": "MIT"},
+                            permissions=[], winc=">=0.3.0")
+        row = catalog.entry(legacy, sample_meta(legacy), False)
+        self.assertEqual(row["categories"], ["themes"])
+        self.assertEqual(row["permissions"], [])
+
+        overlay = sample_zip({"styleOverlays": ["dense.toml"]},
+                             {"dense.toml": "", "README.md": "Overlay", "LICENSE": "MIT"})
+        self.assertEqual(catalog.entry(overlay, sample_meta(overlay), False)["categories"], ["themes"])
 
     def test_publish_retries_transient_download_error(self):
         err = subprocess.CalledProcessError(22, "curl")

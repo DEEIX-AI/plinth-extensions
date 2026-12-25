@@ -23,8 +23,8 @@ class ExampleTests(unittest.TestCase):
                 with zipfile.ZipFile(io.BytesIO(data)) as package:
                     contributions = manifest["contributes"]
                     resources = list(contributions.get("themes", []))
-                    resources.extend(s["path"] for s in contributions.get("snippets", []))
-                    resources.extend(b["icon"] for b in contributions.get("buttons", []) if "icon" in b)
+                    resources.extend(contributions.get("styleOverlays", []))
+                    resources.extend(i["path"].removeprefix("./") for i in contributions.get("iconThemes", []))
                     for name in resources:
                         self.assertTrue(package.read(name))
                     labels = set(re.findall(r'"%([^%"]+)%"', json.dumps(manifest)))

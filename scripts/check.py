@@ -87,18 +87,11 @@ def check_extension(folder: Path):
     catalog.require(len(key) <= 80, f"extension id exceeds 80 characters: {key!r}")
     catalog.text(manifest["name"], 80)
     catalog.matches(catalog.VERSION, manifest["version"])
-    contributes = manifest.get("contributes")
-    catalog.require(isinstance(contributes, dict), "contributes must be an object")
+    catalog.check_resource_policy(manifest)
+    contributes = manifest["contributes"]
     groups = sorted({cat for k, cat in catalog.CATEGORIES.items() if contributes.get(k)})
     catalog.require(groups, "no supported contributions")
-    permissions = manifest.get("permissions", [])
-    catalog.require(isinstance(permissions, list)
-                    and all(isinstance(p, dict) and p.get("kind") == "process" for p in permissions),
-                    "invalid permissions")
-    if "languages" in groups:
-        catalog.require(not permissions, "language packs cannot request process access")
     catalog.check_docs(data, groups)
-    catalog.check_security(manifest)
 
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         names = set(archive.namelist())
@@ -108,16 +101,13 @@ def check_extension(folder: Path):
             catalog.require(norm in names, f"missing theme file: {theme_path}")
             if Path(norm).suffix == ".toml":
                 check_theme_toml(archive.read(norm), norm)
+        for overlay_path in contributes.get("styleOverlays", []):
+            catalog.require(isinstance(overlay_path, str), "styleOverlay path must be a string")
+            norm = _norm_ref(overlay_path)
+            catalog.require(norm in names, f"missing styleOverlay file: {overlay_path}")
         for item in contributes.get("iconThemes", []):
             norm = _norm_ref(item["path"])
             catalog.require(norm in names, f"missing iconTheme file: {item['path']}")
-        for item in contributes.get("snippets", []):
-            norm = _norm_ref(item["path"])
-            catalog.require(norm in names, f"missing snippet file: {item['path']}")
-        for item in contributes.get("buttons", []):
-            if "icon" in item and isinstance(item["icon"], str) and not item["icon"].startswith("winc:"):
-                norm = _norm_ref(item["icon"])
-                catalog.require(norm in names, f"missing button icon: {item['icon']}")
         for item in contributes.get("localizations", []):
             prefix = _norm_ref(item["dir"]) + "/"
             has_ftl = any(n.startswith(prefix) and n.endswith(".ftl") for n in names)

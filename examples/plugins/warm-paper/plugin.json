@@ -3,7 +3,6 @@
   "id": "example.warm-paper",
   "name": "Warm Paper",
   "version": "1.0.0",
-  "winc": ">=0.3.0",
   "contributes": {
     "themes": ["theme.toml"]
   }

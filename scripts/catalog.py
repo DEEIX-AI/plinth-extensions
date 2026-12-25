@@ -14,21 +14,16 @@ import zipfile
 REPO = "DEEIX-AI/plinth-extensions"
 MAX = 20 * 1024 * 1024
 CATEGORIES = {
-    "themes": "themes", "iconThemes": "icons", "localizations": "languages",
-    "snippets": "writing", "commands": "tools", "formatters": "tools",
+    "themes": "themes",
+    "styleOverlays": "themes",
+    "iconThemes": "icons",
+    "localizations": "languages",
 }
 ID = r"[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+"
 SEGMENT = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}"
 VERSION = r"(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}"
 README_NAMES = {"readme", "readme.md", "readme.txt"}
 LICENSE_NAMES = {"license", "license.md", "license.txt", "copying", "copying.md", "copying.txt"}
-SHELLS = {"sh", "bash", "zsh", "cmd", "cmd.exe", "powershell", "pwsh"}
-SHELL_FLAGS = {"-c", "-command", "/c"}
-RESERVED_ENV_PREFIXES = ("WINC_", "PLINTH_")
-VAR_RE = re.compile(
-    r"\$\{(?:file|folder|workspace|input|setting|selection|cursor|env|line|word)(?::[^}]+)?\}"
-    r"|\{(?:file|dir|filename|stem|line|project)\}"
-)
 
 
 def require(ok, message):
@@ -164,44 +159,19 @@ def check_docs(data, groups):
             "missing README or LICENSE")
 
 
-def check_security(manifest):
-    contributes = manifest.get("contributes", {})
-    for field in ("commands", "formatters", "fixers", "languageServers"):
-        items = contributes.get(field)
-        if not isinstance(items, list):
-            continue
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            env = item.get("env")
-            if isinstance(env, dict):
-                groups = [env, *(v for v in env.values() if isinstance(v, dict))]
-                reserved = sorted({
-                    k for group in groups for k in group
-                    if isinstance(k, str) and k.startswith(RESERVED_ENV_PREFIXES)
-                })
-                require(not reserved, f"reserved host environment variable {reserved}")
-            command = item.get("command")
-            programs = list(command.values()) if isinstance(command, dict) else [command]
-            args = item.get("args")
-            arg_lists = list(args.values()) if isinstance(args, dict) else [args]
-            if item.get("shell") is True:
-                texts = [p for p in programs if isinstance(p, str)]
-                for values in arg_lists:
-                    if isinstance(values, list):
-                        texts.extend(v for v in values if isinstance(v, str))
-                require(not any(VAR_RE.search(t) for t in texts),
-                        "shell command interpolates variables")
-            is_shell = any(isinstance(p, str) and Path(p).name.casefold() in SHELLS for p in programs)
-            if is_shell:
-                for values in arg_lists:
-                    if not isinstance(values, list):
-                        continue
-                    for i, script in enumerate(values):
-                        if (i > 0 and isinstance(values[i - 1], str)
-                                and values[i - 1].casefold() in SHELL_FLAGS
-                                and isinstance(script, str) and VAR_RE.search(script)):
-                            raise ValueError("shell command interpolates variables")
+def check_resource_policy(manifest):
+    contributes = manifest.get("contributes")
+    require(isinstance(contributes, dict), "contributes must be an object")
+    unsupported = sorted(k for k in contributes if k not in CATEGORIES)
+    require(not unsupported, f"unsupported contributions: {', '.join(unsupported)}")
+    if "localizations" in contributes:
+        locs = contributes["localizations"]
+        require(isinstance(locs, list) and len(locs) == 1 and len(contributes) == 1,
+                "language packs must contain a single localizations contribution")
+    permissions = manifest.get("permissions", [])
+    require(isinstance(permissions, list) and not permissions,
+            "resource extensions cannot request permissions")
+    return permissions
 
 
 def entry(data, source, official):
@@ -211,16 +181,10 @@ def entry(data, source, official):
     version = matches(VERSION, manifest["version"])
     require(key == source["id"] and source["version"] == version, "identity mismatch")
     require(source["sha256"] == digest(data), "checksum mismatch")
+    permissions = check_resource_policy(manifest)
     groups = sorted({cat for k, cat in CATEGORIES.items() if manifest["contributes"].get(k)})
     require(groups, "no supported contributions")
-    permissions = manifest.get("permissions", [])
-    require(isinstance(permissions, list)
-            and all(isinstance(p, dict) and p.get("kind") == "process" for p in permissions),
-            "invalid permissions")
-    if "languages" in groups:
-        require(not permissions, "language packs cannot request process access")
     check_docs(data, groups)
-    check_security(manifest)
     minimum = matches(VERSION + r"(?:-(?:alpha|beta|rc)\.(?:0|[1-9]\d{0,8}))?",
                       source.get("minPlinth", "0.1.0-beta.5"))
     row = dict(id=key, name=text(manifest["name"], 80), version=version,
@@ -228,7 +192,7 @@ def entry(data, source, official):
                 asset=source["asset"], sha256=source["sha256"], minPlinth=minimum,
                 summary={k: text(source["summary"][k], 240) for k in ("en", "zh")},
                 categories=groups, permissions=permissions)
-    if "themes" in groups and (preview := theme_preview(data, manifest)):
+    if "themes" in groups and manifest["contributes"].get("themes") and (preview := theme_preview(data, manifest)):
         row["themePreview"] = preview
     return row
 

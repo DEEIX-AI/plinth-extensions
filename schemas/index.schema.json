@@ -112,26 +112,13 @@
               "enum": [
                 "icons",
                 "languages",
-                "themes",
-                "tools",
-                "writing"
+                "themes"
               ]
             }
           },
           "permissions": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": true,
-              "required": [
-                "kind"
-              ],
-              "properties": {
-                "kind": {
-                  "const": "process"
-                }
-              }
-            }
+            "maxItems": 0
           },
           "themePreview": {
             "description": "Six plain RGB hex swatches extracted from a theme package for catalog preview. / 从主题包提取的六个 RGB 预览色值。",

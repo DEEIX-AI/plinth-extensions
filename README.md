@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Official extensions and the community extension catalog for [Plinth](https://github.com/DEEIX-AI/plinth) — themes, icon packs, writing snippets, plugins, and language packs.
+Official extensions and the community extension catalog for [Plinth](https://github.com/DEEIX-AI/plinth) — color themes, style overlays, file icon themes, and UI language packs.
 
 ## Official Extensions
 
@@ -10,15 +10,17 @@ Official extensions and the community extension catalog for [Plinth](https://git
 
 ## Install
 
-In Plinth desktop, open **Settings → Extensions** to browse and install packages from the catalog, or choose **Install Manually** for a downloaded `.zip`.
+In Plinth desktop, resource extensions are enabled by default:
+- Switch or install UI languages in **Settings → General → Display Language** (missing keys fall back to English).
+- Browse and install themes or file icon packs from **Settings → Appearance** or **Settings → Extensions**, or choose **Install Manually** for a downloaded `.zip`.
 
-Switch display languages under **Settings → General → Display Language** (missing keys fall back to English). Commands that run local programs require a build with `experimental-modules`.
+Extensions provide declarative resources only and cannot launch local programs.
 
 Report Plinth app issues in [DEEIX-AI/plinth](https://github.com/DEEIX-AI/plinth). Report issues with community extensions in their respective author repositories.
 
 ## Build & Submit
 
-1. Start from a template: [examples/plugins/warm-paper](examples/plugins/warm-paper) (themes) or [examples/plugins/notebook](examples/plugins/notebook) (icons & snippets).
+1. Start from a template: [examples/plugins/warm-paper](examples/plugins/warm-paper) (`theme.toml`) or [examples/plugins/notebook](examples/plugins/notebook) (JSONC theme).
 2. Validate and pack locally with Python 3.11+ (no Rust required):
    ```sh
    python3 scripts/check.py path/to/your-extension --pack your-extension.zip

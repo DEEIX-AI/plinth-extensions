@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文
 
-[Plinth](https://github.com/DEEIX-AI/plinth) 官方扩展与社区扩展目录，包含主题、图标包、写作片段、插件和界面语言包。
+[Plinth](https://github.com/DEEIX-AI/plinth) 官方扩展与社区扩展目录，提供配色主题、样式覆盖层、文件图标主题和界面语言包。
 
 ## 官方扩展
 
@@ -10,15 +10,17 @@
 
 ## 安装
 
-在 Plinth 桌面版打开 **设置 → 扩展**，可直接浏览并安装目录中的扩展，也可通过 **手动安装** 导入下载的 `.zip` 包。
+Plinth 桌面版默认启用资源扩展：
+- 在 **设置 → 通用 → 显示语言** 中即可直接安装并切换界面语言（缺失词条自动回退到英文）。
+- 在 **设置 → 外观** 或 **设置 → 扩展** 中浏览并安装主题、文件图标包，也可通过 **手动安装** 导入下载的 `.zip` 包。
 
-界面语言可在 **设置 → 通用 → 显示语言** 中切换（缺失词条会自动回退到英文）。运行本机命令的扩展需要启用 `experimental-modules` 的构建。
+扩展仅提供声明式资源，不能启动本机程序。
 
 Plinth 本体问题请前往 [DEEIX-AI/plinth](https://github.com/DEEIX-AI/plinth) 反馈；社区扩展的问题请前往各自作者仓库反馈。
 
 ## 开发与提交
 
-1. 选择模板：[examples/plugins/warm-paper](examples/plugins/warm-paper)（主题）或 [examples/plugins/notebook](examples/plugins/notebook)（图标与片段）。
+1. 选择模板：[examples/plugins/warm-paper](examples/plugins/warm-paper)（`theme.toml` 主题）或 [examples/plugins/notebook](examples/plugins/notebook)（JSONC 主题）。
 2. 使用 Python 3.11+ 本地校验并打包（无需 Rust）：
    ```sh
    python3 scripts/check.py path/to/your-extension --pack your-extension.zip

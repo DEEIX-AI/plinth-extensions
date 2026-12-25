@@ -30,7 +30,7 @@
       }
     },
     "minPlinth": {
-      "description": "Minimum compatible Plinth version, checked independently from the manifest's winc field. Defaults to 0.1.0-beta.5. / 最低兼容 Plinth 版本，与清单中的 winc 字段独立校验；默认 0.1.0-beta.5。",
+      "description": "Minimum compatible Plinth version. Defaults to 0.1.0-beta.5. / 最低兼容 Plinth 版本；默认 0.1.0-beta.5。",
       "type": "string",
       "default": "0.1.0-beta.5",
       "pattern": "^(?:0|[1-9][0-9]{0,8})(?:\\.(?:0|[1-9][0-9]{0,8})){2}(?:-(?:alpha|beta|rc)\\.(?:0|[1-9][0-9]{0,8}))?$"

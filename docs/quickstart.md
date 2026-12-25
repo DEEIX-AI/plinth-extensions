@@ -2,7 +2,7 @@
 
 English · [简体中文](zh-CN/quickstart.md)
 
-This guide covers building, validating, and submitting a theme, icon theme, snippet pack, or language pack to the Plinth catalog **without cloning Plinth or installing Rust**. All JSON Schemas live right here under [schemas/](../schemas/).
+This guide covers building, validating, and submitting a theme, style overlay, file icon theme, or UI language pack to the Plinth catalog **without cloning Plinth or installing Rust**. All JSON Schemas live right here under [schemas/](../schemas/).
 
 ## 1. Pick a starting template
 
@@ -10,7 +10,7 @@ This guide covers building, validating, and submitting a theme, icon theme, snip
 | --- | --- | --- |
 | Theme extension (recommended for publishing) | [examples/plugins/warm-paper](../examples/plugins/warm-paper) | `plugin.json`, `theme.toml`, `README.md`, `LICENSE` |
 | Standalone local theme (Appearance import only) | [examples/themes/plinth.ash](../examples/themes/plinth.ash) | `theme.toml`, optional `cover.webp` & `fonts/` |
-| Icon theme / Markdown snippets | [examples/plugins/notebook](../examples/plugins/notebook) | `plugin.json`, asset JSON, `README.md`, `LICENSE` |
+| JSONC theme extension | [examples/plugins/notebook](../examples/plugins/notebook) | `plugin.json`, `lake.json`, `README.md`, `LICENSE` |
 | Interface language pack | [official/language-fr-FR](../official/language-fr-FR) | `plugin.json`, `ui/main.ftl`, `README.md`, `LICENSE` |
 
 ## 2. Create your theme extension
@@ -38,9 +38,9 @@ Using Python 3.11+ inside a checkout of this repository:
 python3 scripts/check.py /path/to/my-theme --pack /path/to/my-theme.zip
 ```
 
-This checks archive safety, strict JSON, `README` and `LICENSE`, security rules, referenced files, and core `theme.toml` v1 fields, writes a reproducible ZIP, prints its SHA-256 digest, and prints a starter `registry/<id>.json` snippet.
+This checks archive safety, strict JSON, `README` and `LICENSE`, resource-only policy, referenced files, and core `theme.toml` v1 fields, writes a reproducible ZIP, prints its SHA-256 digest, and prints a starter `registry/<id>.json` snippet.
 
-To test locally in Plinth desktop: enable **Settings → Extensions**, click **Install Manually…**, choose `my-theme.zip`, enable the extension, then pick the theme under **Settings → Appearance**.
+To test locally in Plinth desktop: open **Settings → Extensions**, click **Install Manually…**, choose `my-theme.zip`, then pick the theme under **Settings → Appearance**.
 
 > If you also have a Plinth source checkout, `cargo xtask theme check /path/to/my-theme --json` performs full WCAG contrast ratio diagnostics and `cargo xtask theme-preview` renders a sample image.
 
@@ -51,4 +51,4 @@ To test locally in Plinth desktop: enable **Settings → Extensions**, click **I
 3. Fork `DEEIX-AI/plinth-extensions`, add **only** `registry/<id>.json` (validated against [registration.schema.json](../schemas/registration.schema.json)), and open a pull request.
 4. Do **not** edit `index.json`; GitHub Actions updates it automatically after review and merge.
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md) and the [catalog specification](catalog.md) for versioning, permissions, and lifecycle rules.
+See [CONTRIBUTING.md](../CONTRIBUTING.md) and the [catalog specification](catalog.md) for versioning, security, and lifecycle rules.

@@ -37,9 +37,9 @@ Package layout by contribution type:
 
 | Type | Required layout and notes |
 | --- | --- |
-| Official language packs (`localizations`) | `official/language-<BCP47>/` contains strictly `plugin.json`, `listing.json`, and `ui/main.ftl`. ID must be `plinth.locale-<tag_lower>` with a single `localizations` contribution and zero `permissions`. |
-| Themes (`themes`) | Include `theme.toml` (or JSON theme), `README.md`, and `LICENSE` (preserving upstream palette/font licenses). `cover.webp` is recommended. Six plain RGB hex colors (`frame`, `card`, `text`, `text_muted`/`textMuted`, `accent`, `selection`) automatically produce `themePreview`. |
-| Icons, snippets, and tools | Include `README.md` (documenting usage and any external programs/OS requirements), `LICENSE`, and all referenced assets inside the package. |
+| Official language packs (`localizations`) | `official/language-<BCP47>/` contains strictly `plugin.json`, `listing.json`, and `ui/main.ftl`. ID must be `plinth.locale-<tag_lower>` with a single `localizations` contribution and no permissions. |
+| Themes (`themes`, `styleOverlays`) | Include `theme.toml` (or JSONC theme / overlay TOML), `README.md`, and `LICENSE` (preserving upstream palette/font licenses). `cover.webp` is recommended. Six plain RGB hex colors (`frame`, `card`, `text`, `text_muted`/`textMuted`, `accent`, `selection`) automatically produce `themePreview`. |
+| File icon themes (`iconThemes`) | Include `README.md`, `LICENSE`, icon mapping JSON, and all referenced PNG/SVG assets inside the package. |
 
 `official/<folder>/listing.json` is excluded from the packaged ZIP.
 
@@ -49,25 +49,18 @@ Package layout by contribution type:
 - The `plinth.*` prefix and the repository `DEEIX-AI/plinth-extensions` are reserved for official packages.
 - Community registration filenames must match `<id>.json`. The ZIP manifest `id` and `version` must match the registration metadata and SHA-256 digest.
 - Versions use strict three-part SemVer (`MAJOR.MINOR.PATCH`). Every change to packaged bytes requires incrementing the version. Never roll back a version or overwrite a published GitHub Release asset.
-- `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release and is checked independently from `plugin.json`’s `winc` compatibility range.
-- Catalog index supports at most 1,000 extensions with unique IDs. Categories are derived automatically from `contributes`: `themes`, `iconThemes` → `icons`, `localizations` → `languages`, `snippets` → `writing`, `commands`/`formatters` → `tools`.
+- `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release.
+- Catalog index supports at most 1,000 extensions with unique IDs. Categories are derived automatically from `contributes`: `themes` / `styleOverlays` → `themes`, `iconThemes` → `icons`, `localizations` → `languages`.
 
-## Security and permission review policy
+## Security and resource-only policy
 
-Plinth distinguishes between two extension trust levels:
+Plinth extensions are strictly **declarative resource packages** (`themes`, `styleOverlays`, `iconThemes`, `localizations`):
 
-- **L0 resource packages** (`themes`, `iconThemes`, `localizations`, `snippets`): declare no `process` permissions. Resource-only builds reject the entire package if it also declares commands, extra capabilities, or process permissions.
-- **L1 process extensions** (`commands`, `formatters`, or any package with `permissions: [{ "kind": "process", ... }]`): require explicit user enablement and per-run confirmation in experimental builds.
+1. **No executable code or process permissions.** Packages that declare commands, tools, snippets, or non-empty `permissions` are rejected by both the catalog and the desktop app.
+2. **Standalone language packs.** A package with `localizations` must declare exactly one locale and no other contribution types.
+3. **No secrets or personal data.** Never include tokens, keys, or private files, and preserve all upstream palette, icon, and font licenses in `LICENSE`.
 
-Review requirements:
-
-1. **Language packs must never request process permissions.**
-2. **No silent downloads or installs.** Extensions must invoke only local tools already installed by the user and must not download executables or remote scripts during installation or execution.
-3. **No shell interpolation of untrusted variables.** Do not interpolate document/path/input variables into `sh`, `bash`, `zsh`, `powershell`, or `pwsh` `-c`/`-Command` strings; pass arguments as structured `args` arrays.
-4. **No reserved host environment overrides.** Do not override Plinth/Winc-reserved environment variables.
-5. **Minimum permissions and transparent disclosure.** Request only the exact permissions needed, never include secrets, tokens, or personal data, and document all required external tools, licenses, and supported platforms in both `README.md` and the submission PR.
-
-Passing automated checks (`catalog.py`, `translations.py`, `unittest`) verifies structure and digests only. It does not establish security or license validity.
+Passing automated checks (`catalog.py`, `translations.py`, `unittest`) verifies structure and digests only. It does not establish license validity.
 
 ## Lifecycle and governance
 
@@ -75,7 +68,7 @@ Passing automated checks (`catalog.py`, `translations.py`, `unittest`) verifies 
 - **Update**: Increment `version`, publish a new release asset, and submit a PR updating `registry/<id>.json`.
 - **Withdraw**: Remove `registry/<id>.json` via PR with a brief reason. Removing a catalog listing stops new discovery and updates but does not uninstall local copies.
 - **Deprecate / replace**: Document the deprecation and recommended replacement in the extension’s `README.md` and GitHub Release notes before or alongside withdrawal.
-- **Emergency delisting / security block**: Maintainers may immediately remove a listing that distributes malware, violates license terms, compromises user data, or breaks host safety, linking the issue or PR decision.
+- **Emergency delisting / security block**: Maintainers may immediately remove a listing that distributes malicious content, violates license terms, or breaks host safety, linking the issue or PR decision.
 - **Repository rename or ownership transfer**: `scripts/catalog.py` rejects changes to an existing extension’s `repository` field by default. Legitimate transfers require public confirmation from the original repository maintainer and explicit review by a catalog maintainer before updating the baseline.
 
 ## Maintainer operations and release runbook
@@ -111,5 +104,5 @@ git show HEAD:translations/baseline.json > .venv/previous.json
 .venv/bin/python scripts/translations.py --diff .venv/previous.json
 ```
 
-2. Check for variable changes (for example removed `$platform` parameters) and host-only key changes — update assertions in `scripts/test_translations.py` when a key moves between host-only and public.
+2. Check for variable changes and host-only key changes — update assertions in `scripts/test_translations.py` when a key moves between host-only and public.
 3. Update all affected official language packs, bump their versions, and verify 0 unknown keys and 0 variable mismatches against Plinth’s built-in `en-US` catalog before merging.

@@ -2,7 +2,7 @@
 
 [English](../quickstart.md) · 简体中文
 
-本指南面向社区作者，介绍如何在**不克隆 Plinth 源码、不安装 Rust**的前提下开发、校验、打包并上架主题、图标包、写作片段或语言包。所有 JSON Schema 均已同步在本仓库的 [schemas/](../../schemas/) 目录中。
+本指南面向社区作者，介绍如何在**不克隆 Plinth 源码、不安装 Rust**的前提下开发、校验、打包并上架配色主题、样式覆盖层、文件图标主题或界面语言包。所有 JSON Schema 均已同步在本仓库的 [schemas/](../../schemas/) 目录中。
 
 ## 1. 选择起始模板
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 主题扩展（推荐上架商店） | [examples/plugins/warm-paper](../../examples/plugins/warm-paper) | `plugin.json`、`theme.toml`、`README.md`、`LICENSE` |
 | 纯本地主题（仅外观导入） | [examples/themes/plinth.ash](../../examples/themes/plinth.ash) | `theme.toml`、可选 `cover.webp` 与 `fonts/` |
-| 图标主题 / Markdown 片段 | [examples/plugins/notebook](../../examples/plugins/notebook) | `plugin.json`、资源 JSON、`README.md`、`LICENSE` |
+| JSONC 主题扩展 | [examples/plugins/notebook](../../examples/plugins/notebook) | `plugin.json`、`lake.json`、`README.md`、`LICENSE` |
 | 界面语言包 | [official/language-fr-FR](../../official/language-fr-FR) | `plugin.json`、`ui/main.ftl`、`README.md`、`LICENSE` |
 
 ## 2. 编写主题扩展
@@ -38,9 +38,9 @@ my-theme/
 python3 scripts/check.py /path/to/my-theme --pack /path/to/my-theme.zip
 ```
 
-该脚本会检查归档安全性、严格 JSON、`README` 与 `LICENSE`、安全红线、引用文件以及 `theme.toml` 核心规则，生成可复现的 ZIP 包，并直接输出 SHA-256 摘要和 `registry/<id>.json` 模板。
+该脚本会检查归档安全性、严格 JSON、`README` 与 `LICENSE`、纯资源准入规则、引用文件以及 `theme.toml` 核心规则，生成可复现的 ZIP 包，并直接输出 SHA-256 摘要和 `registry/<id>.json` 模板。
 
-桌面端本地试装：打开「设置 → 扩展」并启用，点击「手动安装…」，选中 `my-theme.zip`，启用扩展后即可在「设置 → 外观」选择该主题。
+桌面端本地试装：打开「设置 → 扩展」，点击「手动安装…」，选中 `my-theme.zip` 安装后，即可在「设置 → 外观」选择该主题。
 
 > 若本机同时有 Plinth 源码，还可运行 `cargo xtask theme check /path/to/my-theme --json` 查看完整的 WCAG 对比度诊断，或用 `cargo xtask theme-preview` 生成预览图。
 
@@ -51,4 +51,4 @@ python3 scripts/check.py /path/to/my-theme --pack /path/to/my-theme.zip
 3. Fork `DEEIX-AI/plinth-extensions`，仅添加 `registry/<id>.json`（遵循 [registration.schema.json](../../schemas/registration.schema.json)），然后提交 PR。
 4. 不要手工修改 `index.json`；审核合入 `main` 后 CI 会自动刷新线上索引。
 
-完整版本、权限与治理规则见[提交指南](../../CONTRIBUTING.md)与[目录与审核规范](catalog.md)。
+完整版本、安全与治理规则见[提交指南](../../CONTRIBUTING.md)与[目录与审核规范](catalog.md)。
