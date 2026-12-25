@@ -73,13 +73,13 @@ Plinth 提供 Default 和「文人书房」系列的四个主题。五个主题�
   分别为 16、1.5、0.5 em 和 720 逻辑像素。
 - 顶层可选 `style_preset`（`editorial` / `technical` / `academic` / `compact` / `modern` / `minimal`）与最多 8 组 `[[option_groups]]`（每组支持开关 `default_enabled` 或最多 8 项 `choices`，用于叠加 `layout`、`typography`、`elements` 与 `syntax`）。
 - `[syntax]` 现已支持 21 个词法键（除原有 9 个外新增 `type`、`variable`、`tag`、`attribute`、`escape`、`heading`、`emphasis`、`strong`、`link`、`inserted`、`deleted`、`warning`），且每一项均可写为颜色或 `{ color, bold, italic }` 对象。
-- `[elements]` 配置标题、段落（`paragraph`）、引用、行内代码、代码块（含 `header_style = "default" | "none" | "label" | "bar" | "mac_dots"` 与头栏/行号槽/间距）、表格（含字体、字重、内外框线宽、行高与边距）、列表、任务复选框（`checkbox`）、分割线、链接、双链（`wikilink`）、语法标记（`syntax_marker`）、数学公式（`math`）、Mermaid 图表（`mermaid`）、加粗、强调、高亮和提示块。`[elements.headings]` 提供各级标题的共同参数（含 `align = "left" | "center"`），
+- `[elements]` 配置标题、段落（`paragraph`）、引用、行内代码、代码块（含 `header_style = "default" | "none" | "label" | "bar" | "mac_dots"` 与头栏/行号槽/间距/边框样式/阴影）、表格（含字体、字重、`header_uppercase`、内外框线宽、边框样式、阴影、行高与边距）、列表、任务复选框（`checkbox`）、分割线、链接、双链（`wikilink`）、语法标记（`syntax_marker`）、数学公式（`math`）、Mermaid 图表（`mermaid`，含 `frame_radius`、`frame_border_width`）、加粗、强调、高亮、提示块（`callout`，支持 `style = "tinted" | "outline" | "bar" | "rule" | "bevel"`、`radius`、`border_width`、`bar_width`、`border_style`、`shadow`）与属性面板（`frontmatter`，支持 `style = "pill" | "minimal" | "table" | "raw" | "hidden"`、`radius`、`border_width`、`bool_style = "switch" | "checkbox" | "text"`、`border_style`）。`[elements.headings]` 提供各级标题的共同参数（含 `align = "left" | "center"`），
   `[elements.h1]` 至 `[elements.h6]` 可覆盖 `scale`、`weight`、`line_height`、`align`、`font`、`letter_spacing`、`uppercase`（仅改变 ASCII 字母的显示，保留原文和锚点）、
-  `rule = "none" | "below" | "double" | "left_bar"`、`rule_width`、`badge`（`none` / `prefix` / `gutter`）及底色/边框/圆角/内边距等。`[elements.table]` 支持
-  `style = "grid" | "horizontal" | "striped" | "grid_striped"`、`header_color`、
+  `rule = "none" | "below" | "double" | "left_bar"`、`rule_width`、`badge`（`none` / `prefix` / `gutter`）及底色/边框/边框样式/阴影/圆角/内边距等。`[elements.table]` 支持
+  `style = "grid" | "horizontal" | "striped" | "grid_striped"`、`header_color`、`header_uppercase`、
   `stripe_bg`；`[elements.list]` 支持 `bullet = "disc" | "dash" | "square" | "twin"`、`color`、
   `indent`、`gap`；`[elements.inline_code]` 支持 `scale`；`[elements.blockquote]` 支持
-  `radius`、`padding_x` / `padding_y`、`margin_top` / `margin_bottom`。明暗变体的 `elements` 只接受颜色字段。
+  `radius`、`border_width`、`border_style`、`shadow`、`padding_x` / `padding_y`、`margin_top` / `margin_bottom`。明暗变体的 `elements` 只接受颜色字段。
 - 每个 `[[fonts]]` 声明 `family` 和 `src`，可另外声明 `weight`、`style`、
   `license`。`src` 是包内 `.ttf`、`.otf` 或 `.ttc`，同名字族的随包字体优先，
   缺字时继续尝试后续候选和系统字体。`em.style = "font"` 使用强调字族，缺字时回退斜体。
@@ -114,8 +114,16 @@ Plinth 提供 Default 和「文人书房」系列的四个主题。五个主题�
 | `control_radius`、`tab_radius`、`popup_radius`、`selection_radius` | 0–16 / 0–16 / 0–24 / 0–10 | 控件、标签、弹层与选中态圆角 |
 | `density` | `"compact"` / `"comfortable"` / `"spacious"` | 界面控件与面板留白密度 |
 | `status_height` | 20–40 | 底部状态栏高度 |
-| `card_shadow` | `"none"` / `"subtle"` / `"elevated"` | 卡片阴影层级 |
-| `card_border_width` | 0–3 | 卡片边框线宽 |
+| `card_shadow` | `"none"` / `"subtle"` / `"elevated"` / `{ x, y, blur, color? }` | 卡片阴影层级，或自定义偏移/硬阴影（如 `{ x = 4, y = 4, blur = 0, color = "#000000" }`） |
+| `card_border_width` | 0–6 | 卡片边框线宽（配合 `[chrome].card_border` 在直角卡片上也生效） |
+| `surface_border_style` | `"solid"` / `"double"` / `"dashed"` / `"bevel_raised"` / `"bevel_sunken"` | 卡片与侧栏边框风格（支持 Win97 斜角立体框） |
+| `window_frame` | `"islands"` / `"docked"` / `"classic"` | 窗框结构：浮起卡片 / 贴边无边距停靠 / 经典整窗壳（外置顶栏 + 通栏底栏） |
+| `surface_insets` | `[top, right, bottom, left]`（各 0–32） | 四边独立外边距，覆盖对称的 `surface_inset` |
+| `sidebar_border_width` / `sidebar_shadow` / `pane_divider_width` | 0–6 / 同 `card_shadow` / 0–6 | 侧栏卡片独立描边/阴影与分栏分隔线宽 |
+| `window_controls` | `"macos"` / `"monochrome"` / `"classic"` / `"hidden"` | 窗口控制按钮风格（彩色圆点 / 单色圆点 / 经典方形斜角 / 隐藏） |
+| `scrollbar_radius` / `scrollbar_width` | 0–12 / 2–16 | 滚动条滑块圆角与宽度 |
+| `outline_minimap` | `"auto"` / `"hidden"` | 左侧浮动大纲刻度栏显隐 |
+| `surface_pattern` / `surface_pattern_opacity` / `surface_pattern_scale` | `"none"` / `"dots"` / `"grid"` / `"ruled"` / `"grain"` / `"scanlines"` | 纸面程序化底纹（可配 `[chrome].surface_pattern_color`） |
 | `tab_style` | `"joined"` / `"pill"` | 主题默认标签栏风格（用户显式设置优先） |
 
 `[elements.table]` 的 `frame = true` 给横线表格加外框。上下内边距 `padding_y` 为 0–2 em，默认 0.5，按表格字号计算。`[elements.link]` 的 `external_icon = false` 去掉外链图标并释放占用的行宽，链接仍可点击。
