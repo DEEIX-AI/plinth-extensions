@@ -48,7 +48,7 @@
 - 扩展 ID 须匹配 `^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+$`，最长 80 个字符。
 - `plinth.*` 前缀与仓库 `DEEIX-AI/plinth-extensions` 保留给官方扩展。
 - 社区登记文件名必须为 `<id>.json`。ZIP 内清单的 `id`、`version` 以及 SHA-256 必须与登记文件完全一致。
-- 版本号采用严格三段式 SemVer（`MAJOR.MINOR.PATCH`）。只要包内容字节发生变化就必须递增版本；禁止版本回退或覆盖已发布的 GitHub Release 附件。
+- 社区扩展及语言包之外的官方扩展采用严格三段式 SemVer（`MAJOR.MINOR.PATCH`）。只要包内容字节发生变化就必须递增版本；禁止版本回退或覆盖已发布的 GitHub Release 附件。
 - `minPlinth`（默认 `0.1.0-beta.5`）声明最低兼容 Plinth 版本。
 - 目录最多收录 1,000 个扩展，ID 必须唯一。分类由清单 `contributes` 自动推导：`themes` / `styleOverlays` → `themes`、`iconThemes` → `icons`、`localizations` → `languages`。
 
@@ -85,7 +85,7 @@ Plinth 扩展统一为**声明式纯资源包**（`themes`、`styleOverlays`、`
 ```
 
 3. 检查生成的 `dist/index.json`。PR 中禁止提交 `index.json`，CI 会直接拒绝修改。
-4. 合入 `main` 后，`.github/workflows/catalog.yml` 会依次执行 `validate` 和 `publish`，为新版本创建 GitHub Release、核验所有已发布 ZIP 的 SHA-256，并自动提交刷新后的 `index.json`。
+4. 除官方语言包外，扩展合入 `main` 后，`.github/workflows/catalog.yml` 会依次执行 `validate` 和 `publish`，为新版本创建 GitHub Release、核验所有已发布 ZIP 的 SHA-256，并自动提交刷新后的 `index.json`。
 5. 若刚创建 Release 附件后立即校验时遇到短暂 CDN 404，直接在 GitHub Actions 重试失败任务即可——`publish()` 为幂等实现，会逐一核验摘要。
 
 ### 语言包基准同步流程
@@ -105,4 +105,11 @@ git show HEAD:translations/baseline.json > .venv/previous.json
 ```
 
 2. 重点检查参数变化以及宿主保留键变动（必要时同步更新 `scripts/test_translations.py` 中的断言）。
-3. 更新受影响的官方语言包并递增补丁版本，确认相对 Plinth 内置 `en-US` 目录无未知键、无参数不匹配后再合入发布。
+3. 更新译文，确认相对 Plinth 内置 `en-US` 目录无未知键、无参数不匹配。
+4. 从 Plinth `0.1.3` 起，保留所有官方语言包的原有 ID。用目标正式版标签运行 `python3 scripts/language_release.py v0.1.3`，将所有语言包的版本、基准版本和 `listing.json` 的 `minPlinth` 统一到该版本。
+5. 在主程序发布前合入译文。普通合并会保留线上语言包。Plinth 正式版验证通过后会触发 Catalog，插件仓库每小时也会检查最新正式版是否缺包。公开文案相同时，流程会自动同步版本。文案或参数有变化时，须先更新基准和译文再重试。
+6. 仅修订当前正式版译文时，运行 `python3 scripts/language_release.py v0.1.3 --revision 1` 生成 `0.1.3+rev.1`，后续修订依次递增。合入后在 `main` 上运行 Catalog，`release_tag` 填原正式版标签。发版失败可用同样方式重试。所有 ZIP 均通过哈希核验后才会更新索引。
+
+每个扩展 ID 在目录里只占一项。`languageHistory` 为从 0.1.3 开始的每个历史正式版保留最后一次修订的版本和 SHA-256。客户端首次安装和更新都只选主程序对应版本。更早的客户端可继续用已装的包，或手动安装历史 ZIP。直接安装 ZIP 不经过目录选版。
+
+德语、法语、日语、韩语曾使用 `0.3.0` 至 `0.3.2`。客户端仅对仍带有旧 WinC 清单标记的这四个包执行迁移。新标签使用 `<id>-plinth-v0.1.3` 或 `<id>-plinth-v0.1.3-r1`，保留所有旧标签和附件。

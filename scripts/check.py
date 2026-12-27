@@ -86,8 +86,9 @@ def check_extension(folder: Path):
     key = catalog.matches(catalog.ID, manifest["id"])
     catalog.require(len(key) <= 80, f"extension id exceeds 80 characters: {key!r}")
     catalog.text(manifest["name"], 80)
-    catalog.matches(catalog.VERSION, manifest["version"])
     catalog.check_resource_policy(manifest)
+    official_pack = key.startswith("plinth.locale-") and "localizations" in manifest["contributes"]
+    catalog.matches(catalog.PACK_VERSION if official_pack else catalog.VERSION, manifest["version"])
     contributes = manifest["contributes"]
     groups = sorted({cat for k, cat in catalog.CATEGORIES.items() if contributes.get(k)})
     catalog.require(groups, "no supported contributions")

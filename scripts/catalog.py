@@ -22,6 +22,8 @@ CATEGORIES = {
 ID = r"[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+"
 SEGMENT = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}"
 VERSION = r"(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}"
+PACK_VERSION = VERSION + r"(?:\+rev\.[1-9]\d{0,8})?"
+LEGACY_LANGUAGES = {"plinth.locale-" + tag for tag in ("de-de", "fr-fr", "ja-jp", "ko-kr")}
 README_NAMES = {"readme", "readme.md", "readme.txt"}
 LICENSE_NAMES = {"license", "license.md", "license.txt", "copying", "copying.md", "copying.txt"}
 
@@ -174,19 +176,41 @@ def check_resource_policy(manifest):
     return permissions
 
 
+def pack_version(version):
+    base, _, revision = matches(PACK_VERSION, version).partition("+rev.")
+    return (*map(int, base.split(".")), int(revision or 0))
+
+
+def language_tag(key, version):
+    # Keep the old <id>-v0.3.x tags immutable, even when Plinth reaches 0.3.x.
+    return f"{key}-plinth-v{version.replace('+rev.', '-r')}"
+
+
+def official_language(row):
+    return row["official"] and row["categories"] == ["languages"]
+
+
 def entry(data, source, official):
     manifest = inspect(data)
     key = matches(ID, manifest["id"])
     require(len(key) <= 80 and key.startswith("plinth.") == official, "reserved namespace")
-    version = matches(VERSION, manifest["version"])
+    permissions = check_resource_policy(manifest)
+    language = official and "localizations" in manifest["contributes"]
+    version = matches(PACK_VERSION if language else VERSION, manifest["version"])
     require(key == source["id"] and source["version"] == version, "identity mismatch")
     require(source["sha256"] == digest(data), "checksum mismatch")
-    permissions = check_resource_policy(manifest)
     groups = sorted({cat for k, cat in CATEGORIES.items() if manifest["contributes"].get(k)})
     require(groups, "no supported contributions")
     check_docs(data, groups)
+    if official and groups == ["languages"]:
+        require("minPlinth" in source, f"{key}: official language packs must specify minPlinth")
     minimum = matches(VERSION + r"(?:-(?:alpha|beta|rc)\.(?:0|[1-9]\d{0,8}))?",
                       source.get("minPlinth", "0.1.0-beta.5"))
+    if language:
+        require(key.startswith("plinth.locale-") and "winc" not in manifest,
+                f"{key}: expected a current official language manifest")
+        require(minimum == version.split("+")[0] and pack_version(version) >= (0, 1, 3, 0),
+                f"{key}: package version must match the target Plinth release")
     row = dict(id=key, name=text(manifest["name"], 80), version=version,
                 official=official, repository=source["repository"], tag=source["tag"],
                 asset=source["asset"], sha256=source["sha256"], minPlinth=minimum,
@@ -218,32 +242,75 @@ def build():
         data = pack(folder)
         m = inspect(data)
         key, version = m["id"], m["version"]
-        tag = f"{key}-v{version}"
+        check_resource_policy(m)
+        tag = (language_tag(key, version) if "localizations" in m["contributes"]
+               else f"{key}-v{version}")
         asset = tag + ".zip"
         listing = read_json((folder / "listing.json").read_bytes())
-        row = entry(data, dict(id=key, version=version, repository=REPO,
-                               tag=tag, asset=asset, sha256=digest(data), summary=listing,
-                               minPlinth=listing.get("minPlinth", "0.1.0-beta.5")), True)
+        source = dict(id=key, version=version, repository=REPO,
+                      tag=tag, asset=asset, sha256=digest(data), summary=listing)
+        if "minPlinth" in listing:
+            source["minPlinth"] = listing["minPlinth"]
+        row = entry(data, source, True)
         (Path("dist") / asset).write_bytes(data)
         rows.append(row)
     rows.extend(community(p) for p in sorted(Path("registry").glob("*.json")))
     validate(rows)
+    packs = [r for r in rows if official_language(r)]
+    if packs:
+        baseline = read_json(Path("translations/baseline.json").read_bytes())
+        require(all(r["minPlinth"] == baseline["plinth"] for r in packs),
+                "official language packs must match translations/baseline.json")
     return rows
 
 
 def validate(rows):
     require(len(rows) <= 1000 and len({r["id"] for r in rows}) == len(rows), "duplicate or excessive IDs")
-    if not Path("index.json").exists():
-        return
-    old = {r["id"]: r for r in read_json(Path("index.json").read_bytes())["extensions"]}
+    language_releases = {(r["version"], r["minPlinth"]) for r in rows
+                         if official_language(r)}
+    require(len(language_releases) <= 1, "official language packs must share version and minPlinth")
+    old = published_rows()
     for row in rows:
         prev = old.get(row["id"])
         if prev:
             require(prev["repository"] == row["repository"], "publisher changed")
-            require(list(map(int, prev["version"].split("."))) <= list(map(int, row["version"].split("."))),
+            # Only the first switch from the four independently numbered packs may go backwards.
+            legacy = (official_language(row) and row["id"] in LEGACY_LANGUAGES
+                      and official_language(prev) and "languageHistory" not in prev
+                      and prev["version"] in {"0.3.0", "0.3.1", "0.3.2"}
+                      and prev["tag"] == f'{row["id"]}-v{prev["version"]}')
+            require(legacy or pack_version(prev["version"]) <= pack_version(row["version"]),
                     "version rollback")
             if prev["version"] == row["version"]:
                 require(prev["sha256"] == row["sha256"], "increment the version for changed bytes")
+        if official_language(row):
+            history = []
+            if prev and "languageHistory" in prev:
+                history = list(prev["languageHistory"])
+                if row["minPlinth"] != prev["minPlinth"]:
+                    history.append({k: prev[k] for k in ("version", "sha256")})
+            row["languageHistory"] = history
+
+
+def published_rows():
+    path = Path("index.json")
+    if not path.exists():
+        return {}
+    return {r["id"]: r for r in read_json(path.read_bytes())["extensions"]}
+
+
+def publication(rows, release_tag):
+    # A regular merge must neither publish staged translations nor remove the
+    # last verified language builds from the public catalog.
+    previous = [r for r in published_rows().values() if official_language(r)]
+    if not release_tag:
+        return [r for r in rows if not official_language(r)] + previous
+    packs = [r for r in rows if official_language(r)]
+    require(packs and all("v" + r["minPlinth"] == release_tag for r in packs),
+            "official language pack target does not match the released tag")
+    require({r["id"] for r in previous} <= {r["id"] for r in packs},
+            "missing a published official language pack")
+    return rows
 
 
 def publish(row):
@@ -259,13 +326,18 @@ def publish(row):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--publish", action="store_true", help="maintainers on main only")
+    parser.add_argument("--release-tag", help="verified stable Plinth release for official languages")
     args = parser.parse_args()
     extensions = build()
+    if args.publish or args.release_tag:
+        extensions = publication(extensions, args.release_tag)
+    require(len(extensions) <= 1000 and len({r["id"] for r in extensions}) == len(extensions),
+            "duplicate or excessive IDs")
     index = json.dumps(dict(schema=1, extensions=extensions), indent=2, ensure_ascii=False) + "\n"
     require(len(index.encode()) <= 2 * 1024 * 1024, "catalog too large")
     if args.publish:
         for item in extensions:
-            if item["official"]:
+            if item["official"] and (args.release_tag or not official_language(item)):
                 publish(item)
     Path("dist/index.json").write_text(index, encoding="utf-8")
     print(f"{len(extensions)} extensions")

@@ -51,7 +51,29 @@
           },
           "version": {
             "type": "string",
-            "pattern": "^(?:0|[1-9][0-9]{0,8})(?:\\.(?:0|[1-9][0-9]{0,8})){2}$"
+            "pattern": "^(?:0|[1-9][0-9]{0,8})(?:\\.(?:0|[1-9][0-9]{0,8})){2}(?:\\+rev\\.[1-9][0-9]{0,8})?$"
+          },
+          "languageHistory": {
+            "type": "array",
+            "description": "Previous official language packs, one per stable Plinth version.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "version",
+                "sha256"
+              ],
+              "properties": {
+                "version": {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]{0,8})(?:\\.(?:0|[1-9][0-9]{0,8})){2}(?:\\+rev\\.[1-9][0-9]{0,8})?$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
           },
           "official": {
             "type": "boolean"
