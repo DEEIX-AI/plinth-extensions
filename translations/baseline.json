@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3225,
+  "hostTotal": 3226,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -11283,8 +11283,8 @@
     "settings-heading-shortcuts-typora": {
       "args": [],
       "domain": "settings",
-      "en-US": "Typora Heading Shortcuts",
-      "zh-CN": "Typora 风格标题快捷键"
+      "en-US": "Heading Level Shortcuts",
+      "zh-CN": "标题级别快捷键"
     },
     "settings-heading-shortcuts-typora-desc": {
       "args": [],
@@ -13660,8 +13660,8 @@
     "settings-spell-dict-placeholder": {
       "args": [],
       "domain": "settings",
-      "en-US": "e.g. Plinth, typst, zed",
-      "zh-CN": "例如 Plinth, typst, zed"
+      "en-US": "e.g. Plinth, Typst, TOML",
+      "zh-CN": "例如 Plinth, Typst, TOML"
     },
     "settings-startup-behavior": {
       "args": [],
@@ -18319,6 +18319,12 @@
       "domain": "workspace",
       "en-US": "Reloaded { $names }",
       "zh-CN": "已重新加载 { $names }"
+    },
+    "workspace-reopen-changed": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Document changed. Reopen canceled.",
+      "zh-CN": "文档已变更，已取消重新打开"
     },
     "workspace-reopen-confirm": {
       "args": [],
