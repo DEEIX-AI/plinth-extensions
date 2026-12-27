@@ -50,6 +50,24 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             catalog.entry(data, {}, False)
 
+    def test_official_languages_share_one_release_and_host_minimum(self):
+        language = dict(id="plinth.locale-test", official=True, categories=["languages"],
+                        version="0.1.3", minPlinth="0.1.3")
+        other = dict(language, id="plinth.locale-other")
+        community = dict(language, id="writer.fr", official=False, version="1.0.0")
+        theme = dict(language, id="plinth.theme-test", categories=["themes"], version="0.2.0")
+        catalog.validate([language, other, community, theme])
+        for change in (dict(version="0.3.3"), dict(minPlinth="0.1.0-beta.5")):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "official language"):
+                catalog.validate([language, {**other, **change}])
+
+    def test_official_languages_require_an_explicit_host_minimum(self):
+        data = catalog.pack(Path("official/language-fr-FR"))
+        manifest = catalog.inspect(data)
+        meta = sample_meta(data, id=manifest["id"], version=manifest["version"], repository=catalog.REPO)
+        with self.assertRaisesRegex(ValueError, "minPlinth"):
+            catalog.entry(data, meta, True)
+
     def test_theme_preview_from_archive(self):
         colors = dict(frame="#102030", card="#f0f4ff", text="#303030",
                       textMuted="#606060", accent="#808080", selection="#909090")

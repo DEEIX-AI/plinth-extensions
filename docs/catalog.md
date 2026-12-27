@@ -48,7 +48,7 @@ Package layout by contribution type:
 - Extension IDs must match `^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+$` and be at most 80 characters.
 - The `plinth.*` prefix and the repository `DEEIX-AI/plinth-extensions` are reserved for official packages.
 - Community registration filenames must match `<id>.json`. The ZIP manifest `id` and `version` must match the registration metadata and SHA-256 digest.
-- Versions use strict three-part SemVer (`MAJOR.MINOR.PATCH`). Every change to packaged bytes requires incrementing the version. Never roll back a version or overwrite a published GitHub Release asset.
+- Community packages and other official extensions use strict three-part SemVer (`MAJOR.MINOR.PATCH`). Every change to packaged bytes requires incrementing the version. Never roll back a version or overwrite a published GitHub Release asset.
 - `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release.
 - Catalog index supports at most 1,000 extensions with unique IDs. Categories are derived automatically from `contributes`: `themes` / `styleOverlays` → `themes`, `iconThemes` → `icons`, `localizations` → `languages`.
 
@@ -85,7 +85,7 @@ Passing automated checks (`catalog.py`, `translations.py`, `unittest`) verifies 
 ```
 
 3. Inspect `dist/index.json` locally. Never commit `index.json` in a PR — CI rejects PRs that modify it.
-4. After merge to `main`, `.github/workflows/catalog.yml` runs `validate` and `publish`, uploads missing versioned ZIPs to GitHub Releases, verifies every published SHA-256, and commits the refreshed `index.json`.
+4. For extensions other than official language packs, merging to `main` triggers `.github/workflows/catalog.yml`. It runs `validate` and `publish`, uploads missing versioned ZIPs to GitHub Releases, verifies every published SHA-256, and commits the refreshed `index.json`.
 5. If `publish` hits a transient 404 right after creating a GitHub Release asset (CDN propagation delay), rerun the failed job in GitHub Actions — `publish()` is idempotent and verifies every digest.
 
 ### Translation baseline synchronization
@@ -105,4 +105,11 @@ git show HEAD:translations/baseline.json > .venv/previous.json
 ```
 
 2. Check for variable changes and host-only key changes — update assertions in `scripts/test_translations.py` when a key moves between host-only and public.
-3. Update all affected official language packs, bump their versions, and verify 0 unknown keys and 0 variable mismatches against Plinth’s built-in `en-US` catalog before merging.
+3. Update the translations and verify zero unknown keys and zero variable mismatches against the built-in `en-US` catalog.
+4. Starting with Plinth `0.1.3`, keep every official language pack ID unchanged. Run `python3 scripts/language_release.py v0.1.3` with the target stable tag. This sets every manifest version, the baseline version and each listing’s `minPlinth` to the same desktop release.
+5. Merge the translations before desktop publication. Ordinary merges retain the last published language entries. Plinth dispatches Catalog with `release_tag` after verification. An hourly check also picks up a missing latest stable release. When the public messages match, the workflow can advance the versions itself. Changes to text or arguments stop publication until the baseline and translations are ready.
+6. For a translation-only fix on the current release, run `python3 scripts/language_release.py v0.1.3 --revision 1` to produce `0.1.3+rev.1`. Increment the revision for later fixes. Merge and run Catalog on `main` with the same published tag. Retry a failed release the same way. The workflow checks ZIP hashes before updating the index.
+
+The catalog keeps one row per ID. `languageHistory` holds the latest version and SHA-256 for each previous stable desktop since 0.1.3. Plinth selects its exact release, including when installing for the first time. Older clients retain installed packs and can use historical ZIPs. Direct ZIP installation bypasses catalog selection.
+
+German, French, Japanese and Korean previously used `0.3.0` through `0.3.2`. Only their original WinC manifests qualify for migration. New tags use `<id>-plinth-v0.1.3` or `<id>-plinth-v0.1.3-r1`. Leave historical tags and assets intact.

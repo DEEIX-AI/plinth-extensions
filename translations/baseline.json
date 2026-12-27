@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3127,
+  "hostTotal": 3225,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -560,12 +560,6 @@
       "en-US": "Official",
       "zh-CN": "官方"
     },
-    "catalog-options": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Options…",
-      "zh-CN": "选项…"
-    },
     "catalog-refresh": {
       "args": [],
       "domain": "plugins",
@@ -610,23 +604,11 @@
       "en-US": "Themes",
       "zh-CN": "主题"
     },
-    "catalog-tools": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Tools",
-      "zh-CN": "工具"
-    },
     "catalog-updates": {
       "args": [],
       "domain": "plugins",
       "en-US": "Updates",
       "zh-CN": "可用更新"
-    },
-    "catalog-writing": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Writing",
-      "zh-CN": "写作辅助"
     },
     "close-confirm-quit": {
       "args": [],
@@ -744,6 +726,18 @@
       "en-US": "Couldn’t create the event loop: { $error }",
       "zh-CN": "无法创建事件循环：{ $error }"
     },
+    "cmd-cli-inspect-incomplete": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Partial results. Some entries were unavailable, were links or cloud placeholders, or exceeded the scan limits.",
+      "zh-CN": "统计不完整。有些项目无法访问、属于链接或云端占位文件，或超出了扫描上限。"
+    },
+    "cmd-cli-inspect-review": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Review files outside the settings category before sharing or removing them.",
+      "zh-CN": "分享或移除前，请手动核对设置以外的文件。"
+    },
     "cmd-cli-invalid-path": {
       "args": [
         "path"
@@ -792,8 +786,8 @@
     "cmd-cli-usage": {
       "args": [],
       "domain": "commands",
-      "en-US": "Usage: plinth [options] [files or folders ...]\n    \n      plinth                  Restore the last opened folder\n      plinth .                Open the current folder\n      plinth file:line[:col]  Open a file and go to that line\n      plinth open PATH[:LINE[:COL]]           Open a file at a line or open a folder\n      plinth mv [--dry-run] SRC DST           Move a file and update links in the current folder\n      plinth workspaces [ID|NAME]             List workspaces or open one by ID or unique name\n      plinth config path                      Print the user configuration path\n      plinth -- PATH                          Treat a command name as a path\n      plinth ssh://host/folder [ssh://host/file:line[:col]]\n                            Open a folder on a remote host and files in it (needs the Remote module)\n      plinth -                Read standard input (e.g. cargo build 2>&1 | plinth -)\n      -w, --wait            Exit after all of the files’ tabs are closed (e.g. git config core.editor \"plinth -w\")\n      -n, --new-instance    Start a separate process instead of handing off to the running Plinth\n      -h, --help            Show this help\n      -v, --version         Show the version",
-      "zh-CN": "用法：plinth [选项] [文件或目录 ...]\n    \n      plinth                  恢复上次打开的目录\n      plinth .                打开当前目录\n      plinth 文件:行[:列]     打开文件并转到指定行\n      plinth open PATH[:LINE[:COL]]           打开文件并定位，或打开目录\n      plinth mv [--dry-run] SRC DST           移动文件并更新当前目录内的链接\n      plinth workspaces [ID|NAME]             列出工作区或按 ID、唯一名称打开\n      plinth config path                      显示用户配置路径\n      plinth -- PATH                          把与命令同名的参数作为路径打开\n      plinth ssh://主机/目录 [ssh://主机/文件:行[:列]]\n                            打开远端主机上的目录和其中的文件（需要启用远程模块）\n      plinth -                读取标准输入（例如 cargo build 2>&1 | plinth -）\n      -w, --wait            文件的标签页全部关闭后再退出（例如 git config core.editor \"plinth -w\"）\n      -n, --new-instance    不复用正在运行的 Plinth，启动新进程（例如在 Plinth 的终端中运行开发版本）\n      -h, --help            显示帮助\n      -v, --version         显示版本号"
+      "en-US": "Usage: plinth [options] [files or folders ...]\n    \n      plinth                  Restore the last opened folder\n      plinth .                Open the current folder\n      plinth file:line[:col]  Open a file and go to that line\n      plinth open PATH[:LINE[:COL]]           Open a file at a line or open a folder\n      plinth mv [--dry-run] SRC DST           Move a file and update links in the current folder\n      plinth workspaces [ID|NAME]             List workspaces or open one by ID or unique name\n      plinth config path                      Print the user configuration path\n      plinth config inspect-workspace         Show .plinth file counts and bytes in the current folder\n      plinth -- PATH                          Treat a command name as a path\n      plinth ssh://host/folder [ssh://host/file:line[:col]]\n                            Open a folder on a remote host and files in it (needs the Remote module)\n      plinth -                Read standard input (e.g. cargo build 2>&1 | plinth -)\n      -w, --wait            Exit after all of the files’ tabs are closed (e.g. git config core.editor \"plinth -w\")\n      -n, --new-instance    Start a separate process instead of handing off to the running Plinth\n      -h, --help            Show this help\n      -v, --version         Show the version",
+      "zh-CN": "用法：plinth [选项] [文件或目录 ...]\n    \n      plinth                  恢复上次打开的目录\n      plinth .                打开当前目录\n      plinth 文件:行[:列]     打开文件并转到指定行\n      plinth open PATH[:LINE[:COL]]           打开文件并定位，或打开目录\n      plinth mv [--dry-run] SRC DST           移动文件并更新当前目录内的链接\n      plinth workspaces [ID|NAME]             列出工作区或按 ID、唯一名称打开\n      plinth config path                      显示用户配置路径\n      plinth config inspect-workspace         统计当前目录下 .plinth 内的文件数和字节数\n      plinth -- PATH                          把与命令同名的参数作为路径打开\n      plinth ssh://主机/目录 [ssh://主机/文件:行[:列]]\n                            打开远端主机上的目录和其中的文件（需要启用远程模块）\n      plinth -                读取标准输入（例如 cargo build 2>&1 | plinth -）\n      -w, --wait            文件的标签页全部关闭后再退出（例如 git config core.editor \"plinth -w\"）\n      -n, --new-instance    不复用正在运行的 Plinth，启动新进程（例如在 Plinth 的终端中运行开发版本）\n      -h, --help            显示帮助\n      -v, --version         显示版本号"
     },
     "cmd-cli-wait-folder": {
       "args": [
@@ -1303,6 +1297,24 @@
       "en-US": "Indent Using Tabs",
       "zh-CN": "使用制表符缩进"
     },
+    "cmd-insert-current-date": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Insert Current Date",
+      "zh-CN": "插入当前日期"
+    },
+    "cmd-insert-current-time": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Insert Current Time",
+      "zh-CN": "插入当前时间"
+    },
+    "cmd-insert-template": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Insert Template…",
+      "zh-CN": "插入模板…"
+    },
     "cmd-install-shell-command": {
       "args": [],
       "domain": "commands",
@@ -1326,6 +1338,12 @@
       "domain": "commands",
       "en-US": "Keyboard Shortcuts",
       "zh-CN": "快捷键"
+    },
+    "cmd-last-image-upload-result": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Show Last Image Upload Result…",
+      "zh-CN": "查看上次图片上传结果…"
     },
     "cmd-list-bookmarks": {
       "args": [],
@@ -1507,6 +1525,12 @@
       "en-US": "Insert Table",
       "zh-CN": "插入表格"
     },
+    "cmd-markdown-table-format": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Table: Format & Align",
+      "zh-CN": "表格：格式化并对齐"
+    },
     "cmd-markdown-toggle-task": {
       "args": [],
       "domain": "commands",
@@ -1560,6 +1584,12 @@
       "domain": "commands",
       "en-US": "New Note",
       "zh-CN": "新建笔记"
+    },
+    "cmd-new-from-template": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "New Note from Template…",
+      "zh-CN": "从模板新建笔记…"
     },
     "cmd-new-terminal": {
       "args": [],
@@ -1680,6 +1710,12 @@
       "domain": "commands",
       "en-US": "Open",
       "zh-CN": "打开"
+    },
+    "cmd-open-templates-folder": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Open Templates Folder",
+      "zh-CN": "打开模板目录"
     },
     "cmd-outdent-lines": {
       "args": [],
@@ -1896,6 +1932,12 @@
       "domain": "commands",
       "en-US": "Save As…",
       "zh-CN": "另存为…"
+    },
+    "cmd-save-as-template": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Save as Template",
+      "zh-CN": "另存为模板"
     },
     "cmd-save-with-encoding": {
       "args": [],
@@ -2311,6 +2353,12 @@
       "en-US": "Join All Splits",
       "zh-CN": "合并全部窗格"
     },
+    "cmd-upload-local-images": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Upload Local Images in Document…",
+      "zh-CN": "上传当前文档的本地图片…"
+    },
     "cmd-when-editor": {
       "args": [],
       "domain": "commands",
@@ -2699,6 +2747,14 @@
       "en-US": "{ $name } must be \"plinth\" or \"system\" and was ignored",
       "zh-CN": "{ $name } 只能是 \"plinth\" 或 \"system\"，已忽略"
     },
+    "config-files-filter-mode-invalid": {
+      "args": [
+        "name"
+      ],
+      "domain": "config",
+      "en-US": "{ $name } must be \"blacklist\" or \"whitelist\"; ignored",
+      "zh-CN": "{ $name } 的值只能是 \"blacklist\" 或 \"whitelist\"，已忽略"
+    },
     "config-files-visibility-invalid": {
       "args": [
         "name"
@@ -2754,6 +2810,14 @@
       "domain": "config",
       "en-US": "{ $name } must be \"relative\", \"dot-slash\", or \"absolute\"; ignored",
       "zh-CN": "{ $name } 的值只能是 \"relative\"、\"dot-slash\" 或 \"absolute\"，已忽略"
+    },
+    "config-image-upload-port-invalid": {
+      "args": [
+        "name"
+      ],
+      "domain": "config",
+      "en-US": "{ $name } must be an integer between 1 and 65535.",
+      "zh-CN": "{ $name } 必须是 1 到 65535 之间的整数。"
     },
     "config-invalid-json": {
       "args": [],
@@ -2859,6 +2923,12 @@
       "en-US": "font size",
       "zh-CN": "字号"
     },
+    "config-label-font-weight": {
+      "args": [],
+      "domain": "config",
+      "en-US": "body font weight",
+      "zh-CN": "正文字重"
+    },
     "config-label-letter-spacing": {
       "args": [],
       "domain": "config",
@@ -2916,6 +2986,14 @@
       "domain": "config",
       "en-US": "{ $name } must be \"minimal\", \"document\", or \"workbench\"; ignored",
       "zh-CN": "{ $name } 的值只能是 \"minimal\"、\"document\" 或 \"workbench\"，已忽略"
+    },
+    "config-line-numbers-invalid": {
+      "args": [
+        "name"
+      ],
+      "domain": "config",
+      "en-US": "{ $name } must be sparse, all, off, or a boolean; ignored",
+      "zh-CN": "{ $name } 的值只能是 sparse、all、off 或布尔值，已忽略"
     },
     "config-link-click-invalid": {
       "args": [
@@ -3024,67 +3102,6 @@
       "en-US": "{ $name } must be \"a4\", \"letter\", or \"a5\"; ignored",
       "zh-CN": "{ $name } 的值只能是 \"a4\"、\"letter\" 或 \"a5\"，已忽略"
     },
-    "config-plugin-absolute-inside": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } uses { $value } after the start, but a variable that expands to an absolute path must come first",
-      "zh-CN": "{ $key }中的 { $value } 会展开为绝对路径，只能写在开头"
-    },
-    "config-plugin-apply-twice": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } has more than one \"apply\" button",
-      "zh-CN": "{ $key }中有多个 \"apply\" 按钮"
-    },
-    "config-plugin-bad-cwd": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a relative path, or a path that starts with { \"${file:dir}\" }, { \"${project:root}\" }, { \"${plugin:dir}\" } or { \"${file:nearest:<name>}\" }",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为相对路径，或以 { \"${file:dir}\" }、{ \"${project:root}\" }、{ \"${plugin:dir}\" } 或 { \"${file:nearest:<name>}\" } 开头的路径"
-    },
-    "config-plugin-bad-env-name": {
-      "args": [
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "The environment variable name { $value } is invalid, a name can’t be empty or contain \"=\"",
-      "zh-CN": "环境变量名 { $value } 无效，变量名不能为空，也不能含有 ="
-    },
-    "config-plugin-bad-extension": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected an extension without a leading dot, such as \"rs\" or \"blade.php\", with no empty parts and without \"/\" or characters that Windows doesn’t allow in file names",
-      "zh-CN": "{ $key }的值 { $value } 无效，扩展名不带开头的点号，可以含多段，例如 \"rs\" 或 \"blade.php\"，各段不能为空，也不能含有 / 或 Windows 文件名不允许的字符"
-    },
-    "config-plugin-bad-file-name": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a file name without \"/\" that Windows also allows",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为不含 / 的文件名，且不能使用 Windows 不允许的名称或字符"
-    },
-    "config-plugin-bad-host": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a host pattern of lowercase letters, digits, \".\", \"-\" and \"*\", or { \"${setting:<key>}\" }",
-      "zh-CN": "{ $key }的值 { $value } 无效，主机模式只能含有小写字母、数字、.、- 与 *，或写作 { \"${setting:<key>}\" }"
-    },
     "config-plugin-bad-id": {
       "args": [
         "key",
@@ -3112,24 +3129,6 @@
       "en-US": "{ $key } is { $value }, expected a language id of lowercase letters, digits, \".\", \"-\" and \"_\" that doesn’t end with \".\"",
       "zh-CN": "{ $key }的值 { $value } 不是有效的语言标识，语言标识只能含有小写字母、数字、.、- 与 _，且不能以点号结尾"
     },
-    "config-plugin-bad-local-bin": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a relative path such as \".venv/bin\", which is looked up in the folder of the file and in each folder above it. Segments are separated by \"/\" and can’t be empty, \".\", \"..\" or a variable, or use names or characters that Windows doesn’t allow",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为 \".venv/bin\" 这样的相对路径，从文件所在目录起逐级向上，在每一级目录中查找。各段以 / 分隔，不能为空、. 或 ..，不能含有变量，也不能使用 Windows 不允许的名称或字符"
-    },
-    "config-plugin-bad-nearest": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } looks for { $value }, which isn’t a single file or folder name",
-      "zh-CN": "{ $key }查找的 { $value } 不是单个文件或目录名"
-    },
     "config-plugin-bad-path": {
       "args": [
         "key",
@@ -3138,23 +3137,6 @@
       "domain": "plugins",
       "en-US": "{ $key } is { $value }, expected a path inside the plugin folder, separated by \"/\", without empty, \".\" or \"..\" segments and without names or characters that Windows doesn’t allow",
       "zh-CN": "{ $key }的值 { $value } 无效，须为插件目录中以 / 分隔的路径，不能含有空段、. 段或 .. 段，也不能使用 Windows 不允许的名称或字符"
-    },
-    "config-plugin-bad-permission": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected \"process\" or an object such as { \"{\" }\"kind\": \"process\", \"command\": \"make\"{ \"}\" }",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为 \"process\" 或形如 { \"{\" }\"kind\": \"process\", \"command\": \"make\"{ \"}\" } 的对象"
-    },
-    "config-plugin-bad-platform-key": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } isn’t a system name. Values split by system use \"macos\", \"linux\", \"windows\" and \"default\"",
-      "zh-CN": "{ $key }不是系统名称，按系统取值时只能使用 \"macos\"、\"linux\"、\"windows\" 与 \"default\""
     },
     "config-plugin-bad-plugin-id": {
       "args": [
@@ -3165,61 +3147,6 @@
       "en-US": "{ $key } is { $value }, expected lowercase letters, digits, \".\", \"-\" and \"_\", not ending with \".\" and not a name Windows reserves",
       "zh-CN": "{ $key }的值 { $value } 无效，插件标识只能含有小写字母、数字、.、- 与 _，不能以点号结尾，也不能是 Windows 保留的名称"
     },
-    "config-plugin-bad-program": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a program name without a path or arguments, such as \"cargo\"",
-      "zh-CN": "{ $key }的值 { $value } 不是程序名，须写不带路径和参数的程序名，例如 \"cargo\""
-    },
-    "config-plugin-bad-project-file": {
-      "args": [
-        "key",
-        "limit",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a path relative to the project folder with at most { $limit } segments separated by \"/\", where \"*\" matches any text in a segment, without empty, \".\" or \"..\" segments",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为相对于项目目录的路径，以 / 分隔，至多 { $limit } 段，* 匹配一段中的任意文字，不能含有空段、. 段或 .. 段"
-    },
-    "config-plugin-bad-range": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected version bounds such as \">=0.2.441\" or \">=0.2.441,<0.3.0\"",
-      "zh-CN": "{ $key }的值 { $value } 不是有效的版本范围，例如 \">=0.2.441\" 或 \">=0.2.441,<0.3.0\""
-    },
-    "config-plugin-bad-regex": {
-      "args": [
-        "error",
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } isn’t a valid regular expression: { $error }",
-      "zh-CN": "{ $key }不是有效的正则表达式：{ $error }"
-    },
-    "config-plugin-bad-target": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a command id, \"snippet:<plugin id>.<name>\" or \"dialog:<plugin id>.<dialog id>\"",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为命令标识、\"snippet:<插件标识>.<名称>\" 或 \"dialog:<插件标识>.<对话框标识>\""
-    },
-    "config-plugin-bad-url": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected an https:// address with a host name",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为带主机名的 https:// 地址"
-    },
     "config-plugin-bad-version": {
       "args": [
         "key",
@@ -3228,124 +3155,6 @@
       "domain": "plugins",
       "en-US": "{ $key } is { $value }, expected a semantic version such as \"1.2.0\"",
       "zh-CN": "{ $key }的值 { $value } 不是语义化版本号，例如 \"1.2.0\""
-    },
-    "config-plugin-broken-pattern": {
-      "args": [
-        "field",
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } refers to problem pattern { $value }, which has errors. See { $field }",
-      "zh-CN": "{ $key }引用的问题模式 { $value } 有错误，见 { $field }"
-    },
-    "config-plugin-built-in-language": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which is a built-in language. Add file types to it with \"language\" instead of \"id\"",
-      "zh-CN": "{ $key }的值 { $value } 是内置语言，为内置语言添加文件类型请用「language」而不是「id」"
-    },
-    "config-plugin-candidate-count": {
-      "args": [
-        "key",
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } must list 1 to { $limit } candidate paths",
-      "zh-CN": "{ $key }须列出 1 至 { $limit } 个候选路径"
-    },
-    "config-plugin-candidate-path": {
-      "args": [
-        "key",
-        "limit",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a path relative to the project folder with at most { $limit } segments separated by \"/\", without variables, a leading \"~\" or empty, \".\" or \"..\" segments",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为相对于项目目录的路径，以 / 分隔，至多 { $limit } 段，不能含有变量，不能以 ~ 开头，也不能含有空段、. 段或 .. 段"
-    },
-    "config-plugin-confirm-run-on-save": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is ignored because the command has \"confirm\"",
-      "zh-CN": "命令写了「confirm」，已忽略{ $key }"
-    },
-    "config-plugin-default-setting": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } references setting { $value }, which isn’t declared or doesn’t match the input type",
-      "zh-CN": "{ $key }引用的设置 { $value } 未声明，或类型与此输入不符"
-    },
-    "config-plugin-dialog-taken": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which an earlier dialog already uses",
-      "zh-CN": "{ $key }的值 { $value } 已被前面的对话框使用"
-    },
-    "config-plugin-dialog-target": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, but a dialog button can only run a command",
-      "zh-CN": "{ $key }的值 { $value } 无效，对话框中的按钮只能运行命令"
-    },
-    "config-plugin-direct-arguments": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, but with \"shell\": false it names only the program. Put the arguments in \"args\"",
-      "zh-CN": "{ $key }的值 { $value } 带有参数，\"shell\": false 时只写程序，参数请写在「args」中"
-    },
-    "config-plugin-discover-auto": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a program name, an absolute path or a path that starts with ~/, without variables",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为程序名、绝对路径或以 ~/ 开头的路径，不能含有变量"
-    },
-    "config-plugin-discover-name": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a program name that may use * and ?, without a path",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为不带路径的程序名，可以使用 * 和 ?"
-    },
-    "config-plugin-discover-pattern": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a path relative to the project folder or one that starts with ~/, without .., drive letters or variables",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为相对于项目目录或以 ~/ 开头的路径，不能有 ..、盘符或变量"
-    },
-    "config-plugin-discover-variable": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t use { $value }, because the discover command runs when a menu opens and only settings that aren’t secret, ${ \"{\" }project:root{ \"}\" }, ${ \"{\" }plugin:dir{ \"}\" }, ${ \"{\" }host:os{ \"}\" } and ${ \"{\" }host:arch{ \"}\" } are known then",
-      "zh-CN": "{ $key }中不能使用 { $value }，列出候选值的命令在打开菜单时运行，此时只能取得非机密设置、${ \"{\" }project:root{ \"}\" }、${ \"{\" }plugin:dir{ \"}\" }、${ \"{\" }host:os{ \"}\" } 和 ${ \"{\" }host:arch{ \"}\" }"
     },
     "config-plugin-dotted-id": {
       "args": [
@@ -3381,12 +3190,6 @@
       "en-US": "{ $key } must not be empty",
       "zh-CN": "{ $key }不能为空"
     },
-    "config-plugin-empty-dialog": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "the dialog has no fields and no command button",
-      "zh-CN": "对话框没有字段，也没有命令按钮"
-    },
     "config-plugin-entry": {
       "args": [
         "field",
@@ -3408,44 +3211,11 @@
       "en-US": "{ $field }[{ $index }] ({ $name }): { $reason }",
       "zh-CN": "{ $field }[{ $index }]（{ $name }）：{ $reason }"
     },
-    "config-plugin-exclusive": {
-      "args": [
-        "key",
-        "other"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t be used together with \"{ $other }\"",
-      "zh-CN": "{ $key }不能与「{ $other }」同时使用"
-    },
     "config-plugin-expect-array": {
       "args": [],
       "domain": "plugins",
       "en-US": "an array",
       "zh-CN": "数组"
-    },
-    "config-plugin-expect-bool": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "true or false",
-      "zh-CN": "{ \" \" }true 或 false"
-    },
-    "config-plugin-expect-bool-or-object": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "true, false or a condition object",
-      "zh-CN": "{ \" \" }true、false 或条件对象"
-    },
-    "config-plugin-expect-char": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "a single character",
-      "zh-CN": "单个字符"
-    },
-    "config-plugin-expect-number": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "a number",
-      "zh-CN": "数字"
     },
     "config-plugin-expect-object": {
       "args": [],
@@ -3453,35 +3223,11 @@
       "en-US": "an object",
       "zh-CN": "对象"
     },
-    "config-plugin-expect-pair": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "an array of two non-empty strings",
-      "zh-CN": "由两个非空字符串组成的数组"
-    },
-    "config-plugin-expect-scalars": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "a boolean, a number, a string or an array of them",
-      "zh-CN": "布尔值、数字、字符串或由它们组成的数组"
-    },
     "config-plugin-expect-string": {
       "args": [],
       "domain": "plugins",
       "en-US": "a string",
       "zh-CN": "字符串"
-    },
-    "config-plugin-expect-string-or-object": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "a string or an object",
-      "zh-CN": "字符串或对象"
-    },
-    "config-plugin-expect-string-or-strings": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "a string or an array of strings",
-      "zh-CN": "字符串或字符串数组"
     },
     "config-plugin-expect-strings": {
       "args": [],
@@ -3495,67 +3241,6 @@
       "en-US": "a non-empty string",
       "zh-CN": "非空字符串"
     },
-    "config-plugin-extension-mismatch": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, whose extension isn’t in \"extensions\"",
-      "zh-CN": "{ $key }的值 { $value } 的扩展名不在「extensions」之中"
-    },
-    "config-plugin-fallback-needs-setting": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } applies only when \"program\" references a setting",
-      "zh-CN": "{ $key }只在「program」引用设置时适用"
-    },
-    "config-plugin-files-reference": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t use { $value }, which is only allowed as a whole item of \"args\"",
-      "zh-CN": "{ $key }中不能使用 { $value }，它只能作为「args」中单独的一项"
-    },
-    "config-plugin-flag-variable": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t reference { $value }, because flag arguments are passed as written",
-      "zh-CN": "{ $key }中不能引用 { $value }，开关参数按原文传递"
-    },
-    "config-plugin-flags-condition": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } reads { $value }, a setting or input of type \"flags\", which conditions can’t use",
-      "zh-CN": "条件不能读取「flags」类型的设置或输入，{ $key }读取了 { $value }"
-    },
-    "config-plugin-group": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } must be a capture group number from 1 to 9 that exists in \"regexp\"",
-      "zh-CN": "{ $key }须为 1 至 9 之间、且在「regexp」中存在的捕获组序号"
-    },
-    "config-plugin-host-setting": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } references { $value }, which isn’t a declared string setting",
-      "zh-CN": "{ $key }引用的 { $value } 不是已声明的字符串设置"
-    },
     "config-plugin-in-file": {
       "args": [
         "file",
@@ -3564,91 +3249,6 @@
       "domain": "plugins",
       "en-US": "{ $file }: { $reason }",
       "zh-CN": "{ $file }：{ $reason }"
-    },
-    "config-plugin-indent": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can only contain spaces and tabs",
-      "zh-CN": "{ $key }只能含有空格与制表符"
-    },
-    "config-plugin-input-reference": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t reference a runtime input",
-      "zh-CN": "{ $key }中不能引用运行时输入"
-    },
-    "config-plugin-invalid-command": {
-      "args": [
-        "field",
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, a command of this plugin that has errors. See { $field }",
-      "zh-CN": "{ $key }的值 { $value } 是此插件中有错误的命令，见 { $field }"
-    },
-    "config-plugin-invalid-dialog": {
-      "args": [
-        "field",
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, a dialog of this plugin that has errors. See { $field }",
-      "zh-CN": "{ $key }的值 { $value } 是此插件中有错误的对话框，见 { $field }"
-    },
-    "config-plugin-invalid-input": {
-      "args": [
-        "field",
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } references input { $value }, which has errors. See { $field }",
-      "zh-CN": "{ $key }引用的输入 { $value } 有错误，见 { $field }"
-    },
-    "config-plugin-invalid-row": {
-      "args": [
-        "field",
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, a setting or input that has errors. See { $field }",
-      "zh-CN": "{ $key }的值 { $value } 对应的设置或输入有错误，见 { $field }"
-    },
-    "config-plugin-invalid-setting": {
-      "args": [
-        "field",
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } references setting { $value }, which has errors. See { $field }",
-      "zh-CN": "{ $key }引用的设置 { $value } 有错误，见 { $field }"
-    },
-    "config-plugin-invocation-args": {
-      "args": [
-        "args",
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } starts { $value }, but its permission requires \"args\" to start with { $args }",
-      "zh-CN": "{ $key }启动 { $value }，但它的权限要求「args」以 { $args } 开头"
-    },
-    "config-plugin-invocation-shell": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } runs { $value } through a shell, but the permission for { $value } only covers commands with \"shell\": false",
-      "zh-CN": "{ $key }经 shell 运行 { $value }，但 { $value } 的权限只覆盖 \"shell\": false 的命令"
     },
     "config-plugin-key": {
       "args": [
@@ -3666,22 +3266,6 @@
       "domain": "plugins",
       "en-US": "{ $key } is { $value }, which an earlier setting or input already uses",
       "zh-CN": "{ $key }的值 { $value } 已被前面的设置或输入使用"
-    },
-    "config-plugin-limit": {
-      "args": [
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "exceeds the limit of { $limit } entries, so it is ignored",
-      "zh-CN": "超过 { $limit } 项的上限，已忽略"
-    },
-    "config-plugin-line-break": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } must be non-empty text on a single line",
-      "zh-CN": "{ $key }须为不含换行的非空文字"
     },
     "config-plugin-list-or": {
       "args": [
@@ -3706,15 +3290,6 @@
       "en-US": "The translation of { $key } is blank, so the reference is shown instead",
       "zh-CN": "{ $key } 的译文为空白，已改为显示引用"
     },
-    "config-plugin-locale-missing-at": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } uses locale key { $value }, which the locale files don’t define for every interface language. The reference is shown where it is missing",
-      "zh-CN": "{ $key }使用的语言键 { $value } 并非在每种界面语言下都有定义，缺少时显示引用"
-    },
     "config-plugin-locale-missing-key": {
       "args": [
         "key"
@@ -3722,40 +3297,6 @@
       "domain": "plugins",
       "en-US": "Missing locale key: { $key }",
       "zh-CN": "缺少语言键：{ $key }"
-    },
-    "config-plugin-locale-too-long": {
-      "args": [
-        "key",
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "The translation of { $key } is longer than { $limit } characters, so the reference is shown instead",
-      "zh-CN": "{ $key } 的译文超过 { $limit } 个字符，已改为显示引用"
-    },
-    "config-plugin-lookup-env": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } sets { $value }, which changes how programs are found or loaded and needs the \"process\" permission",
-      "zh-CN": "{ $key }设置的 { $value } 会改变程序的查找或加载方式，需要 \"process\" 权限"
-    },
-    "config-plugin-menu-icon": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } must be a built-in icon such as \"winc:run\"",
-      "zh-CN": "{ $key }须为内置图标，例如 \"winc:run\""
-    },
-    "config-plugin-min-above-max": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } must not be greater than \"max\"",
-      "zh-CN": "{ $key }不能大于「max」"
     },
     "config-plugin-missing": {
       "args": [
@@ -3765,15 +3306,6 @@
       "en-US": "missing required field { $key }",
       "zh-CN": "缺少必需的字段{ $key }"
     },
-    "config-plugin-missing-choice": {
-      "args": [
-        "key",
-        "values"
-      ],
-      "domain": "plugins",
-      "en-US": "missing required field { $key }, expected { $values }",
-      "zh-CN": "缺少必需的字段{ $key }，可用的取值为 { $values }"
-    },
     "config-plugin-missing-file": {
       "args": [
         "key",
@@ -3782,95 +3314,6 @@
       "domain": "plugins",
       "en-US": "{ $key } names { $value }, which doesn’t exist in the plugin folder",
       "zh-CN": "{ $key }所指的文件 { $value } 在插件目录中不存在"
-    },
-    "config-plugin-needs-one": {
-      "args": [
-        "key",
-        "values"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } must set exactly one of { $values }",
-      "zh-CN": "{ $key }须恰好写出 { $values } 之一"
-    },
-    "config-plugin-nested-pattern": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } refers to named problem pattern { $value }, but a named pattern can’t refer to another one",
-      "zh-CN": "{ $key }引用了命名问题模式 { $value }，命名问题模式不能引用另一个命名问题模式"
-    },
-    "config-plugin-no-platform-value": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } has no value for { $value } and no \"default\"",
-      "zh-CN": "{ $key }没有 { $value } 的值，也没有 \"default\""
-    },
-    "config-plugin-not-an-option": {
-      "args": [
-        "key",
-        "value",
-        "values"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected one of the options { $values }",
-      "zh-CN": "{ $key }的值 { $value } 不是可选项，可选项为 { $values }"
-    },
-    "config-plugin-not-built-in-language": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which isn’t a built-in language. \"extends\" takes the id of a built-in language",
-      "zh-CN": "{ $key }的值 { $value } 不是内置语言，「extends」只能填写内置语言的标识"
-    },
-    "config-plugin-not-for-secret": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t be set on a secret setting or input",
-      "zh-CN": "机密设置与机密输入不能设置{ $key }"
-    },
-    "config-plugin-not-for-type": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t be used with { $value }",
-      "zh-CN": "{ $key }不能与 { $value } 一起使用"
-    },
-    "config-plugin-not-global-path": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected an absolute path or a path starting with \"~/\"",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为绝对路径或以 ~/ 开头的路径"
-    },
-    "config-plugin-not-increasing": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } must be in strictly increasing order",
-      "zh-CN": "{ $key }须严格递增"
-    },
-    "config-plugin-not-integer": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected a whole number",
-      "zh-CN": "{ $key }的值 { $value } 不是整数"
     },
     "config-plugin-not-one-of": {
       "args": [
@@ -3882,216 +3325,11 @@
       "en-US": "{ $key } is { $value }, expected { $values }",
       "zh-CN": "{ $key }的值 { $value } 无效，可用的取值为 { $values }"
     },
-    "config-plugin-not-svg": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } must be an SVG file",
-      "zh-CN": "{ $key }须为 SVG 文件"
-    },
-    "config-plugin-only-background": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can only be set on commands with \"in\": \"background\"",
-      "zh-CN": "只有 \"in\" 为 \"background\" 的命令才能设置{ $key }"
-    },
-    "config-plugin-option-labels": {
-      "args": [
-        "count",
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } must have { $count } items, one for each option",
-      "zh-CN": "{ $key }须有 { $count } 项，与各个可选项一一对应"
-    },
-    "config-plugin-out-of-range": {
-      "args": [
-        "key",
-        "range",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, outside the allowed range { $range }",
-      "zh-CN": "{ $key }的值 { $value } 超出允许的范围 { $range }"
-    },
-    "config-plugin-pattern-mismatch": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which doesn’t match \"pattern\"",
-      "zh-CN": "{ $key }的值 { $value } 不匹配「pattern」"
-    },
-    "config-plugin-permission-variable": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } uses { $value }, but a permission can only use { \"${plugin:dir}\" }",
-      "zh-CN": "{ $key }引用了 { $value }，权限中只能引用 { \"${plugin:dir}\" }"
-    },
-    "config-plugin-plugin-dir-field": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } uses { \"${plugin:dir}\" }, which only \"command\", \"args\" and \"cwd\" can use",
-      "zh-CN": "{ $key }引用了 { \"${plugin:dir}\" }，只有「command」「args」和「cwd」可以引用它"
-    },
-    "config-plugin-program-arguments": {
-      "args": [
-        "example",
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, but a permission names only the program, such as { $example }",
-      "zh-CN": "{ $key }的值 { $value } 带有参数，权限只写程序名，例如 { $example }"
-    },
-    "config-plugin-program-reference": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, but a reference must be the whole value and name a setting, such as \"${ \"{\" }setting:interpreter{ \"}\" }\"",
-      "zh-CN": "{ $key }的值 { $value } 无效，引用须是整个值并引用设置，例如 \"${ \"{\" }setting:interpreter{ \"}\" }\""
-    },
-    "config-plugin-program-setting": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } references setting { $value }, which is neither a file setting nor a choice setting whose options are all programs or paths",
-      "zh-CN": "{ $key }引用的设置 { $value } 既不是文件设置，也不是选项均为程序或路径的选择设置"
-    },
-    "config-plugin-range": {
-      "args": [
-        "key",
-        "max",
-        "min"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } must be a whole number from { $min } to { $max }",
-      "zh-CN": "{ $key }须为 { $min } 至 { $max } 之间的整数"
-    },
-    "config-plugin-repeated-program": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which an earlier entry already requires",
-      "zh-CN": "{ $key }的值 { $value } 已由前面的一项要求"
-    },
-    "config-plugin-requires": {
-      "args": [
-        "key",
-        "other"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } requires \"{ $other }\" as well",
-      "zh-CN": "{ $key }需要同时写出「{ $other }」"
-    },
-    "config-plugin-reserved-env": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } sets { $value }, but names that start with \"WINC_\" are reserved for Winc",
-      "zh-CN": "{ $key }设置的 { $value } 以 \"WINC_\" 开头，该前缀由 Winc 保留"
-    },
     "config-plugin-root-not-object": {
       "args": [],
       "domain": "plugins",
       "en-US": "The top level of plugin.json must be an object",
       "zh-CN": "plugin.json 的顶层须为对象"
-    },
-    "config-plugin-row-only": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can only be used in the \"when\" of a dialog row",
-      "zh-CN": "{ $key }只能用于对话框行的「when」"
-    },
-    "config-plugin-save-conflict": {
-      "args": [
-        "key",
-        "other",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t be used when \"{ $other }\" is { $value }",
-      "zh-CN": "「{ $other }」为 { $value } 时不能使用{ $key }"
-    },
-    "config-plugin-save-interactive": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t be used on a command that references an input or the selected text",
-      "zh-CN": "引用了输入或选中文字的命令不能使用{ $key }"
-    },
-    "config-plugin-secret-condition": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } reads secret setting { $value }, which conditions can’t use",
-      "zh-CN": "条件不能读取机密设置，{ $key }读取了 { $value }"
-    },
-    "config-plugin-secret-reference": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } references a secret, which is only allowed in \"env\"",
-      "zh-CN": "{ $key }引用了机密值，机密值只能在「env」中引用"
-    },
-    "config-plugin-server-variable": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } uses { $value }, which language server commands don’t support. Only { \"${setting:<key>}\" } is available there",
-      "zh-CN": "{ $key }中的 { $value } 不能用于语言服务器命令，这里只能引用 { \"${setting:<key>}\" }"
-    },
-    "config-plugin-shadows-builtin": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which runs this plugin’s own command instead of the built-in command of the same name. Rename the plugin command to run the built-in",
-      "zh-CN": "{ $key }的值 { $value } 运行的是此插件的同名命令，而不是内置命令。要运行内置命令，请给此插件的命令改名"
-    },
-    "config-plugin-shell-text": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t contain { $value } while it references variables: shells read it differently, so values can’t be passed through unchanged. Remove it, set \"shell\" to false and use \"args\", or put the value in \"env\" and read it in a script",
-      "zh-CN": "{ $key }引用变量时不能含有 { $value }，各种 shell 对它的读法不同，无法保证值原样传递。请去掉，或设置「shell」为 false 并用「args」传参，或把值放进「env」后在脚本中读取"
-    },
-    "config-plugin-snippet-location": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, but a snippet menu item can only appear in \"editor\" and \"selection\"",
-      "zh-CN": "{ $key }的值 { $value } 无效，片段菜单项只能出现在 \"editor\" 与 \"selection\""
     },
     "config-plugin-syntax": {
       "args": [
@@ -4109,42 +3347,6 @@
       "en-US": "the entry",
       "zh-CN": "条目"
     },
-    "config-plugin-too-long": {
-      "args": [
-        "key",
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is longer than { $limit } bytes",
-      "zh-CN": "{ $key }超过 { $limit } 字节的上限"
-    },
-    "config-plugin-too-many": {
-      "args": [
-        "key",
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } has more than { $limit } items",
-      "zh-CN": "{ $key }超过 { $limit } 项的上限"
-    },
-    "config-plugin-too-many-chars": {
-      "args": [
-        "key",
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is longer than { $limit } characters",
-      "zh-CN": "{ $key }超过 { $limit } 个字符的上限"
-    },
-    "config-plugin-tool-variable": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } uses { $value }, which formatter and fixer commands don’t support. Use { \"{file}\" } for the file path and { \"${setting:<key>}\" } for a setting",
-      "zh-CN": "{ $key }中的 { $value } 不能用于格式化与修复命令。文件路径请写 { \"{file}\" }，设置请写 { \"${setting:<key>}\" }"
-    },
     "config-plugin-type": {
       "args": [
         "expected",
@@ -4153,96 +3355,6 @@
       "domain": "plugins",
       "en-US": "{ $key } must be { $expected }",
       "zh-CN": "{ $key }须为{ $expected }"
-    },
-    "config-plugin-uncovered": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } runs { $value }, which \"permissions\" doesn’t cover. Add \"process\", or { \"{\" }\"kind\": \"process\", \"command\": { $value }{ \"}\" } for this program only",
-      "zh-CN": "{ $key }运行的 { $value } 不在「permissions」的范围之内。请添加 \"process\"，或只覆盖这个程序的 { \"{\" }\"kind\": \"process\", \"command\": { $value }{ \"}\" }"
-    },
-    "config-plugin-uncovered-line": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } isn’t a single program call, which only the \"process\" permission covers",
-      "zh-CN": "{ $key }不是单个程序调用，只有 \"process\" 权限能覆盖"
-    },
-    "config-plugin-uncovered-path": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } runs { $value }, which \"permissions\" doesn’t cover. A program path needs the \"process\" permission. A script in the plugin folder can instead be started through an interpreter such as \"sh\" with { \"${plugin:dir}\" } in \"args\"",
-      "zh-CN": "{ $key }运行的 { $value } 不在「permissions」的范围之内。程序路径须由 \"process\" 权限覆盖。插件目录中的脚本也可以通过 \"sh\" 等解释器启动，在 \"args\" 中写 { \"${plugin:dir}\" }"
-    },
-    "config-plugin-uncovered-setting": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } runs { $value }, which \"permissions\" doesn’t cover. A program taken from a setting needs the \"process\" permission",
-      "zh-CN": "{ $key }运行的 { $value } 不在「permissions」的范围之内。取自设置的程序须由 \"process\" 权限覆盖"
-    },
-    "config-plugin-undeclared-platform": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } lists { $value }, which isn’t in the top-level \"platforms\"",
-      "zh-CN": "{ $key }中的 { $value } 不在顶层「platforms」之中"
-    },
-    "config-plugin-unknown-command": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which is neither a built-in command nor a command of this plugin",
-      "zh-CN": "{ $key }的值 { $value } 既不是内置命令，也不是此插件的命令"
-    },
-    "config-plugin-unknown-dialog": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which isn’t a dialog of this plugin",
-      "zh-CN": "{ $key }的值 { $value } 不是此插件的对话框"
-    },
-    "config-plugin-unknown-icon": {
-      "args": [
-        "key",
-        "names",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which isn’t a built-in icon. Built-in icons: { $names }",
-      "zh-CN": "{ $key }的值 { $value } 不是内置图标，内置图标有 { $names }"
-    },
-    "config-plugin-unknown-input": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } references input { $value }, which the plugin doesn’t declare",
-      "zh-CN": "{ $key }引用了插件未声明的输入 { $value }"
-    },
-    "config-plugin-unknown-install": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which is not a command of this plugin",
-      "zh-CN": "{ $key }的值 { $value } 不是此插件的命令"
     },
     "config-plugin-unknown-key": {
       "args": [
@@ -4262,77 +3374,13 @@
       "en-US": "unknown key { $key } is ignored, did you mean \"{ $suggestion }\"?",
       "zh-CN": "已忽略未知的键{ $key }，是否应为「{ $suggestion }」？"
     },
-    "config-plugin-unknown-pattern": {
+    "config-project-ignore-failed": {
       "args": [
-        "key",
-        "names",
-        "value"
+        "error"
       ],
-      "domain": "plugins",
-      "en-US": "{ $key } refers to problem pattern { $value }, which isn’t defined. Available: { $names }",
-      "zh-CN": "{ $key }引用的问题模式 { $value } 未定义，可用的有 { $names }"
-    },
-    "config-plugin-unknown-row": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, which is neither a declared setting nor a declared input",
-      "zh-CN": "{ $key }的值 { $value } 既不是已声明的设置，也不是已声明的输入"
-    },
-    "config-plugin-unknown-setting": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } references setting { $value }, which the plugin doesn’t declare",
-      "zh-CN": "{ $key }引用了插件未声明的设置 { $value }"
-    },
-    "config-plugin-unknown-variable": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } uses unknown variable { $value }",
-      "zh-CN": "{ $key }中的变量 { $value } 不存在"
-    },
-    "config-plugin-unshown-value": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } references { $value }, which this dialog doesn’t show",
-      "zh-CN": "{ $key }引用的 { $value } 不在此对话框中"
-    },
-    "config-plugin-unused-platform-value": {
-      "args": [
-        "key"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } isn’t used on any system this entry runs on",
-      "zh-CN": "{ $key }不会用于条目运行的任何系统"
-    },
-    "config-plugin-upper-extension": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } is { $value }, expected the extension in lowercase",
-      "zh-CN": "{ $key }的值 { $value } 含有大写字母，扩展名须为小写"
-    },
-    "config-plugin-whole-argument": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } can’t use { $value } here, which expands to whole arguments and is only allowed as a whole item of \"args\", or in \"command\" run by a shell as a separate word between spaces or tabs, outside quotes",
-      "zh-CN": "{ $key }中不能这样使用 { $value }，它展开为完整的参数，只能作为「args」中单独的一项，或在交给 shell 的「command」中作为单独的一个词：前后是空格或制表符，且不在引号内"
+      "domain": "config",
+      "en-US": "Workspace settings were saved, but .plinth/.gitignore could not be updated. { $error }",
+      "zh-CN": "工作区设置已保存，但未能更新 .plinth/.gitignore。{ $error }"
     },
     "config-project-invalid-json": {
       "args": [],
@@ -4645,8 +3693,8 @@
         "names"
       ],
       "domain": "editor",
-      "en-US": "Auto-merged non-overlapping disk changes into { $names }",
-      "zh-CN": "已自动三方合并 { $names } 中的无冲突磁盘改动"
+      "en-US": "Merged external changes into { $names }",
+      "zh-CN": "已将外部修改合并到 { $names }"
     },
     "editor-disk-conflict-choose-first": {
       "args": [
@@ -5191,6 +4239,50 @@
       "en-US": "… Line too long; showing the first { $count } characters",
       "zh-CN": "… 此行过长，仅显示前 { $count } 个字符"
     },
+    "editor-merge-after": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Draft after merge",
+      "zh-CN": "合并后的草稿"
+    },
+    "editor-merge-before": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Draft before merge",
+      "zh-CN": "合并前的草稿"
+    },
+    "editor-merge-review": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Review Changes",
+      "zh-CN": "查看变化"
+    },
+    "editor-merge-stale": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "The document or comparison has changed. Action canceled.",
+      "zh-CN": "文稿或比较页已变化，操作已取消。"
+    },
+    "editor-merge-title": {
+      "args": [
+        "name"
+      ],
+      "domain": "editor",
+      "en-US": "{ $name } · External Changes",
+      "zh-CN": "{ $name } · 外部修改"
+    },
+    "editor-merge-undo": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Undo Merge",
+      "zh-CN": "撤销合并"
+    },
+    "editor-merge-undo-detail": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Undo restores your draft and leaves the file on disk unchanged.",
+      "zh-CN": "撤销会恢复合并前的草稿，保留磁盘上的版本。"
+    },
     "editor-moved-while-saving": {
       "args": [],
       "domain": "editor",
@@ -5647,6 +4739,12 @@
       "en-US": "Variable",
       "zh-CN": "变量"
     },
+    "editor-table-formatted": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Table aligned",
+      "zh-CN": "已对齐表格"
+    },
     "editor-temp-file-failed": {
       "args": [],
       "domain": "editor",
@@ -5828,6 +4926,14 @@
       "en-US": "Column-aligned tables can’t be wrapped",
       "zh-CN": "按列对齐的表格不支持自动换行"
     },
+    "export-asset-occupied": {
+      "args": [
+        "path"
+      ],
+      "domain": "settings",
+      "en-US": "An existing item at { $path } prevents export. Choose a different file name or directory.",
+      "zh-CN": "资源路径 { $path } 已被占用。请换用其他导出文件名或目录。"
+    },
     "export-copied-html": {
       "args": [],
       "domain": "settings",
@@ -5868,6 +4974,12 @@
       "en-US": "An export is already in progress",
       "zh-CN": "正在导出，请等待当前任务完成"
     },
+    "export-incomplete-source": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "The full document text is unavailable. Export or printing stopped without changing any files.",
+      "zh-CN": "无法获取完整的文档内容，已停止导出或打印。原文件未改动。"
+    },
     "export-no-document": {
       "args": [],
       "domain": "settings",
@@ -5907,6 +5019,14 @@
       "domain": "settings",
       "en-US": "Export as PDF",
       "zh-CN": "导出为 PDF"
+    },
+    "export-png-too-tall": {
+      "args": [
+        "limit"
+      ],
+      "domain": "settings",
+      "en-US": "The PNG height exceeds { $limit } pixels. Reduce the export scale or export as PDF.",
+      "zh-CN": "长图高度超过 { $limit } 像素。请降低导出倍率或改用 PDF。"
     },
     "export-preset-compact": {
       "args": [],
@@ -6088,12 +5208,6 @@
       "en-US": "This commit isn’t on the current branch",
       "zh-CN": "此提交不在当前分支上"
     },
-    "git-remote-head-missing": {
-      "args": [],
-      "domain": "git",
-      "en-US": "The repository did not report a default branch",
-      "zh-CN": "仓库没有提供默认分支"
-    },
     "git-run-failed": {
       "args": [],
       "domain": "git",
@@ -6177,6 +5291,372 @@
       "domain": "git",
       "en-US": "Invalid pattern “{ $glob }” in git.worktreeCopy: { $error }",
       "zh-CN": "git.worktreeCopy 中的「{ $glob }」有误：{ $error }"
+    },
+    "host-account": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Cloudflare account ID",
+      "zh-CN": "Cloudflare 账户 ID"
+    },
+    "host-add": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Add Image Host",
+      "zh-CN": "添加图床"
+    },
+    "host-arguments": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Arguments",
+      "zh-CN": "参数"
+    },
+    "host-arguments-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Enter a JSON array with a separate file placeholder. Leave empty to pass only the temporary image path.",
+      "zh-CN": "填写 JSON 数组，包含一个独立的文件占位符。留空时只传图片副本路径。"
+    },
+    "host-auto": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Automatically upload inserted images",
+      "zh-CN": "粘贴或拖入图片时自动上传"
+    },
+    "host-auto-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Upload new local images without asking. Keep originals and skip links in pasted text.",
+      "zh-CN": "新插入的本地图片会直接上传，不再逐次确认。保留原件，跳过文本中的链接。"
+    },
+    "host-automatic": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Automatic",
+      "zh-CN": "自动"
+    },
+    "host-bound": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Remove this profile’s credential before changing the destination.",
+      "zh-CN": "请先移除此图床的凭证，再更改目标。"
+    },
+    "host-branch": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Branch",
+      "zh-CN": "分支"
+    },
+    "host-bucket": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Bucket",
+      "zh-CN": "存储桶"
+    },
+    "host-changed": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "The profile has changed. Select the image host again.",
+      "zh-CN": "图床配置已变更，请重新选择图床。"
+    },
+    "host-collapse": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Collapse",
+      "zh-CN": "收起"
+    },
+    "host-command": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Custom command",
+      "zh-CN": "自定义命令"
+    },
+    "host-command-error": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Cannot launch the uploader. Check its path and execution permission.",
+      "zh-CN": "无法启动上传程序，请检查文件路径和执行权限。"
+    },
+    "host-compatible": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Other S3-compatible service",
+      "zh-CN": "其他 S3 兼容服务"
+    },
+    "host-config-error": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Check the image host address, bucket, region or arguments.",
+      "zh-CN": "图床配置有误，请检查地址、存储桶、区域或参数。"
+    },
+    "host-confirm": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Confirm",
+      "zh-CN": "确认"
+    },
+    "host-connection": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Host configuration",
+      "zh-CN": "图床配置"
+    },
+    "host-cos": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Tencent Cloud COS",
+      "zh-CN": "腾讯云 COS"
+    },
+    "host-credential-error": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Check the system credential store and saved secret. Linux requires secret-tool.",
+      "zh-CN": "无法访问密钥，请检查系统凭证库和已保存的密钥。Linux 需要 secret-tool。"
+    },
+    "host-default-branch": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Default branch",
+      "zh-CN": "默认分支"
+    },
+    "host-disabled": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Off",
+      "zh-CN": "已关闭"
+    },
+    "host-domain": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Public base URL",
+      "zh-CN": "公开访问地址"
+    },
+    "host-domain-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Used to build image links. Make sure the images are publicly readable.",
+      "zh-CN": "用于生成图片链接，请确保图片可公开访问。"
+    },
+    "host-domain-required": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Required · https://…",
+      "zh-CN": "必填 · https://…"
+    },
+    "host-edit": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Edit",
+      "zh-CN": "编辑"
+    },
+    "host-endpoint": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Upload endpoint",
+      "zh-CN": "上传地址"
+    },
+    "host-endpoint-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Use HTTPS and store credentials separately.",
+      "zh-CN": "使用 HTTPS 地址，凭证请单独保存。"
+    },
+    "host-forget": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Remove saved credential",
+      "zh-CN": "移除已保存的凭证"
+    },
+    "host-forget-btn": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Remove…",
+      "zh-CN": "移除…"
+    },
+    "host-forget-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Delete this secret from the system credential store. Make sure you have a backup.",
+      "zh-CN": "从系统凭证库删除此配置的密钥。请确认已有备份。"
+    },
+    "host-header": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Authentication header",
+      "zh-CN": "认证请求头"
+    },
+    "host-header-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Defaults to a Bearer token. Alternatively enter an X- header name such as X-API-Key.",
+      "zh-CN": "默认使用 Bearer 令牌。也可填写 X-API-Key 等以 X- 开头的请求头名。"
+    },
+    "host-insert-busy": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Another upload is running. The newly inserted images remain local.",
+      "zh-CN": "正在上传其他图片，本次插入的图片已保留在本地。"
+    },
+    "host-insert-kept": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Inserted images are not eligible for upload and remain local.",
+      "zh-CN": "新插入的图片不符合上传条件，已保留在本地。"
+    },
+    "host-manifest": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Plugin manifest",
+      "zh-CN": "插件清单"
+    },
+    "host-manifest-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Enter the absolute path of a trusted uploader.json. Saving imports HTTP rules without executing plugin code.",
+      "zh-CN": "填写可信 uploader.json 的绝对路径。保存时导入 HTTP 规则，不执行插件代码。"
+    },
+    "host-manual": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Manual",
+      "zh-CN": "手动"
+    },
+    "host-name": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Profile name",
+      "zh-CN": "配置名称"
+    },
+    "host-oss": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Alibaba Cloud OSS",
+      "zh-CN": "阿里云 OSS"
+    },
+    "host-part": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "File field",
+      "zh-CN": "文件字段"
+    },
+    "host-paste": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Save from clipboard…",
+      "zh-CN": "从剪贴板保存…"
+    },
+    "host-plugin": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Uploader plugin",
+      "zh-CN": "上传插件"
+    },
+    "host-pointer": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Response URL pointer",
+      "zh-CN": "返回链接的 JSON 指针"
+    },
+    "host-prefix": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Object prefix",
+      "zh-CN": "存储路径前缀"
+    },
+    "host-profile": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Image host",
+      "zh-CN": "当前图床"
+    },
+    "host-profile-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Select a saved profile or choose Add Image Host to create one.",
+      "zh-CN": "选择已有配置，或从「添加图床」新建配置。"
+    },
+    "host-program": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Executable",
+      "zh-CN": "可执行文件"
+    },
+    "host-program-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Use the absolute path of a trusted program. It can access your files and must print an HTTPS URL on its last line.",
+      "zh-CN": "仅选择可信程序的绝对路径。程序可以访问你的文件，需在最后一行输出 HTTPS 链接。"
+    },
+    "host-qiniu": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Qiniu Kodo",
+      "zh-CN": "七牛云 Kodo"
+    },
+    "host-region": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Region",
+      "zh-CN": "区域"
+    },
+    "host-region-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Use the region ID of your bucket.",
+      "zh-CN": "使用存储桶所在区域的标识。"
+    },
+    "host-remove": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Delete profile",
+      "zh-CN": "删除图床配置"
+    },
+    "host-remove-btn": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Delete profile…",
+      "zh-CN": "删除配置…"
+    },
+    "host-remove-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Removes this local profile only. Remove its saved credential first. Hosted files are unaffected.",
+      "zh-CN": "仅删除本机配置。请先移除已保存的凭证。不会删除已上传的图片。"
+    },
+    "host-repo": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "GitHub repository",
+      "zh-CN": "GitHub 仓库"
+    },
+    "host-saved": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Saved",
+      "zh-CN": "已保存"
+    },
+    "host-secret": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Secret key or token",
+      "zh-CN": "密钥或令牌"
+    },
+    "host-secret-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Confirm to save the clipboard value in the system credential store. Clear the clipboard afterward.",
+      "zh-CN": "确认后将剪贴板中的密钥存入系统凭证库。保存后请清理剪贴板。"
+    },
+    "host-transport-error": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Cannot reach the image host. Check the endpoint and connection.",
+      "zh-CN": "无法连接图床，请检查服务地址和网络。"
+    },
+    "host-updated": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Image host settings updated.",
+      "zh-CN": "图床配置已更新。"
     },
     "import-done": {
       "args": [
@@ -7486,6 +6966,12 @@
       "en-US": "Underline",
       "zh-CN": "下划线"
     },
+    "menu-upload-image": {
+      "args": [],
+      "domain": "menu",
+      "en-US": "Upload Image…",
+      "zh-CN": "上传图片…"
+    },
     "menu-view": {
       "args": [],
       "domain": "menu",
@@ -7686,23 +7172,11 @@
       "en-US": "{ $id } is already installed. Choose Update on its card to replace it.",
       "zh-CN": "{ $id } 已安装。如需更换版本，请在扩展卡片上选择「更新…」。"
     },
-    "plugin-applied": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Plugin result applied. You can undo this edit.",
-      "zh-CN": "已应用插件结果，可撤销。"
-    },
     "plugin-asset-icons": {
       "args": [],
       "domain": "plugins",
       "en-US": "File icons",
       "zh-CN": "文件图标"
-    },
-    "plugin-asset-snippets": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Snippets",
-      "zh-CN": "片段"
     },
     "plugin-asset-style-overlays": {
       "args": [],
@@ -7716,14 +7190,6 @@
       "en-US": "Color themes",
       "zh-CN": "配色主题"
     },
-    "plugin-awaits-grant": {
-      "args": [
-        "id"
-      ],
-      "domain": "plugins",
-      "en-US": "Installed { $id }. Review permissions when enabling it.",
-      "zh-CN": "已安装 { $id }，请在启用时审阅权限"
-    },
     "plugin-backup-source": {
       "args": [],
       "domain": "plugins",
@@ -7736,12 +7202,6 @@
       "en-US": "Couldn’t complete the extension operation",
       "zh-CN": "未能完成扩展操作"
     },
-    "plugin-changed": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "The plugin or its permissions changed. Nothing was saved. Refresh and review it again.",
-      "zh-CN": "插件或授权记录已变更，未保存。请刷新后重新审阅。"
-    },
     "plugin-choose-install": {
       "args": [],
       "domain": "plugins",
@@ -7753,14 +7213,6 @@
       "domain": "plugins",
       "en-US": "Update…",
       "zh-CN": "更新…"
-    },
-    "plugin-configure": {
-      "args": [
-        "name"
-      ],
-      "domain": "plugins",
-      "en-US": "Configure { $name }",
-      "zh-CN": "配置插件「{ $name }」"
     },
     "plugin-directory-mismatch": {
       "args": [
@@ -7782,88 +7234,6 @@
       "en-US": "Edit Style File",
       "zh-CN": "编辑样式文件"
     },
-    "plugin-field-apply": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Save",
-      "zh-CN": "保存"
-    },
-    "plugin-field-confirm": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Confirm plugin settings",
-      "zh-CN": "确认插件设置"
-    },
-    "plugin-field-flags": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Enter multiple choices as a JSON array",
-      "zh-CN": "用 JSON 数组填写多个选项"
-    },
-    "plugin-field-hint": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Details",
-      "zh-CN": "说明"
-    },
-    "plugin-field-invalid": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Check required fields, value ranges and available options.",
-      "zh-CN": "请检查必填项、取值范围和可用选项。"
-    },
-    "plugin-field-next": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Continue",
-      "zh-CN": "继续"
-    },
-    "plugin-field-off": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Off",
-      "zh-CN": "关闭"
-    },
-    "plugin-field-on": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "On",
-      "zh-CN": "开启"
-    },
-    "plugin-field-value": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Value",
-      "zh-CN": "取值"
-    },
-    "plugin-fix": {
-      "args": [
-        "language"
-      ],
-      "domain": "plugins",
-      "en-US": "Fix { $language } document",
-      "zh-CN": "修复 { $language } 文档"
-    },
-    "plugin-format": {
-      "args": [
-        "language"
-      ],
-      "domain": "plugins",
-      "en-US": "Format { $language } document",
-      "zh-CN": "格式化 { $language } 文档"
-    },
-    "plugin-git-hint": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Use an HTTPS URL without credentials. The repository must include plugin.json at its root.",
-      "zh-CN": "使用不含凭据的 HTTPS 地址，仓库根目录须包含 plugin.json。"
-    },
-    "plugin-git-url": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Repository URL",
-      "zh-CN": "仓库地址"
-    },
     "plugin-icons-applied": {
       "args": [
         "name"
@@ -7871,26 +7241,6 @@
       "domain": "plugins",
       "en-US": "Switched file icons to { $name }",
       "zh-CN": "已切换文件图标为 { $name }"
-    },
-    "plugin-incompatible": {
-      "args": [
-        "range"
-      ],
-      "domain": "plugins",
-      "en-US": "The plugin requires Winc { $range }.",
-      "zh-CN": "插件要求的 Winc 版本为 { $range }。"
-    },
-    "plugin-input-too-large": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Couldn’t read the input. Limit the text to 16 MiB.",
-      "zh-CN": "无法读取插件的输入，请将文本限制在 16 MiB 以内。"
-    },
-    "plugin-inspect": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Review Extension",
-      "zh-CN": "查看扩展"
     },
     "plugin-install": {
       "args": [],
@@ -7905,74 +7255,6 @@
       "domain": "plugins",
       "en-US": "Installed { $id }",
       "zh-CN": "已安装 { $id }"
-    },
-    "plugin-local-manual": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Local only. Confirm each run.",
-      "zh-CN": "仅限本机，每次运行前确认"
-    },
-    "plugin-lsp-clean": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "No diagnostics for this document.",
-      "zh-CN": "当前文档未报告问题。"
-    },
-    "plugin-lsp-completions": {
-      "args": [
-        "language"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $language } · List completion candidates",
-      "zh-CN": "{ $language } · 查看补全候选"
-    },
-    "plugin-lsp-diagnostics": {
-      "args": [
-        "language"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $language } · Check diagnostics",
-      "zh-CN": "{ $language } · 检查文档问题"
-    },
-    "plugin-lsp-empty": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "The language server returned no results.",
-      "zh-CN": "语言服务器没有返回相关内容。"
-    },
-    "plugin-lsp-format": {
-      "args": [
-        "language"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $language } · Format with language server",
-      "zh-CN": "{ $language } · 使用语言服务器格式化"
-    },
-    "plugin-lsp-hover": {
-      "args": [
-        "language"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $language } · Inspect symbol at cursor",
-      "zh-CN": "{ $language } · 查看光标处的符号说明"
-    },
-    "plugin-lsp-invalid": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "The language server returned an invalid result.",
-      "zh-CN": "语言服务器返回的结果无效。"
-    },
-    "plugin-lsp-timeout": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "The language server did not respond in time.",
-      "zh-CN": "语言服务器未在限定时间内返回结果。"
-    },
-    "plugin-lsp-unsupported": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "This language server does not support the requested action.",
-      "zh-CN": "当前语言服务器不支持这项操作。"
     },
     "plugin-manager": {
       "args": [],
@@ -7991,8 +7273,8 @@
         "id"
       ],
       "domain": "plugins",
-      "en-US": "{ $id } has no resources or commands supported by this version of Plinth.",
-      "zh-CN": "{ $id } 没有当前版本的 Plinth 可用的资源或命令。"
+      "en-US": "{ $id } has no resources supported by this version of Plinth.",
+      "zh-CN": "{ $id } 没有当前版本的 Plinth 可用的资源。"
     },
     "plugin-off-detail": {
       "args": [],
@@ -8000,33 +7282,11 @@
       "en-US": "Enable extensions to open the extensions folder, install or reload extensions.",
       "zh-CN": "启用后可打开扩展目录、安装或重新加载扩展。"
     },
-    "plugin-palette-label": {
-      "args": [
-        "id"
-      ],
-      "domain": "plugins",
-      "en-US": "Plugin · { $id }",
-      "zh-CN": "插件 · { $id }"
-    },
-    "plugin-permissions": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Permissions",
-      "zh-CN": "权限"
-    },
     "plugin-processing": {
       "args": [],
       "domain": "plugins",
       "en-US": "Processing plugin…",
       "zh-CN": "正在处理扩展…"
-    },
-    "plugin-program-missing": {
-      "args": [
-        "name"
-      ],
-      "domain": "plugins",
-      "en-US": "Couldn’t find a local executable for { $name }.",
-      "zh-CN": "在本机找不到可直接启动的程序 { $name }。"
     },
     "plugin-remove": {
       "args": [],
@@ -8048,6 +7308,12 @@
       "en-US": "Removed · Available to reinstall from a local backup",
       "zh-CN": "已移除 · 可从本机备份重新安装"
     },
+    "plugin-resource-mode": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Install themes, file icons, and interface languages. Extensions provide resources only and cannot run programs.",
+      "zh-CN": "可安装主题、文件图标和界面语言。扩展仅提供资源，不能运行程序。"
+    },
     "plugin-resources": {
       "args": [],
       "domain": "plugins",
@@ -8068,37 +7334,11 @@
       "en-US": "{ $id } changed during review. Reload and select the package again.",
       "zh-CN": "{ $id } 在确认期间发生了变化。请重新加载并选择扩展包。"
     },
-    "plugin-running": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Running a plugin command…",
-      "zh-CN": "插件命令正在运行…"
-    },
-    "plugin-shortcut-conflict": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Multiple plugins use this shortcut. Choose one from the command palette.",
-      "zh-CN": "多个插件使用这个快捷键，请从命令面板选择。"
-    },
-    "plugin-snippet-choices": {
-      "args": [
-        "values"
-      ],
-      "domain": "plugins",
-      "en-US": "↑↓ Switch option · { $values }",
-      "zh-CN": "↑↓ 切换选项 · { $values }"
-    },
     "plugin-source-folder": {
       "args": [],
       "domain": "plugins",
       "en-US": "Folder",
       "zh-CN": "扩展文件夹"
-    },
-    "plugin-source-git": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Git Repository",
-      "zh-CN": "Git 仓库"
     },
     "plugin-source-zip": {
       "args": [],
@@ -8106,23 +7346,11 @@
       "en-US": "ZIP File",
       "zh-CN": "ZIP 压缩包"
     },
-    "plugin-stale": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "The document, selection, or plugin changed. The operation was discarded.",
-      "zh-CN": "文档、选区或插件已变更，已放弃这次操作。"
-    },
     "plugin-state-save-failed": {
       "args": [],
       "domain": "plugins",
       "en-US": "Extension settings changed or could not be saved. Settings have been reloaded. Review them and try again.",
       "zh-CN": "扩展设置已变更或无法写入。已重新加载，请检查后重试。"
-    },
-    "plugin-terminal-disabled": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Enable the built-in terminal in Settings first.",
-      "zh-CN": "请先在设置中启用内置终端。"
     },
     "plugin-theme-applied": {
       "args": [
@@ -8132,17 +7360,13 @@
       "en-US": "Switched theme to { $name }",
       "zh-CN": "已切换主题为 { $name }"
     },
-    "plugin-tool-empty": {
-      "args": [],
+    "plugin-unsupported-resource": {
+      "args": [
+        "field"
+      ],
       "domain": "plugins",
-      "en-US": "The tool returned no text. The document was left unchanged.",
-      "zh-CN": "工具没有返回文本，已保留文档原内容。"
-    },
-    "plugin-tool-unchanged": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "The document already matches the tool output.",
-      "zh-CN": "工具返回的文本与当前文档相同。"
+      "en-US": "Unsupported in resource mode: { $field }.",
+      "zh-CN": "资源模式不支持 { $field }。"
     },
     "plugin-update": {
       "args": [],
@@ -8262,6 +7486,12 @@
       "domain": "preview",
       "en-US": "Plain blockquote",
       "zh-CN": "转为普通引用"
+    },
+    "preview-code-copied": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Code copied",
+      "zh-CN": "已复制代码"
     },
     "preview-code-copy": {
       "args": [],
@@ -8585,6 +7815,20 @@
       "en-US": "Image",
       "zh-CN": "图片"
     },
+    "preview-markdown-large-source": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Switched to source mode because this document is too large or complex to preview.",
+      "zh-CN": "文档过大或结构过于复杂，已切换到源码模式。"
+    },
+    "preview-markdown-layout-loading": {
+      "args": [
+        "percent"
+      ],
+      "domain": "preview",
+      "en-US": "Laying out Markdown… { $percent }%",
+      "zh-CN": "正在排版 Markdown… { $percent }%"
+    },
     "preview-markdown-link-ambiguous": {
       "args": [],
       "domain": "preview",
@@ -8613,11 +7857,60 @@
       "en-US": "Couldn’t open the link: { $error }",
       "zh-CN": "无法打开链接：{ $error }"
     },
+    "preview-markdown-section-badge": {
+      "args": [
+        "count",
+        "level"
+      ],
+      "domain": "preview",
+      "en-US": "H{ $level } · { $count } blocks",
+      "zh-CN": "H{ $level } · { $count } 块"
+    },
+    "preview-mermaid-error-empty": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Diagram source is empty",
+      "zh-CN": "图表内容为空"
+    },
+    "preview-mermaid-error-limit": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Diagram exceeds preview size limit",
+      "zh-CN": "元素数量超出预览上限"
+    },
+    "preview-mermaid-error-syntax": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Incomplete syntax or no valid elements",
+      "zh-CN": "语法不完整或缺少有效元素"
+    },
+    "preview-mermaid-error-unknown": {
+      "args": [
+        "kind"
+      ],
+      "domain": "preview",
+      "en-US": "Unrecognized diagram type: { $kind }",
+      "zh-CN": "未识别的图表类型：{ $kind }"
+    },
+    "preview-mermaid-error-unsupported": {
+      "args": [
+        "kind"
+      ],
+      "domain": "preview",
+      "en-US": "{ $kind } diagrams are not supported yet",
+      "zh-CN": "暂不支持绘制 { $kind } 图表"
+    },
     "preview-mermaid-preview": {
       "args": [],
       "domain": "preview",
       "en-US": "Preview diagram",
       "zh-CN": "预览图表"
+    },
+    "preview-mermaid-stale-notice": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Last valid preview — current edits are not shown yet",
+      "zh-CN": "上次有效预览，当前修改尚未显示"
     },
     "preview-mermaid-unsupported": {
       "args": [],
@@ -8851,6 +8144,12 @@
       "domain": "preview",
       "en-US": "Checklist",
       "zh-CN": "待办列表"
+    },
+    "preview-slash-template": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Template",
+      "zh-CN": "模板"
     },
     "preview-source-copy": {
       "args": [],
@@ -9723,6 +9022,28 @@
       "en-US": "Body Font",
       "zh-CN": "正文字体"
     },
+    "settings-body-font-size": {
+      "args": [
+        "size"
+      ],
+      "domain": "settings",
+      "en-US": "Body font size { $size }px",
+      "zh-CN": "正文字号 { $size }px"
+    },
+    "settings-body-font-size-limit": {
+      "args": [
+        "size"
+      ],
+      "domain": "settings",
+      "en-US": "Body font size is already { $size }px and can’t be adjusted further",
+      "zh-CN": "正文字号已为 { $size }px，无法继续调整"
+    },
+    "settings-body-font-weight": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Body Font Weight",
+      "zh-CN": "正文字重"
+    },
     "settings-check-now": {
       "args": [],
       "domain": "settings",
@@ -10282,6 +9603,36 @@
       "domain": "settings",
       "en-US": "A sea breeze.\n    The lighthouse glows.",
       "zh-CN": "海风吹过，\n    灯塔亮了。"
+    },
+    "settings-demo-line-num-1": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "## Design Notes",
+      "zh-CN": "## 设计笔记"
+    },
+    "settings-demo-line-num-2": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Keep **clear** hierarchy",
+      "zh-CN": "保留**清晰**的写作层次"
+    },
+    "settings-demo-line-num-3": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "> Hover gutter to reveal",
+      "zh-CN": "> 悬停行号栏显影逐行"
+    },
+    "settings-demo-line-num-4": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "- Centered reading column",
+      "zh-CN": "- 居中阅读栏与悬挂缩进"
+    },
+    "settings-demo-line-num-5": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "- Switch sparse, all, or off",
+      "zh-CN": "- 随时切换稀疏或逐行"
     },
     "settings-demo-link": {
       "args": [],
@@ -10939,12 +10290,6 @@
       "en-US": "Enable Extensions",
       "zh-CN": "启用扩展"
     },
-    "settings-extensions-l1-pending": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "This plugin has no supported local commands.",
-      "zh-CN": "此插件没有当前版本支持的本机命令。"
-    },
     "settings-extensions-open-dir": {
       "args": [],
       "domain": "settings",
@@ -11035,6 +10380,24 @@
       "en-US": "View originals saved before overwriting and drafts that Undo cannot restore",
       "zh-CN": "查看覆盖前的磁盘原件和无法通过撤销找回的草稿"
     },
+    "settings-files-custom-formats": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Custom Extensions",
+      "zh-CN": "自定义扩展名"
+    },
+    "settings-files-custom-formats-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Extensions hidden in Blacklist mode or allowed in Whitelist mode (e.g. excalidraw, csv)",
+      "zh-CN": "黑名单下隐藏、白名单下放行的扩展名（如 excalidraw, csv）"
+    },
+    "settings-files-custom-formats-placeholder": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "e.g. excalidraw, csv, log",
+      "zh-CN": "例如 excalidraw, csv, log"
+    },
     "settings-files-exclude": {
       "args": [],
       "domain": "settings",
@@ -11059,11 +10422,95 @@
       "en-US": "e.g. node_modules, *.tmp",
       "zh-CN": "例如 node_modules, *.tmp"
     },
+    "settings-files-filter-mode": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Format Filter Mode",
+      "zh-CN": "格式筛选模式"
+    },
+    "settings-files-filter-mode-blacklist": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Blacklist",
+      "zh-CN": "黑名单"
+    },
+    "settings-files-filter-mode-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Blacklist hides disabled categories and custom extensions; Whitelist shows only enabled ones",
+      "zh-CN": "黑名单隐藏关闭的类别与自定义扩展名，白名单仅显示开启项"
+    },
+    "settings-files-filter-mode-whitelist": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Whitelist",
+      "zh-CN": "白名单"
+    },
+    "settings-files-respect-gitignore": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Respect .gitignore",
+      "zh-CN": "遵循 .gitignore"
+    },
+    "settings-files-respect-gitignore-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Hide files and folders ignored by .gitignore and .ignore rules",
+      "zh-CN": "隐藏被 .gitignore 与 .ignore 忽略的文件和目录"
+    },
+    "settings-files-show-attachments": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show Attachments & Docs",
+      "zh-CN": "显示附件与办公文档"
+    },
+    "settings-files-show-attachments-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Include images, media, PDFs, Office files, spreadsheets, and archives",
+      "zh-CN": "包含图片、音视频、PDF、Office 文档、表格与压缩包"
+    },
+    "settings-files-show-code": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show Source Code",
+      "zh-CN": "显示源代码"
+    },
+    "settings-files-show-code-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Include recognized source code files",
+      "zh-CN": "包含可识别的编程语言源码文件"
+    },
+    "settings-files-show-config": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show Config Files",
+      "zh-CN": "显示配置文件"
+    },
+    "settings-files-show-config-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Include .json, .toml, .yaml, .xml, .ini, .env, and similar config files",
+      "zh-CN": "包含 .json、.toml、.yaml、.xml、.ini、.env 等配置"
+    },
     "settings-files-show-hidden-desc": {
       "args": [],
       "domain": "settings",
       "en-US": "Show hidden items like .env. Choose “All” to also show system folders like .git",
       "zh-CN": "显示 .env 等隐藏项。选择“全部”时也显示 .git 等系统目录"
+    },
+    "settings-files-show-notes": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show Notes",
+      "zh-CN": "显示笔记文档"
+    },
+    "settings-files-show-notes-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Include .md, .markdown, .txt, .org, .rst, and similar notes",
+      "zh-CN": "包含 .md、.markdown、.txt、.org、.rst 等文档"
     },
     "settings-files-visibility": {
       "args": [],
@@ -11086,8 +10533,8 @@
     "settings-files-visibility-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Supported and Custom both apply exclude patterns",
-      "zh-CN": "“支持的格式”和“自定义”都会应用排除规则"
+      "en-US": "Supported and Custom both apply format filters, .gitignore, and exclude patterns",
+      "zh-CN": "“支持的格式”和“自定义”都会应用格式筛选、.gitignore 与排除规则"
     },
     "settings-files-visibility-supported": {
       "args": [],
@@ -11133,6 +10580,12 @@
       "en-US": "Off",
       "zh-CN": "关闭"
     },
+    "settings-first-line-indent-two": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "2 chars",
+      "zh-CN": "2 字符"
+    },
     "settings-follow-theme": {
       "args": [],
       "domain": "settings",
@@ -11156,14 +10609,14 @@
         "max"
       ],
       "domain": "settings",
-      "en-US": "Fallback chain supports up to { $max } fonts",
-      "zh-CN": "降级链最多支持 { $max } 项"
+      "en-US": "Up to { $max } fonts",
+      "zh-CN": "最多添加 { $max } 款字体"
     },
     "settings-font-chain-order": {
       "args": [],
       "domain": "settings",
-      "en-US": "Selected fonts · Drag to reorder, first font takes priority",
-      "zh-CN": "已选字体 · 拖动排序，优先使用第一款"
+      "en-US": "Font order · Drag to reorder, first font takes priority",
+      "zh-CN": "字体顺序 · 拖动调整，优先使用第一款"
     },
     "settings-font-cjk": {
       "args": [],
@@ -11479,6 +10932,12 @@
       "en-US": "Automatic (Follow theme)",
       "zh-CN": "自动（跟随主题）"
     },
+    "settings-font-group-other": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Other",
+      "zh-CN": "其他"
+    },
     "settings-font-here": {
       "args": [],
       "domain": "settings",
@@ -11526,14 +10985,8 @@
     "settings-font-inherited": {
       "args": [],
       "domain": "settings",
-      "en-US": "Default (custom)",
-      "zh-CN": "默认（沿用自定义）"
-    },
-    "settings-font-installed-other": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Other installed fonts",
-      "zh-CN": "其他已安装字体"
+      "en-US": "Custom font",
+      "zh-CN": "自定义字体"
     },
     "settings-font-library": {
       "args": [],
@@ -11550,8 +11003,8 @@
     "settings-font-manage-library": {
       "args": [],
       "domain": "settings",
-      "en-US": "Font Library & Fallbacks…",
-      "zh-CN": "字体库与降级链…"
+      "en-US": "Advanced Settings…",
+      "zh-CN": "高级设置…"
     },
     "settings-font-mine": {
       "args": [],
@@ -11610,6 +11063,20 @@
       "domain": "settings",
       "en-US": "Select Add after downloading. Manage your copies in My fonts.",
       "zh-CN": "下载后点「添加」即可使用，也可以在「我的字体」中管理。"
+    },
+    "settings-font-picker-less": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show less",
+      "zh-CN": "收起"
+    },
+    "settings-font-picker-more": {
+      "args": [
+        "count"
+      ],
+      "domain": "settings",
+      "en-US": "Show more (+{ $count })",
+      "zh-CN": "查看更多 (+{ $count })"
     },
     "settings-font-picker-search-placeholder": {
       "args": [],
@@ -11670,8 +11137,8 @@
     "settings-font-sample-hint": {
       "args": [],
       "domain": "settings",
-      "en-US": "Faded text uses fallback",
-      "zh-CN": "灰色字由后备字体补齐"
+      "en-US": "Gray characters use backup fonts",
+      "zh-CN": "灰色字由备选字体补齐"
     },
     "settings-font-sample-label": {
       "args": [],
@@ -11698,8 +11165,8 @@
         "size"
       ],
       "domain": "settings",
-      "en-US": "Editor font size { $size }",
-      "zh-CN": "编辑区字号 { $size }"
+      "en-US": "Source font size { $size }px",
+      "zh-CN": "源码字号 { $size }px"
     },
     "settings-font-size-2xl": {
       "args": [],
@@ -11724,8 +11191,8 @@
         "size"
       ],
       "domain": "settings",
-      "en-US": "Editor font size is already { $size } and can’t be adjusted further",
-      "zh-CN": "编辑区字号已为 { $size }，无法继续调整"
+      "en-US": "Source font size is already { $size }px and can’t be adjusted further",
+      "zh-CN": "源码字号已为 { $size }px，无法继续调整"
     },
     "settings-font-size-sm": {
       "args": [],
@@ -12167,6 +11634,54 @@
       "en-US": "Insert as",
       "zh-CN": "语法"
     },
+    "settings-image-upload": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Enable image uploads",
+      "zh-CN": "启用图片上传"
+    },
+    "settings-image-upload-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Only user settings can authorize uploads. Confirm each upload by default.",
+      "zh-CN": "仅用户设置可授权上传。默认每次发送前确认。"
+    },
+    "settings-image-upload-port": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Local port",
+      "zh-CN": "本机端口"
+    },
+    "settings-image-upload-port-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Connect only to 127.0.0.1. Match the HTTP port in your upload app.",
+      "zh-CN": "仅连接 127.0.0.1，端口应与上传工具的 HTTP 服务一致。"
+    },
+    "settings-image-upload-test": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Test upload",
+      "zh-CN": "测试上传"
+    },
+    "settings-image-upload-test-btn": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Test…",
+      "zh-CN": "测试…"
+    },
+    "settings-image-upload-test-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Send a sample image to check whether this host returns a link.",
+      "zh-CN": "发送一张内置示例图片，验证当前图床是否返回链接。"
+    },
+    "settings-image-uploads": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Image Upload",
+      "zh-CN": "图片上传"
+    },
     "settings-image-workspace": {
       "args": [],
       "domain": "settings",
@@ -12237,7 +11752,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Import theme…",
-      "zh-CN": "导入主题包…"
+      "zh-CN": "导入主题…"
     },
     "settings-is-default": {
       "args": [],
@@ -12478,11 +11993,29 @@
       "en-US": "Line Numbers",
       "zh-CN": "行号"
     },
+    "settings-line-numbers-all": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "All",
+      "zh-CN": "逐行"
+    },
     "settings-line-numbers-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Show line numbers beside the editor; diff views always show them",
-      "zh-CN": "在编辑区左侧显示行号，差异视图始终显示"
+      "en-US": "Sparse in Markdown source with hover reveal by default; code and diff views always show all lines",
+      "zh-CN": "写作源码默认稀疏显示并在悬停行号栏时显影；代码文件与差异视图始终逐行"
+    },
+    "settings-line-numbers-off": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Off",
+      "zh-CN": "关闭"
+    },
+    "settings-line-numbers-sparse": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Sparse",
+      "zh-CN": "稀疏"
     },
     "settings-link-click": {
       "args": [],
@@ -12594,6 +12127,18 @@
       "en-US": "Soft-wrap long lines in code blocks instead of horizontal scrolling",
       "zh-CN": "代码行过长时自动折行；关闭后改为横向滚动"
     },
+    "settings-markdown-collapsible-headings": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Collapsible Markdown Headings",
+      "zh-CN": "可折叠 Markdown 标题"
+    },
+    "settings-markdown-collapsible-headings-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show fold toggles next to Markdown headings (H1–H6) with nested folding and per-document state",
+      "zh-CN": "在 Markdown 标题旁显示折叠按钮，支持 H1–H6 嵌套收起与展开并记住每篇文档的折叠状态"
+    },
     "settings-markdown-diagram-collapse-tall": {
       "args": [],
       "domain": "settings",
@@ -12605,6 +12150,18 @@
       "domain": "settings",
       "en-US": "Fold tall Mermaid diagrams by default; click to expand",
       "zh-CN": "高度过长的图表默认折叠收起，点击底部可展开"
+    },
+    "settings-markdown-drag-heading-section": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Drag Whole Heading Sections",
+      "zh-CN": "拖动标题时移动完整章节"
+    },
+    "settings-markdown-drag-heading-section-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Dragging a Markdown heading handle moves its body and subsections together; hold Option / Alt to toggle temporarily",
+      "zh-CN": "拖动 Markdown 标题手柄时一并移动所属正文与子章节；按住 Option / Alt 可临时切换"
     },
     "settings-markdown-ext-autolink": {
       "args": [],
@@ -13250,6 +12807,24 @@
       "en-US": "Open Folder…",
       "zh-CN": "打开目录…"
     },
+    "settings-open-templates-folder": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Templates Directory",
+      "zh-CN": "模板文件夹"
+    },
+    "settings-open-templates-folder-btn": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Open Folder",
+      "zh-CN": "打开目录"
+    },
+    "settings-open-templates-folder-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Reveal the resolved templates folder in your file manager (creates templates/ if missing).",
+      "zh-CN": "在文件管理器中打开当前模板目录（若不存在则创建 templates/）。"
+    },
     "settings-outline": {
       "args": [],
       "domain": "settings",
@@ -13860,6 +13435,12 @@
       "en-US": "Tabs & Components",
       "zh-CN": "标签页与组件"
     },
+    "settings-section-templates": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Templates",
+      "zh-CN": "模板"
+    },
     "settings-section-terminal-input": {
       "args": [],
       "domain": "settings",
@@ -13887,8 +13468,8 @@
     "settings-section-theme-files": {
       "args": [],
       "domain": "settings",
-      "en-US": "Theme files",
-      "zh-CN": "主题文件"
+      "en-US": "Customize themes",
+      "zh-CN": "主题定制"
     },
     "settings-section-tree-filters": {
       "args": [],
@@ -14033,6 +13614,12 @@
       "domain": "settings",
       "en-US": "Frost the workspace sidebar, window frame, and settings sidebar. Turns off in full screen or when Reduce Transparency is on.",
       "zh-CN": "用于工作区侧栏、窗口外缘和设置侧栏。全屏或开启「降低透明度」时停用。"
+    },
+    "settings-source-diff-reset": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Reset",
+      "zh-CN": "恢复默认"
     },
     "settings-spell-auto-correct": {
       "args": [],
@@ -15023,6 +14610,66 @@
       "en-US": "Number of spaces per indent level in source mode and Markdown code blocks",
       "zh-CN": "源码视图及 Markdown 代码块使用的缩进空格数"
     },
+    "settings-template-date-format": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Date Format",
+      "zh-CN": "日期格式"
+    },
+    "settings-template-date-format-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Default format for { \"{{\" }date{ \"}}\" }, Insert Current Date, and /date (e.g. YYYY-MM-DD).",
+      "zh-CN": "用于 { \"{{\" }date{ \"}}\" }、插入当前日期与 /date 的默认格式（如 YYYY-MM-DD）。"
+    },
+    "settings-template-time-format": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Time Format",
+      "zh-CN": "时间格式"
+    },
+    "settings-template-time-format-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Default format for { \"{{\" }time{ \"}}\" } and Insert Current Time (e.g. HH:mm).",
+      "zh-CN": "用于 { \"{{\" }time{ \"}}\" } 与插入当前时间的默认格式（如 HH:mm）。"
+    },
+    "settings-templates-folder": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Templates Folder",
+      "zh-CN": "模板目录"
+    },
+    "settings-templates-folder-absolute": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Templates folder must be relative to the workspace.",
+      "zh-CN": "模板目录必须是相对于工作区的路径。"
+    },
+    "settings-templates-folder-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Workspace-relative folder for Markdown templates. Leave empty to detect .templates/ and templates/.",
+      "zh-CN": "工作区内的模板相对路径；留空时自动识别 .templates/ 和 templates/。"
+    },
+    "settings-templates-folder-invalid": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Templates folder path contains an invalid character.",
+      "zh-CN": "模板目录路径包含无效字符。"
+    },
+    "settings-templates-folder-placeholder": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Auto (.templates / templates)",
+      "zh-CN": "自动识别（.templates / templates）"
+    },
+    "settings-templates-folder-traversal": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Templates folder cannot contain \"..\".",
+      "zh-CN": "模板目录不能包含 “..”。"
+    },
     "settings-terminal-application-priority": {
       "args": [],
       "domain": "settings",
@@ -15076,16 +14723,16 @@
         "size"
       ],
       "domain": "settings",
-      "en-US": "Terminal font size { $size }",
-      "zh-CN": "终端字号 { $size }"
+      "en-US": "Terminal font size { $size }px",
+      "zh-CN": "终端字号 { $size }px"
     },
     "settings-terminal-font-size-limit": {
       "args": [
         "size"
       ],
       "domain": "settings",
-      "en-US": "Terminal font size is already { $size } and can’t be adjusted further",
-      "zh-CN": "终端字号已为 { $size }，无法继续调整"
+      "en-US": "Terminal font size is already { $size }px and can’t be adjusted further",
+      "zh-CN": "终端字号已为 { $size }px，无法继续调整"
     },
     "settings-terminal-module": {
       "args": [],
@@ -15293,17 +14940,83 @@
       "en-US": "Auto",
       "zh-CN": "自动"
     },
+    "settings-theme-builder": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Current theme",
+      "zh-CN": "当前主题"
+    },
+    "settings-theme-builder-btn": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Customize online ↗",
+      "zh-CN": "去官网定制 ↗"
+    },
+    "settings-theme-builder-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Edit a copy online with your current colors and styles.",
+      "zh-CN": "自动带入当前配色和样式，不会修改本地主题。"
+    },
+    "settings-theme-builder-large": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Theme too large for a link. Export it and import the file on the website.",
+      "zh-CN": "主题过大，请导出主题文件后在官网导入。"
+    },
     "settings-theme-colorway": {
       "args": [],
       "domain": "settings",
       "en-US": "Colorway",
       "zh-CN": "配色"
     },
+    "settings-theme-copy-hint": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "The original stays unchanged.",
+      "zh-CN": "保存为副本，保留内置主题。"
+    },
+    "settings-theme-copy-preview": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Preview edits",
+      "zh-CN": "预览修改"
+    },
+    "settings-theme-copy-save": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Save and use copy",
+      "zh-CN": "保存并使用副本"
+    },
     "settings-theme-dark": {
       "args": [],
       "domain": "settings",
       "en-US": "Dark",
       "zh-CN": "深色"
+    },
+    "settings-theme-defaults": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Restore default theme",
+      "zh-CN": "还原默认主题"
+    },
+    "settings-theme-defaults-btn": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Restore defaults",
+      "zh-CN": "还原默认值"
+    },
+    "settings-theme-defaults-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Reset both modes and accent. Keep custom themes.",
+      "zh-CN": "还原浅色、深色和强调色，保留自定义主题。"
+    },
+    "settings-theme-defaults-done": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Restored the default theme and accent",
+      "zh-CN": "已还原默认主题和强调色"
     },
     "settings-theme-delete-confirm": {
       "args": [
@@ -15324,8 +15037,8 @@
     "settings-theme-edit-file-btn": {
       "args": [],
       "domain": "settings",
-      "en-US": "Edit theme.toml",
-      "zh-CN": "编辑 theme.toml"
+      "en-US": "Edit theme source",
+      "zh-CN": "编辑主题源码"
     },
     "settings-theme-error-already-exists": {
       "args": [
@@ -15374,8 +15087,52 @@
     "settings-theme-error-select-package": {
       "args": [],
       "domain": "settings",
-      "en-US": "Select a theme.toml file or its package folder.",
-      "zh-CN": "请选择 theme.toml 文件或其所在的主题包目录。"
+      "en-US": "Select a .toml file or a theme package folder.",
+      "zh-CN": "请选择 .toml 文件或主题包目录。"
+    },
+    "settings-theme-export": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Back up or share",
+      "zh-CN": "备份或分享主题"
+    },
+    "settings-theme-export-btn": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Export theme…",
+      "zh-CN": "导出主题…"
+    },
+    "settings-theme-export-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Save a .toml file without fonts or images.",
+      "zh-CN": "保存为 .toml 文件，不含字体和图片文件。"
+    },
+    "settings-theme-export-failed": {
+      "args": [
+        "error"
+      ],
+      "domain": "settings",
+      "en-US": "Could not export theme: { $error }",
+      "zh-CN": "无法导出主题：{ $error }"
+    },
+    "settings-theme-exported": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Current theme exported",
+      "zh-CN": "已导出当前主题"
+    },
+    "settings-theme-import-changed": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "The theme ID changed. Select the file again.",
+      "zh-CN": "主题 ID 已变更，请重新选择文件。"
+    },
+    "settings-theme-import-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Choose a downloaded .toml file or a local theme package.",
+      "zh-CN": "选择从官网下载的 .toml 文件或本地主题包。"
     },
     "settings-theme-install-failed": {
       "args": [
@@ -15446,8 +15203,8 @@
     "settings-theme-package": {
       "args": [],
       "domain": "settings",
-      "en-US": "Local theme package",
-      "zh-CN": "本地主题包"
+      "en-US": "Apply a theme file",
+      "zh-CN": "应用主题文件"
     },
     "settings-theme-palette-copy": {
       "args": [
@@ -16214,6 +15971,107 @@
       "en-US": "Uninstalled the plinth command",
       "zh-CN": "已卸载 plinth 命令"
     },
+    "source-fence-preview": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Preview Mermaid diagram",
+      "zh-CN": "全屏预览 Mermaid"
+    },
+    "source-fold-tip-fence": {
+      "args": [
+        "lines"
+      ],
+      "domain": "editor",
+      "en-US": "Code block · { $lines } lines",
+      "zh-CN": "代码块 · { $lines } 行"
+    },
+    "source-fold-tip-fence-lang": {
+      "args": [
+        "lang",
+        "lines"
+      ],
+      "domain": "editor",
+      "en-US": "{ $lang } code block · { $lines } lines",
+      "zh-CN": "{ $lang } 代码块 · { $lines } 行"
+    },
+    "source-fold-tip-frontmatter": {
+      "args": [
+        "lines"
+      ],
+      "domain": "editor",
+      "en-US": "Frontmatter · { $lines } lines",
+      "zh-CN": "文档属性 · { $lines } 行"
+    },
+    "source-fold-tip-heading": {
+      "args": [
+        "lines",
+        "words"
+      ],
+      "domain": "editor",
+      "en-US": "Section: { $lines } lines · { $words } words",
+      "zh-CN": "本节 { $lines } 行 · { $words } 字"
+    },
+    "source-folded-lines": {
+      "args": [
+        "count"
+      ],
+      "domain": "editor",
+      "en-US": "{ $count } lines",
+      "zh-CN": "{ $count } 行"
+    },
+    "source-preview-esc-hint": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Esc to dismiss",
+      "zh-CN": "Esc 收起"
+    },
+    "source-preview-image": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Image Preview",
+      "zh-CN": "图片预览"
+    },
+    "source-preview-link": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Link Preview",
+      "zh-CN": "链接预览"
+    },
+    "source-preview-math": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Math Preview",
+      "zh-CN": "公式预览"
+    },
+    "source-preview-mermaid": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Mermaid Preview",
+      "zh-CN": "Mermaid 预览"
+    },
+    "source-table-align-tip": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Format and align table",
+      "zh-CN": "格式化并对齐表格"
+    },
+    "source-table-col": {
+      "args": [
+        "col"
+      ],
+      "domain": "editor",
+      "en-US": "Col { $col }",
+      "zh-CN": "第 { $col } 列"
+    },
+    "source-table-col-named": {
+      "args": [
+        "col",
+        "name"
+      ],
+      "domain": "editor",
+      "en-US": "Col { $col } · { $name }",
+      "zh-CN": "第 { $col } 列 · { $name }"
+    },
     "spell-check-clean": {
       "args": [],
       "domain": "editor",
@@ -16305,6 +16163,30 @@
       "en-US": "Committed workspace changes to local Git repository (no upstream push target)",
       "zh-CN": "已将工作区改动提交到本地 Git 仓库（未配置远端推送目标）"
     },
+    "sync-git-conflict-restored": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Git pull conflicted. The rebase was aborted and local commits were kept. Resolve the conflict before syncing again.",
+      "zh-CN": "Git 拉取发生冲突，已中止变基并保留本地提交。请解决冲突后重新同步。"
+    },
+    "sync-git-history-blocked": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Unpublished commits include private .plinth files. Review the outgoing commits before syncing.",
+      "zh-CN": "待推送的提交包含 .plinth 私有文件。请先检查提交历史，再同步。"
+    },
+    "sync-git-metadata-blocked": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Git includes private files in .plinth. Review tracked files and ignore rules before syncing.",
+      "zh-CN": "Git 将包含 .plinth 中的私有文件。请先检查已跟踪的文件和忽略规则，再同步。"
+    },
+    "sync-git-operation-active": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Git has an unfinished operation. Check the repository before syncing again.",
+      "zh-CN": "Git 有未完成的操作。请先检查仓库，再重新同步。"
+    },
     "sync-git-pushed": {
       "args": [],
       "domain": "settings",
@@ -16317,11 +16199,23 @@
       "en-US": "Git sync affects the entire repository. Open the Git worktree root as your workspace.",
       "zh-CN": "Git 同步会处理整个仓库。请将 Git 工作树的根目录作为工作区打开。"
     },
+    "sync-git-target-unclear": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Git sync requires a single upstream branch as the push destination.",
+      "zh-CN": "Git 同步需要将当前分支的上游分支设为唯一推送目标。"
+    },
     "sync-in-progress": {
       "args": [],
       "domain": "settings",
       "en-US": "Workspace sync is already in progress",
       "zh-CN": "工作区正在同步中，请稍候"
+    },
+    "sync-metadata-root-blocked": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Choose the folder containing your notes. You can’t sync .plinth or its subfolders on their own.",
+      "zh-CN": "请选择笔记所在的工作区，不能单独同步 .plinth 或其子目录。"
     },
     "sync-no-workspace": {
       "args": [],
@@ -16360,6 +16254,14 @@
       "domain": "settings",
       "en-US": "Could not locate configuration directory for sync profiles",
       "zh-CN": "无法定位用于保存同步通道配置的配置目录"
+    },
+    "sync-project-config-limit": {
+      "args": [
+        "path"
+      ],
+      "domain": "settings",
+      "en-US": "Workspace settings exceed 4 MiB. Sync stopped for { $path }.",
+      "zh-CN": "工作区配置超过 4 MiB，已停止同步。请检查 { $path }。"
     },
     "sync-recovery": {
       "args": [
@@ -16758,6 +16660,239 @@
       "en-US": "Terminal",
       "zh-CN": "终端"
     },
+    "upload-image-busy": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "An image upload is in progress…",
+      "zh-CN": "图片上传任务正在进行…"
+    },
+    "upload-image-cancelled": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Stopped queued uploads. Requests already sent may still complete.",
+      "zh-CN": "已停止后续上传。已发出的请求仍可能完成。"
+    },
+    "upload-image-confirm": {
+      "args": [
+        "files",
+        "refs",
+        "size"
+      ],
+      "domain": "editor",
+      "en-US": "Upload { $files } images ({ $size }) and update { $refs } references?",
+      "zh-CN": "上传 { $files } 张图片（{ $size }），更新 { $refs } 处引用？"
+    },
+    "upload-image-copy": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Copy links",
+      "zh-CN": "复制链接"
+    },
+    "upload-image-copy-failed": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Could not copy image links.",
+      "zh-CN": "无法复制图片链接。"
+    },
+    "upload-image-details": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Results",
+      "zh-CN": "查看结果"
+    },
+    "upload-image-document": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Open an editable, locally saved Markdown document up to 8 MiB.",
+      "zh-CN": "请打开已保存在本机、可编辑且不超过 8 MiB 的 Markdown 文档。"
+    },
+    "upload-image-finalization": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Image delivered. Check final processing in PicList.",
+      "zh-CN": "图片已送达，请在 PicList 中检查后续处理。"
+    },
+    "upload-image-include": {
+      "args": [
+        "name"
+      ],
+      "domain": "editor",
+      "en-US": "Include “{ $name }”?",
+      "zh-CN": "包含「{ $name }」吗？"
+    },
+    "upload-image-invalid": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "The uploader did not return a valid HTTPS image link.",
+      "zh-CN": "上传服务未返回有效的 HTTPS 图片链接。"
+    },
+    "upload-image-keep": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Include",
+      "zh-CN": "包含"
+    },
+    "upload-image-limit": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Check the document folder. Each upload supports up to 100 images, 128 MiB in total and 1,000 local references.",
+      "zh-CN": "请检查文档目录。单次最多上传 100 张、合计 128 MiB，最多检查 1000 处本地引用。"
+    },
+    "upload-image-none": {
+      "args": [
+        "skipped"
+      ],
+      "domain": "editor",
+      "en-US": "No eligible local images. Only inline Markdown and single-source HTML images are supported. { $skipped }",
+      "zh-CN": "没有可上传的本地图片。仅支持 Markdown 内联图片和单一来源的 HTML 图片。{ $skipped }"
+    },
+    "upload-image-not-verified": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "The host returned a link. Plinth did not request it or verify public access.",
+      "zh-CN": "图床已返回链接。Plinth 没有访问该链接，尚未验证公开可读性。"
+    },
+    "upload-image-policy": {
+      "args": [
+        "destination",
+        "names",
+        "skipped"
+      ],
+      "domain": "editor",
+      "en-US": "{ $names }. Send image copies to { $destination }. Originals stay local. Undo restores only the document. { $skipped }",
+      "zh-CN": "{ $names }。将发送图片副本至 { $destination }。原件保留，撤销只恢复文档。{ $skipped }"
+    },
+    "upload-image-preview-off": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Remote image previews are off.",
+      "zh-CN": "网络图片预览已关闭。"
+    },
+    "upload-image-rejected": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Upload rejected. Check the image host settings.",
+      "zh-CN": "图床拒绝上传，请检查图床配置。"
+    },
+    "upload-image-retry": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Retry failed",
+      "zh-CN": "重试失败项"
+    },
+    "upload-image-scan": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Checking images in this document…",
+      "zh-CN": "正在检查当前文档的图片…"
+    },
+    "upload-image-select": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Choose individually…",
+      "zh-CN": "逐张选择…"
+    },
+    "upload-image-send": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Upload",
+      "zh-CN": "上传"
+    },
+    "upload-image-sending": {
+      "args": [
+        "index",
+        "name",
+        "total"
+      ],
+      "domain": "editor",
+      "en-US": "Uploading { $name } ({ $index }/{ $total })…",
+      "zh-CN": "正在上传 { $name }（{ $index }/{ $total }）…"
+    },
+    "upload-image-skip": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Skip",
+      "zh-CN": "跳过"
+    },
+    "upload-image-skipped": {
+      "args": [
+        "oversized",
+        "unavailable",
+        "unsupported"
+      ],
+      "domain": "editor",
+      "en-US": "Skipped { $unavailable } unavailable or out-of-scope references, { $unsupported } unsupported formats and { $oversized } files over 20 MiB.",
+      "zh-CN": "已跳过路径不可用或越界的引用 { $unavailable } 处、格式不支持的引用 { $unsupported } 处、超过 20 MiB 的引用 { $oversized } 处。"
+    },
+    "upload-image-source": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Check the file for changes, image format and read access.",
+      "zh-CN": "请检查文件是否有变化，以及图片格式和读取权限。"
+    },
+    "upload-image-stale": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "The file or reference changed. The link was left untouched.",
+      "zh-CN": "文件或引用已变化，未更新链接。"
+    },
+    "upload-image-stopped": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Upload stopped. No links were changed.",
+      "zh-CN": "任务已停止，未写回链接。"
+    },
+    "upload-image-summary": {
+      "args": [
+        "count",
+        "refs",
+        "sent",
+        "total"
+      ],
+      "domain": "editor",
+      "en-US": "Uploaded { $sent }/{ $total } images. Updated { $count }/{ $refs } references.",
+      "zh-CN": "已上传 { $sent }/{ $total } 张图片，已更新 { $count }/{ $refs } 处引用。"
+    },
+    "upload-image-test-confirm": {
+      "args": [
+        "destination"
+      ],
+      "domain": "editor",
+      "en-US": "Send a sample image to { $destination }. The host may retain it permanently.",
+      "zh-CN": "将内置示例图发送至 { $destination }。图床可能永久保留它。"
+    },
+    "upload-image-test-title": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Upload a sample image?",
+      "zh-CN": "上传一张示例图？"
+    },
+    "upload-image-tested": {
+      "args": [
+        "host"
+      ],
+      "domain": "editor",
+      "en-US": "Received an image link from { $host }",
+      "zh-CN": "已获得 { $host } 的图片链接"
+    },
+    "upload-image-testing": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Testing upload…",
+      "zh-CN": "正在测试上传…"
+    },
+    "upload-image-unavailable": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Cannot connect to the local uploader. Check the app and port.",
+      "zh-CN": "无法连接本机上传服务，请检查应用和端口。"
+    },
+    "upload-image-unknown": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Outcome unknown. Check the image host before retrying.",
+      "zh-CN": "上传结果未知，请先检查图床，避免重复上传。"
+    },
     "workspace-add-folder-failed": {
       "args": [
         "error",
@@ -16915,6 +17050,12 @@
       "en-US": "Do you want to save the changes you made to “{ $name }”?",
       "zh-CN": "要保存对「{ $name }」的修改吗？"
     },
+    "workspace-close-save-recoverable": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "“Don’t Save” leaves the original files unchanged. Nonempty text drafts are kept for 30 days in Settings → Recover Drafts.",
+      "zh-CN": "选择「不保存」不会写入原文件。非空文本草稿会保留 30 天，可在「设置 → 恢复草稿」中找回。"
+    },
     "workspace-compare-binary": {
       "args": [
         "name"
@@ -17042,19 +17183,59 @@
       "en-US": "Unpin Outline",
       "zh-CN": "取消固定大纲"
     },
-    "workspace-drop-file-ask": {
-      "args": [
-        "name"
-      ],
-      "domain": "workspace",
-      "en-US": "Insert “{ $name }” as a link or open it?",
-      "zh-CN": "要将「{ $name }」作为相对链接插入还是直接打开？"
-    },
-    "workspace-drop-file-ask-detail": {
+    "workspace-drop-action-embed-image": {
       "args": [],
       "domain": "workspace",
-      "en-US": "You can change the default behavior in Settings → Workspace → Dropping Files Into Prose.",
-      "zh-CN": "可在「设置 → 工作区 → 向正文拖入普通文件」中修改默认行为。"
+      "en-US": "Insert Image",
+      "zh-CN": "插入图片"
+    },
+    "workspace-drop-action-folder": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Add or Open Folder",
+      "zh-CN": "添加或打开目录"
+    },
+    "workspace-drop-action-insert-link": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Insert Link",
+      "zh-CN": "插入链接"
+    },
+    "workspace-drop-action-insert-text": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Insert Text",
+      "zh-CN": "插入文本"
+    },
+    "workspace-drop-action-new-tab": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open in New Tab",
+      "zh-CN": "在新标签页打开"
+    },
+    "workspace-drop-action-open": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open",
+      "zh-CN": "打开"
+    },
+    "workspace-drop-action-remote-tab-copy": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Copy Tab Here",
+      "zh-CN": "复制到此窗口"
+    },
+    "workspace-drop-action-remote-tab-move": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Move Tab Here",
+      "zh-CN": "移入此窗口"
+    },
+    "workspace-drop-action-split": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open in Split",
+      "zh-CN": "分栏打开"
     },
     "workspace-drop-file-insert-link": {
       "args": [],
@@ -17067,6 +17248,12 @@
       "domain": "workspace",
       "en-US": "Open File",
       "zh-CN": "直接打开"
+    },
+    "workspace-drop-files-ask": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open the dropped files or insert relative links?",
+      "zh-CN": "要打开拖入的文件，还是在正文中插入相对链接？"
     },
     "workspace-drop-folder-add": {
       "args": [],
@@ -17120,6 +17307,12 @@
       "domain": "workspace",
       "en-US": "Drag a file or folder into the window to open it",
       "zh-CN": "将文件或目录拖到窗口中即可打开"
+    },
+    "workspace-export-private-asset": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Export stopped. A linked .plinth file could not be included safely. Move the attachment into a regular folder and update the link.",
+      "zh-CN": "导出已停止。无法安全导出引用的 .plinth 文件，请将附件移到普通目录并更新链接。"
     },
     "workspace-find-close": {
       "args": [],
@@ -17401,6 +17594,12 @@
       "en-US": "The cursor isn’t in a JSON, YAML, or TOML key",
       "zh-CN": "光标不在 JSON、YAML 或 TOML 的键中"
     },
+    "workspace-legacy-history-incomplete": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Some older workspace versions could not be shown. The history may be incomplete, unavailable, or too large.",
+      "zh-CN": "部分旧版工作区历史无法显示。历史记录可能不完整、暂时无法读取或超出大小限制。"
+    },
     "workspace-library-create-failed": {
       "args": [
         "error"
@@ -17408,12 +17607,6 @@
       "domain": "workspace",
       "en-US": "Could not create the note: { $error }",
       "zh-CN": "无法新建笔记：{ $error }"
-    },
-    "workspace-library-notes": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "My Documents",
-      "zh-CN": "我的文档"
     },
     "workspace-links-confirm-button": {
       "args": [],
@@ -17501,6 +17694,12 @@
       "en-US": "Filter local snapshots by time or snippet…",
       "zh-CN": "按时间或内容片段筛选本地版本快照…"
     },
+    "workspace-local-history-read-failed": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Could not read this version. The document was left unchanged.",
+      "zh-CN": "无法读取此版本，文档未更改。"
+    },
     "workspace-local-history-restored": {
       "args": [
         "time"
@@ -17581,41 +17780,17 @@
       "en-US": "Open Documents",
       "zh-CN": "已打开"
     },
-    "workspace-notebook-recent-folders": {
+    "workspace-notebook-recent-workspaces": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Recent Folders",
-      "zh-CN": "最近文件夹"
+      "en-US": "Recent Workspaces",
+      "zh-CN": "最近的工作区"
     },
     "workspace-notebook-search-empty": {
       "args": [],
       "domain": "workspace",
       "en-US": "No matching notes",
       "zh-CN": "没有符合条件的笔记"
-    },
-    "workspace-notebook-search-keys": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "↑ ↓  Select      ↵  Open      Esc  Close",
-      "zh-CN": "↑ ↓  选择　　↵  打开　　Esc  关闭"
-    },
-    "workspace-notebook-search-limited": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Some content was skipped in long notes or large libraries",
-      "zh-CN": "笔记较多或较长，部分正文未搜索"
-    },
-    "workspace-notebook-search-placeholder": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Search note titles or contents…",
-      "zh-CN": "搜索笔记标题或正文…"
-    },
-    "workspace-notebook-search-results": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Search results",
-      "zh-CN": "搜索结果"
     },
     "workspace-notebook-time-days": {
       "args": [
@@ -17652,12 +17827,6 @@
       "domain": "workspace",
       "en-US": "Yesterday",
       "zh-CN": "昨天"
-    },
-    "workspace-notebook-titles-only": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Titles only",
-      "zh-CN": "仅搜索标题"
     },
     "workspace-notes-merged": {
       "args": [
@@ -17921,6 +18090,12 @@
       "en-US": "No matching symbols",
       "zh-CN": "无匹配的符号"
     },
+    "workspace-picker-no-matching-templates": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "No matching templates",
+      "zh-CN": "没有匹配的模板"
+    },
     "workspace-picker-no-matching-themes": {
       "args": [],
       "domain": "workspace",
@@ -17982,6 +18157,34 @@
       "domain": "workspace",
       "en-US": "File too large to list symbols",
       "zh-CN": "文件过大，无法列出符号"
+    },
+    "workspace-picker-templates": {
+      "args": [
+        "count"
+      ],
+      "domain": "workspace",
+      "en-US": "{ $count ->\n        [one] 1 template\n       *[other] { $count } templates\n    }",
+      "zh-CN": "{ $count } 个模板"
+    },
+    "workspace-picker-templates-empty": {
+      "args": [
+        "folder"
+      ],
+      "domain": "workspace",
+      "en-US": "No templates in { $folder } — press Enter to open the templates folder",
+      "zh-CN": "{ $folder } 中暂无模板 — 按回车打开模板目录"
+    },
+    "workspace-picker-templates-insert-placeholder": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Choose a template to insert…",
+      "zh-CN": "选择要插入的模板…"
+    },
+    "workspace-picker-templates-new-placeholder": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Choose a template for a new note…",
+      "zh-CN": "选择模板以新建笔记…"
     },
     "workspace-picker-theme-builtin": {
       "args": [],
@@ -18398,29 +18601,17 @@
       "en-US": "Command",
       "zh-CN": "命令"
     },
-    "workspace-search-dialog-all": {
+    "workspace-search-dialog-add-filter": {
       "args": [],
       "domain": "workspace",
-      "en-US": "All",
-      "zh-CN": "综合"
-    },
-    "workspace-search-dialog-all-types": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "All types",
-      "zh-CN": "全部类型"
+      "en-US": "Filter",
+      "zh-CN": "筛选"
     },
     "workspace-search-dialog-attachments": {
       "args": [],
       "domain": "workspace",
       "en-US": "Attachments",
       "zh-CN": "附件"
-    },
-    "workspace-search-dialog-body": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Content",
-      "zh-CN": "正文"
     },
     "workspace-search-dialog-copied-path": {
       "args": [
@@ -18442,11 +18633,17 @@
       "en-US": "Documents",
       "zh-CN": "文档"
     },
-    "workspace-search-dialog-filename": {
+    "workspace-search-dialog-filter-modified": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Name",
-      "zh-CN": "文件名"
+      "en-US": "Modified",
+      "zh-CN": "修改时间"
+    },
+    "workspace-search-dialog-filter-type": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "File type",
+      "zh-CN": "文件类型"
     },
     "workspace-search-dialog-footer-new-tab": {
       "args": [],
@@ -18466,17 +18663,77 @@
       "en-US": "Select",
       "zh-CN": "选择"
     },
-    "workspace-search-dialog-hide-preview": {
+    "workspace-search-dialog-goto-hint": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Hide preview",
-      "zh-CN": "收起预览"
+      "en-US": "Press Enter to jump to this position in the current file",
+      "zh-CN": "按回车跳转到当前文档的指定位置"
     },
     "workspace-search-dialog-indexing": {
       "args": [],
       "domain": "workspace",
       "en-US": "Indexing content…",
       "zh-CN": "正在索引正文…"
+    },
+    "workspace-search-dialog-kind-archive": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Archive",
+      "zh-CN": "压缩包"
+    },
+    "workspace-search-dialog-kind-audio": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Audio File",
+      "zh-CN": "音频文件"
+    },
+    "workspace-search-dialog-kind-document": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Document",
+      "zh-CN": "办公文档"
+    },
+    "workspace-search-dialog-kind-image": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Image File",
+      "zh-CN": "图片文件"
+    },
+    "workspace-search-dialog-kind-pdf": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "PDF Document",
+      "zh-CN": "PDF 文档"
+    },
+    "workspace-search-dialog-kind-spreadsheet": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Spreadsheet",
+      "zh-CN": "电子表格"
+    },
+    "workspace-search-dialog-kind-video": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Video File",
+      "zh-CN": "视频文件"
+    },
+    "workspace-search-dialog-modified-30d": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Past 30 days",
+      "zh-CN": "过去 30 天"
+    },
+    "workspace-search-dialog-modified-7d": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Past 7 days",
+      "zh-CN": "过去 7 天"
+    },
+    "workspace-search-dialog-no-results-hint": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Try a shorter query or widen your filters and folder scope",
+      "zh-CN": "可尝试更短的关键词，或放宽筛选与目录范围"
     },
     "workspace-search-dialog-only-attachments": {
       "args": [],
@@ -18534,11 +18791,17 @@
       "en-US": "Search files, workspaces, settings or commands…",
       "zh-CN": "搜索文件、工作区、设置或命令…"
     },
-    "workspace-search-dialog-preview": {
+    "workspace-search-dialog-preview-blank-hint": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Preview",
-      "zh-CN": "预览"
+      "en-US": "This note has no content yet. Open it to start writing.",
+      "zh-CN": "这篇笔记还没有正文内容，打开后即可开始记录"
+    },
+    "workspace-search-dialog-preview-blank-title": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Empty Note",
+      "zh-CN": "空白笔记"
     },
     "workspace-search-dialog-preview-empty": {
       "args": [],
@@ -18546,17 +18809,53 @@
       "en-US": "No text preview available for this file",
       "zh-CN": "此文件没有可预览的正文"
     },
-    "workspace-search-dialog-preview-select": {
+    "workspace-search-dialog-preview-open-hint": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Select a workspace document to preview its contents",
-      "zh-CN": "选择工作区中的文档以预览正文"
+      "en-US": "Press Enter to open this item",
+      "zh-CN": "按回车打开此项目"
+    },
+    "workspace-search-dialog-preview-open-tab": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open in Tab",
+      "zh-CN": "在标签页中打开"
+    },
+    "workspace-search-dialog-preview-run-hint": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Press Enter to run this command",
+      "zh-CN": "按回车立即执行此命令"
+    },
+    "workspace-search-dialog-preview-setting-hint": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Press Enter to jump to this setting",
+      "zh-CN": "按回车跳转到此设置项"
+    },
+    "workspace-search-dialog-preview-start-writing": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Start Writing",
+      "zh-CN": "开始写作"
+    },
+    "workspace-search-dialog-recent": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Recent",
+      "zh-CN": "最近"
     },
     "workspace-search-dialog-scope-all": {
       "args": [],
       "domain": "workspace",
       "en-US": "Entire workspace",
       "zh-CN": "全部工作区目录"
+    },
+    "workspace-search-dialog-scope-all-workspaces": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "All workspaces",
+      "zh-CN": "全部工作区"
     },
     "workspace-search-dialog-scope-no-folders": {
       "args": [],
@@ -18583,6 +18882,18 @@
       "domain": "workspace",
       "en-US": "Show all",
       "zh-CN": "查看全部"
+    },
+    "workspace-search-dialog-title-only": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Titles only",
+      "zh-CN": "仅搜索标题"
+    },
+    "workspace-search-dialog-workspaces": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Workspaces",
+      "zh-CN": "工作区"
     },
     "workspace-search-exclude": {
       "args": [],
@@ -18879,6 +19190,18 @@
       "en-US": "Quick Open",
       "zh-CN": "快速打开"
     },
+    "workspace-start-recent-less": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Show less",
+      "zh-CN": "收起"
+    },
+    "workspace-start-recent-more": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Show more",
+      "zh-CN": "展开更多"
+    },
     "workspace-start-section-recent": {
       "args": [],
       "domain": "workspace",
@@ -19103,11 +19426,35 @@
       "en-US": "Read-Only",
       "zh-CN": "只读"
     },
+    "workspace-status-recovery": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Recover Documents",
+      "zh-CN": "找回文稿"
+    },
     "workspace-status-reopen-encoding": {
       "args": [],
       "domain": "workspace",
       "en-US": "Reopen with Encoding",
       "zh-CN": "按编码重新打开"
+    },
+    "workspace-status-save-backed-up": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Draft backed up. Changes haven’t been saved to the file.",
+      "zh-CN": "草稿已备份，修改尚未写入原文件"
+    },
+    "workspace-status-save-backed-up-local": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Draft backed up. No file created yet.",
+      "zh-CN": "草稿已备份，尚未另存为文件"
+    },
+    "workspace-status-save-conflict": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "External changes need review",
+      "zh-CN": "外部修改冲突，等待处理"
     },
     "workspace-status-save-encoding": {
       "args": [],
@@ -19370,6 +19717,142 @@
       "domain": "workspace",
       "en-US": "The destination folder changed. The current window was kept open.",
       "zh-CN": "目标文件夹已更改，已取消切换。"
+    },
+    "workspace-template-create-failed": {
+      "args": [
+        "error"
+      ],
+      "domain": "workspace",
+      "en-US": "Could not create note from template: { $error }",
+      "zh-CN": "从模板创建笔记失败：{ $error }"
+    },
+    "workspace-template-folder-create-failed": {
+      "args": [
+        "error"
+      ],
+      "domain": "workspace",
+      "en-US": "Could not create templates folder: { $error }",
+      "zh-CN": "无法创建模板目录：{ $error }"
+    },
+    "workspace-template-folder-created": {
+      "args": [
+        "path"
+      ],
+      "domain": "workspace",
+      "en-US": "Created templates folder: { $path }",
+      "zh-CN": "已创建模板目录：{ $path }"
+    },
+    "workspace-template-folder-not-dir": {
+      "args": [
+        "path"
+      ],
+      "domain": "workspace",
+      "en-US": "Templates path is not a folder: { $path }",
+      "zh-CN": "模板路径不是文件夹：{ $path }"
+    },
+    "workspace-template-folder-outside": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Templates folder resolves outside the workspace.",
+      "zh-CN": "模板目录指向了工作区之外。"
+    },
+    "workspace-template-folder-ready": {
+      "args": [
+        "path"
+      ],
+      "domain": "workspace",
+      "en-US": "Templates folder is ready: { $path }",
+      "zh-CN": "模板目录已就绪：{ $path }"
+    },
+    "workspace-template-merge-failed": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Could not merge the YAML properties. Check the note and template. Nothing was inserted.",
+      "zh-CN": "无法合并 YAML 属性，请检查笔记和模板的属性头。未插入任何内容。"
+    },
+    "workspace-template-no-active-doc": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open a note before inserting a template.",
+      "zh-CN": "请先打开一篇可编辑的笔记再插入模板。"
+    },
+    "workspace-template-no-workspace": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open a workspace folder to use templates.",
+      "zh-CN": "请先打开一个工作区目录以使用模板。"
+    },
+    "workspace-template-read-failed": {
+      "args": [
+        "error"
+      ],
+      "domain": "workspace",
+      "en-US": "Could not read template: { $error }",
+      "zh-CN": "无法读取模板：{ $error }"
+    },
+    "workspace-template-read-invalid": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Template must be a regular file (symlinks are skipped).",
+      "zh-CN": "模板必须是普通文件（已跳过符号链接）。"
+    },
+    "workspace-template-readonly-doc": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "The active document is read-only.",
+      "zh-CN": "当前文档为只读，无法插入模板。"
+    },
+    "workspace-template-save-failed": {
+      "args": [
+        "error"
+      ],
+      "domain": "workspace",
+      "en-US": "Could not save template: { $error }",
+      "zh-CN": "保存模板失败：{ $error }"
+    },
+    "workspace-template-saved": {
+      "args": [
+        "path"
+      ],
+      "domain": "workspace",
+      "en-US": "Saved template to { $path }",
+      "zh-CN": "已保存模板至 { $path }"
+    },
+    "workspace-template-scan-failed": {
+      "args": [
+        "error"
+      ],
+      "domain": "workspace",
+      "en-US": "Could not read templates folder: { $error }",
+      "zh-CN": "无法读取模板目录：{ $error }"
+    },
+    "workspace-template-scan-incomplete": {
+      "args": [
+        "skipped"
+      ],
+      "domain": "workspace",
+      "en-US": "Template scan truncated ({ $skipped } skipped)",
+      "zh-CN": "模板扫描已截断（跳过 { $skipped } 项）"
+    },
+    "workspace-template-scan-skipped": {
+      "args": [
+        "skipped"
+      ],
+      "domain": "workspace",
+      "en-US": "Skipped { $skipped } unreadable or unsupported template entries",
+      "zh-CN": "已跳过 { $skipped } 个无法读取或不支持的模板项"
+    },
+    "workspace-template-scan-truncated": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Template scan reached the limit; some files omitted",
+      "zh-CN": "模板数量或层级已达上限，部分文件未列出"
+    },
+    "workspace-template-too-large": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Template exceeds the 1 MiB size limit.",
+      "zh-CN": "模板文件超过 1 MiB 大小限制。"
     },
     "workspace-terminal-app-fallback": {
       "args": [],
@@ -19666,6 +20149,12 @@
       "en-US": "Too many folders. Only the first { $count } were expanded.",
       "zh-CN": "目录过多，仅展开前 { $count } 个"
     },
+    "workspace-tree-hide-code-config": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Hide Code & Config Files",
+      "zh-CN": "隐藏代码与配置文件"
+    },
     "workspace-tree-invalid-name": {
       "args": [],
       "domain": "workspace",
@@ -19801,6 +20290,12 @@
       "en-US": "New name",
       "zh-CN": "新名称"
     },
+    "workspace-tree-respect-gitignore": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Respect .gitignore",
+      "zh-CN": "遵循 .gitignore"
+    },
     "workspace-tree-show-hidden": {
       "args": [],
       "domain": "workspace",
@@ -19892,6 +20387,6 @@
       "zh-CN": "「{ $name }」中的目录过多，无法实时监视，切换回窗口时更新；可提高发行版的 fs.inotify.max_user_watches"
     }
   },
-  "plinth": "0.1.2",
+  "plinth": "0.1.3",
   "schema": 1
 }
