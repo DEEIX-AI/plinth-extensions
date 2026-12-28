@@ -45,7 +45,7 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-          PLINTH_REV: 740a499a5524d4b492bff363b78eb55e273afecc
+          PLINTH_REV: 540c871dd63bf3d3f6f756af13aa33584441f284
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' \
             "repos/DEEIX-AI/plinth/contents/docs/schemas/plugin.schema.json?ref=$PLINTH_REV" \

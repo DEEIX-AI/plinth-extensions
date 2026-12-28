@@ -20,6 +20,8 @@ Plinth 本体问题请前往 [DEEIX-AI/plinth](https://github.com/DEEIX-AI/plint
 
 ## 开发与提交
 
+[快速上手](docs/zh-CN/quickstart.md)介绍了如何试装写作模板和原生右侧栏面板。案例仅供本地开发，请使用自己的 ID 和内容发布。
+
 1. 选择模板：[examples/plugins/warm-paper](examples/plugins/warm-paper)（`theme.toml` 主题）或 [examples/plugins/notebook](examples/plugins/notebook)（JSONC 主题）。
 2. 使用 Python 3.11+ 本地校验并打包（无需 Rust）：
    ```sh

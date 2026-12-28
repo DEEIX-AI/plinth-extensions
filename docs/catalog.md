@@ -47,12 +47,12 @@ Package layout by contribution type:
 - Extension IDs must match `^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+$` and be at most 80 characters.
 - The `plinth.*` prefix and the repository `DEEIX-AI/plinth-extensions` are reserved for official packages.
 - Official extensions other than language packs use strict three-part SemVer (`MAJOR.MINOR.PATCH`). Every change to packaged bytes requires incrementing the version. Never roll back a version or overwrite a published GitHub Release asset.
-- `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release.
-- Catalog index supports at most 1,000 extensions with unique IDs. Categories are derived automatically from `contributes`: `themes` / `styleOverlays` → `themes`, `iconThemes` → `icons`, `localizations` → `languages`.
+- `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release. For templates and panels, set `minPlinth` explicitly to a tested release newer than 0.1.3 that supports these features.
+- Catalog index supports at most 1,000 extensions with unique IDs. Categories are derived automatically from `contributes`: `themes` / `styleOverlays` → `themes`, `iconThemes` → `icons`, `localizations` → `languages`, `templates` / `panels` → `templates`.
 
 ## Security and resource-only policy
 
-Plinth extensions are strictly **declarative resource packages** (`themes`, `styleOverlays`, `iconThemes`, `localizations`):
+Plinth extensions are strictly **declarative resource packages** (`themes`, `styleOverlays`, `iconThemes`, `localizations`, `templates`, `panels`):
 
 1. **No executable code or process permissions.** Packages that declare commands, tools, snippets, or non-empty `permissions` are rejected by both the catalog and the desktop app.
 2. **Standalone language packs.** A package with `localizations` must declare exactly one locale and no other contribution types.
@@ -65,6 +65,8 @@ Passing automated checks (`catalog.py`, `translations.py`, `unittest`) verifies 
 CI compares `schemas/plugin.schema.json` with the Plinth commit pinned by `PLINTH_REV` in `.github/workflows/catalog.yml`. Update the file and commit reference together when syncing a new manifest schema.
 
 ### Official packages
+
+Only production packages under `official/` are eligible. Keep examples, test data and local ZIPs outside release directories. Official packages containing `examples/`, `testdata/`, nested manifests or ZIPs fail validation. If `dist/` contains unrelated files, the build stops and leaves those files intact. Inspect and move them before retrying.
 
 1. Edit files under `official/<folder>/`, keep `listing.json` concise in both `en` and `zh` (1–240 printable characters), and increment `plugin.json`’s `version` whenever packaged bytes change.
 2. Run local checks:

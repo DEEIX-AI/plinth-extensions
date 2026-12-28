@@ -134,6 +134,7 @@
               "enum": [
                 "icons",
                 "languages",
+                "templates",
                 "themes"
               ]
             }

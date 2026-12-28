@@ -20,6 +20,8 @@ Report Plinth app issues in [DEEIX-AI/plinth](https://github.com/DEEIX-AI/plinth
 
 ## Build & Submit
 
+See the [quickstart](docs/quickstart.md) to test writing templates and native right sidebar panels. Examples are for local development only. Publish your own content under your own ID.
+
 1. Start from a template: [examples/plugins/warm-paper](examples/plugins/warm-paper) (`theme.toml`) or [examples/plugins/notebook](examples/plugins/notebook) (JSONC theme).
 2. Validate and pack locally with Python 3.11+ (no Rust required):
    ```sh

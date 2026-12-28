@@ -47,12 +47,12 @@
 - 扩展 ID 须匹配 `^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+$`，最长 80 个字符。
 - `plinth.*` 前缀与仓库 `DEEIX-AI/plinth-extensions` 保留给官方扩展。
 - 语言包之外的官方扩展采用严格三段式 SemVer（`MAJOR.MINOR.PATCH`）。只要包内容字节发生变化就必须递增版本；禁止版本回退或覆盖已发布的 GitHub Release 附件。
-- `minPlinth`（默认 `0.1.0-beta.5`）声明最低兼容 Plinth 版本。
-- 目录最多收录 1,000 个扩展，ID 必须唯一。分类由清单 `contributes` 自动推导：`themes` / `styleOverlays` → `themes`、`iconThemes` → `icons`、`localizations` → `languages`。
+- `minPlinth`（默认 `0.1.0-beta.5`）声明最低兼容 Plinth 版本。模板与面板须显式填写 `minPlinth`，选择经过试装并支持该功能的正式版本，且须高于 0.1.3。
+- 目录最多收录 1,000 个扩展，ID 必须唯一。分类由清单 `contributes` 自动推导：`themes` / `styleOverlays` → `themes`、`iconThemes` → `icons`、`localizations` → `languages`、`templates` / `panels` → `templates`。
 
 ## 安全与纯资源策略
 
-Plinth 扩展统一为**声明式纯资源包**（`themes`、`styleOverlays`、`iconThemes`、`localizations`）：
+Plinth 扩展统一为**声明式纯资源包**（`themes`、`styleOverlays`、`iconThemes`、`localizations`、`templates`、`panels`）：
 
 1. **不支持可执行代码或进程权限。** 任何声明命令、工具、代码片段或非空 `permissions` 的包都会被目录校验与桌面端拒绝。
 2. **语言包须独立打包。** 含 `localizations` 的扩展包只能包含单个语言声明，不得混用其他贡献类型。
@@ -65,6 +65,8 @@ Plinth 扩展统一为**声明式纯资源包**（`themes`、`styleOverlays`、`
 CI 会将 `schemas/plugin.schema.json` 与 `.github/workflows/catalog.yml` 中 `PLINTH_REV` 固定的 Plinth 源码版本逐字节比对。同步清单时请同时更新文件和该提交号。
 
 ### 官方扩展发布
+
+只发布 `official/` 中的正式扩展。请把案例、测试数据和本地试装 ZIP 保留在发布目录之外。构建会拒绝内含 `examples/`、`testdata/`、嵌套清单或 ZIP 的官方包。若 `dist/` 中有本次构建以外的文件，检查会中止并保留这些文件，核对并移走后再运行。
 
 1. 修改 `official/<目录>/`，确保 `listing.json` 的 `en`/`zh` 简介精炼（1–240 个可打印字符），包内容变更时必须递增 `plugin.json` 版本号。
 2. 本地执行检查：

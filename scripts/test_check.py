@@ -31,9 +31,8 @@ class CheckToolTests(unittest.TestCase):
             out = Path(tmp) / "warm-paper.zip"
             with redirect_stdout(io.StringIO()) as output:
                 check.check_folder(Path("examples/plugins/warm-paper"), out)
-            marker = "Submit registry/example.warm-paper.json to DEEIX-AI/plinth-registry"
-            self.assertIn(marker, output.getvalue())
-            registration = json.loads(output.getvalue().split(marker)[1])
+            self.assertIn("Local example only", output.getvalue())
+            self.assertNotIn("Submit registry/", output.getvalue())
             self.assertTrue(out.is_file())
             with zipfile.ZipFile(out) as archive:
                 self.assertIn("plugin.json", archive.namelist())
@@ -42,8 +41,7 @@ class CheckToolTests(unittest.TestCase):
                 self.assertIn("LICENSE", archive.namelist())
             digest_a = hashlib.sha256(out.read_bytes()).hexdigest()
             out2 = Path(tmp) / "warm-paper-2.zip"
-            self.assertEqual(registration["asset"], out.name)
-            self.assertEqual(registration["sha256"], digest_a)
+            self.assertIn(digest_a, output.getvalue())
             with redirect_stdout(io.StringIO()):
                 check.check_folder(Path("examples/plugins/warm-paper"), out2)
             self.assertEqual(digest_a, hashlib.sha256(out2.read_bytes()).hexdigest())
@@ -88,3 +86,80 @@ accent = "#336699"
         with self.assertRaisesRegex(ValueError, "top-level"):
             bad = base.format(scheme="auto") + "[palette]\n" + palette
             check.check_theme_toml(bad.encode(), "theme.toml")
+
+
+class TemplateToolTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name) / "notes"
+        self.folder.mkdir()
+        self.zip = self.folder.parent / "notes.zip"
+        self.template = dict(id="entry", title="%insert%", path="note.md")
+        self.panel = dict(id="notes", title="Notes", actions=["entry"])
+        self.items = dict(templates=[self.template], panels=[self.panel])
+        self.manifest = dict(id="author.notes", name="Notes", version="1.0.0", contributes=self.items)
+        (self.folder / "README.md").write_text("Notes")
+        (self.folder / "LICENSE").write_text("MIT")
+        (self.folder / "note.md").write_text("{{date}} {{cursor}}")
+        (self.folder / "locales").mkdir()
+        (self.folder / "locales/zh-CN.json").write_text('{"insert":"插入笔记"}', encoding="utf-8")
+
+    def output(self, minimum=None):
+        (self.folder / "plugin.json").write_text(json.dumps(self.manifest))
+        with redirect_stdout(io.StringIO()) as output:
+            check.check_folder(self.folder, self.zip, minimum)
+        return output.getvalue()
+
+    def test_template_and_panel_share_one_category_and_require_tested_host_for_registration(self):
+        local = self.output()
+        self.assertIn("[templates]", local)
+        self.assertNotIn("Submit registry/", local)
+        original = self.zip.read_bytes()
+        for version in ("0.1.3", "0.1.3-rc.1", "0.1.2", "unknown"):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                self.output(version)
+        self.assertEqual(original, self.zip.read_bytes())
+        submitted = self.output("1.2.3")
+        registration = json.loads(submitted.split("Submit registry/author.notes.json to DEEIX-AI/plinth-registry")[1])
+        self.assertEqual(registration["asset"], self.zip.name)
+        self.assertEqual(registration["minPlinth"], "1.2.3")
+        self.assertEqual(registration["sha256"], hashlib.sha256(original).hexdigest())
+        del self.items["panels"]
+        self.assertIn("[templates]", self.output())
+        for key in ("example.notes", "writer.interview"):
+            self.manifest["id"] = key
+            self.assertNotIn("Submit registry/", self.output("1.2.3"))
+
+    def test_bad_declarations_never_emit_a_partial_zip(self):
+        for invalid in (
+            dict(templates=[]), dict(templates=[self.template] * 2),
+            dict(templates=[dict(self.template, path="../note.md")]),
+            dict(templates=[dict(self.template, path="README.md", command="other")]),
+            dict(templates=[dict(self.template, path="LICENSE")]),
+            dict(templates=[dict(self.template, title="%missing%")]),
+            dict(templates=[dict(self.template, title=" ")]),
+            dict(panels=[]), dict(panels=[self.panel] * 2),
+            dict(panels=[dict(self.panel, actions=["external.entry"])]),
+            dict(panels=[dict(self.panel, actions=["entry"] * 2)]),
+            dict(panels=[dict(self.panel, title="x\nz")]),
+            dict(panels=[dict(self.panel, description="x" * 241)]),
+            dict(panels=[dict(self.panel, command="run")]),
+            dict(localizations=[]), dict(commands=[]),
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.manifest["contributes"] = {**self.items, **invalid}
+                self.output()
+            self.assertFalse(self.zip.exists())
+
+    def test_check_template_bytes_and_localized_titles(self):
+        path = self.folder / "note.md"
+        for data in (b"\xff", b"x\x00", b"x" * (1024 * 1024 + 1)):
+            with self.subTest(size=len(data)), self.assertRaises(ValueError):
+                path.write_bytes(data)
+                self.output()
+        path.write_text("Good")
+        (self.folder / "locales/en-US.json").write_text('{"insert":"bad\\nlabel"}')
+        with self.assertRaisesRegex(ValueError, "label"):
+            self.output()
+        self.assertFalse(self.zip.exists())

@@ -2,7 +2,7 @@
 
 English · [简体中文](zh-CN/quickstart.md)
 
-This guide covers building, validating, and submitting a theme, style overlay, file icon theme, or UI language pack to the Plinth catalog **without cloning Plinth or installing Rust**. Find the plugin and theme schemas under [schemas/](../schemas/).
+This guide covers building, validating, and submitting a theme, style overlay, file icon theme, writing template, sidebar panel, or UI language pack to the Plinth catalog **without cloning Plinth or installing Rust**. Find the plugin and theme schemas under [schemas/](../schemas/).
 
 ## 1. Pick a starting template
 
@@ -30,6 +30,52 @@ my-theme/
 - `[typography].paragraph_gap` is in `em` (`0.3`–`2.5`).
 - See [themes.md](zh-CN/themes.md) and [theme-v1.schema.json](../schemas/theme-v1.schema.json) for full fields (`chrome`, `syntax`, `elements`, `backdrop`, `colorways`, `rhythms`, `fonts`).
 
+## Writing templates and an optional right sidebar
+
+Use a desktop build that supports templates and panels. The released 0.1.3 client predates these features. You can test locally before a compatible release exists.
+
+Create a folder named `notes` with a nonempty `README.md`, a `LICENSE` covering your work, and this `plugin.json`. Replace the ID, text and contents for your project. With a compatible Plinth source checkout, you can also create a starter by running `cargo xtask plugin new notes --id example.notes --templates` from the Plinth repository. The starter uses a different file path and command titles. Add your own README and license before using the Python checker.
+
+```json
+{
+  "id": "example.notes",
+  "name": "Field notes",
+  "version": "1.0.0",
+  "contributes": {
+    "templates": [
+      { "id": "entry", "title": "Insert field note", "path": "note.md" }
+    ],
+    "panels": [
+      { "id": "notes", "title": "Field notes", "description": "Record an observation.", "actions": ["entry"] }
+    ]
+  }
+}
+```
+
+Save the following Markdown as `note.md` in the same folder.
+
+```markdown
+## {{date}}
+
+Observation {{cursor}}
+```
+
+- Each template creates an insertion command. Declare 1–256 templates with unique IDs made of lowercase ASCII letters, digits, hyphens or underscores. Use relative paths to UTF-8 `.md` or `.markdown` files of up to 1 MiB each. Avoid links, hidden paths and NUL bytes.
+- Omit `panels` for a palette-only extension. A package can declare one native panel. Its `actions` list contains one or more distinct template IDs from the same package in display order. The catalog groups both contributions under `templates`.
+- Titles are single lines of 1–80 characters. The optional plain-text panel description takes at most 240 characters on one line. To localize a title, use `%insert%` and define `{"insert": "Insert field note"}` in `locales/en-US.json` and its translation in `locales/zh-CN.json`. Provide English fallback text for other languages.
+
+From this tools repository, point the checker at your folder. Write the ZIP outside that folder.
+
+```sh
+python3 scripts/check.py /path/to/notes --pack /path/to/notes.zip
+```
+
+1. In **Settings → Extensions → Install Manually**, select the ZIP. Check the commands and panel before confirming installation.
+2. Open an editable local Markdown note. Use **F1** to find **Insert field note**. Check the date and caret, undo once, then choose **Open Field notes** and try the same action in the sidebar.
+3. Disable the package. Its commands and panel should disappear while previous insertions remain. Increment the package version, repack, and update the disabled installation. Verify that it stays disabled. Enable it again and test removal. To recover an older template, repackage the previous content under a higher version and update again.
+
+**Release boundary.** The sample ID `example.notes` is for local tests. All `example.*` IDs and the historical `writer.interview` fixture are excluded from submission instructions. Keep examples and test data outside release folders. For a real extension, choose your own ID and content. Once you have tested a published desktop version that supports the features, add `--min-plinth VERSION` to the packing command, replacing `VERSION` with the oldest compatible version you tested, newer than 0.1.3. Without it, template packaging emits no registration draft. Follow the publication steps below using your own ZIP and version.
+
 ## 3. Validate and pack (no Rust required)
 
 Using Python 3.11+ inside a checkout of this repository:
@@ -38,7 +84,7 @@ Using Python 3.11+ inside a checkout of this repository:
 python3 scripts/check.py /path/to/my-theme --pack /path/to/my-theme.zip
 ```
 
-This checks archive safety, strict JSON, `README` and `LICENSE`, resource-only policy, referenced files, and core `theme.toml` v1 fields, writes a reproducible ZIP, prints its SHA-256 digest, and prints a starter `registry/<id>.json` snippet.
+This checks archive safety, strict JSON, `README` and `LICENSE`, resource-only policy, referenced files, and core `theme.toml` v1 fields, writes a reproducible ZIP, prints its SHA-256 digest, and prints a starter `registry/<id>.json` snippet for eligible packages.
 
 To test locally in Plinth desktop: open **Settings → Extensions**, click **Install Manually…**, choose `my-theme.zip`, then pick the theme under **Settings → Appearance**.
 

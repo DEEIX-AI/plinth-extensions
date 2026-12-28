@@ -10,8 +10,8 @@ from pathlib import Path
 import catalog
 
 
-def sample_zip(contributions, resources, permissions=None, winc=None):
-    manifest = dict(id="plinth.paper", name="Paper", version="1.0.0",
+def sample_zip(contributions, resources, permissions=None, winc=None, key="plinth.paper"):
+    manifest = dict(id=key, name="Paper", version="1.0.0",
                     contributes=contributions)
     if winc is not None:
         manifest["winc"] = winc
@@ -168,3 +168,48 @@ selection = "#44475a"
             with self.assertRaises(subprocess.CalledProcessError):
                 catalog.download_published("o/r", "v1", "a.zip", attempts=2, delay=0.5)
             self.assertEqual(dl.call_count, 2)
+
+    def test_release_excludes_examples_and_refuses_unlisted_assets(self):
+        with TemporaryDirectory() as tmp, chdir(tmp):
+            Path("official").mkdir()
+            Path("examples").mkdir()
+            Path("examples/plugin.json").write_text("{}")
+            self.assertEqual(catalog.build(), [])
+            self.assertEqual(list(Path("dist").iterdir()), [])
+            stale = Path("dist/writer.interview.zip")
+            stale.write_bytes(b"not an official release")
+            with self.assertRaisesRegex(ValueError, "unlisted file"):
+                catalog.build()
+            self.assertEqual(stale.read_bytes(), b"not an official release")
+
+    def test_official_prefix_does_not_make_examples_publishable(self):
+        for key in ("plinth.example.notes", "plinth.writer.interview"):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "example packages"):
+                catalog.entry(sample_zip({"themes": ["paper.json"]}, {}, key=key), LISTING)
+
+    def test_publishing_stops_before_upload_when_an_archive_is_replaced(self):
+        with TemporaryDirectory() as tmp, chdir(tmp), mock.patch.object(catalog.subprocess, "run") as run:
+            data = sample_zip({"themes": ["paper.json"]},
+                              {"paper.json": {}, "README.md": "Paper", "LICENSE": "MIT"})
+            row = catalog.entry(data, LISTING)
+            Path("dist").mkdir()
+            (Path("dist") / row["asset"]).write_bytes(b"example package")
+            with self.assertRaisesRegex(ValueError, "unverified official ZIP"):
+                catalog.publish(row)
+            run.assert_not_called()
+
+    def test_official_packages_cannot_embed_examples_or_test_packages(self):
+        for path in ("examples/paper.md", "testdata/writer.interview/note.md", "extra/plugin.json", "notes.zip"):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "embedded package"):
+                data = sample_zip({"themes": ["paper.json"]},
+                                  {path: "demo", "paper.json": {}, "README.md": "Paper", "LICENSE": "MIT"})
+                catalog.entry(data, LISTING)
+
+    def test_templates_have_an_explicit_supported_host_and_a_single_category(self):
+        data = sample_zip({"templates": [{"id": "note", "title": "Note", "path": "note.md"}],
+                           "panels": [{"id": "notes", "title": "Notes", "actions": ["note"]}]},
+                          {"note.md": "Note", "README.md": "Notes", "LICENSE": "MIT"})
+        with self.assertRaisesRegex(ValueError, "minPlinth"):
+            catalog.entry(data, LISTING)
+        row = catalog.entry(data, dict(LISTING, minPlinth="1.2.3"))
+        self.assertEqual(row["categories"], ["templates"])

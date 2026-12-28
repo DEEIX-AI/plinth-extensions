@@ -87,6 +87,7 @@ def check_extension(folder: Path):
     catalog.require(len(key) <= 80, f"extension id exceeds 80 characters: {key!r}")
     catalog.text(manifest["name"], 80)
     catalog.check_resource_policy(manifest)
+    catalog.check_templates(data, manifest)
     official_pack = key.startswith("plinth.locale-") and "localizations" in manifest["contributes"]
     catalog.matches(catalog.PACK_VERSION if official_pack else catalog.VERSION, manifest["version"])
     contributes = manifest["contributes"]
@@ -117,20 +118,32 @@ def check_extension(folder: Path):
     return manifest, groups, data
 
 
-def check_folder(folder: Path, pack_out: Path | None = None):
+def check_folder(folder: Path, pack_out: Path | None = None, min_plinth: str | None = None):
+    catalog.require(not folder.is_symlink(), "symlink in package")
     folder = folder.resolve()
     catalog.require(folder.is_dir() and not folder.is_symlink(), f"not a directory: {folder}")
     if (folder / "plugin.json").is_file():
         manifest, groups, data = check_extension(folder)
+        if min_plinth is not None:
+            catalog.check_minimum(min_plinth, groups)
         sha = catalog.digest(data)
         print(f"OK extension {manifest['id']} v{manifest['version']} [{', '.join(groups)}] ({len(data)} bytes)")
         if pack_out is not None:
+            catalog.require(not pack_out.is_symlink(), "symlink output")
             pack_out = pack_out.resolve()
+            catalog.require(not pack_out.is_relative_to(folder), "write the ZIP outside the extension folder")
             pack_out.parent.mkdir(parents=True, exist_ok=True)
             pack_out.write_bytes(data)
             print(f"Packed: {pack_out}")
             print(f"SHA-256: {sha}")
-            if not manifest["id"].startswith("plinth."):
+            key = manifest["id"]
+            if catalog.example_id(key):
+                print("Local example only. Choose your own ID and content before submission.")
+                return
+            if "templates" in groups and not min_plinth:
+                print("Local package only. For registration pass --min-plinth with a tested release newer than 0.1.3.")
+                return
+            if not key.startswith("plinth."):
                 snippet = {
                     "id": manifest["id"],
                     "version": manifest["version"],
@@ -138,7 +151,7 @@ def check_folder(folder: Path, pack_out: Path | None = None):
                     "tag": f"v{manifest['version']}",
                     "asset": pack_out.name,
                     "sha256": sha,
-                    "minPlinth": "0.1.0-beta.5",
+                    "minPlinth": min_plinth or "0.1.0-beta.5",
                     "summary": {
                         "en": "Short English description.",
                         "zh": "简短中文说明。",
@@ -162,9 +175,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="extension or standalone theme directory")
     parser.add_argument("--pack", type=Path, metavar="OUT.zip", help="write a reproducible extension ZIP")
+    parser.add_argument("--min-plinth", metavar="VERSION", help="oldest tested desktop release for registration")
     args = parser.parse_args()
     try:
-        check_folder(args.folder, args.pack)
+        check_folder(args.folder, args.pack, args.min_plinth)
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(1)
