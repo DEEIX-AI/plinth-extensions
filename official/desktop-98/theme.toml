@@ -7,12 +7,12 @@ description = "A classic teal desktop with square panels and navy accents."
 color_scheme = "light"
 
 [palette]
-frame = "#c4c8ca"
-backdrop = { stops = ["#007c7a", "#007c7a", "#007c7a"] }
+frame = "#b9cfcd"
+backdrop = { stops = ["#c8d6d6", "#b9cfcd", "#98bebb"] }
 card = "#ffffff"
 popup = "#eef0f1"
 text = "#14171d"
-text_muted = "#474e59"
+text_muted = "#34444e"
 accent = "#000080"
 accent_fill = "#000080"
 selection = "#bfd6fb"
