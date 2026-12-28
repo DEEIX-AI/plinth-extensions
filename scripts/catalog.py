@@ -185,7 +185,7 @@ def check_docs(data, groups):
 
 def example_id(key):
     local = key.removeprefix("plinth.")
-    return local.startswith("example.") or local in {"writer.interview", "writer.questions"}
+    return local.startswith("example.")
 
 
 def check_templates(data, manifest):
