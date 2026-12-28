@@ -34,6 +34,7 @@ PACK_VERSION = VERSION + r"(?:\+rev\.[1-9]\d{0,8})?"
 # Explicit release inventory. A new folder alone cannot opt a package into publication.
 OFFICIAL_LOCALES = ("de-DE", "es-ES", "fr-FR", "hi-IN", "it-IT", "ja-JP",
                     "ko-KR", "nl-NL", "pl-PL", "pt-BR", "sv-SE", "zh-TW")
+OFFICIAL_RESOURCES = {"desktop-98": "themes", "material-files": "icons", "callouts": "templates"}
 LEGACY_LANGUAGES = {"plinth.locale-" + tag for tag in ("de-de", "fr-fr", "ja-jp", "ko-kr")}
 README_NAMES = {"readme", "readme.md", "readme.txt"}
 LICENSE_NAMES = {"license", "license.md", "license.txt", "copying", "copying.md", "copying.txt"}
@@ -333,6 +334,8 @@ def entry(data, listing):
                 sha256=digest(data), minPlinth=minimum,
                 summary={k: text(listing[k], 240) for k in ("en", "zh")},
                 categories=groups, permissions=permissions)
+    if "platforms" in manifest:
+        row["platforms"] = manifest["platforms"]
     if "themes" in groups and manifest["contributes"].get("themes") and (preview := theme_preview(data, manifest)):
         row["themePreview"] = preview
     return row
@@ -367,13 +370,18 @@ def build():
     folders = {p.name: p for p in Path("official").iterdir()
                if not (p.name == ".DS_Store" and p.is_file() and not p.is_symlink())}
     expected = {"language-" + tag for tag in OFFICIAL_LOCALES}
+    expected.update(OFFICIAL_RESOURCES)
     require(folders.keys() == expected,
             f"official release inventory mismatch: {sorted(folders.keys() ^ expected)}")
     for folder in sorted(folders.values()):
         require(folder.is_dir() and not folder.is_symlink(), "expected official folder")
-        check_language_folder(folder)
+        if folder.name not in OFFICIAL_RESOURCES:
+            check_language_folder(folder)
         data = pack(folder)
         row = entry(data, read_json((folder / "listing.json").read_bytes()))
+        if folder.name in OFFICIAL_RESOURCES:
+            require(row["id"] == "plinth." + folder.name and approved_resource(row),
+                    f"{folder.name}: unexpected official resource identity or category")
         (dist / row["asset"]).write_bytes(data)
         rows.append(row)
     # Release assets come only from official packages. Leave stale files untouched for inspection.
@@ -425,26 +433,39 @@ def published_rows():
     return {r["id"]: r for r in read_json(path.read_bytes())["extensions"]}
 
 
+def approved_resource(row):
+    key = row["id"]
+    category = OFFICIAL_RESOURCES.get(key.removeprefix("plinth."))
+    return (row["official"] and key.startswith("plinth.") and category is not None
+            and row["categories"] == [category])
+
+
+def approved(row):
+    if official_language(row):
+        return row["id"] in approved_language_ids()
+    return approved_resource(row)
+
+
 def publication(rows, release_tag):
-    # A regular merge must neither publish staged translations nor remove the
-    # last verified language builds from the public catalog.
-    previous = [r for r in published_rows().values() if official_language(r)]
-    packs = [r for r in rows if official_language(r)]
-    require({r["id"] for r in previous + packs} <= approved_language_ids(),
-            "unapproved language pack in the public catalog")
+    # A regular merge keeps the entire last verified index, including resources.
+    previous = list(published_rows().values())
+    require(all(approved(r) for r in previous), "unapproved language or resource in the public catalog")
     if not release_tag:
         return previous
+    packs = [r for r in rows if official_language(r)]
     require(packs and all("v" + r["minPlinth"] == release_tag for r in packs),
             "official language pack target does not match the released tag")
-    require({r["id"] for r in previous} <= {r["id"] for r in packs},
-            "missing a published official language pack")
-    return packs
+    eligible = [r for r in rows if approved(r) and (official_language(r)
+                or pack_version(r["minPlinth"]) <= pack_version(release_tag[1:]))]
+    require({r["id"] for r in previous} <= {r["id"] for r in eligible},
+            "missing a published official package")
+    return eligible
 
 
 def publish(row):
     tag, asset = row["tag"], row["asset"]
     path = Path("dist") / asset
-    require(official_language(row) and row["id"] in approved_language_ids()
+    require(approved(row)
             and asset == tag + ".zip" and path.name == asset
             and not path.is_symlink() and digest(path.read_bytes()) == row["sha256"],
             "unverified official ZIP")

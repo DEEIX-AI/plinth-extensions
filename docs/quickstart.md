@@ -99,3 +99,5 @@ To test locally in Plinth desktop: open **Settings → Extensions**, click **Ins
 4. Leave `index.json` to GitHub Actions. It updates the index after review and merge.
 
 Send updates and withdrawals to [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) as well.
+
+The checker looks for a public message ID in the declared language directory using the bundled baseline. The desktop validator checks Fluent syntax and variables. Platform limits come from the verified ZIP.

@@ -4,7 +4,7 @@
 
 本仓库维护官方发布包与旧版客户端读取的 `index.json`。[DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 从该文件导入已发布的官方包，负责社区登记、更新与撤下。
 
-旧版索引只保留批准发布的官方语言包。增加语言时，须同时更新 `scripts/catalog.py` 的 `OFFICIAL_LOCALES` 清单。`example.*`、历史 ID `writer.interview` 和 `writer.questions` 及其带 `plinth.` 前缀的形式仅供本地使用。
+官方索引收录获批语言包和 `OFFICIAL_RESOURCES` 中的正式资源。新增资源还需要更新目录仓库的名单和索引规范。普通合并保留上次的完整索引，确认桌面正式版已发布且达到最低版本后才会发布新资源。增加语言时，须同时更新 `scripts/catalog.py` 的 `OFFICIAL_LOCALES` 清单。`example.*`、历史 ID `writer.interview` 和 `writer.questions` 及其带 `plinth.` 前缀的形式仅供本地使用。
 
 ## 仓库目录与 Schema
 

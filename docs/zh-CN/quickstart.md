@@ -99,3 +99,5 @@ python3 scripts/check.py /path/to/my-theme --pack /path/to/my-theme.zip
 4. 审核合入后 CI 自动生成 `index.json`，请勿手动修改。
 
 后续更新或撤下也请在 [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 办理。
+
+本地检查会在声明的语言目录内查找至少一个公开翻译键，使用仓库随附的基准。桌面校验器进一步检查 Fluent 语法和变量。系统限制取自已核验的 ZIP。

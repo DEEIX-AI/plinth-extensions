@@ -1,0 +1,9 @@
+{
+  "panel": "Callouts",
+  "hint": "Insert on an empty line.",
+  "note": "Insert Note callout",
+  "tip": "Insert Tip callout",
+  "important": "Insert Important callout",
+  "warning": "Insert Warning callout",
+  "caution": "Insert Caution callout"
+}

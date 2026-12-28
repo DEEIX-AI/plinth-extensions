@@ -13,6 +13,28 @@ import check
 
 
 class CheckToolTests(unittest.TestCase):
+    def test_localization_needs_a_public_key_in_the_declared_directory(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "pack"
+            shutil.copytree(Path("official/language-fr-FR"), folder)
+            file = folder / "ui/main.ftl"
+            (folder / "ui/extra").mkdir()
+            shutil.copy(file, folder / "ui/extra/unused.ftl")
+            file.write_text("# app-move-button = ignored\ntest-key = test\n")
+            out = Path(tmp) / "lang.zip"
+            with self.assertRaisesRegex(ValueError, "no matching Plinth messages"):
+                check.check_folder(folder, out)
+            self.assertFalse(out.exists())
+            file.write_text("app-move-button = Déplacer\n")
+            check.check_extension(folder)
+
+    def test_rejects_a_color_in_place_of_a_backdrop_table(self):
+        theme = Path("official/desktop-98/theme.toml").read_text()
+        check.check_theme_toml(theme.encode(), "desktop")
+        broken = theme.replace("backdrop = ", 'backdrop = "#007c7a" # ')
+        with self.assertRaisesRegex(ValueError, "backdrop"):
+            check.check_theme_toml(broken.encode(), "desktop")
+
     def test_valid_repo_packages(self):
         manifest, groups, _ = check.check_extension(Path("examples/plugins/warm-paper"))
         self.assertEqual(manifest["id"], "example.warm-paper")

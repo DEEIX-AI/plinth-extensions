@@ -1,0 +1,10 @@
+{
+  "id": "plinth.desktop-98",
+  "name": "Desktop 98",
+  "version": "1.0.0",
+  "contributes": {
+    "themes": [
+      "theme.toml"
+    ]
+  }
+}

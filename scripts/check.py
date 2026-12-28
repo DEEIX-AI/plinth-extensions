@@ -21,6 +21,10 @@ REQUIRED_PALETTE_KEYS = ("frame", "card", "text", "text_muted", "accent")
 
 def _check_palette(palette, where):
     catalog.require(isinstance(palette, dict), f"{where}: expected table")
+    if "backdrop" in palette:
+        backdrop = palette["backdrop"]
+        catalog.require(isinstance(backdrop, dict) and ("stops" in backdrop or "image" in backdrop),
+                        f"{where}.backdrop: expected a table with stops or image")
     for key in REQUIRED_PALETTE_KEYS:
         val = palette.get(key)
         catalog.require(
@@ -111,8 +115,15 @@ def check_extension(folder: Path):
         check_assets(archive, contributes)
         for item in contributes.get("localizations", []):
             prefix = _norm_ref(item["dir"]) + "/"
-            has_ftl = any(n.startswith(prefix) and n.endswith(".ftl") for n in names)
-            catalog.require(has_ftl, f"localization dir {item['dir']!r} contains no .ftl files")
+            files = [n for n in names if n.rpartition("/")[0] + "/" == prefix and n.endswith(".ftl")]
+            catalog.require(files, f"localization dir {item['dir']!r} contains no .ftl files")
+            baseline = Path(__file__).resolve().parents[1] / "translations/baseline.json"
+            messages = catalog.read_json(baseline.read_bytes())["messages"]
+            # Quick offline preflight only. The registry parses Fluent with the desktop checker.
+            keys = (key for name in files for key in re.findall(
+                r"(?m)^([A-Za-z][A-Za-z0-9_-]*)[ \t]*=", archive.read(name).decode("utf-8-sig")))
+            catalog.require(any(key in messages for key in keys),
+                            "no matching Plinth messages in translations/baseline.json")
 
     return manifest, groups, data
 

@@ -8,6 +8,8 @@
 
 - **界面语言包**：12 个官方界面语言包（`ja`、`ko`、`zh-TW`、`de`、`fr`、`es`、`pt-BR`、`it`、`nl`、`pl`、`sv`、`hi`），位于 [`official/`](official/)；简中与英文已内置。
 
+另有三个面向 Plinth 0.1.4 及以上版本的可选扩展。[Desktop 98](official/desktop-98) 提供复古浅色主题，[Material Files](official/material-files) 更换笔记本文件图标，[Markdown Callouts](official/callouts) 通过 F1 或右侧栏插入五种提示块。三个包均单独下载。
+
 ## 安装
 
 Plinth 桌面版默认启用资源扩展：

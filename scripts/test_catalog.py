@@ -29,6 +29,23 @@ LISTING = {"en": "Paper", "zh": "纸"}
 
 
 class CatalogTests(unittest.TestCase):
+    def test_approved_resources_wait_for_the_first_supported_release(self):
+        rows = [catalog.entry(catalog.pack(folder), json.loads((folder / "listing.json").read_text()))
+                for folder in sorted(Path("official").iterdir()) if folder.is_dir()]
+        official = [r for r in rows if not catalog.official_language(r)]
+        self.assertEqual({r["id"] for r in official},
+                         {"plinth.material-files", "plinth.desktop-98", "plinth.callouts"})
+        self.assertTrue(all(r["minPlinth"] == "0.1.4" for r in official))
+        lang = next(r for r in rows if catalog.official_language(r))
+        with mock.patch.object(catalog, "published_rows", return_value={}):
+            for target, expected in [("0.1.3", []), ("0.1.4", official)]:
+                pack = dict(lang, minPlinth=target)
+                self.assertEqual(catalog.publication([pack, *official], "v" + target), [pack, *expected])
+        with mock.patch.object(catalog, "published_rows", return_value={r["id"]: r for r in rows}):
+            self.assertEqual(catalog.publication([], ""), rows)
+            with self.assertRaisesRegex(ValueError, "missing"):
+                catalog.publication([dict(lang, minPlinth="0.1.4")], "v0.1.4")
+
     def test_safe_paths(self):
         for name in ["../../x", "/tmp/file", "a\\file", ".hidden/x", "C:/test"]:
             with self.subTest(name=name):
@@ -171,6 +188,7 @@ selection = "#44475a"
                 catalog.download_published("o/r", "v1", "a.zip", attempts=2, delay=0.5)
             self.assertEqual(dl.call_count, 2)
 
+    @mock.patch.object(catalog, "OFFICIAL_RESOURCES", {})
     @mock.patch.object(catalog, "OFFICIAL_LOCALES", ())
     def test_release_excludes_examples_and_refuses_unlisted_assets(self):
         with TemporaryDirectory() as tmp, chdir(tmp):
@@ -185,6 +203,7 @@ selection = "#44475a"
                 catalog.build()
             self.assertEqual(stale.read_bytes(), b"not an official release")
 
+    @mock.patch.object(catalog, "OFFICIAL_RESOURCES", {})
     def test_release_inventory_requires_exact_approved_folders_and_ids(self):
         import shutil
         source = Path("official/language-fr-FR").resolve()

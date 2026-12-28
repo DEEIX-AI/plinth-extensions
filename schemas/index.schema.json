@@ -14,7 +14,7 @@
       "const": 1
     },
     "extensions": {
-      "description": "Official language packs for legacy clients. / 供旧版客户端使用的官方语言包。",
+      "description": "Approved official extensions. / 已批准的官方扩展。",
       "type": "array",
       "maxItems": 1000,
       "items": {
@@ -38,7 +38,7 @@
           "id": {
             "type": "string",
             "maxLength": 80,
-            "pattern": "^plinth\\.locale-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            "pattern": "^plinth\\.(?:locale-[a-z0-9]+(?:-[a-z0-9]+)*|desktop-98|material-files|callouts)$"
           },
           "name": {
             "type": "string",
@@ -127,7 +127,16 @@
             }
           },
           "categories": {
-            "const": ["languages"]
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": { "enum": ["languages", "themes", "icons", "templates"] }
+          },
+          "platforms": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["macos", "linux", "windows"] }
           },
           "permissions": {
             "type": "array",

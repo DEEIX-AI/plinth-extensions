@@ -80,6 +80,13 @@ jobs:
       - run: python3 scripts/catalog.py --release-tag "$RELEASE_TAG"
         env:
           RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
+      - name: Validate ZIPs with the released desktop before publishing
+        if: needs.resolve.outputs.tag != ''
+        run: |
+          (cd .host && cargo build --locked -p xtask)
+          for archive in dist/*.zip; do
+            .host/target/debug/xtask plugin check "$archive"
+          done
       - name: Keep the published index generated
         if: github.event_name == 'pull_request'
         run: |

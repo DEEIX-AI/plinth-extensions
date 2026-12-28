@@ -111,11 +111,11 @@ class SchemaTests(unittest.TestCase):
             with self.subTest(listing=str(path)):
                 check_value(catalog.read_json(path.read_bytes()), schema, str(path))
 
-    def test_legacy_index_only_accepts_official_language_releases(self):
+    def test_index_only_accepts_approved_official_releases(self):
         schema = load_schema("index.schema.json")["properties"]["extensions"]["items"]
         row = catalog.read_json(Path("index.json").read_bytes())["extensions"][0]
         for change in (dict(id="plinth.writer.questions"), dict(id="plinth.example.notes"),
-                       dict(official=False), dict(categories=["themes"])):
+                       dict(official=False), dict(categories=["scripts"]), dict(id="plinth.paper")):
             with self.subTest(change=change), self.assertRaises(AssertionError):
                 check_value(dict(row, **change), schema)
 
@@ -123,3 +123,7 @@ class SchemaTests(unittest.TestCase):
         schema = load_schema("index.schema.json")
         data = catalog.read_json(Path("index.json").read_bytes())
         check_value(data, schema, "index.json")
+        for name in catalog.OFFICIAL_RESOURCES:
+            folder = Path("official") / name
+            row = catalog.entry(catalog.pack(folder), json.loads((folder / "listing.json").read_text()))
+            check_value(row, schema["properties"]["extensions"]["items"], name)
