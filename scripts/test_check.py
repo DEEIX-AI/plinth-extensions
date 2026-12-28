@@ -21,6 +21,20 @@ class CheckToolTests(unittest.TestCase):
         self.assertEqual(manifest["id"], "plinth.locale-fr-fr")
         self.assertEqual(groups, ["languages"])
 
+    def test_check_blocks_bundled_examples_before_packing(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "extension"
+            shutil.copytree(Path("examples/plugins/warm-paper"), folder)
+            out = Path(tmp) / "package.zip"
+            for name in ("examples/note.md", "extra/testdata/icon", "extras/Plugin.json", "kit.ZIP"):
+                path = folder / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("fixture")
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "embedded package"):
+                    check.check_folder(folder, out)
+                self.assertFalse(out.exists())
+                path.unlink()
+
     def test_valid_standalone_themes(self):
         for name in ("plinth.ash", "plinth.han"):
             folder = Path("examples/themes") / name

@@ -81,6 +81,11 @@ def inspect(data):
                     and not any(not s or s.startswith(".") or s.endswith((" ", "."))
                                 or "\\" in s or ":" in s for s in name.split("/")),
                     f"unsafe archive entry {name!r}")
+            parts = name.casefold().split("/")
+            require(not {"examples", "testdata"}.intersection(parts)
+                    and (len(parts) == 1 or parts[-1] != "plugin.json")
+                    and not name.casefold().endswith(".zip"),
+                    f"unexpected example, test fixture or embedded package: {name}")
             seen.add(name.casefold())
         require(archive.getinfo("plugin.json").file_size <= 256 * 1024, "manifest too large")
         require(archive.testzip() is None, "corrupt ZIP")
@@ -291,13 +296,6 @@ def entry(data, listing):
     key = matches(ID, manifest["id"])
     require(len(key) <= 80 and key.startswith("plinth."), "expected an official plinth.* ID")
     require(not example_id(key), "example packages cannot be published")
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        for name in archive.namelist():
-            parts = name.casefold().split("/")
-            require(not {"examples", "testdata"}.intersection(parts)
-                    and (len(parts) == 1 or parts[-1] != "plugin.json")
-                    and not name.casefold().endswith(".zip"),
-                    f"unexpected example, test fixture or embedded package in official ZIP: {name}")
     permissions = check_resource_policy(manifest)
     display_name = check_templates(data, manifest)
     language = "localizations" in manifest["contributes"]
