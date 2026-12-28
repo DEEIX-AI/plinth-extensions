@@ -141,7 +141,7 @@ class TemplateToolTests(unittest.TestCase):
         self.assertEqual(registration["sha256"], hashlib.sha256(original).hexdigest())
         del self.items["panels"]
         self.assertIn("[templates]", self.output())
-        for key in ("example.notes", "writer.interview"):
+        for key in ("example.notes", "writer.interview", "writer.questions"):
             self.manifest["id"] = key
             self.assertNotIn("Submit registry/", self.output("1.2.3"))
 

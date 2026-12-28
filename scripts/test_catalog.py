@@ -171,6 +171,7 @@ selection = "#44475a"
                 catalog.download_published("o/r", "v1", "a.zip", attempts=2, delay=0.5)
             self.assertEqual(dl.call_count, 2)
 
+    @mock.patch.object(catalog, "OFFICIAL_LOCALES", ())
     def test_release_excludes_examples_and_refuses_unlisted_assets(self):
         with TemporaryDirectory() as tmp, chdir(tmp):
             Path("official").mkdir()
@@ -184,16 +185,40 @@ selection = "#44475a"
                 catalog.build()
             self.assertEqual(stale.read_bytes(), b"not an official release")
 
+    def test_release_inventory_requires_exact_approved_folders_and_ids(self):
+        import shutil
+        source = Path("official/language-fr-FR").resolve()
+        with TemporaryDirectory() as tmp, chdir(tmp), mock.patch.object(catalog, "OFFICIAL_LOCALES", ("fr-FR",)):
+            folder = Path("official/language-fr-FR")
+            folder.parent.mkdir()
+            with self.assertRaisesRegex(ValueError, "inventory"):
+                catalog.build()
+            shutil.copytree(source, folder)
+            extra = Path("official/paper")
+            extra.mkdir()
+            with self.assertRaisesRegex(ValueError, "inventory"):
+                catalog.build()
+            extra.rmdir()
+            note = folder / "note.md"
+            note.write_text("Extra content")
+            with self.assertRaisesRegex(ValueError, "unexpected files"):
+                catalog.build()
+            note.unlink()
+            manifest = folder / "plugin.json"
+            manifest.write_text(manifest.read_text().replace("plinth.locale-fr-fr", "plinth.locale-es-es"))
+            with self.assertRaisesRegex(ValueError, "invalid language pack identity"):
+                catalog.build()
+            self.assertEqual(list(Path("dist").iterdir()), [])
+
     def test_official_prefix_does_not_make_examples_publishable(self):
-        for key in ("plinth.example.notes", "plinth.writer.interview"):
+        for key in ("plinth.example.notes", "plinth.writer.interview", "plinth.writer.questions"):
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, "example packages"):
                 catalog.entry(sample_zip({"themes": ["paper.json"]}, {}, key=key), LISTING)
 
     def test_publishing_stops_before_upload_when_an_archive_is_replaced(self):
+        source = Path("official/language-fr-FR")
+        row = catalog.entry(catalog.pack(source), json.loads((source / "listing.json").read_bytes()))
         with TemporaryDirectory() as tmp, chdir(tmp), mock.patch.object(catalog.subprocess, "run") as run:
-            data = sample_zip({"themes": ["paper.json"]},
-                              {"paper.json": {}, "README.md": "Paper", "LICENSE": "MIT"})
-            row = catalog.entry(data, LISTING)
             Path("dist").mkdir()
             (Path("dist") / row["asset"]).write_bytes(b"example package")
             with self.assertRaisesRegex(ValueError, "unverified official ZIP"):

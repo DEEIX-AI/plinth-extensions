@@ -4,6 +4,8 @@ English · [简体中文](zh-CN/catalog.md)
 
 This repository publishes official packages and the `index.json` used by older clients. [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) imports this verified index and handles community submissions, updates and withdrawals.
 
+The legacy index contains only approved official language packs. New locales require an explicit change to `OFFICIAL_LOCALES` in `scripts/catalog.py`. The `example.*` namespace and historical `writer.interview` and `writer.questions` IDs are local-only, including their `plinth.` forms.
+
 ## Repository layout and schemas
 
 | Path | Purpose |
@@ -78,7 +80,7 @@ Only production packages under `official/` are eligible. Keep examples, test dat
 ```
 
 3. Inspect `dist/index.json` locally. Never commit `index.json` in a PR — CI rejects PRs that modify it.
-4. For extensions other than official language packs, merging to `main` triggers `.github/workflows/catalog.yml`. It runs `validate` and `publish`, uploads missing versioned ZIPs to GitHub Releases, verifies every published SHA-256, and commits the refreshed `index.json`.
+4. Merges to `main` retain the last verified language packs. Only a verified stable release tag can publish new ZIPs. The workflow verifies the downloaded bytes against the generated hashes before updating `index.json`.
 5. If `publish` hits a transient 404 right after creating a GitHub Release asset (CDN propagation delay), rerun the failed job in GitHub Actions — `publish()` is idempotent and verifies every digest.
 
 ### Translation baseline synchronization

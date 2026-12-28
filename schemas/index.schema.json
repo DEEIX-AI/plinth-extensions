@@ -14,7 +14,7 @@
       "const": 1
     },
     "extensions": {
-      "description": "Verified official and community extensions (at most 1000 entries, unique IDs). / 已核验的官方与社区扩展列表（最多 1000 项，ID 唯一）。",
+      "description": "Official language packs for legacy clients. / 供旧版客户端使用的官方语言包。",
       "type": "array",
       "maxItems": 1000,
       "items": {
@@ -38,7 +38,7 @@
           "id": {
             "type": "string",
             "maxLength": 80,
-            "pattern": "^[a-z0-9][a-z0-9_-]*(?:\\.[a-z0-9][a-z0-9_-]*)+$"
+            "pattern": "^plinth\\.locale-[a-z0-9]+(?:-[a-z0-9]+)*$"
           },
           "name": {
             "type": "string",
@@ -76,7 +76,7 @@
             }
           },
           "official": {
-            "type": "boolean"
+            "const": true
           },
           "repository": {
             "type": "string",
@@ -127,17 +127,7 @@
             }
           },
           "categories": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {
-              "enum": [
-                "icons",
-                "languages",
-                "templates",
-                "themes"
-              ]
-            }
+            "const": ["languages"]
           },
           "permissions": {
             "type": "array",

@@ -31,6 +31,9 @@ LABEL_KEY = r"[A-Za-z][A-Za-z0-9._-]*"
 VERSION = r"(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}"
 MINIMUM = VERSION + r"(?:-(?:alpha|beta|rc)\.(?:0|[1-9]\d{0,8}))?"
 PACK_VERSION = VERSION + r"(?:\+rev\.[1-9]\d{0,8})?"
+# Explicit release inventory. A new folder alone cannot opt a package into publication.
+OFFICIAL_LOCALES = ("de-DE", "es-ES", "fr-FR", "hi-IN", "it-IT", "ja-JP",
+                    "ko-KR", "nl-NL", "pl-PL", "pt-BR", "sv-SE", "zh-TW")
 LEGACY_LANGUAGES = {"plinth.locale-" + tag for tag in ("de-de", "fr-fr", "ja-jp", "ko-kr")}
 README_NAMES = {"readme", "readme.md", "readme.txt"}
 LICENSE_NAMES = {"license", "license.md", "license.txt", "copying", "copying.md", "copying.txt"}
@@ -181,7 +184,7 @@ def check_docs(data, groups):
 
 def example_id(key):
     local = key.removeprefix("plinth.")
-    return local.startswith("example.") or local == "writer.interview"
+    return local.startswith("example.") or local in {"writer.interview", "writer.questions"}
 
 
 def check_templates(data, manifest):
@@ -335,6 +338,21 @@ def entry(data, listing):
     return row
 
 
+def check_language_folder(folder):
+    paths = {f.relative_to(folder).as_posix() for f in package_files(folder)}
+    require(paths == {"plugin.json", "listing.json", "ui/main.ftl"}, f"{folder.name}: unexpected files")
+    tag = folder.name.removeprefix("language-")
+    manifest = read_json((folder / "plugin.json").read_bytes())
+    require(manifest["id"] == "plinth.locale-" + tag.lower()
+            and not manifest.get("permissions") and manifest["contributes"] == {
+                "localizations": [{"locale": tag, "name": manifest["name"], "dir": "ui"}]},
+            f"{folder.name}: invalid language pack identity or contribution")
+
+
+def approved_language_ids():
+    return {"plinth.locale-" + locale.lower() for locale in OFFICIAL_LOCALES}
+
+
 def build():
     require(all(p.name in {"README.md", ".DS_Store"} and p.is_file() and not p.is_symlink()
                 for p in Path("registry").glob("*")),
@@ -346,14 +364,17 @@ def build():
     dist.mkdir(exist_ok=True)
     for path in dist.iterdir():
         require(path.is_file() and not path.is_symlink(), f"unexpected directory or link: {path}")
-    for folder in sorted(Path("official").iterdir()):
-        if folder.name == ".DS_Store" and folder.is_file() and not folder.is_symlink():
-            continue
+    folders = {p.name: p for p in Path("official").iterdir()
+               if not (p.name == ".DS_Store" and p.is_file() and not p.is_symlink())}
+    expected = {"language-" + tag for tag in OFFICIAL_LOCALES}
+    require(folders.keys() == expected,
+            f"official release inventory mismatch: {sorted(folders.keys() ^ expected)}")
+    for folder in sorted(folders.values()):
         require(folder.is_dir() and not folder.is_symlink(), "expected official folder")
-        require(folder.name.casefold() not in {"examples", "testdata"}, "unexpected fixture in official")
+        check_language_folder(folder)
         data = pack(folder)
         row = entry(data, read_json((folder / "listing.json").read_bytes()))
-        (Path("dist") / row["asset"]).write_bytes(data)
+        (dist / row["asset"]).write_bytes(data)
         rows.append(row)
     # Release assets come only from official packages. Leave stale files untouched for inspection.
     allowed = {"index.json", ".DS_Store"} | {r["asset"] for r in rows}
@@ -408,20 +429,22 @@ def publication(rows, release_tag):
     # A regular merge must neither publish staged translations nor remove the
     # last verified language builds from the public catalog.
     previous = [r for r in published_rows().values() if official_language(r)]
-    if not release_tag:
-        return [r for r in rows if not official_language(r)] + previous
     packs = [r for r in rows if official_language(r)]
+    require({r["id"] for r in previous + packs} <= approved_language_ids(),
+            "unapproved language pack in the public catalog")
+    if not release_tag:
+        return previous
     require(packs and all("v" + r["minPlinth"] == release_tag for r in packs),
             "official language pack target does not match the released tag")
     require({r["id"] for r in previous} <= {r["id"] for r in packs},
             "missing a published official language pack")
-    return rows
+    return packs
 
 
 def publish(row):
     tag, asset = row["tag"], row["asset"]
     path = Path("dist") / asset
-    require(row["official"] and row["id"].startswith("plinth.") and not example_id(row["id"])
+    require(official_language(row) and row["id"] in approved_language_ids()
             and asset == tag + ".zip" and path.name == asset
             and not path.is_symlink() and digest(path.read_bytes()) == row["sha256"],
             "unverified official ZIP")
@@ -445,9 +468,8 @@ if __name__ == "__main__":
             "duplicate or excessive IDs")
     index = json.dumps(dict(schema=1, extensions=extensions), indent=2, ensure_ascii=False) + "\n"
     require(len(index.encode()) <= 2 * 1024 * 1024, "catalog too large")
-    if args.publish:
+    if args.publish and args.release_tag:
         for item in extensions:
-            if args.release_tag or not official_language(item):
-                publish(item)
+            publish(item)
     Path("dist/index.json").write_text(index, encoding="utf-8")
     print(f"{len(extensions)} extensions")

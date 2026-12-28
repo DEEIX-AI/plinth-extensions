@@ -4,6 +4,8 @@
 
 本仓库维护官方发布包与旧版客户端读取的 `index.json`。[DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 从该文件导入已发布的官方包，负责社区登记、更新与撤下。
 
+旧版索引只保留批准发布的官方语言包。增加语言时，须同时更新 `scripts/catalog.py` 的 `OFFICIAL_LOCALES` 清单。`example.*`、历史 ID `writer.interview` 和 `writer.questions` 及其带 `plinth.` 前缀的形式仅供本地使用。
+
 ## 仓库目录与 Schema
 
 | 路径 | 用途 |
@@ -78,7 +80,7 @@ CI 会将 `schemas/plugin.schema.json` 与 `.github/workflows/catalog.yml` 中 `
 ```
 
 3. 检查生成的 `dist/index.json`。PR 中禁止提交 `index.json`，CI 会直接拒绝修改。
-4. 除官方语言包外，扩展合入 `main` 后，`.github/workflows/catalog.yml` 会依次执行 `validate` 和 `publish`，为新版本创建 GitHub Release、核验所有已发布 ZIP 的 SHA-256，并自动提交刷新后的 `index.json`。
+4. 普通合入 `main` 时保留上一次核验过的语言包。只有经过核验的正式版标签可以触发新 ZIP 发布。工作流会下载附件并比对摘要，通过后才更新 `index.json`。
 5. 若刚创建 Release 附件后立即校验时遇到短暂 CDN 404，直接在 GitHub Actions 重试失败任务即可——`publish()` 为幂等实现，会逐一核验摘要。
 
 ### 语言包基准同步流程

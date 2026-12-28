@@ -56,12 +56,19 @@ class ReleaseTests(unittest.TestCase):
         old, new = pack(), pack("0.1.4")
         published.return_value = {old["id"]: old}
         theme = dict(id="plinth.paper", official=True, categories=["themes"])
-        self.assertEqual(catalog.publication([new, theme], ""), [theme, old])
-        self.assertEqual(catalog.publication([new, theme], "v0.1.4"), [new, theme])
+        self.assertEqual(catalog.publication([new, theme], ""), [old])
+        self.assertEqual(catalog.publication([new, theme], "v0.1.4"), [new])
         with self.assertRaises(ValueError):
             catalog.publication([new], "v0.1.3")
         with self.assertRaises(ValueError):
             catalog.publication([pack("0.1.4", "plinth.locale-it-it")], "v0.1.4")
+
+    @mock.patch("catalog.published_rows")
+    def test_unapproved_language_cannot_be_carried_forward(self, published):
+        previous = pack(key="plinth.writer.questions")
+        published.return_value = {previous["id"]: previous}
+        with self.assertRaisesRegex(ValueError, "unapproved"):
+            catalog.publication([pack()], "")
 
     @mock.patch("language_release.subprocess.check_output")
     def test_only_published_stable_tags(self, api):

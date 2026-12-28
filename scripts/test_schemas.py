@@ -111,6 +111,14 @@ class SchemaTests(unittest.TestCase):
             with self.subTest(listing=str(path)):
                 check_value(catalog.read_json(path.read_bytes()), schema, str(path))
 
+    def test_legacy_index_only_accepts_official_language_releases(self):
+        schema = load_schema("index.schema.json")["properties"]["extensions"]["items"]
+        row = catalog.read_json(Path("index.json").read_bytes())["extensions"][0]
+        for change in (dict(id="plinth.writer.questions"), dict(id="plinth.example.notes"),
+                       dict(official=False), dict(categories=["themes"])):
+            with self.subTest(change=change), self.assertRaises(AssertionError):
+                check_value(dict(row, **change), schema)
+
     def test_index_matches_schema(self):
         schema = load_schema("index.schema.json")
         data = catalog.read_json(Path("index.json").read_bytes())
