@@ -33,8 +33,7 @@ class CatalogTests(unittest.TestCase):
         rows = [catalog.entry(catalog.pack(folder), json.loads((folder / "listing.json").read_text()))
                 for folder in sorted(Path("official").iterdir()) if folder.is_dir()]
         official = [r for r in rows if not catalog.official_language(r)]
-        self.assertEqual({r["id"] for r in official},
-                         {"plinth.material-files", "plinth.desktop-98", "plinth.callouts"})
+        self.assertEqual([r["id"] for r in official], ["plinth.callouts"])
         self.assertTrue(all(r["minPlinth"] == "0.1.4" for r in official))
         lang = next(r for r in rows if catalog.official_language(r))
         with mock.patch.object(catalog, "published_rows", return_value={}):

@@ -29,7 +29,8 @@ class CheckToolTests(unittest.TestCase):
             check.check_extension(folder)
 
     def test_rejects_a_color_in_place_of_a_backdrop_table(self):
-        theme = Path("official/desktop-98/theme.toml").read_text()
+        theme = Path("examples/plugins/warm-paper/theme.toml").read_text()
+        theme = theme.replace("[palette]", '[palette]\nbackdrop = { stops = ["#111111", "#222222", "#333333"] }')
         check.check_theme_toml(theme.encode(), "desktop")
         broken = theme.replace("backdrop = ", 'backdrop = "#007c7a" # ')
         with self.assertRaisesRegex(ValueError, "backdrop"):

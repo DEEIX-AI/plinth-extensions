@@ -8,7 +8,7 @@ Official extensions, translations and author tools for [Plinth](https://github.c
 
 - **Language Packs**: 12 official UI language packs (`ja`, `ko`, `zh-TW`, `de`, `fr`, `es`, `pt-BR`, `it`, `nl`, `pl`, `sv`, `hi`) in [`official/`](official/) — Simplified Chinese and English are built in.
 
-Three optional packs target Plinth 0.1.4 and later. [Desktop 98](official/desktop-98) adds a classic light theme, [Material Files](official/material-files) changes notebook file icons, and [Markdown Callouts](official/callouts) inserts five common blocks from F1 or the right sidebar. They are separate downloads.
+[Markdown Callouts](official/callouts) is an optional download for Plinth 0.1.4 and later. Insert five common callout blocks from F1 or the right sidebar.
 
 ## Install
 

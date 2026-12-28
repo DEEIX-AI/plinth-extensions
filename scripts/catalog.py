@@ -34,7 +34,7 @@ PACK_VERSION = VERSION + r"(?:\+rev\.[1-9]\d{0,8})?"
 # Explicit release inventory. A new folder alone cannot opt a package into publication.
 OFFICIAL_LOCALES = ("de-DE", "es-ES", "fr-FR", "hi-IN", "it-IT", "ja-JP",
                     "ko-KR", "nl-NL", "pl-PL", "pt-BR", "sv-SE", "zh-TW")
-OFFICIAL_RESOURCES = {"desktop-98": "themes", "material-files": "icons", "callouts": "templates"}
+OFFICIAL_RESOURCES = {"callouts": "templates"}
 LEGACY_LANGUAGES = {"plinth.locale-" + tag for tag in ("de-de", "fr-fr", "ja-jp", "ko-kr")}
 README_NAMES = {"readme", "readme.md", "readme.txt"}
 LICENSE_NAMES = {"license", "license.md", "license.txt", "copying", "copying.md", "copying.txt"}
