@@ -5,7 +5,7 @@ from pathlib import Path
 
 from fluent.syntax import FluentParser, ast
 
-from catalog import package_files, read_json, require
+from catalog import check_language_folder, read_json, require
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "translations/baseline.json"
@@ -90,15 +90,8 @@ def load_baseline(path):
 
 
 def check_folder(folder, messages):
-    paths = {f.relative_to(folder).as_posix() for f in package_files(folder)}
-    require(paths == {"plugin.json", "listing.json", "ui/main.ftl"}, f"{folder.name}: unexpected files")
+    check_language_folder(folder)
     path = folder / "ui/main.ftl"
-    tag = folder.name.removeprefix("language-")
-    manifest = read_json((folder / "plugin.json").read_bytes())
-    require(manifest["id"] == "plinth.locale-" + tag.lower()
-            and not manifest.get("permissions") and manifest["contributes"] == {
-                "localizations": [{"locale": tag, "name": manifest["name"], "dir": "ui"}]},
-            f"{folder.name}: invalid language pack identity or contribution")
     return check_messages(path.read_text(encoding="utf-8"), messages, path)
 
 

@@ -1,0 +1,48 @@
+{
+  "id": "plinth.callouts",
+  "name": "Markdown Callouts",
+  "version": "1.0.0",
+  "contributes": {
+    "templates": [
+      {
+        "id": "note",
+        "title": "%note%",
+        "path": "blocks/note.md"
+      },
+      {
+        "id": "tip",
+        "title": "%tip%",
+        "path": "blocks/tip.md"
+      },
+      {
+        "id": "important",
+        "title": "%important%",
+        "path": "blocks/important.md"
+      },
+      {
+        "id": "warning",
+        "title": "%warning%",
+        "path": "blocks/warning.md"
+      },
+      {
+        "id": "caution",
+        "title": "%caution%",
+        "path": "blocks/caution.md"
+      }
+    ],
+    "panels": [
+      {
+        "id": "callouts",
+        "title": "%panel%",
+        "description": "%hint%",
+        "actions": [
+          "note",
+          "tip",
+          "important",
+          "warning",
+          "caution"
+        ]
+      }
+    ]
+  }
+}

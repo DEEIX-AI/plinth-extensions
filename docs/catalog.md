@@ -1,15 +1,17 @@
-# Plinth Extension Catalog Specification
+# Plinth official extension releases
 
 English · [简体中文](zh-CN/catalog.md)
 
-This document defines the package, security, lifecycle, and maintainer rules for the `plinth-extensions` catalog. For manifest authoring details, see the [quickstart](quickstart.md), [plugin guide](zh-CN/plugins.md), [theme guide](zh-CN/themes.md), and the synced [plugin schema](../schemas/plugin.schema.json) and [theme schema](../schemas/theme-v1.schema.json).
+This repository publishes official packages and the `index.json` used by older clients. [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) imports this verified index and handles community submissions, updates and withdrawals.
+
+The official index includes approved languages and the resources in `OFFICIAL_RESOURCES`. Additions must also pass the registry inventory and the index schema. A verified desktop release must meet the minimum version before publication. New locales require an explicit change to `OFFICIAL_LOCALES` in `scripts/catalog.py`. The `example.*` namespace and historical `writer.interview` and `writer.questions` IDs are local-only, including their `plinth.` forms.
 
 ## Repository layout and schemas
 
 | Path | Purpose |
 | --- | --- |
 | `official/` | Official Plinth packages built and published from this repository |
-| `registry/` | Community registration files (`<id>.json`) pointing to public GitHub Releases |
+| `registry/` | Link to the community registry |
 | `schemas/` | Draft 2020-12 JSON Schemas for catalog metadata and the generated index |
 | `translations/` | Public Fluent message baseline (`baseline.json`) and validation dependencies |
 | `examples/` | Editable reference themes and plugins (excluded from the catalog) |
@@ -17,7 +19,6 @@ This document defines the package, security, lifecycle, and maintainer rules for
 
 Catalog schemas:
 
-- [registration.schema.json](../schemas/registration.schema.json) — community submissions at `registry/<id>.json`
 - [listing.schema.json](../schemas/listing.schema.json) — official catalog metadata at `official/<folder>/listing.json`
 - [index.schema.json](../schemas/index.schema.json) — published `index.json`
 - [plugin.schema.json](../schemas/plugin.schema.json) — `plugin.json` manifest (synced from `DEEIX-AI/plinth`)
@@ -25,7 +26,7 @@ Catalog schemas:
 
 ## Package and archive constraints
 
-Every official and community release ZIP must satisfy the checks in `scripts/catalog.py`:
+Every official release ZIP must satisfy the checks in `scripts/catalog.py`:
 
 - Archive size at most 40 MiB compressed and 20 MiB unpacked; at most 4,096 entries.
 - `plugin.json` at the archive root, strict JSON (no duplicate keys, comments, or trailing commas), at most 256 KiB.
@@ -47,14 +48,13 @@ Package layout by contribution type:
 
 - Extension IDs must match `^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+$` and be at most 80 characters.
 - The `plinth.*` prefix and the repository `DEEIX-AI/plinth-extensions` are reserved for official packages.
-- Community registration filenames must match `<id>.json`. The ZIP manifest `id` and `version` must match the registration metadata and SHA-256 digest.
-- Community packages and other official extensions use strict three-part SemVer (`MAJOR.MINOR.PATCH`). Every change to packaged bytes requires incrementing the version. Never roll back a version or overwrite a published GitHub Release asset.
-- `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release.
-- Catalog index supports at most 1,000 extensions with unique IDs. Categories are derived automatically from `contributes`: `themes` / `styleOverlays` → `themes`, `iconThemes` → `icons`, `localizations` → `languages`.
+- Official extensions other than language packs use strict three-part SemVer (`MAJOR.MINOR.PATCH`). Every change to packaged bytes requires incrementing the version. Never roll back a version or overwrite a published GitHub Release asset.
+- `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release. For templates and panels, set `minPlinth` explicitly to a tested release newer than 0.1.3 that supports these features.
+- Catalog index supports at most 1,000 extensions with unique IDs. Categories are derived automatically from `contributes`: `themes` / `styleOverlays` → `themes`, `iconThemes` → `icons`, `localizations` → `languages`, `templates` / `panels` → `templates`.
 
 ## Security and resource-only policy
 
-Plinth extensions are strictly **declarative resource packages** (`themes`, `styleOverlays`, `iconThemes`, `localizations`):
+Plinth extensions are strictly **declarative resource packages** (`themes`, `styleOverlays`, `iconThemes`, `localizations`, `templates`, `panels`):
 
 1. **No executable code or process permissions.** Packages that declare commands, tools, snippets, or non-empty `permissions` are rejected by both the catalog and the desktop app.
 2. **Standalone language packs.** A package with `localizations` must declare exactly one locale and no other contribution types.
@@ -62,18 +62,13 @@ Plinth extensions are strictly **declarative resource packages** (`themes`, `sty
 
 Passing automated checks (`catalog.py`, `translations.py`, `unittest`) verifies structure and digests only. It does not establish license validity.
 
-## Lifecycle and governance
-
-- **Submit**: Community authors fork this repository and open a PR adding only `registry/<id>.json`. Do not edit `index.json`.
-- **Update**: Increment `version`, publish a new release asset, and submit a PR updating `registry/<id>.json`.
-- **Withdraw**: Remove `registry/<id>.json` via PR with a brief reason. Removing a catalog listing stops new discovery and updates but does not uninstall local copies.
-- **Deprecate / replace**: Document the deprecation and recommended replacement in the extension’s `README.md` and GitHub Release notes before or alongside withdrawal.
-- **Emergency delisting / security block**: Maintainers may immediately remove a listing that distributes malicious content, violates license terms, or breaks host safety, linking the issue or PR decision.
-- **Repository rename or ownership transfer**: `scripts/catalog.py` rejects changes to an existing extension’s `repository` field by default. Legitimate transfers require public confirmation from the original repository maintainer and explicit review by a catalog maintainer before updating the baseline.
-
 ## Maintainer operations and release runbook
 
+CI compares `schemas/plugin.schema.json` with the Plinth commit pinned by `PLINTH_REV` in `.github/workflows/catalog.yml`. Update the file and commit reference together when syncing a new manifest schema.
+
 ### Official packages
+
+Only production packages under `official/` are eligible. Keep examples, test data and local ZIPs outside release directories. Official packages containing `examples/`, `testdata/`, nested manifests or ZIPs fail validation. If `dist/` contains unrelated files, the build stops and leaves those files intact. Inspect and move them before retrying.
 
 1. Edit files under `official/<folder>/`, keep `listing.json` concise in both `en` and `zh` (1–240 printable characters), and increment `plugin.json`’s `version` whenever packaged bytes change.
 2. Run local checks:
@@ -85,7 +80,7 @@ Passing automated checks (`catalog.py`, `translations.py`, `unittest`) verifies 
 ```
 
 3. Inspect `dist/index.json` locally. Never commit `index.json` in a PR — CI rejects PRs that modify it.
-4. For extensions other than official language packs, merging to `main` triggers `.github/workflows/catalog.yml`. It runs `validate` and `publish`, uploads missing versioned ZIPs to GitHub Releases, verifies every published SHA-256, and commits the refreshed `index.json`.
+4. Merges to `main` retain all previously verified packages. Only a verified stable release tag can publish new ZIPs. The workflow verifies the downloaded bytes against the generated hashes before updating `index.json`.
 5. If `publish` hits a transient 404 right after creating a GitHub Release asset (CDN propagation delay), rerun the failed job in GitHub Actions — `publish()` is idempotent and verifies every digest.
 
 ### Translation baseline synchronization

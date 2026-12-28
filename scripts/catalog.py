@@ -1,4 +1,4 @@
-"""Build the catalog without importing or executing extension code."""
+"""Build the official release index without importing or executing extension code."""
 import argparse
 import hashlib
 import io
@@ -11,6 +11,9 @@ import time
 import tomllib
 import zipfile
 
+from assets import check_assets
+
+DEVICE = re.compile(r"(?:con|prn|aux|nul|(?:com|lpt)[1-9¹²³])", re.IGNORECASE)
 REPO = "DEEIX-AI/plinth-extensions"
 MAX = 20 * 1024 * 1024
 CATEGORIES = {
@@ -18,11 +21,20 @@ CATEGORIES = {
     "styleOverlays": "themes",
     "iconThemes": "icons",
     "localizations": "languages",
+    "templates": "templates",
+    "panels": "templates",
 }
 ID = r"[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+"
-SEGMENT = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}"
+LOCALE = re.compile(r"[a-z]{2,3}(?:-[a-z]{4})?(?:-[a-z]{2}|-[0-9]{3})?"
+                    r"((?:-[a-z0-9]{5,8}|-[0-9][a-z0-9]{3})*)")
+LABEL_KEY = r"[A-Za-z][A-Za-z0-9._-]*"
 VERSION = r"(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}"
+MINIMUM = VERSION + r"(?:-(?:alpha|beta|rc)\.(?:0|[1-9]\d{0,8}))?"
 PACK_VERSION = VERSION + r"(?:\+rev\.[1-9]\d{0,8})?"
+# Explicit release inventory. A new folder alone cannot opt a package into publication.
+OFFICIAL_LOCALES = ("de-DE", "es-ES", "fr-FR", "hi-IN", "it-IT", "ja-JP",
+                    "ko-KR", "nl-NL", "pl-PL", "pt-BR", "sv-SE", "zh-TW")
+OFFICIAL_RESOURCES = {"callouts": "templates"}
 LEGACY_LANGUAGES = {"plinth.locale-" + tag for tag in ("de-de", "fr-fr", "ja-jp", "ko-kr")}
 README_NAMES = {"readme", "readme.md", "readme.txt"}
 LICENSE_NAMES = {"license", "license.md", "license.txt", "copying", "copying.md", "copying.txt"}
@@ -50,7 +62,11 @@ def read_json(data):
         obj = dict(pairs)
         require(len(obj) == len(pairs), "duplicate JSON key")
         return obj
-    return json.loads(data, object_pairs_hook=unique)
+
+    def invalid(token):
+        raise ValueError(f"invalid JSON number {token}")
+
+    return json.loads(data, object_pairs_hook=unique, parse_constant=invalid)
 
 
 def digest(data):
@@ -69,13 +85,19 @@ def inspect(data):
             require(not stat.S_ISLNK(f.external_attr >> 16)
                     and f.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
                     and not f.flag_bits & 1 and name.casefold() not in seen
+                    and name.isprintable() and not re.search(r'[\\:<>"|?*]', name)
                     and not any(not s or s.startswith(".") or s.endswith((" ", "."))
-                                or "\\" in s or ":" in s for s in name.split("/")),
+                                or DEVICE.fullmatch(s.split(".")[0]) for s in name.split("/")),
                     f"unsafe archive entry {name!r}")
+            parts = name.casefold().split("/")
+            require(not {"examples", "testdata"}.intersection(parts)
+                    and (len(parts) == 1 or parts[-1] != "plugin.json")
+                    and not name.casefold().endswith(".zip"),
+                    f"unexpected example, test fixture or embedded package: {name}")
             seen.add(name.casefold())
         require(archive.getinfo("plugin.json").file_size <= 256 * 1024, "manifest too large")
         require(archive.testzip() is None, "corrupt ZIP")
-        return read_json(archive.read("plugin.json"))
+        return read_json(archive.read("plugin.json").decode("utf-8"))
 
 
 def package_files(folder):
@@ -161,9 +183,103 @@ def check_docs(data, groups):
             "missing README or LICENSE")
 
 
+def example_id(key):
+    local = key.removeprefix("plinth.")
+    return local.startswith("example.") or local in {"writer.interview", "writer.questions"}
+
+
+def check_templates(data, manifest):
+    """Check both the declared commands and the Markdown bytes in the actual package."""
+    items = manifest["contributes"]
+    if "templates" not in items and "panels" not in items:
+        return manifest["name"]
+    templates = items.get("templates")
+    require(isinstance(templates, list) and 1 <= len(templates) <= 256, "expected 1–256 templates")
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        locales = [f for f in archive.infolist() if re.fullmatch(r"locales/[^/]+\.json", f.filename)]
+        require(len(locales) <= 32, "too many locale files")
+        tables = {}
+        for info in locales:
+            tag = Path(info.filename).stem.lower()
+            locale = LOCALE.fullmatch(tag)
+            require(locale, f"invalid locale tag {tag}")
+            variants = locale[1].split("-")
+            require(len(set(variants)) == len(variants), "duplicate locale variant")
+            require(info.file_size <= 65536, f"{info.filename} exceeds 64 KiB")
+            table = read_json(archive.read(info).decode("utf-8"))
+            require(isinstance(table, dict) and all(re.fullmatch(LABEL_KEY, k) and isinstance(v, str)
+                                                  for k, v in table.items()),
+                    f"invalid locale file {info.filename}")
+            tables[tag] = table
+        ordered = [tables[t] for t in sorted(tables, key=lambda t: (t != "en-us", t != "en", t))]
+
+        def label(value, limit=80, required=True):
+            require(isinstance(value, str), "expected plain text")
+            ref = re.fullmatch(f"%({LABEL_KEY})%", value)
+            values = [t[ref[1]] for t in ordered if ref[1] in t] if ref else [value]
+            require(values, f"missing translation for {value!r}")
+            for v in [value, *values]:
+                require(len(v) <= limit and (not required or v.strip()) and
+                        not re.search(r"[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069\ud800-\udfff]", v),
+                        f"invalid label {v!r} (one line, at most {limit} characters)")
+            return values[0]
+
+        name = text(label(manifest["name"]), 80)
+        names = set(archive.namelist())
+        ids, checked = set(), set()
+        for item in templates:
+            require(isinstance(item, dict) and item.keys() == {"id", "title", "path"},
+                    "expected only id, title and path in a template")
+            key = matches("[a-z0-9_-]+", item["id"])
+            require(key not in ids, f"duplicate template {key!r}")
+            ids.add(key)
+            label(item["title"])
+            path = item["path"]
+            require(isinstance(path, str) and path in names and Path(path).suffix.lower() in (".md", ".markdown"),
+                    f"missing or invalid Markdown template {path!r}")
+            if path not in checked:
+                require(archive.getinfo(path).file_size <= 1024 * 1024, f"{path} exceeds 1 MiB")
+                body = archive.read(path).decode("utf-8").lstrip("\ufeff")
+                require("\0" not in body, f"NUL in {path}")
+                require(re.sub(r"\{\{\s*cursor\s*\}\}", "", body).strip(), f"empty template {path}")
+                checked.add(path)
+
+        if "panels" in items:
+            panels = items["panels"]
+            require(isinstance(panels, list) and len(panels) == 1, "expected exactly one panel")
+            panel = panels[0]
+            require(isinstance(panel, dict) and {"id", "title", "actions"} <= panel.keys()
+                    <= {"id", "title", "actions", "description"}, "invalid panel fields")
+            matches("[a-z0-9_-]+", panel["id"])
+            label(panel["title"])
+            label(panel.get("description", ""), 240, required=False)
+            actions = panel["actions"]
+            require(isinstance(actions, list) and 1 <= len(actions) <= len(ids)
+                    and all(isinstance(a, str) and a in ids for a in actions)
+                    and len(actions) == len(set(actions)), "expected distinct local template IDs in actions")
+        return name
+
+
+def check_minimum(value, groups):
+    matches(MINIMUM, value)
+    if "templates" in groups:
+        require(pack_version(value.split("-")[0])[:3] > (0, 1, 3),
+                "minPlinth must be newer than 0.1.3 and support templates")
+    return value
+
+
 def check_resource_policy(manifest):
+    require(isinstance(manifest, dict) and manifest.keys() <= {
+        "$schema", "id", "name", "version", "description", "platforms", "permissions", "winc", "contributes"
+    }, "unsupported manifest field")
+    if "platforms" in manifest:
+        platforms = manifest["platforms"]
+        require(isinstance(platforms, list) and platforms
+                and all(p in ("macos", "linux", "windows") for p in platforms)
+                and len(platforms) == len(set(platforms)), "invalid platforms")
     contributes = manifest.get("contributes")
     require(isinstance(contributes, dict), "contributes must be an object")
+    require(all(isinstance(v, list) for v in contributes.values()), "expected contribution arrays")
     unsupported = sorted(k for k in contributes if k not in CATEGORIES)
     require(not unsupported, f"unsupported contributions: {', '.join(unsupported)}")
     if "localizations" in contributes:
@@ -190,71 +306,88 @@ def official_language(row):
     return row["official"] and row["categories"] == ["languages"]
 
 
-def entry(data, source, official):
+def entry(data, listing):
     manifest = inspect(data)
     key = matches(ID, manifest["id"])
-    require(len(key) <= 80 and key.startswith("plinth.") == official, "reserved namespace")
+    require(len(key) <= 80 and key.startswith("plinth."), "expected an official plinth.* ID")
+    require(not example_id(key), "example packages cannot be published")
     permissions = check_resource_policy(manifest)
-    language = official and "localizations" in manifest["contributes"]
+    display_name = check_templates(data, manifest)
+    language = "localizations" in manifest["contributes"]
     version = matches(PACK_VERSION if language else VERSION, manifest["version"])
-    require(key == source["id"] and source["version"] == version, "identity mismatch")
-    require(source["sha256"] == digest(data), "checksum mismatch")
     groups = sorted({cat for k, cat in CATEGORIES.items() if manifest["contributes"].get(k)})
     require(groups, "no supported contributions")
     check_docs(data, groups)
-    if official and groups == ["languages"]:
-        require("minPlinth" in source, f"{key}: official language packs must specify minPlinth")
-    minimum = matches(VERSION + r"(?:-(?:alpha|beta|rc)\.(?:0|[1-9]\d{0,8}))?",
-                      source.get("minPlinth", "0.1.0-beta.5"))
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        check_assets(archive, manifest["contributes"])
+    if language:
+        require("minPlinth" in listing, f"{key}: official language packs must specify minPlinth")
+    minimum = check_minimum(listing.get("minPlinth", "0.1.0-beta.5"), groups)
     if language:
         require(key.startswith("plinth.locale-") and "winc" not in manifest,
                 f"{key}: expected a current official language manifest")
         require(minimum == version.split("+")[0] and pack_version(version) >= (0, 1, 3, 0),
                 f"{key}: package version must match the target Plinth release")
-    row = dict(id=key, name=text(manifest["name"], 80), version=version,
-                official=official, repository=source["repository"], tag=source["tag"],
-                asset=source["asset"], sha256=source["sha256"], minPlinth=minimum,
-                summary={k: text(source["summary"][k], 240) for k in ("en", "zh")},
+    tag = language_tag(key, version) if language else f"{key}-v{version}"
+    row = dict(id=key, name=text(display_name, 80), version=version,
+                official=True, repository=REPO, tag=tag, asset=tag + ".zip",
+                sha256=digest(data), minPlinth=minimum,
+                summary={k: text(listing[k], 240) for k in ("en", "zh")},
                 categories=groups, permissions=permissions)
+    if "platforms" in manifest:
+        row["platforms"] = manifest["platforms"]
     if "themes" in groups and manifest["contributes"].get("themes") and (preview := theme_preview(data, manifest)):
         row["themePreview"] = preview
     return row
 
 
-def community(path):
-    meta = read_json(path.read_bytes())
-    require(path.stem == meta["id"], "filename must match id")
-    repo = matches(SEGMENT + "/" + SEGMENT, meta["repository"])
-    require(repo.casefold() != REPO.casefold(), "reserved repository")
-    tag = matches(SEGMENT, meta["tag"])
-    asset = matches(SEGMENT + r"\.zip", meta["asset"])
-    matches("[a-f0-9]{64}", meta["sha256"])
-    return entry(download(repo, tag, asset), meta, False)
+def check_language_folder(folder):
+    paths = {f.relative_to(folder).as_posix() for f in package_files(folder)}
+    require(paths == {"plugin.json", "listing.json", "ui/main.ftl"}, f"{folder.name}: unexpected files")
+    tag = folder.name.removeprefix("language-")
+    manifest = read_json((folder / "plugin.json").read_bytes())
+    require(manifest["id"] == "plinth.locale-" + tag.lower()
+            and not manifest.get("permissions") and manifest["contributes"] == {
+                "localizations": [{"locale": tag, "name": manifest["name"], "dir": "ui"}]},
+            f"{folder.name}: invalid language pack identity or contribution")
+
+
+def approved_language_ids():
+    return {"plinth.locale-" + locale.lower() for locale in OFFICIAL_LOCALES}
 
 
 def build():
+    require(all(p.name in {"README.md", ".DS_Store"} and p.is_file() and not p.is_symlink()
+                for p in Path("registry").glob("*")),
+            "submit community registrations to DEEIX-AI/plinth-registry")
     rows = []
-    Path("dist").mkdir(exist_ok=True)
-    for folder in sorted(Path("official").iterdir()):
-        if folder.name == ".DS_Store" and folder.is_file() and not folder.is_symlink():
-            continue
+    require(not Path("official").is_symlink(), "official must be a local directory")
+    dist = Path("dist")
+    require(not dist.is_symlink(), "dist must be a local directory")
+    dist.mkdir(exist_ok=True)
+    for path in dist.iterdir():
+        require(path.is_file() and not path.is_symlink(), f"unexpected directory or link: {path}")
+    folders = {p.name: p for p in Path("official").iterdir()
+               if not (p.name == ".DS_Store" and p.is_file() and not p.is_symlink())}
+    expected = {"language-" + tag for tag in OFFICIAL_LOCALES}
+    expected.update(OFFICIAL_RESOURCES)
+    require(folders.keys() == expected,
+            f"official release inventory mismatch: {sorted(folders.keys() ^ expected)}")
+    for folder in sorted(folders.values()):
         require(folder.is_dir() and not folder.is_symlink(), "expected official folder")
+        if folder.name not in OFFICIAL_RESOURCES:
+            check_language_folder(folder)
         data = pack(folder)
-        m = inspect(data)
-        key, version = m["id"], m["version"]
-        check_resource_policy(m)
-        tag = (language_tag(key, version) if "localizations" in m["contributes"]
-               else f"{key}-v{version}")
-        asset = tag + ".zip"
-        listing = read_json((folder / "listing.json").read_bytes())
-        source = dict(id=key, version=version, repository=REPO,
-                      tag=tag, asset=asset, sha256=digest(data), summary=listing)
-        if "minPlinth" in listing:
-            source["minPlinth"] = listing["minPlinth"]
-        row = entry(data, source, True)
-        (Path("dist") / asset).write_bytes(data)
+        row = entry(data, read_json((folder / "listing.json").read_bytes()))
+        if folder.name in OFFICIAL_RESOURCES:
+            require(row["id"] == "plinth." + folder.name and approved_resource(row),
+                    f"{folder.name}: unexpected official resource identity or category")
+        (dist / row["asset"]).write_bytes(data)
         rows.append(row)
-    rows.extend(community(p) for p in sorted(Path("registry").glob("*.json")))
+    # Release assets come only from official packages. Leave stale files untouched for inspection.
+    allowed = {"index.json", ".DS_Store"} | {r["asset"] for r in rows}
+    for path in dist.iterdir():
+        require(path.name in allowed, f"unlisted file {path}: use a clean dist directory")
     validate(rows)
     packs = [r for r in rows if official_language(r)]
     if packs:
@@ -270,6 +403,7 @@ def validate(rows):
                          if official_language(r)}
     require(len(language_releases) <= 1, "official language packs must share version and minPlinth")
     old = published_rows()
+    require(all(r["official"] for r in old.values()), "migrate existing community listings before publishing")
     for row in rows:
         prev = old.get(row["id"])
         if prev:
@@ -299,22 +433,42 @@ def published_rows():
     return {r["id"]: r for r in read_json(path.read_bytes())["extensions"]}
 
 
+def approved_resource(row):
+    key = row["id"]
+    category = OFFICIAL_RESOURCES.get(key.removeprefix("plinth."))
+    return (row["official"] and key.startswith("plinth.") and category is not None
+            and row["categories"] == [category])
+
+
+def approved(row):
+    if official_language(row):
+        return row["id"] in approved_language_ids()
+    return approved_resource(row)
+
+
 def publication(rows, release_tag):
-    # A regular merge must neither publish staged translations nor remove the
-    # last verified language builds from the public catalog.
-    previous = [r for r in published_rows().values() if official_language(r)]
+    # A regular merge keeps the entire last verified index, including resources.
+    previous = list(published_rows().values())
+    require(all(approved(r) for r in previous), "unapproved language or resource in the public catalog")
     if not release_tag:
-        return [r for r in rows if not official_language(r)] + previous
+        return previous
     packs = [r for r in rows if official_language(r)]
     require(packs and all("v" + r["minPlinth"] == release_tag for r in packs),
             "official language pack target does not match the released tag")
-    require({r["id"] for r in previous} <= {r["id"] for r in packs},
-            "missing a published official language pack")
-    return rows
+    eligible = [r for r in rows if approved(r) and (official_language(r)
+                or pack_version(r["minPlinth"]) <= pack_version(release_tag[1:]))]
+    require({r["id"] for r in previous} <= {r["id"] for r in eligible},
+            "missing a published official package")
+    return eligible
 
 
 def publish(row):
     tag, asset = row["tag"], row["asset"]
+    path = Path("dist") / asset
+    require(approved(row)
+            and asset == tag + ".zip" and path.name == asset
+            and not path.is_symlink() and digest(path.read_bytes()) == row["sha256"],
+            "unverified official ZIP")
     if subprocess.run(["gh", "release", "view", tag], stdout=subprocess.DEVNULL).returncode:
         subprocess.run(["gh", "release", "create", tag, f"dist/{asset}", "--target", "main",
                         "--title", f'{row["name"]} {row["version"]}', "--notes", row["summary"]["en"]
@@ -335,9 +489,8 @@ if __name__ == "__main__":
             "duplicate or excessive IDs")
     index = json.dumps(dict(schema=1, extensions=extensions), indent=2, ensure_ascii=False) + "\n"
     require(len(index.encode()) <= 2 * 1024 * 1024, "catalog too large")
-    if args.publish:
+    if args.publish and args.release_tag:
         for item in extensions:
-            if item["official"] and (args.release_tag or not official_language(item)):
-                publish(item)
+            publish(item)
     Path("dist/index.json").write_text(index, encoding="utf-8")
     print(f"{len(extensions)} extensions")

@@ -2,11 +2,13 @@
 
 [English](README.md) · 简体中文
 
-[Plinth](https://github.com/DEEIX-AI/plinth) 官方扩展与社区扩展目录，提供配色主题、样式覆盖层、文件图标主题和界面语言包。
+[Plinth](https://github.com/DEEIX-AI/plinth) 官方扩展、翻译和作者工具。扩展商店目录由 [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 维护。
 
 ## 官方扩展
 
 - **界面语言包**：12 个官方界面语言包（`ja`、`ko`、`zh-TW`、`de`、`fr`、`es`、`pt-BR`、`it`、`nl`、`pl`、`sv`、`hi`），位于 [`official/`](official/)；简中与英文已内置。
+
+[Markdown Callouts](official/callouts) 可在 Plinth 0.1.4 及以上版本中单独下载，通过 F1 或右侧栏插入五种提示块。
 
 ## 安装
 
@@ -20,24 +22,26 @@ Plinth 本体问题请前往 [DEEIX-AI/plinth](https://github.com/DEEIX-AI/plint
 
 ## 开发与提交
 
+[快速上手](docs/zh-CN/quickstart.md)介绍了如何试装写作模板和原生右侧栏面板。案例仅供本地开发，请使用自己的 ID 和内容发布。
+
 1. 选择模板：[examples/plugins/warm-paper](examples/plugins/warm-paper)（`theme.toml` 主题）或 [examples/plugins/notebook](examples/plugins/notebook)（JSONC 主题）。
 2. 使用 Python 3.11+ 本地校验并打包（无需 Rust）：
    ```sh
    python3 scripts/check.py path/to/your-extension --pack your-extension.zip
    ```
 3. 将 `.zip` 作为附件发布到你自己公开仓库的 GitHub Release。
-4. Fork 本仓库并提交 PR，仅新增 `registry/<id>.json`（详见 [CONTRIBUTING.md](CONTRIBUTING.md)）。
+4. 向 [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 提交 `registry/<id>.json`。
 
-[快速上手](docs/zh-CN/quickstart.md) · [目录与审核规范](docs/zh-CN/catalog.md) · [主题清单](docs/zh-CN/themes.md) · [扩展开发指南](docs/zh-CN/plugins.md) · [JSON Schemas](schemas/)
+[快速上手](docs/zh-CN/quickstart.md) · [官方发布规范](docs/zh-CN/catalog.md) · [主题清单](docs/zh-CN/themes.md) · [扩展开发指南](docs/zh-CN/plugins.md) · [JSON Schemas](schemas/)
 
 ## 目录结构
 
 | 路径 | 说明 |
 | --- | --- |
 | `official/` | 本仓库维护并发布的官方扩展 |
-| `registry/` | 社区扩展登记文件（`<id>.json`），指向公开 GitHub Release |
+| `registry/` | 社区登记迁移说明 |
 | `examples/` | 开发参考示例与主题模板（不进入目录） |
-| `schemas/` | 清单、登记文件与目录索引的 JSON Schema |
+| `schemas/` | 扩展清单、主题、官方包元数据与发布索引的 JSON Schema |
 | `docs/` | 快速上手、目录规范与开发文档 |
 
-`index.json` 由 CI 在审核合入后自动生成，请勿手工修改。
+CI 在核验官方发布包后生成 [index.json](index.json)，供旧版 Plinth 和新目录仓库读取。请勿手工修改。

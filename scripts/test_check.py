@@ -1,5 +1,8 @@
 """Tests for scripts/check.py zero-Rust local checker and packer."""
+from contextlib import redirect_stdout
 import hashlib
+import io
+import json
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -10,6 +13,29 @@ import check
 
 
 class CheckToolTests(unittest.TestCase):
+    def test_localization_needs_a_public_key_in_the_declared_directory(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "pack"
+            shutil.copytree(Path("official/language-fr-FR"), folder)
+            file = folder / "ui/main.ftl"
+            (folder / "ui/extra").mkdir()
+            shutil.copy(file, folder / "ui/extra/unused.ftl")
+            file.write_text("# app-move-button = ignored\ntest-key = test\n")
+            out = Path(tmp) / "lang.zip"
+            with self.assertRaisesRegex(ValueError, "no matching Plinth messages"):
+                check.check_folder(folder, out)
+            self.assertFalse(out.exists())
+            file.write_text("app-move-button = Déplacer\n")
+            check.check_extension(folder)
+
+    def test_rejects_a_color_in_place_of_a_backdrop_table(self):
+        theme = Path("examples/plugins/warm-paper/theme.toml").read_text()
+        theme = theme.replace("[palette]", '[palette]\nbackdrop = { stops = ["#111111", "#222222", "#333333"] }')
+        check.check_theme_toml(theme.encode(), "desktop")
+        broken = theme.replace("backdrop = ", 'backdrop = "#007c7a" # ')
+        with self.assertRaisesRegex(ValueError, "backdrop"):
+            check.check_theme_toml(broken.encode(), "desktop")
+
     def test_valid_repo_packages(self):
         manifest, groups, _ = check.check_extension(Path("examples/plugins/warm-paper"))
         self.assertEqual(manifest["id"], "example.warm-paper")
@@ -17,6 +43,20 @@ class CheckToolTests(unittest.TestCase):
         manifest, groups, _ = check.check_extension(Path("official/language-fr-FR"))
         self.assertEqual(manifest["id"], "plinth.locale-fr-fr")
         self.assertEqual(groups, ["languages"])
+
+    def test_check_blocks_bundled_examples_before_packing(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "extension"
+            shutil.copytree(Path("examples/plugins/warm-paper"), folder)
+            out = Path(tmp) / "package.zip"
+            for name in ("examples/note.md", "extra/testdata/icon", "extras/Plugin.json", "kit.ZIP"):
+                path = folder / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("fixture")
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "embedded package"):
+                    check.check_folder(folder, out)
+                self.assertFalse(out.exists())
+                path.unlink()
 
     def test_valid_standalone_themes(self):
         for name in ("plinth.ash", "plinth.han"):
@@ -26,7 +66,10 @@ class CheckToolTests(unittest.TestCase):
     def test_pack_outputs_reproducible_zip_with_sha256(self):
         with TemporaryDirectory() as tmp:
             out = Path(tmp) / "warm-paper.zip"
-            check.check_folder(Path("examples/plugins/warm-paper"), out)
+            with redirect_stdout(io.StringIO()) as output:
+                check.check_folder(Path("examples/plugins/warm-paper"), out)
+            self.assertIn("Local example only", output.getvalue())
+            self.assertNotIn("Submit registry/", output.getvalue())
             self.assertTrue(out.is_file())
             with zipfile.ZipFile(out) as archive:
                 self.assertIn("plugin.json", archive.namelist())
@@ -35,7 +78,9 @@ class CheckToolTests(unittest.TestCase):
                 self.assertIn("LICENSE", archive.namelist())
             digest_a = hashlib.sha256(out.read_bytes()).hexdigest()
             out2 = Path(tmp) / "warm-paper-2.zip"
-            check.check_folder(Path("examples/plugins/warm-paper"), out2)
+            self.assertIn(digest_a, output.getvalue())
+            with redirect_stdout(io.StringIO()):
+                check.check_folder(Path("examples/plugins/warm-paper"), out2)
             self.assertEqual(digest_a, hashlib.sha256(out2.read_bytes()).hexdigest())
 
     def test_rejects_standalone_theme_pack(self):
@@ -78,3 +123,124 @@ accent = "#336699"
         with self.assertRaisesRegex(ValueError, "top-level"):
             bad = base.format(scheme="auto") + "[palette]\n" + palette
             check.check_theme_toml(bad.encode(), "theme.toml")
+
+
+class TemplateToolTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name) / "notes"
+        self.folder.mkdir()
+        self.zip = self.folder.parent / "notes.zip"
+        self.template = dict(id="entry", title="%insert%", path="note.md")
+        self.panel = dict(id="notes", title="Notes", actions=["entry"])
+        self.items = dict(templates=[self.template], panels=[self.panel])
+        self.manifest = dict(id="author.notes", name="Notes", version="1.0.0", contributes=self.items)
+        (self.folder / "README.md").write_text("Notes")
+        (self.folder / "LICENSE").write_text("MIT")
+        (self.folder / "note.md").write_text("{{date}} {{cursor}}")
+        (self.folder / "locales").mkdir()
+        (self.folder / "locales/zh-CN.json").write_text('{"insert":"插入笔记"}', encoding="utf-8")
+
+    def output(self, minimum=None):
+        (self.folder / "plugin.json").write_text(json.dumps(self.manifest))
+        with redirect_stdout(io.StringIO()) as output:
+            check.check_folder(self.folder, self.zip, minimum)
+        return output.getvalue()
+
+    def test_template_and_panel_share_one_category_and_require_tested_host_for_registration(self):
+        local = self.output()
+        self.assertIn("[templates]", local)
+        self.assertNotIn("Submit registry/", local)
+        original = self.zip.read_bytes()
+        for version in ("0.1.3", "0.1.3-rc.1", "0.1.2", "unknown"):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                self.output(version)
+        self.assertEqual(original, self.zip.read_bytes())
+        submitted = self.output("1.2.3")
+        registration = json.loads(submitted.split("Submit registry/author.notes.json to DEEIX-AI/plinth-registry")[1])
+        self.assertEqual(registration["asset"], self.zip.name)
+        self.assertEqual(registration["minPlinth"], "1.2.3")
+        self.assertEqual(registration["sha256"], hashlib.sha256(original).hexdigest())
+        del self.items["panels"]
+        self.assertIn("[templates]", self.output())
+        for key in ("example.notes", "writer.interview", "writer.questions"):
+            self.manifest["id"] = key
+            self.assertNotIn("Submit registry/", self.output("1.2.3"))
+
+    def test_bad_declarations_never_emit_a_partial_zip(self):
+        for invalid in (
+            dict(templates=[]), dict(templates=[self.template] * 2),
+            dict(templates=[dict(self.template, path="../note.md")]),
+            dict(templates=[dict(self.template, path="README.md", command="other")]),
+            dict(templates=[dict(self.template, path="LICENSE")]),
+            dict(templates=[dict(self.template, title="%missing%")]),
+            dict(templates=[dict(self.template, title=" ")]),
+            dict(panels=[]), dict(panels=[self.panel] * 2),
+            dict(panels=[dict(self.panel, actions=["external.entry"])]),
+            dict(panels=[dict(self.panel, actions=["entry"] * 2)]),
+            dict(panels=[dict(self.panel, title="x\nz")]),
+            dict(panels=[dict(self.panel, description="x" * 241)]),
+            dict(panels=[dict(self.panel, command="run")]),
+            dict(localizations=[]), dict(commands=[]),
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.manifest["contributes"] = {**self.items, **invalid}
+                self.output()
+            self.assertFalse(self.zip.exists())
+
+    def test_mixed_assets_and_portable_packages(self):
+        (self.folder / "icons.json").write_text('{"defaults":{"file":"absent.svg"}}')
+        (self.folder / "theme.json").write_text('{"colors":[]}')
+        for field, value in [("iconThemes", [dict(id="ink", label="Ink", path="icons.json")]),
+                             ("themes", ["theme.json"])]:
+            self.items[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.output()
+            self.items.pop(field)
+        self.items["iconThemes"] = [dict(id="ink", label="Ink", path="icons.json")]
+        (self.folder / "absent.svg").write_text("not an SVG")
+        with self.assertRaisesRegex(ValueError, "invalid SVG"):
+            self.output()
+        (self.folder / "icons.json").write_text('{"defaults":{"file":"note.png"}}')
+        (self.folder / "note.png").write_text("not a PNG")
+        with self.assertRaisesRegex(ValueError, "invalid PNG"):
+            self.output()
+        self.items.pop("iconThemes")
+        self.manifest["platforms"] = ["mac"]
+        with self.assertRaises(ValueError):
+            self.output()
+        self.manifest["platforms"] = ["macos"]
+        (self.folder / "x?.md").write_text("bad")
+        with self.assertRaises(ValueError):
+            self.output()
+
+    def test_third_language_only_and_english_fallback(self):
+        (self.folder / "locales/zh-CN.json").rename(self.folder / "locales/fr-FR.json")
+        (self.folder / "locales/fr-FR.json").write_text('{"insert":"Ajouter"}')
+        self.assertIn("[templates]", self.output())
+        (self.folder / "locales/en.json").write_text('{"insert":"Add"}')
+        self.assertIn("[templates]", self.output())
+
+    def test_reject_empty_templates_but_allow_front_matter(self):
+        path = self.folder / "note.md"
+        for body in ("", " \t\r\n　", "{{cursor}}", "\ufeff {{ cursor }}\n{{cursor}}"):
+            with self.subTest(body=body), self.assertRaisesRegex(ValueError, "empty template.*note.md"):
+                path.write_text(body, encoding="utf-8")
+                self.output()
+            self.assertFalse(self.zip.exists())
+        for body in ("---\ntags: [test]\n---\n", "{{title}}", "{{cursor}}正文", "{{unknown}}"):
+            path.write_text(body, encoding="utf-8")
+            self.assertIn("[templates]", self.output())
+
+    def test_check_template_bytes_and_localized_titles(self):
+        path = self.folder / "note.md"
+        for data in (b"\xff", b"x\x00", b"x" * (1024 * 1024 + 1)):
+            with self.subTest(size=len(data)), self.assertRaises(ValueError):
+                path.write_bytes(data)
+                self.output()
+        path.write_text("Good")
+        (self.folder / "locales/en-US.json").write_text('{"insert":"bad\\nlabel"}')
+        with self.assertRaisesRegex(ValueError, "label"):
+            self.output()
+        self.assertFalse(self.zip.exists())

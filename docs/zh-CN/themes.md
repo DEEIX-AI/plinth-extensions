@@ -311,4 +311,4 @@ my-theme/
 python3 scripts/check.py /path/to/my-theme --pack my-theme.zip
 ```
 
-将生成的 ZIP 上传到公开仓库的 GitHub Release，再按[快速上手](quickstart.md)、[目录与审核规范](catalog.md)与[提交指南](../../CONTRIBUTING.md)提交 `registry/<id>.json` PR 即可。
+将生成的 ZIP 上传到公开仓库的 GitHub Release，再按[快速上手](quickstart.md)向 [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 提交 `registry/<id>.json` PR 即可。

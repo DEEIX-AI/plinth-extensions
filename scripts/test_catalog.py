@@ -1,6 +1,8 @@
+from contextlib import chdir
 import io
 import json
 import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 from unittest import mock
 import zipfile
@@ -8,8 +10,8 @@ from pathlib import Path
 import catalog
 
 
-def sample_zip(contributions, resources, permissions=None, winc=None):
-    manifest = dict(id="writer.paper", name="Paper", version="1.0.0",
+def sample_zip(contributions, resources, permissions=None, winc=None, key="plinth.paper"):
+    manifest = dict(id=key, name="Paper", version="1.0.0",
                     contributes=contributions)
     if winc is not None:
         manifest["winc"] = winc
@@ -23,15 +25,26 @@ def sample_zip(contributions, resources, permissions=None, winc=None):
     return buf.getvalue()
 
 
-def sample_meta(data, **overrides):
-    return {
-        "id": "writer.paper", "version": "1.0.0", "sha256": catalog.digest(data),
-        "summary": {"en": "Paper", "zh": "纸"}, "repository": "writer/paper",
-        "tag": "v1", "asset": "paper.zip", **overrides,
-    }
+LISTING = {"en": "Paper", "zh": "纸"}
 
 
 class CatalogTests(unittest.TestCase):
+    def test_approved_resources_wait_for_the_first_supported_release(self):
+        rows = [catalog.entry(catalog.pack(folder), json.loads((folder / "listing.json").read_text()))
+                for folder in sorted(Path("official").iterdir()) if folder.is_dir()]
+        official = [r for r in rows if not catalog.official_language(r)]
+        self.assertEqual([r["id"] for r in official], ["plinth.callouts"])
+        self.assertTrue(all(r["minPlinth"] == "0.1.4" for r in official))
+        lang = next(r for r in rows if catalog.official_language(r))
+        with mock.patch.object(catalog, "published_rows", return_value={}):
+            for target, expected in [("0.1.3", []), ("0.1.4", official)]:
+                pack = dict(lang, minPlinth=target)
+                self.assertEqual(catalog.publication([pack, *official], "v" + target), [pack, *expected])
+        with mock.patch.object(catalog, "published_rows", return_value={r["id"]: r for r in rows}):
+            self.assertEqual(catalog.publication([], ""), rows)
+            with self.assertRaisesRegex(ValueError, "missing"):
+                catalog.publication([dict(lang, minPlinth="0.1.4")], "v0.1.4")
+
     def test_safe_paths(self):
         for name in ["../../x", "/tmp/file", "a\\file", ".hidden/x", "C:/test"]:
             with self.subTest(name=name):
@@ -41,32 +54,43 @@ class CatalogTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     catalog.inspect(buf.getvalue())
 
+    def test_registrations_are_rejected_before_any_download_or_packaging(self):
+        with TemporaryDirectory() as tmp, chdir(tmp):
+            Path("official").mkdir()
+            Path("registry").mkdir()
+            Path("registry/writer.paper.json").write_text("{}")
+            with mock.patch.object(catalog, "download") as download:
+                with self.assertRaisesRegex(ValueError, "plinth-registry"):
+                    catalog.build()
+                download.assert_not_called()
+            self.assertFalse(Path("dist").exists())
+
     def test_official(self):
         folder = Path("official/language-fr-FR")
         data = catalog.pack(folder)
         self.assertEqual(data, catalog.pack(folder))
         manifest = catalog.inspect(data)
         self.assertEqual("plinth.locale-fr-fr", manifest["id"])
-        with self.assertRaises(ValueError):
-            catalog.entry(data, {}, False)
+        row = catalog.entry(data, catalog.read_json((folder / "listing.json").read_bytes()))
+        self.assertEqual(row["repository"], catalog.REPO)
+        self.assertTrue(row["official"])
+        self.assertEqual(row["sha256"], catalog.digest(data))
+        self.assertEqual(row["asset"], catalog.language_tag(row["id"], row["version"]) + ".zip")
 
     def test_official_languages_share_one_release_and_host_minimum(self):
         language = dict(id="plinth.locale-test", official=True, categories=["languages"],
                         version="0.1.3", minPlinth="0.1.3")
         other = dict(language, id="plinth.locale-other")
-        community = dict(language, id="writer.fr", official=False, version="1.0.0")
         theme = dict(language, id="plinth.theme-test", categories=["themes"], version="0.2.0")
-        catalog.validate([language, other, community, theme])
+        catalog.validate([language, other, theme])
         for change in (dict(version="0.3.3"), dict(minPlinth="0.1.0-beta.5")):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, "official language"):
                 catalog.validate([language, {**other, **change}])
 
     def test_official_languages_require_an_explicit_host_minimum(self):
         data = catalog.pack(Path("official/language-fr-FR"))
-        manifest = catalog.inspect(data)
-        meta = sample_meta(data, id=manifest["id"], version=manifest["version"], repository=catalog.REPO)
         with self.assertRaisesRegex(ValueError, "minPlinth"):
-            catalog.entry(data, meta, True)
+            catalog.entry(data, LISTING)
 
     def test_theme_preview_from_archive(self):
         colors = dict(frame="#102030", card="#f0f4ff", text="#303030",
@@ -94,18 +118,22 @@ selection = "#44475a"
         data = sample_zip({"themes": ["theme.toml"]}, {"theme.toml": "[palette"})
         self.assertIsNone(catalog.theme_preview(data, catalog.inspect(data)))
 
-    def test_community(self):
+    def test_official_only(self):
+        data = catalog.pack(Path("examples/plugins/warm-paper"))
+        with self.assertRaisesRegex(ValueError, "official"):
+            catalog.entry(data, LISTING)
         data = sample_zip({"iconThemes": [{"id": "paper", "label": "Paper", "path": "icons.json"}]},
-                          {"icons.json": {}, "README.md": "Paper", "LICENSE": "MIT"})
-        meta = sample_meta(data)
-        row = catalog.entry(data, meta, False)
+                          {"icons.json": {"defaults": {"file": "note.svg"}},
+                           "note.svg": '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"/>',
+                           "README.md": "Paper", "LICENSE": "MIT"})
+        row = catalog.entry(data, LISTING)
         self.assertEqual(["icons"], row["categories"])
-        with self.assertRaises(ValueError):
-            catalog.entry(data, {**meta, "sha256": "0" * 64}, False)
-        with self.assertRaises(ValueError):
-            catalog.entry(data, {**meta, "version": "2.0.0"}, False)
-        with self.assertRaises(ValueError):
+        self.assertEqual("plinth.paper-v1.0.0.zip", row["asset"])
+        with self.assertRaisesRegex(ValueError, "duplicate"):
             catalog.validate([row, row])
+        with mock.patch.object(catalog, "published_rows", return_value={"other.pack": {"official": False}}):
+            with self.assertRaisesRegex(ValueError, "community"):
+                catalog.validate([row])
 
     def test_requires_readme_and_license_for_non_language_packs(self):
         icons = {"iconThemes": [{"id": "paper", "label": "Paper", "path": "icons.json"}]}
@@ -116,10 +144,10 @@ selection = "#44475a"
             with self.subTest(resources=sorted(resources)):
                 data = sample_zip(icons, resources)
                 with self.assertRaisesRegex(ValueError, "README or LICENSE"):
-                    catalog.entry(data, sample_meta(data), False)
+                    catalog.entry(data, LISTING)
         lang_data = sample_zip({"localizations": [{"locale": "fr-FR", "name": "Français", "dir": "ui"}]},
                                {"ui/main.ftl": "common-save = Enregistrer\n"})
-        self.assertEqual(catalog.entry(lang_data, sample_meta(lang_data), False)["categories"], ["languages"])
+        catalog.check_docs(lang_data, ["languages"])
 
     def test_resource_policy_rejects_permissions_and_unsupported_contributions(self):
         bad_cases = [
@@ -133,18 +161,18 @@ selection = "#44475a"
             with self.subTest(contributes=contributes, permissions=permissions):
                 data = sample_zip(contributes, {"README.md": "Ext", "LICENSE": "MIT"}, permissions=permissions)
                 with self.assertRaises(ValueError):
-                    catalog.entry(data, sample_meta(data), False)
+                    catalog.entry(data, LISTING)
 
         legacy = sample_zip({"themes": ["theme.toml"]},
                             {"theme.toml": "", "README.md": "Theme", "LICENSE": "MIT"},
                             permissions=[], winc=">=0.3.0")
-        row = catalog.entry(legacy, sample_meta(legacy), False)
+        row = catalog.entry(legacy, LISTING)
         self.assertEqual(row["categories"], ["themes"])
         self.assertEqual(row["permissions"], [])
 
         overlay = sample_zip({"styleOverlays": ["dense.toml"]},
                              {"dense.toml": "", "README.md": "Overlay", "LICENSE": "MIT"})
-        self.assertEqual(catalog.entry(overlay, sample_meta(overlay), False)["categories"], ["themes"])
+        self.assertEqual(catalog.entry(overlay, LISTING)["categories"], ["themes"])
 
     def test_publish_retries_transient_download_error(self):
         err = subprocess.CalledProcessError(22, "curl")
@@ -158,3 +186,75 @@ selection = "#44475a"
             with self.assertRaises(subprocess.CalledProcessError):
                 catalog.download_published("o/r", "v1", "a.zip", attempts=2, delay=0.5)
             self.assertEqual(dl.call_count, 2)
+
+    @mock.patch.object(catalog, "OFFICIAL_RESOURCES", {})
+    @mock.patch.object(catalog, "OFFICIAL_LOCALES", ())
+    def test_release_excludes_examples_and_refuses_unlisted_assets(self):
+        with TemporaryDirectory() as tmp, chdir(tmp):
+            Path("official").mkdir()
+            Path("examples").mkdir()
+            Path("examples/plugin.json").write_text("{}")
+            self.assertEqual(catalog.build(), [])
+            self.assertEqual(list(Path("dist").iterdir()), [])
+            stale = Path("dist/writer.interview.zip")
+            stale.write_bytes(b"not an official release")
+            with self.assertRaisesRegex(ValueError, "unlisted file"):
+                catalog.build()
+            self.assertEqual(stale.read_bytes(), b"not an official release")
+
+    @mock.patch.object(catalog, "OFFICIAL_RESOURCES", {})
+    def test_release_inventory_requires_exact_approved_folders_and_ids(self):
+        import shutil
+        source = Path("official/language-fr-FR").resolve()
+        with TemporaryDirectory() as tmp, chdir(tmp), mock.patch.object(catalog, "OFFICIAL_LOCALES", ("fr-FR",)):
+            folder = Path("official/language-fr-FR")
+            folder.parent.mkdir()
+            with self.assertRaisesRegex(ValueError, "inventory"):
+                catalog.build()
+            shutil.copytree(source, folder)
+            extra = Path("official/paper")
+            extra.mkdir()
+            with self.assertRaisesRegex(ValueError, "inventory"):
+                catalog.build()
+            extra.rmdir()
+            note = folder / "note.md"
+            note.write_text("Extra content")
+            with self.assertRaisesRegex(ValueError, "unexpected files"):
+                catalog.build()
+            note.unlink()
+            manifest = folder / "plugin.json"
+            manifest.write_text(manifest.read_text().replace("plinth.locale-fr-fr", "plinth.locale-es-es"))
+            with self.assertRaisesRegex(ValueError, "invalid language pack identity"):
+                catalog.build()
+            self.assertEqual(list(Path("dist").iterdir()), [])
+
+    def test_official_prefix_does_not_make_examples_publishable(self):
+        for key in ("plinth.example.notes", "plinth.writer.interview", "plinth.writer.questions"):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "example packages"):
+                catalog.entry(sample_zip({"themes": ["paper.json"]}, {}, key=key), LISTING)
+
+    def test_publishing_stops_before_upload_when_an_archive_is_replaced(self):
+        source = Path("official/language-fr-FR")
+        row = catalog.entry(catalog.pack(source), json.loads((source / "listing.json").read_bytes()))
+        with TemporaryDirectory() as tmp, chdir(tmp), mock.patch.object(catalog.subprocess, "run") as run:
+            Path("dist").mkdir()
+            (Path("dist") / row["asset"]).write_bytes(b"example package")
+            with self.assertRaisesRegex(ValueError, "unverified official ZIP"):
+                catalog.publish(row)
+            run.assert_not_called()
+
+    def test_official_packages_cannot_embed_examples_or_test_packages(self):
+        for path in ("examples/paper.md", "testdata/writer.interview/note.md", "extra/plugin.json", "notes.zip"):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "embedded package"):
+                data = sample_zip({"themes": ["paper.json"]},
+                                  {path: "demo", "paper.json": {}, "README.md": "Paper", "LICENSE": "MIT"})
+                catalog.entry(data, LISTING)
+
+    def test_templates_have_an_explicit_supported_host_and_a_single_category(self):
+        data = sample_zip({"templates": [{"id": "note", "title": "Note", "path": "note.md"}],
+                           "panels": [{"id": "notes", "title": "Notes", "actions": ["note"]}]},
+                          {"note.md": "Note", "README.md": "Notes", "LICENSE": "MIT"})
+        with self.assertRaisesRegex(ValueError, "minPlinth"):
+            catalog.entry(data, LISTING)
+        row = catalog.entry(data, dict(LISTING, minPlinth="1.2.3"))
+        self.assertEqual(row["categories"], ["templates"])
