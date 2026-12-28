@@ -1,61 +1,26 @@
 # Contributing
 
-Submit, update, or withdraw independently maintained resource extensions (color themes, style overlays, file icon themes, and UI language packs) for the Plinth catalog.
+## Official packages and author tools
 
-See [Quickstart](docs/quickstart.md) ([中文](docs/zh-CN/quickstart.md)), [Catalog Spec](docs/catalog.md) ([中文](docs/zh-CN/catalog.md)), and [registration.schema.json](schemas/registration.schema.json) for full constraints and review policy.
+This repository maintains the [official packages](official/), [examples](examples/), translations, and author tools. Open a pull request here for changes to those files. Keep the published `index.json` unchanged. For a translation change, include the locale and target desktop version.
 
-## Submit an Extension
-
-1. Pick a unique ID such as `writer.paper`. The `plinth.*` prefix is reserved for official packages. Place a strict JSON manifest named `plugin.json` at the package root. See [examples/plugins/warm-paper](examples/plugins/warm-paper) or [examples/plugins/notebook](examples/plugins/notebook) for reference layouts.
-2. Validate, pack, and test the `.zip` locally (Python 3.11+, no Rust required). Include a `README.md` and `LICENSE`, and never include secrets, personal data, or unrelated files.
-3. Publish the `.zip` as an asset on a GitHub Release in your public repository.
-4. Fork this repository and open a pull request containing **only** `registry/<id>.json`. Replace the example values with real release metadata. Do not edit `index.json`.
+Run the checks from the repository root with Python 3.11 or newer.
 
 ```sh
-# Zero-Rust check and reproducible pack (from plinth-extensions)
-python3 scripts/check.py /path/to/paper --pack paper.zip
-
-# Optional: full runtime / contrast check (from a Plinth source checkout)
-cargo xtask plugin check paper
-cargo xtask theme check paper --json
-
-# Publish to GitHub Release
-gh release create v1.0.0 paper.zip --repo OWNER/REPO --title "Paper 1.0.0" --generate-notes
+python3 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r translations/requirements.txt
+.venv/bin/python scripts/translations.py
+.venv/bin/python -m unittest discover -s scripts
+.venv/bin/python scripts/catalog.py
 ```
 
-## registry/writer.paper.json
+Check `dist/index.json` and the ZIPs locally. See the [official release guide](docs/catalog.md) ([中文](docs/zh-CN/catalog.md)) for versioning, translation revisions and release verification.
 
-```json
-{
-  "id": "writer.paper",
-  "version": "1.0.0",
-  "repository": "OWNER/REPO",
-  "tag": "v1.0.0",
-  "asset": "paper.zip",
-  "sha256": "REPLACE_WITH_64_LOWERCASE_HEX_DIGITS",
-  "minPlinth": "0.1.0-beta.5",
-  "summary": {
-    "en": "Paper icons for Markdown files.",
-    "zh": "为 Markdown 文档提供纸张图标。"
-  }
-}
-```
+## Community extensions
 
-The catalog derives categories automatically from `contributes` (`themes`, `styleOverlays`, `iconThemes`, `localizations`). Add the optional [`plinth-plugin` topic](https://github.com/topics/plinth-plugin) on GitHub to aid discovery (it does not grant catalog listing).
+1. Follow the [quickstart](docs/quickstart.md) ([中文](docs/zh-CN/quickstart.md)). Choose a unique ID outside the reserved `plinth.*` namespace.
+2. Run `python3 scripts/check.py /path/to/extension --pack extension.zip` and test the ZIP in Plinth. Preserve upstream licenses and exclude credentials, personal data, and unrelated files.
+3. Attach the ZIP to a public GitHub Release in your own repository.
+4. Submit the generated registration to [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry). That repository handles updates and withdrawals too.
 
-## Update or Withdraw
-
-- **Update**: Increment the three-part SemVer `version`, attach the new ZIP to a new GitHub Release (never overwrite a released asset), and open a PR updating `registry/<id>.json`.
-- **Withdraw**: Open a PR removing `registry/<id>.json`. Removing a listing stops discovery and updates without uninstalling local copies.
-
-## Requirements & Review Policy
-
-- Maximum size is 20 MiB unpacked (40 MiB compressed) and 4,096 entries; no symlinks or hidden files.
-- Plinth extensions are strictly declarative resource packs (`themes`, `styleOverlays`, `iconThemes`, `localizations`) and cannot declare executable commands or process permissions.
-- Language packs must contain a single `localizations` contribution and no other contribution types.
-- Preserve upstream palette, icon, and font licenses in `LICENSE`, and never include secrets, tokens, or personal data.
-- Changing an existing extension's `repository` requires explicit maintainer review and confirmation from the original repository maintainer.
-
-## Maintainers
-
-See the maintainer operations and release runbook in [docs/catalog.md](docs/catalog.md#maintainer-operations-and-release-runbook).
+本仓库接收官方扩展、翻译、示例和作者工具的改动。社区作者请先按[快速上手](docs/zh-CN/quickstart.md)打包并在自己的公开仓库发布 ZIP，再向 [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 提交登记、更新或撤下申请。

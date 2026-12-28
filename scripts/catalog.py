@@ -1,4 +1,4 @@
-"""Build the catalog without importing or executing extension code."""
+"""Build the official release index without importing or executing extension code."""
 import argparse
 import hashlib
 import io
@@ -20,7 +20,6 @@ CATEGORIES = {
     "localizations": "languages",
 }
 ID = r"[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+"
-SEGMENT = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}"
 VERSION = r"(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}"
 PACK_VERSION = VERSION + r"(?:\+rev\.[1-9]\d{0,8})?"
 LEGACY_LANGUAGES = {"plinth.locale-" + tag for tag in ("de-de", "fr-fr", "ja-jp", "ko-kr")}
@@ -190,49 +189,40 @@ def official_language(row):
     return row["official"] and row["categories"] == ["languages"]
 
 
-def entry(data, source, official):
+def entry(data, listing):
     manifest = inspect(data)
     key = matches(ID, manifest["id"])
-    require(len(key) <= 80 and key.startswith("plinth.") == official, "reserved namespace")
+    require(len(key) <= 80 and key.startswith("plinth."), "expected an official plinth.* ID")
     permissions = check_resource_policy(manifest)
-    language = official and "localizations" in manifest["contributes"]
+    language = "localizations" in manifest["contributes"]
     version = matches(PACK_VERSION if language else VERSION, manifest["version"])
-    require(key == source["id"] and source["version"] == version, "identity mismatch")
-    require(source["sha256"] == digest(data), "checksum mismatch")
     groups = sorted({cat for k, cat in CATEGORIES.items() if manifest["contributes"].get(k)})
     require(groups, "no supported contributions")
     check_docs(data, groups)
-    if official and groups == ["languages"]:
-        require("minPlinth" in source, f"{key}: official language packs must specify minPlinth")
+    if language:
+        require("minPlinth" in listing, f"{key}: official language packs must specify minPlinth")
     minimum = matches(VERSION + r"(?:-(?:alpha|beta|rc)\.(?:0|[1-9]\d{0,8}))?",
-                      source.get("minPlinth", "0.1.0-beta.5"))
+                      listing.get("minPlinth", "0.1.0-beta.5"))
     if language:
         require(key.startswith("plinth.locale-") and "winc" not in manifest,
                 f"{key}: expected a current official language manifest")
         require(minimum == version.split("+")[0] and pack_version(version) >= (0, 1, 3, 0),
                 f"{key}: package version must match the target Plinth release")
+    tag = language_tag(key, version) if language else f"{key}-v{version}"
     row = dict(id=key, name=text(manifest["name"], 80), version=version,
-                official=official, repository=source["repository"], tag=source["tag"],
-                asset=source["asset"], sha256=source["sha256"], minPlinth=minimum,
-                summary={k: text(source["summary"][k], 240) for k in ("en", "zh")},
+                official=True, repository=REPO, tag=tag, asset=tag + ".zip",
+                sha256=digest(data), minPlinth=minimum,
+                summary={k: text(listing[k], 240) for k in ("en", "zh")},
                 categories=groups, permissions=permissions)
     if "themes" in groups and manifest["contributes"].get("themes") and (preview := theme_preview(data, manifest)):
         row["themePreview"] = preview
     return row
 
 
-def community(path):
-    meta = read_json(path.read_bytes())
-    require(path.stem == meta["id"], "filename must match id")
-    repo = matches(SEGMENT + "/" + SEGMENT, meta["repository"])
-    require(repo.casefold() != REPO.casefold(), "reserved repository")
-    tag = matches(SEGMENT, meta["tag"])
-    asset = matches(SEGMENT + r"\.zip", meta["asset"])
-    matches("[a-f0-9]{64}", meta["sha256"])
-    return entry(download(repo, tag, asset), meta, False)
-
-
 def build():
+    require(all(p.name in {"README.md", ".DS_Store"} and p.is_file() and not p.is_symlink()
+                for p in Path("registry").glob("*")),
+            "submit community registrations to DEEIX-AI/plinth-registry")
     rows = []
     Path("dist").mkdir(exist_ok=True)
     for folder in sorted(Path("official").iterdir()):
@@ -240,21 +230,9 @@ def build():
             continue
         require(folder.is_dir() and not folder.is_symlink(), "expected official folder")
         data = pack(folder)
-        m = inspect(data)
-        key, version = m["id"], m["version"]
-        check_resource_policy(m)
-        tag = (language_tag(key, version) if "localizations" in m["contributes"]
-               else f"{key}-v{version}")
-        asset = tag + ".zip"
-        listing = read_json((folder / "listing.json").read_bytes())
-        source = dict(id=key, version=version, repository=REPO,
-                      tag=tag, asset=asset, sha256=digest(data), summary=listing)
-        if "minPlinth" in listing:
-            source["minPlinth"] = listing["minPlinth"]
-        row = entry(data, source, True)
-        (Path("dist") / asset).write_bytes(data)
+        row = entry(data, read_json((folder / "listing.json").read_bytes()))
+        (Path("dist") / row["asset"]).write_bytes(data)
         rows.append(row)
-    rows.extend(community(p) for p in sorted(Path("registry").glob("*.json")))
     validate(rows)
     packs = [r for r in rows if official_language(r)]
     if packs:
@@ -270,6 +248,7 @@ def validate(rows):
                          if official_language(r)}
     require(len(language_releases) <= 1, "official language packs must share version and minPlinth")
     old = published_rows()
+    require(all(r["official"] for r in old.values()), "migrate existing community listings before publishing")
     for row in rows:
         prev = old.get(row["id"])
         if prev:
@@ -337,7 +316,7 @@ if __name__ == "__main__":
     require(len(index.encode()) <= 2 * 1024 * 1024, "catalog too large")
     if args.publish:
         for item in extensions:
-            if item["official"] and (args.release_tag or not official_language(item)):
+            if args.release_tag or not official_language(item):
                 publish(item)
     Path("dist/index.json").write_text(index, encoding="utf-8")
     print(f"{len(extensions)} extensions")

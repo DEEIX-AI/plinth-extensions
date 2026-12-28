@@ -7,7 +7,6 @@ import unittest
 import catalog
 
 SCHEMAS_DIR = Path("schemas")
-DUMMY_SHA256 = "0" * 64
 
 
 def load_schema(name):
@@ -87,7 +86,6 @@ def check_value(value, schema, where="$"):
 class SchemaTests(unittest.TestCase):
     def test_all_schemas_parse_and_compile_patterns(self):
         names = (
-            "registration.schema.json",
             "listing.schema.json",
             "index.schema.json",
             "plugin.schema.json",
@@ -117,23 +115,3 @@ class SchemaTests(unittest.TestCase):
         schema = load_schema("index.schema.json")
         data = catalog.read_json(Path("index.json").read_bytes())
         check_value(data, schema, "index.json")
-
-    def test_registration_files_and_contributing_example(self):
-        schema = load_schema("registration.schema.json")
-        for path in sorted(Path("registry").glob("*.json")):
-            with self.subTest(registry=str(path)):
-                check_value(catalog.read_json(path.read_bytes()), schema, str(path))
-
-        guide = Path("CONTRIBUTING.md").read_text(encoding="utf-8")
-        match = re.search(r"## registry/writer\.paper\.json\s+```json\s+(.*?)\s+```", guide, re.S)
-        self.assertIsNotNone(match, "CONTRIBUTING.md example block not found")
-        example = catalog.read_json(match.group(1).encode("utf-8"))
-        example["sha256"] = DUMMY_SHA256
-        check_value(example, schema, "CONTRIBUTING.md example")
-
-        for bad_id in ("plinth.locale-fr-fr", "plinth.theme-paper", "single"):
-            with self.subTest(bad_id=bad_id), self.assertRaises(AssertionError):
-                check_value({**example, "id": bad_id}, schema)
-        for bad_repo in ("DEEIX-AI/plinth-extensions", "deeix-ai/Plinth-Extensions"):
-            with self.subTest(bad_repo=bad_repo), self.assertRaises(AssertionError):
-                check_value({**example, "repository": bad_repo}, schema)

@@ -1,5 +1,8 @@
 """Tests for scripts/check.py zero-Rust local checker and packer."""
+from contextlib import redirect_stdout
 import hashlib
+import io
+import json
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -26,7 +29,11 @@ class CheckToolTests(unittest.TestCase):
     def test_pack_outputs_reproducible_zip_with_sha256(self):
         with TemporaryDirectory() as tmp:
             out = Path(tmp) / "warm-paper.zip"
-            check.check_folder(Path("examples/plugins/warm-paper"), out)
+            with redirect_stdout(io.StringIO()) as output:
+                check.check_folder(Path("examples/plugins/warm-paper"), out)
+            marker = "Submit registry/example.warm-paper.json to DEEIX-AI/plinth-registry"
+            self.assertIn(marker, output.getvalue())
+            registration = json.loads(output.getvalue().split(marker)[1])
             self.assertTrue(out.is_file())
             with zipfile.ZipFile(out) as archive:
                 self.assertIn("plugin.json", archive.namelist())
@@ -35,7 +42,10 @@ class CheckToolTests(unittest.TestCase):
                 self.assertIn("LICENSE", archive.namelist())
             digest_a = hashlib.sha256(out.read_bytes()).hexdigest()
             out2 = Path(tmp) / "warm-paper-2.zip"
-            check.check_folder(Path("examples/plugins/warm-paper"), out2)
+            self.assertEqual(registration["asset"], out.name)
+            self.assertEqual(registration["sha256"], digest_a)
+            with redirect_stdout(io.StringIO()):
+                check.check_folder(Path("examples/plugins/warm-paper"), out2)
             self.assertEqual(digest_a, hashlib.sha256(out2.read_bytes()).hexdigest())
 
     def test_rejects_standalone_theme_pack(self):

@@ -1,36 +1,12 @@
-<!-- Use either language or keep both sections. For docs/schema changes, omit the table if not applicable.
-可任选一种语言或保留双语。纯文档或 Schema 变更可删除表格。 -->
+<!-- Community listing changes go to https://github.com/DEEIX-AI/plinth-registry.
+社区扩展登记相关改动请提交至 https://github.com/DEEIX-AI/plinth-registry。 -->
 
-## Summary
+## Summary · 变更说明
 
-<!-- Describe the change and its impact. Link each package to its GitHub Release asset or official folder. -->
+<!-- Describe the change and any affected official package versions or translation baseline.
+请说明本次改动及涉及的官方包版本或翻译基准。 -->
 
-| Extension ID | Before | After | Release / Asset |
-| --- | --- | --- | --- |
-| | | | |
+## Checks · 校验结果
 
-**Review notes**
-
-<!-- List requested permissions, external tools, license, and OS requirements. For removals or repository transfers, link the approval or confirmation. -->
-
-**Checks**
-
-<!-- List checks run and results (e.g. translations.py, unittest, catalog.py, cargo xtask plugin/theme check). -->
-
----
-
-## 变更说明
-
-<!-- 说明变更内容与影响，并在表格中附上对应 GitHub Release 链接或官方包目录。 -->
-
-| 扩展 ID | 原版本 | 新版本 | 发布包链接 |
-| --- | --- | --- | --- |
-| | | | |
-
-**审核要点**
-
-<!-- 列出申请的权限、依赖的外部程序、许可证和系统要求。涉及撤下或仓库转交时，请附上确认依据。 -->
-
-**校验结果**
-
-<!-- 列出已执行的检查及结果（如 translations.py、unittest、catalog.py、cargo xtask plugin/theme check）。 -->
+<!-- List the checks you ran and their results. CI manages index.json.
+请列出执行的检查及结果。index.json 由 CI 维护。 -->

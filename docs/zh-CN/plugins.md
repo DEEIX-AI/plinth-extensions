@@ -96,7 +96,7 @@ cargo xtask plugin pack crates/plinth-app/language-packs/fr-FR french.zip
 
 ### 官方包的唯一来源
 
-[公开扩展仓库](https://github.com/DEEIX-AI/plinth-extensions)的 `official/language-<tag>/ui/main.ftl` 是全部 12 个官方在线语言包的唯一编辑入口（详见[目录与审核规范](catalog.md)）。
+[公开扩展仓库](https://github.com/DEEIX-AI/plinth-extensions)的 `official/language-<tag>/ui/main.ftl` 是全部 12 个官方在线语言包的唯一编辑入口（详见[官方发布规范](catalog.md)）。
 
 应用仓库的 `crates/plinth-app/language-packs/` 保存从同一批官方 ZIP 导入的离线快照，每个包的 ID、版本、附件名和 SHA-256 记录在 `lock.json`。
 
@@ -126,5 +126,5 @@ cargo xtask plugin pack crates/plinth-app/language-packs/fr-FR french.zip
 ## 安装、更新与商店发布
 
 - **桌面端管理**：打开「设置 → 扩展」，支持从在线目录安装/更新、点击「手动安装…」选择本地 ZIP 或文件夹，以及从本机备份恢复已移除的扩展。
-- **隐私与校验**：点击「发现扩展」「可用更新」或从外观、语言菜单进入分类时才请求 [GitHub 目录](https://github.com/DEEIX-AI/plinth-extensions/blob/main/index.json)，不上传本地清单或搜索词。下载包时强制核验 SHA-256、最低 Plinth 版本、ID 与版本。
+- **隐私与校验**：点击「发现扩展」「可用更新」或从外观、语言菜单进入分类时才请求 [商店目录](https://github.com/DEEIX-AI/plinth-registry/blob/main/index.json)（旧版客户端读取[官方发布索引](https://github.com/DEEIX-AI/plinth-extensions/blob/main/index.json)），不上传本地清单或搜索词。下载包时强制核验 SHA-256、最低 Plinth 版本、ID 与版本。
 - **命令行管理**：`cargo xtask plugin install SOURCE` 支持本地目录或 ZIP 归档（最大 20 MiB、最多 4,096 项、禁止符号链接）。重复安装拒绝覆盖，需用 `plugin update ID SOURCE` 显式替换；`plugin remove ID` 会保留本地备份。

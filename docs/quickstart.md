@@ -2,7 +2,7 @@
 
 English · [简体中文](zh-CN/quickstart.md)
 
-This guide covers building, validating, and submitting a theme, style overlay, file icon theme, or UI language pack to the Plinth catalog **without cloning Plinth or installing Rust**. All JSON Schemas live right here under [schemas/](../schemas/).
+This guide covers building, validating, and submitting a theme, style overlay, file icon theme, or UI language pack to the Plinth catalog **without cloning Plinth or installing Rust**. Find the plugin and theme schemas under [schemas/](../schemas/).
 
 ## 1. Pick a starting template
 
@@ -48,7 +48,7 @@ To test locally in Plinth desktop: open **Settings → Extensions**, click **Ins
 
 1. Push your extension to a public GitHub repository.
 2. Create a GitHub Release tagged `v1.0.0` and attach `my-theme.zip`.
-3. Fork `DEEIX-AI/plinth-extensions`, add **only** `registry/<id>.json` (validated against [registration.schema.json](../schemas/registration.schema.json)), and open a pull request.
-4. Do **not** edit `index.json`; GitHub Actions updates it automatically after review and merge.
+3. Open a pull request in [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) adding only `registry/<id>.json`. Follow [registration.schema.json](https://github.com/DEEIX-AI/plinth-registry/blob/main/schemas/registration.schema.json).
+4. Leave `index.json` to GitHub Actions. It updates the index after review and merge.
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md) and the [catalog specification](catalog.md) for versioning, security, and lifecycle rules.
+Send updates and withdrawals to [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) as well.

@@ -1,15 +1,15 @@
-# Plinth 扩展目录与审核规范
+# Plinth 官方扩展发布规范
 
 [English](../catalog.md) · 简体中文
 
-本文档定义 `plinth-extensions` 目录的包结构、校验规则、纯资源安全策略、生命周期治理以及维护者发布流程。清单与主题字段说明见[快速上手](quickstart.md)、[扩展开发指南](plugins.md)、[主题清单 v1](themes.md)，以及已同步在本仓的 [plugin.schema.json](../../schemas/plugin.schema.json) 与 [theme-v1.schema.json](../../schemas/theme-v1.schema.json)。
+本仓库维护官方发布包与旧版客户端读取的 `index.json`。[DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 从该文件导入已发布的官方包，负责社区登记、更新与撤下。
 
 ## 仓库目录与 Schema
 
 | 路径 | 用途 |
 | --- | --- |
 | `official/` | 由本仓库构建和发布的官方扩展包 |
-| `registry/` | 社区扩展登记文件（`<id>.json`），指向公开 GitHub Release |
+| `registry/` | 社区登记迁移说明 |
 | `schemas/` | 目录元数据与索引的 JSON Schema（Draft 2020-12） |
 | `translations/` | 开放 Fluent 词条基准（`baseline.json`）与校验依赖 |
 | `examples/` | 可编辑的开发示例主题与插件（不进入目录） |
@@ -17,7 +17,6 @@
 
 目录 Schema：
 
-- [registration.schema.json](../../schemas/registration.schema.json) — 社区登记文件 `registry/<id>.json`
 - [listing.schema.json](../../schemas/listing.schema.json) — 官方目录信息 `official/<目录>/listing.json`
 - [index.schema.json](../../schemas/index.schema.json) — 自动发布的 `index.json`
 - [plugin.schema.json](../../schemas/plugin.schema.json) — `plugin.json` 扩展清单（同步自 `DEEIX-AI/plinth`）
@@ -25,7 +24,7 @@
 
 ## 打包与归档约束
 
-所有官方与社区发行 ZIP 均须通过 `scripts/catalog.py` 校验：
+`scripts/catalog.py` 按下列规则检查官方发布包。
 
 - 压缩包不超过 40 MiB，解压后不超过 20 MiB，最多 4,096 项。
 - 根目录须有严格 JSON 格式的 `plugin.json`（禁止重复键、注释和尾随逗号），大小不超过 256 KiB。
@@ -47,8 +46,7 @@
 
 - 扩展 ID 须匹配 `^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+$`，最长 80 个字符。
 - `plinth.*` 前缀与仓库 `DEEIX-AI/plinth-extensions` 保留给官方扩展。
-- 社区登记文件名必须为 `<id>.json`。ZIP 内清单的 `id`、`version` 以及 SHA-256 必须与登记文件完全一致。
-- 社区扩展及语言包之外的官方扩展采用严格三段式 SemVer（`MAJOR.MINOR.PATCH`）。只要包内容字节发生变化就必须递增版本；禁止版本回退或覆盖已发布的 GitHub Release 附件。
+- 语言包之外的官方扩展采用严格三段式 SemVer（`MAJOR.MINOR.PATCH`）。只要包内容字节发生变化就必须递增版本；禁止版本回退或覆盖已发布的 GitHub Release 附件。
 - `minPlinth`（默认 `0.1.0-beta.5`）声明最低兼容 Plinth 版本。
 - 目录最多收录 1,000 个扩展，ID 必须唯一。分类由清单 `contributes` 自动推导：`themes` / `styleOverlays` → `themes`、`iconThemes` → `icons`、`localizations` → `languages`。
 
@@ -62,16 +60,9 @@ Plinth 扩展统一为**声明式纯资源包**（`themes`、`styleOverlays`、`
 
 自动化检查（`catalog.py`、`translations.py`、`unittest`）仅验证结构与摘要，不代表扩展已通过授权合规认定。
 
-## 生命周期与治理规则
-
-- **首次提交**：Fork 本仓库，仅提交 `registry/<id>.json` 的 PR，不要修改 `index.json`。
-- **版本更新**：递增 `version`，在公开仓库发布新 Release 附件，再提交 PR 更新 `registry/<id>.json`。
-- **主动撤下**：通过 PR 删除 `registry/<id>.json` 并说明原因。撤下仅停止新发现与更新提示，不会卸载用户本机已安装的副本。
-- **弃用与替代**：建议在撤下前或同时，在扩展仓库 `README.md` 与 Release 说明中标明弃用状态和替代方案。
-- **安全紧急下架**：若扩展存在恶意内容、侵权或危及宿主安全，维护者可直接移除登记并在对应 Issue/PR 中留档说明。
-- **仓库改名或维护权转交**：`scripts/catalog.py` 默认禁止变更已收录扩展的 `repository` 字段。合法的仓库迁移或转交须由原仓库维护者公开确认，并经目录维护者人工审核后方可更新基准。
-
 ## 维护者发布与同步手册
+
+CI 会将 `schemas/plugin.schema.json` 与 `.github/workflows/catalog.yml` 中 `PLINTH_REV` 固定的 Plinth 源码版本逐字节比对。同步清单时请同时更新文件和该提交号。
 
 ### 官方扩展发布
 

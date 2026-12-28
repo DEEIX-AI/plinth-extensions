@@ -55,7 +55,7 @@ class ReleaseTests(unittest.TestCase):
     def test_ordinary_publish_keeps_verified_packs(self, published):
         old, new = pack(), pack("0.1.4")
         published.return_value = {old["id"]: old}
-        theme = dict(id="writer.paper", official=False, categories=["themes"])
+        theme = dict(id="plinth.paper", official=True, categories=["themes"])
         self.assertEqual(catalog.publication([new, theme], ""), [theme, old])
         self.assertEqual(catalog.publication([new, theme], "v0.1.4"), [new, theme])
         with self.assertRaises(ValueError):

@@ -41,6 +41,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Check the plugin schema against the pinned Plinth source
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLINTH_REV: 740a499a5524d4b492bff363b78eb55e273afecc
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/DEEIX-AI/plinth/contents/docs/schemas/plugin.schema.json?ref=$PLINTH_REV" \
+            > "$RUNNER_TEMP/plugin.schema.json"
+          cmp "$RUNNER_TEMP/plugin.schema.json" schemas/plugin.schema.json
       - name: Verify stable Plinth release
         if: needs.resolve.outputs.tag != ''
         env:

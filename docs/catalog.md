@@ -1,15 +1,15 @@
-# Plinth Extension Catalog Specification
+# Plinth official extension releases
 
 English · [简体中文](zh-CN/catalog.md)
 
-This document defines the package, security, lifecycle, and maintainer rules for the `plinth-extensions` catalog. For manifest authoring details, see the [quickstart](quickstart.md), [plugin guide](zh-CN/plugins.md), [theme guide](zh-CN/themes.md), and the synced [plugin schema](../schemas/plugin.schema.json) and [theme schema](../schemas/theme-v1.schema.json).
+This repository publishes official packages and the `index.json` used by older clients. [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) imports this verified index and handles community submissions, updates and withdrawals.
 
 ## Repository layout and schemas
 
 | Path | Purpose |
 | --- | --- |
 | `official/` | Official Plinth packages built and published from this repository |
-| `registry/` | Community registration files (`<id>.json`) pointing to public GitHub Releases |
+| `registry/` | Link to the community registry |
 | `schemas/` | Draft 2020-12 JSON Schemas for catalog metadata and the generated index |
 | `translations/` | Public Fluent message baseline (`baseline.json`) and validation dependencies |
 | `examples/` | Editable reference themes and plugins (excluded from the catalog) |
@@ -17,7 +17,6 @@ This document defines the package, security, lifecycle, and maintainer rules for
 
 Catalog schemas:
 
-- [registration.schema.json](../schemas/registration.schema.json) — community submissions at `registry/<id>.json`
 - [listing.schema.json](../schemas/listing.schema.json) — official catalog metadata at `official/<folder>/listing.json`
 - [index.schema.json](../schemas/index.schema.json) — published `index.json`
 - [plugin.schema.json](../schemas/plugin.schema.json) — `plugin.json` manifest (synced from `DEEIX-AI/plinth`)
@@ -25,7 +24,7 @@ Catalog schemas:
 
 ## Package and archive constraints
 
-Every official and community release ZIP must satisfy the checks in `scripts/catalog.py`:
+Every official release ZIP must satisfy the checks in `scripts/catalog.py`:
 
 - Archive size at most 40 MiB compressed and 20 MiB unpacked; at most 4,096 entries.
 - `plugin.json` at the archive root, strict JSON (no duplicate keys, comments, or trailing commas), at most 256 KiB.
@@ -47,8 +46,7 @@ Package layout by contribution type:
 
 - Extension IDs must match `^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+$` and be at most 80 characters.
 - The `plinth.*` prefix and the repository `DEEIX-AI/plinth-extensions` are reserved for official packages.
-- Community registration filenames must match `<id>.json`. The ZIP manifest `id` and `version` must match the registration metadata and SHA-256 digest.
-- Community packages and other official extensions use strict three-part SemVer (`MAJOR.MINOR.PATCH`). Every change to packaged bytes requires incrementing the version. Never roll back a version or overwrite a published GitHub Release asset.
+- Official extensions other than language packs use strict three-part SemVer (`MAJOR.MINOR.PATCH`). Every change to packaged bytes requires incrementing the version. Never roll back a version or overwrite a published GitHub Release asset.
 - `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release.
 - Catalog index supports at most 1,000 extensions with unique IDs. Categories are derived automatically from `contributes`: `themes` / `styleOverlays` → `themes`, `iconThemes` → `icons`, `localizations` → `languages`.
 
@@ -62,16 +60,9 @@ Plinth extensions are strictly **declarative resource packages** (`themes`, `sty
 
 Passing automated checks (`catalog.py`, `translations.py`, `unittest`) verifies structure and digests only. It does not establish license validity.
 
-## Lifecycle and governance
-
-- **Submit**: Community authors fork this repository and open a PR adding only `registry/<id>.json`. Do not edit `index.json`.
-- **Update**: Increment `version`, publish a new release asset, and submit a PR updating `registry/<id>.json`.
-- **Withdraw**: Remove `registry/<id>.json` via PR with a brief reason. Removing a catalog listing stops new discovery and updates but does not uninstall local copies.
-- **Deprecate / replace**: Document the deprecation and recommended replacement in the extension’s `README.md` and GitHub Release notes before or alongside withdrawal.
-- **Emergency delisting / security block**: Maintainers may immediately remove a listing that distributes malicious content, violates license terms, or breaks host safety, linking the issue or PR decision.
-- **Repository rename or ownership transfer**: `scripts/catalog.py` rejects changes to an existing extension’s `repository` field by default. Legitimate transfers require public confirmation from the original repository maintainer and explicit review by a catalog maintainer before updating the baseline.
-
 ## Maintainer operations and release runbook
+
+CI compares `schemas/plugin.schema.json` with the Plinth commit pinned by `PLINTH_REV` in `.github/workflows/catalog.yml`. Update the file and commit reference together when syncing a new manifest schema.
 
 ### Official packages
 

@@ -2,7 +2,7 @@
 
 [English](../quickstart.md) · 简体中文
 
-本指南面向社区作者，介绍如何在**不克隆 Plinth 源码、不安装 Rust**的前提下开发、校验、打包并上架配色主题、样式覆盖层、文件图标主题或界面语言包。所有 JSON Schema 均已同步在本仓库的 [schemas/](../../schemas/) 目录中。
+本指南面向社区作者，介绍如何在**不克隆 Plinth 源码、不安装 Rust**的前提下开发、校验、打包并上架配色主题、样式覆盖层、文件图标主题或界面语言包。扩展与主题的 JSON Schema 位于本仓库的 [schemas/](../../schemas/) 目录中。
 
 ## 1. 选择起始模板
 
@@ -48,7 +48,7 @@ python3 scripts/check.py /path/to/my-theme --pack /path/to/my-theme.zip
 
 1. 将扩展推送到公开的 GitHub 仓库。
 2. 创建 `v1.0.0` GitHub Release 并上传 `my-theme.zip` 作为附件。
-3. Fork `DEEIX-AI/plinth-extensions`，仅添加 `registry/<id>.json`（遵循 [registration.schema.json](../../schemas/registration.schema.json)），然后提交 PR。
-4. 不要手工修改 `index.json`；审核合入 `main` 后 CI 会自动刷新线上索引。
+3. 向 [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 提交 PR，仅添加 `registry/<id>.json`，格式见 [registration.schema.json](https://github.com/DEEIX-AI/plinth-registry/blob/main/schemas/registration.schema.json)。
+4. 审核合入后 CI 自动生成 `index.json`，请勿手动修改。
 
-完整版本、安全与治理规则见[提交指南](../../CONTRIBUTING.md)与[目录与审核规范](catalog.md)。
+后续更新或撤下也请在 [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) 办理。
