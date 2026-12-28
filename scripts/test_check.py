@@ -179,6 +179,10 @@ class TemplateToolTests(unittest.TestCase):
         (self.folder / "absent.svg").write_text("not an SVG")
         with self.assertRaisesRegex(ValueError, "invalid SVG"):
             self.output()
+        (self.folder / "icons.json").write_text('{"defaults":{"file":"note.png"}}')
+        (self.folder / "note.png").write_text("not a PNG")
+        with self.assertRaisesRegex(ValueError, "invalid PNG"):
+            self.output()
         self.items.pop("iconThemes")
         self.manifest["platforms"] = ["mac"]
         with self.assertRaises(ValueError):

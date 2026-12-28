@@ -77,5 +77,11 @@ def check_assets(archive, items):
                         if (svg.tag.split("}")[-1] != "svg"
                                 or any(node.tag.split("}")[-1] in blocked for node in svg.iter())):
                             raise ValueError(f"expected standalone SVG: {asset}")
+                    else:
+                        data = archive.read(asset)
+                        if (len(data) < 33 or not data.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+                                or not 0 < int.from_bytes(data[16:20], "big") <= 1024
+                                or not 0 < int.from_bytes(data[20:24], "big") <= 1024):
+                            raise ValueError(f"invalid PNG header or dimensions: {asset}")
         if mapped == before:
             raise ValueError(f"empty icon map: {path}")
