@@ -65,7 +65,7 @@ class ReleaseTests(unittest.TestCase):
 
     @mock.patch("catalog.published_rows")
     def test_unapproved_language_cannot_be_carried_forward(self, published):
-        previous = pack(key="plinth.writer.questions")
+        previous = pack(key="plinth.example.rows")
         published.return_value = {previous["id"]: previous}
         with self.assertRaisesRegex(ValueError, "unapproved"):
             catalog.publication([pack()], "")

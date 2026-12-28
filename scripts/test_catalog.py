@@ -196,7 +196,7 @@ selection = "#44475a"
             Path("examples/plugin.json").write_text("{}")
             self.assertEqual(catalog.build(), [])
             self.assertEqual(list(Path("dist").iterdir()), [])
-            stale = Path("dist/writer.interview.zip")
+            stale = Path("dist/example.actions.zip")
             stale.write_bytes(b"not an official release")
             with self.assertRaisesRegex(ValueError, "unlisted file"):
                 catalog.build()
@@ -229,7 +229,7 @@ selection = "#44475a"
             self.assertEqual(list(Path("dist").iterdir()), [])
 
     def test_official_prefix_does_not_make_examples_publishable(self):
-        for key in ("plinth.example.notes", "plinth.writer.interview", "plinth.writer.questions"):
+        for key in ("plinth.example.notes", "plinth.example.actions", "plinth.example.rows"):
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, "example packages"):
                 catalog.entry(sample_zip({"themes": ["paper.json"]}, {}, key=key), LISTING)
 
@@ -244,7 +244,7 @@ selection = "#44475a"
             run.assert_not_called()
 
     def test_official_packages_cannot_embed_examples_or_test_packages(self):
-        for path in ("examples/paper.md", "testdata/writer.interview/note.md", "extra/plugin.json", "notes.zip"):
+        for path in ("examples/paper.md", "testdata/example.actions/note.md", "extra/plugin.json", "notes.zip"):
             with self.subTest(path=path), self.assertRaisesRegex(ValueError, "embedded package"):
                 data = sample_zip({"themes": ["paper.json"]},
                                   {path: "demo", "paper.json": {}, "README.md": "Paper", "LICENSE": "MIT"})

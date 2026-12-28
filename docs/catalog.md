@@ -4,7 +4,7 @@ English · [简体中文](zh-CN/catalog.md)
 
 This repository publishes official packages and the `index.json` used by older clients. [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) imports this verified index and handles community submissions, updates and withdrawals.
 
-The official index includes approved languages and the resources in `OFFICIAL_RESOURCES`. Additions must also pass the registry inventory and the index schema. A verified desktop release must meet the minimum version before publication. New locales require an explicit change to `OFFICIAL_LOCALES` in `scripts/catalog.py`. The `example.*` namespace and historical `writer.interview` and `writer.questions` IDs are local-only, including their `plinth.` forms.
+The official index includes approved languages and the resources in `OFFICIAL_RESOURCES`. Additions must also pass the registry inventory and the index schema. A verified desktop release must meet the minimum version before publication. New locales require an explicit change to `OFFICIAL_LOCALES` in `scripts/catalog.py`. IDs under `example.*` and `plinth.example.*` are for local use only.
 
 ## Repository layout and schemas
 
