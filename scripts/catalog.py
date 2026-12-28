@@ -231,7 +231,9 @@ def check_templates(data, manifest):
                     f"missing or invalid Markdown template {path!r}")
             if path not in checked:
                 require(archive.getinfo(path).file_size <= 1024 * 1024, f"{path} exceeds 1 MiB")
-                require("\0" not in archive.read(path).decode("utf-8"), f"NUL in {path}")
+                body = archive.read(path).decode("utf-8").lstrip("\ufeff")
+                require("\0" not in body, f"NUL in {path}")
+                require(re.sub(r"\{\{\s*cursor\s*\}\}", "", body).strip(), f"empty template {path}")
                 checked.add(path)
 
         if "panels" in items:

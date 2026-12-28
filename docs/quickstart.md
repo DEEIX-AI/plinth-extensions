@@ -61,6 +61,7 @@ Observation {{cursor}}
 ```
 
 - Each template creates an insertion command. Declare 1–256 templates with unique IDs made of lowercase ASCII letters, digits, hyphens or underscores. Use relative paths to UTF-8 `.md` or `.markdown` files of up to 1 MiB each. Avoid links, hidden paths and NUL bytes.
+- Include text or document properties in every template. The checker rejects templates containing only whitespace or `{{cursor}}` markers.
 - Omit `panels` for a palette-only extension. A package can declare one native panel. Its `actions` list contains one or more distinct template IDs from the same package in display order. The catalog groups both contributions under `templates`.
 - Titles are single lines of 1–80 characters. The optional plain-text panel description takes at most 240 characters on one line. To localize a title, use `%insert%` and define `{"insert": "Insert field note"}` in `locales/en-US.json` and its translation in `locales/zh-CN.json`. Provide English fallback text for other languages.
 

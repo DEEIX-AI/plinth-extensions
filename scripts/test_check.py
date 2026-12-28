@@ -166,6 +166,17 @@ class TemplateToolTests(unittest.TestCase):
                 self.output()
             self.assertFalse(self.zip.exists())
 
+    def test_reject_empty_templates_but_allow_front_matter(self):
+        path = self.folder / "note.md"
+        for body in ("", " \t\r\n　", "{{cursor}}", "\ufeff {{ cursor }}\n{{cursor}}"):
+            with self.subTest(body=body), self.assertRaisesRegex(ValueError, "empty template.*note.md"):
+                path.write_text(body, encoding="utf-8")
+                self.output()
+            self.assertFalse(self.zip.exists())
+        for body in ("---\ntags: [test]\n---\n", "{{title}}", "{{cursor}}正文", "{{unknown}}"):
+            path.write_text(body, encoding="utf-8")
+            self.assertIn("[templates]", self.output())
+
     def test_check_template_bytes_and_localized_titles(self):
         path = self.folder / "note.md"
         for data in (b"\xff", b"x\x00", b"x" * (1024 * 1024 + 1)):
