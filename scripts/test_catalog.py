@@ -107,7 +107,9 @@ selection = "#44475a"
         with self.assertRaisesRegex(ValueError, "official"):
             catalog.entry(data, LISTING)
         data = sample_zip({"iconThemes": [{"id": "paper", "label": "Paper", "path": "icons.json"}]},
-                          {"icons.json": {}, "README.md": "Paper", "LICENSE": "MIT"})
+                          {"icons.json": {"defaults": {"file": "note.svg"}},
+                           "note.svg": '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"/>',
+                           "README.md": "Paper", "LICENSE": "MIT"})
         row = catalog.entry(data, LISTING)
         self.assertEqual(["icons"], row["categories"])
         self.assertEqual("plinth.paper-v1.0.0.zip", row["asset"])

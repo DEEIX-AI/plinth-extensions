@@ -10,7 +10,7 @@ This guide covers building, validating, and submitting a theme, style overlay, f
 | --- | --- | --- |
 | Theme extension (recommended for publishing) | [examples/plugins/warm-paper](../examples/plugins/warm-paper) | `plugin.json`, `theme.toml`, `README.md`, `LICENSE` |
 | Standalone local theme (Appearance import only) | [examples/themes/plinth.ash](../examples/themes/plinth.ash) | `theme.toml`, optional `cover.webp` & `fonts/` |
-| JSONC theme extension | [examples/plugins/notebook](../examples/plugins/notebook) | `plugin.json`, `lake.json`, `README.md`, `LICENSE` |
+| JSONC theme extension | [examples/plugins/notebook](../examples/plugins/notebook) | Development only. Copy `plugin.json` and `lake.json`, change the ID, then add your own README and license before validation. |
 | Interface language pack | [official/language-fr-FR](../official/language-fr-FR) | `plugin.json`, `ui/main.ftl`, `README.md`, `LICENSE` |
 
 ## 2. Create your theme extension
@@ -63,7 +63,7 @@ Observation {{cursor}}
 - Each template creates an insertion command. Declare 1–256 templates with unique IDs made of lowercase ASCII letters, digits, hyphens or underscores. Use relative paths to UTF-8 `.md` or `.markdown` files of up to 1 MiB each. Avoid links, hidden paths and NUL bytes.
 - Include text or document properties in every template. The checker rejects templates containing only whitespace or `{{cursor}}` markers.
 - Omit `panels` for a palette-only extension. A package can declare one native panel. Its `actions` list contains one or more distinct template IDs from the same package in display order. The catalog groups both contributions under `templates`.
-- Titles are single lines of 1–80 characters. The optional plain-text panel description takes at most 240 characters on one line. To localize a title, use `%insert%` and define `{"insert": "Insert field note"}` in `locales/en-US.json` and its translation in `locales/zh-CN.json`. Provide English fallback text for other languages.
+- Titles are single lines of 1–80 characters. The optional plain-text panel description takes at most 240 characters on one line. To localize a title, use `%insert%` and define `{"insert": "Insert field note"}` in `locales/en-US.json` and its translation in `locales/zh-CN.json`. Plinth looks up each key in the interface language and related variants, then in English, then in the remaining language files sorted by language tag. English translations are recommended.
 
 From this tools repository, point the checker at your folder. Write the ZIP outside that folder.
 

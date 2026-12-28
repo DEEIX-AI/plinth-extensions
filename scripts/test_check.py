@@ -166,6 +166,35 @@ class TemplateToolTests(unittest.TestCase):
                 self.output()
             self.assertFalse(self.zip.exists())
 
+    def test_mixed_assets_and_portable_packages(self):
+        (self.folder / "icons.json").write_text('{"defaults":{"file":"absent.svg"}}')
+        (self.folder / "theme.json").write_text('{"colors":[]}')
+        for field, value in [("iconThemes", [dict(id="ink", label="Ink", path="icons.json")]),
+                             ("themes", ["theme.json"])]:
+            self.items[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.output()
+            self.items.pop(field)
+        self.items["iconThemes"] = [dict(id="ink", label="Ink", path="icons.json")]
+        (self.folder / "absent.svg").write_text("not an SVG")
+        with self.assertRaisesRegex(ValueError, "invalid SVG"):
+            self.output()
+        self.items.pop("iconThemes")
+        self.manifest["platforms"] = ["mac"]
+        with self.assertRaises(ValueError):
+            self.output()
+        self.manifest["platforms"] = ["macos"]
+        (self.folder / "x?.md").write_text("bad")
+        with self.assertRaises(ValueError):
+            self.output()
+
+    def test_third_language_only_and_english_fallback(self):
+        (self.folder / "locales/zh-CN.json").rename(self.folder / "locales/fr-FR.json")
+        (self.folder / "locales/fr-FR.json").write_text('{"insert":"Ajouter"}')
+        self.assertIn("[templates]", self.output())
+        (self.folder / "locales/en.json").write_text('{"insert":"Add"}')
+        self.assertIn("[templates]", self.output())
+
     def test_reject_empty_templates_but_allow_front_matter(self):
         path = self.folder / "note.md"
         for body in ("", " \t\r\n　", "{{cursor}}", "\ufeff {{ cursor }}\n{{cursor}}"):

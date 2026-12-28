@@ -9,6 +9,7 @@ import tomllib
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from assets import check_assets  # noqa: E402
 import catalog  # noqa: E402
 
 THEME_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*(?:\.[a-z0-9][a-z0-9-]*)+$")
@@ -84,7 +85,7 @@ def check_extension(folder: Path):
     data = catalog.pack(folder)
     manifest = catalog.inspect(data)
     key = catalog.matches(catalog.ID, manifest["id"])
-    catalog.require(len(key) <= 80, f"extension id exceeds 80 characters: {key!r}")
+    catalog.require(len(key) <= 80 and not catalog.DEVICE.fullmatch(key.split(".")[0]), f"invalid extension id: {key!r}")
     catalog.text(manifest["name"], 80)
     catalog.check_resource_policy(manifest)
     catalog.check_templates(data, manifest)
@@ -107,9 +108,7 @@ def check_extension(folder: Path):
             catalog.require(isinstance(overlay_path, str), "styleOverlay path must be a string")
             norm = _norm_ref(overlay_path)
             catalog.require(norm in names, f"missing styleOverlay file: {overlay_path}")
-        for item in contributes.get("iconThemes", []):
-            norm = _norm_ref(item["path"])
-            catalog.require(norm in names, f"missing iconTheme file: {item['path']}")
+        check_assets(archive, contributes)
         for item in contributes.get("localizations", []):
             prefix = _norm_ref(item["dir"]) + "/"
             has_ftl = any(n.startswith(prefix) and n.endswith(".ftl") for n in names)

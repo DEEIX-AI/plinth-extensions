@@ -11,6 +11,9 @@ import time
 import tomllib
 import zipfile
 
+from assets import check_assets
+
+DEVICE = re.compile(r"(?:con|prn|aux|nul|(?:com|lpt)[1-9¹²³])", re.IGNORECASE)
 REPO = "DEEIX-AI/plinth-extensions"
 MAX = 20 * 1024 * 1024
 CATEGORIES = {
@@ -78,8 +81,9 @@ def inspect(data):
             require(not stat.S_ISLNK(f.external_attr >> 16)
                     and f.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
                     and not f.flag_bits & 1 and name.casefold() not in seen
+                    and name.isprintable() and not re.search(r'[\\:<>"|?*]', name)
                     and not any(not s or s.startswith(".") or s.endswith((" ", "."))
-                                or "\\" in s or ":" in s for s in name.split("/")),
+                                or DEVICE.fullmatch(s.split(".")[0]) for s in name.split("/")),
                     f"unsafe archive entry {name!r}")
             parts = name.casefold().split("/")
             require(not {"examples", "testdata"}.intersection(parts)
@@ -264,6 +268,11 @@ def check_resource_policy(manifest):
     require(isinstance(manifest, dict) and manifest.keys() <= {
         "$schema", "id", "name", "version", "description", "platforms", "permissions", "winc", "contributes"
     }, "unsupported manifest field")
+    if "platforms" in manifest:
+        platforms = manifest["platforms"]
+        require(isinstance(platforms, list) and platforms
+                and all(p in ("macos", "linux", "windows") for p in platforms)
+                and len(platforms) == len(set(platforms)), "invalid platforms")
     contributes = manifest.get("contributes")
     require(isinstance(contributes, dict), "contributes must be an object")
     require(all(isinstance(v, list) for v in contributes.values()), "expected contribution arrays")
@@ -305,6 +314,8 @@ def entry(data, listing):
     groups = sorted({cat for k, cat in CATEGORIES.items() if manifest["contributes"].get(k)})
     require(groups, "no supported contributions")
     check_docs(data, groups)
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        check_assets(archive, manifest["contributes"])
     if language:
         require("minPlinth" in listing, f"{key}: official language packs must specify minPlinth")
     minimum = check_minimum(listing.get("minPlinth", "0.1.0-beta.5"), groups)

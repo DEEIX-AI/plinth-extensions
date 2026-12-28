@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 主题扩展（推荐上架商店） | [examples/plugins/warm-paper](../../examples/plugins/warm-paper) | `plugin.json`、`theme.toml`、`README.md`、`LICENSE` |
 | 纯本地主题（仅外观导入） | [examples/themes/plinth.ash](../../examples/themes/plinth.ash) | `theme.toml`、可选 `cover.webp` 与 `fonts/` |
-| JSONC 主题扩展 | [examples/plugins/notebook](../../examples/plugins/notebook) | `plugin.json`、`lake.json`、`README.md`、`LICENSE` |
+| JSONC 主题扩展 | [examples/plugins/notebook](../../examples/plugins/notebook) | 仅供开发。复制 `plugin.json`、`lake.json` 后更换 ID，检查前自行补齐 README 和许可证。 |
 | 界面语言包 | [official/language-fr-FR](../../official/language-fr-FR) | `plugin.json`、`ui/main.ftl`、`README.md`、`LICENSE` |
 
 ## 2. 编写主题扩展
@@ -63,7 +63,7 @@ my-theme/
 - 每个模板自动生成一条插入命令。每个包可声明 1–256 个模板。ID 由小写英文字母、数字、连字符或下划线组成，同一包内不能重复。使用包内相对路径，文件须为 UTF-8 编码的 `.md` 或 `.markdown`，每个最多 1 MiB，不含链接路径、隐藏路径或 NUL 字节。
 - 每个模板须包含正文或文档属性。只有空白或 `{{cursor}}` 的模板会被拒绝。
 - 只需要命令面板时省略 `panels`。每个包最多提供一个原生右栏面板。`actions` 按显示顺序列出至少一个本包模板 ID，不能重复。两种声明都归入商店的 `templates` 分类。
-- 标题为单行 1–80 个字符，面板说明可省略，最多 240 个字符的单行纯文本。使用 `%insert%` 引用多语言标题时，在 `locales/zh-CN.json` 中写入 `{"insert": "插入观察记录"}`，并在 `locales/en-US.json` 提供英文译文，供其他语言回退使用。
+- 标题为单行 1–80 个字符，面板说明可省略，最多 240 个字符的单行纯文本。使用 `%insert%` 引用多语言标题时，在 `locales/zh-CN.json` 中写入 `{"insert": "插入观察记录"}`，建议在 `locales/en-US.json` 提供英文译文。Plinth 会逐个词条查找，优先使用界面语言和同语种变体，其次使用英文，最后按语言标签顺序查找其余词表。
 
 在本工具仓根目录运行以下命令，将 ZIP 输出到插件目录外。
 
