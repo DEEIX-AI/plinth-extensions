@@ -8,7 +8,7 @@ Official extensions, translations and author tools for [Plinth](https://github.c
 
 - **Language Packs**: 12 official UI language packs (`ja`, `ko`, `zh-TW`, `de`, `fr`, `es`, `pt-BR`, `it`, `nl`, `pl`, `sv`, `hi`) in [`official/`](official/) — Simplified Chinese and English are built in.
 
-[Markdown Callouts](official/callouts) is an optional download for Plinth 0.1.4 and later. Insert five common callout blocks from F1 or the right sidebar.
+**0.1.4 preview** · [Markdown Callouts](official/callouts) is an optional template package. F1 and the native right sidebar insert five kinds of callout markers. Plinth itself renders the blocks. Version 0.1.3 cannot load this package. Until release, [test locally](docs/quickstart.md) with a compatible development build.
 
 ## Install
 

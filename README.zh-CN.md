@@ -8,7 +8,7 @@
 
 - **界面语言包**：12 个官方界面语言包（`ja`、`ko`、`zh-TW`、`de`、`fr`、`es`、`pt-BR`、`it`、`nl`、`pl`、`sv`、`hi`），位于 [`official/`](official/)；简中与英文已内置。
 
-[Markdown Callouts](official/callouts) 可在 Plinth 0.1.4 及以上版本中单独下载，通过 F1 或右侧栏插入五种提示块。
+**0.1.4 预览** · [Markdown Callouts](official/callouts) 是可选的写作模板包。它通过 F1 或原生右侧栏插入五种提示块标记，显示提示块的功能由 Plinth 提供。0.1.3 不能加载该包。发布前可在支持模板的桌面开发版中[本地试装](docs/zh-CN/quickstart.md)。
 
 ## 安装
 
