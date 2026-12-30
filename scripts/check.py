@@ -151,7 +151,7 @@ def check_folder(folder: Path, pack_out: Path | None = None, min_plinth: str | N
                 print("Local example only. Choose your own ID and content before submission.")
                 return
             if "templates" in groups and not min_plinth:
-                print("Local package only. For registration pass --min-plinth with a tested release newer than 0.1.3.")
+                print("Local package only. For registration pass --min-plinth with a tested release (0.1.5 or later).")
                 return
             if not key.startswith("plinth."):
                 snippet = {

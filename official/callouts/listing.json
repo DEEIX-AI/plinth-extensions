@@ -1,5 +1,5 @@
 {
   "en": "Insert Note, Tip, Important, Warning and Caution blocks from the sidebar or command palette.",
   "zh": "从右栏或命令面板插入备注、提示、重要、警告和注意五种 Markdown 提示块。",
-  "minPlinth": "0.1.4"
+  "minPlinth": "0.1.5"
 }

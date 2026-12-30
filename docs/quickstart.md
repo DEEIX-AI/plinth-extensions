@@ -32,7 +32,7 @@ my-theme/
 
 ## Writing templates and an optional right sidebar
 
-Use a desktop build that supports templates and panels. The released 0.1.3 client predates these features. You can test locally before a compatible release exists.
+Use a desktop build that supports templates and panels. The 0.1.4 client predates these features. You can test locally before a compatible release exists.
 
 Create a folder named `notes` with a nonempty `README.md`, a `LICENSE` covering your work, and this `plugin.json`. Replace the ID, text and contents for your project. With a compatible Plinth source checkout, you can also create a starter by running `cargo xtask plugin new notes --id example.notes --templates` from the Plinth repository. The starter uses a different file path and command titles. Add your own README and license before using the Python checker.
 
@@ -75,7 +75,7 @@ python3 scripts/check.py /path/to/notes --pack /path/to/notes.zip
 2. Open an editable local Markdown note. Use **F1** to find **Insert field note**. Check the date and caret, undo once, then choose **Open Field notes** and try the same action in the sidebar.
 3. Disable the package. Its commands and panel should disappear while previous insertions remain. Increment the package version, repack, and update the disabled installation. Verify that it stays disabled. Enable it again and test removal. To recover an older template, repackage the previous content under a higher version and update again.
 
-**Release boundary.** The sample ID `example.notes` is for local tests. All `example.*` IDs are excluded from submission instructions. Keep examples and test data outside release folders. For a real extension, choose your own ID and content. Once you have tested a published desktop version that supports the features, add `--min-plinth VERSION` to the packing command, replacing `VERSION` with the oldest compatible version you tested, newer than 0.1.3. Without it, template packaging emits no registration draft. Follow the publication steps below using your own ZIP and version.
+**Release boundary.** The sample ID `example.notes` is for local tests. All `example.*` IDs are excluded from submission instructions. Keep examples and test data outside release folders. For a real extension, choose your own ID and content. Once you have tested a published desktop version that supports the features, add `--min-plinth VERSION` to the packing command, replacing `VERSION` with the oldest compatible version you tested, at or above 0.1.5. Without it, template packaging emits no registration draft. Follow the publication steps below using your own ZIP and version.
 
 ## 3. Validate and pack (no Rust required)
 

@@ -49,7 +49,7 @@ Package layout by contribution type:
 - Extension IDs must match `^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+$` and be at most 80 characters.
 - The `plinth.*` prefix and the repository `DEEIX-AI/plinth-extensions` are reserved for official packages.
 - Official extensions other than language packs use strict three-part SemVer (`MAJOR.MINOR.PATCH`). Every change to packaged bytes requires incrementing the version. Never roll back a version or overwrite a published GitHub Release asset.
-- `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release. For templates and panels, set `minPlinth` explicitly to a tested release newer than 0.1.3 that supports these features.
+- `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release. For templates and panels, set `minPlinth` explicitly to a tested release at or above 0.1.5 that supports these features.
 - Catalog index supports at most 1,000 extensions with unique IDs. Categories are derived automatically from `contributes`: `themes` / `styleOverlays` → `themes`, `iconThemes` → `icons`, `localizations` → `languages`, `templates` / `panels` → `templates`.
 
 ## Security and resource-only policy

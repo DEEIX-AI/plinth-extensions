@@ -29,15 +29,38 @@ LISTING = {"en": "Paper", "zh": "纸"}
 
 
 class CatalogTests(unittest.TestCase):
+    def test_release_checker_uses_host_format_and_requires_activation(self):
+        with TemporaryDirectory() as folder, chdir(folder):
+            path = Path("dist/paper.zip")
+            path.parent.mkdir()
+            path.write_bytes(sample_zip({"themes": ["theme.toml"]}, {"theme.toml": "name='Paper'"}))
+            row = dict(id="plinth.paper", version="1.0.0", asset=path.name)
+
+            def desktop(command):
+                source = Path(command[-1])
+                if source != path:
+                    self.assertTrue((source / "plugin.json").is_file())
+                return json.dumps(dict(row, compatible=True, canActivate=True))
+
+            with mock.patch("subprocess.check_output", side_effect=desktop) as run:
+                catalog.check_release(row, "v0.1.4", "xtask")
+                self.assertNotEqual(Path(run.call_args.args[0][-1]), path)
+                catalog.check_release(row, "v0.1.5", "xtask")
+                run.assert_called_with(["xtask", "plugin", "check", str(path)])
+            with mock.patch("subprocess.check_output",
+                            return_value=json.dumps(dict(row, compatible=True, canActivate=False))):
+                with self.assertRaisesRegex(ValueError, "cannot activate"):
+                    catalog.check_release(row, "v0.1.4", "xtask")
+
     def test_approved_resources_wait_for_the_first_supported_release(self):
         rows = [catalog.entry(catalog.pack(folder), json.loads((folder / "listing.json").read_text()))
                 for folder in sorted(Path("official").iterdir()) if folder.is_dir()]
         official = [r for r in rows if not catalog.official_language(r)]
         self.assertEqual([r["id"] for r in official], ["plinth.book", "plinth.callouts"])
-        self.assertEqual([r["minPlinth"] for r in official], ["0.1.3", "0.1.4"])
+        self.assertEqual([r["minPlinth"] for r in official], ["0.1.3", "0.1.5"])
         lang = next(r for r in rows if catalog.official_language(r))
         with mock.patch.object(catalog, "published_rows", return_value={}):
-            for target, expected in [("0.1.3", official[:1]), ("0.1.4", official)]:
+            for target, expected in [("0.1.3", official[:1]), ("0.1.4", official[:1]), ("0.1.5", official)]:
                 pack = dict(lang, minPlinth=target)
                 self.assertEqual(catalog.publication([pack, *official], "v" + target), [pack, *expected])
         with mock.patch.object(catalog, "published_rows", return_value={r["id"]: r for r in rows}):
