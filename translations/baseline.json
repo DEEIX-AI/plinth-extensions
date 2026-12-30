@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3254,
+  "hostTotal": 3226,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -560,12 +560,6 @@
       "en-US": "Official",
       "zh-CN": "官方"
     },
-    "catalog-platform-unavailable": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Unavailable on this operating system",
-      "zh-CN": "此扩展不支持当前操作系统"
-    },
     "catalog-refresh": {
       "args": [],
       "domain": "plugins",
@@ -603,12 +597,6 @@
       "domain": "plugins",
       "en-US": "Extension Store",
       "zh-CN": "扩展商店"
-    },
-    "catalog-templates": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Templates",
-      "zh-CN": "写作模板"
     },
     "catalog-themes": {
       "args": [],
@@ -2227,12 +2215,6 @@
       "en-US": "Use Regular Expression",
       "zh-CN": "使用正则表达式"
     },
-    "cmd-toggle-right-sidebar": {
-      "args": [],
-      "domain": "commands",
-      "en-US": "Show or Hide Right Sidebar",
-      "zh-CN": "显示或隐藏右侧栏"
-    },
     "cmd-toggle-sidebar": {
       "args": [],
       "domain": "commands",
@@ -3343,45 +3325,6 @@
       "en-US": "{ $key } is { $value }, expected { $values }",
       "zh-CN": "{ $key }的值 { $value } 无效，可用的取值为 { $values }"
     },
-    "config-plugin-panel-actions": {
-      "args": [
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "List between 1 and { $limit } template IDs from this extension",
-      "zh-CN": "面板须列出 1 到 { $limit } 个本扩展的模板 ID"
-    },
-    "config-plugin-panel-count": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Declare exactly one sidebar panel or omit panels",
-      "zh-CN": "每个扩展只能声明一个右侧栏面板。如不需要，请省略 panels"
-    },
-    "config-plugin-panel-description": {
-      "args": [
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "Use one line of plain text up to { $limit } characters for the panel description",
-      "zh-CN": "面板说明须为单行纯文本，最多 { $limit } 个字符"
-    },
-    "config-plugin-panel-template": {
-      "args": [
-        "key",
-        "value"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $key } refers to template { $value }, which this extension does not declare",
-      "zh-CN": "{ $key }引用的模板 { $value } 未在本扩展中声明"
-    },
-    "config-plugin-panel-title": {
-      "args": [
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "Use a one-line panel title with 1 to { $limit } characters",
-      "zh-CN": "面板标题须为一行，长度为 1 到 { $limit } 个字符"
-    },
     "config-plugin-root-not-object": {
       "args": [],
       "domain": "plugins",
@@ -3397,28 +3340,6 @@
       "domain": "plugins",
       "en-US": "plugin.json isn’t valid JSONC at line { $line }, column { $column }: { $reason }",
       "zh-CN": "plugin.json 不是有效的 JSONC，第 { $line } 行第 { $column } 列：{ $reason }"
-    },
-    "config-plugin-template-count": {
-      "args": [
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "Provide between 1 and { $limit } templates",
-      "zh-CN": "模板数量须为 1 到 { $limit } 个"
-    },
-    "config-plugin-template-path": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Use a relative path to a .md or .markdown file inside the package",
-      "zh-CN": "模板须使用包内的相对路径，文件扩展名为 .md 或 .markdown"
-    },
-    "config-plugin-template-title": {
-      "args": [
-        "limit"
-      ],
-      "domain": "plugins",
-      "en-US": "Use a one-line template title with 1 to { $limit } characters",
-      "zh-CN": "模板标题须为一行，长度为 1 到 { $limit } 个字符"
     },
     "config-plugin-the-entry": {
       "args": [],
@@ -6613,12 +6534,6 @@
       "en-US": "Reveal in File Tree",
       "zh-CN": "在文件树中显示"
     },
-    "menu-right-sidebar": {
-      "args": [],
-      "domain": "menu",
-      "en-US": "Right Sidebar",
-      "zh-CN": "右侧边栏"
-    },
     "menu-save-with-encoding": {
       "args": [],
       "domain": "menu",
@@ -7333,14 +7248,6 @@
       "en-US": "Install",
       "zh-CN": "安装"
     },
-    "plugin-install-enable-failed": {
-      "args": [
-        "id"
-      ],
-      "domain": "plugins",
-      "en-US": "Installed { $id } but couldn’t save its enabled state. Check extension settings and enable it manually.",
-      "zh-CN": "已安装 { $id }，但无法保存启用状态。请检查扩展设置后手动启用。"
-    },
     "plugin-installed": {
       "args": [
         "id"
@@ -7348,14 +7255,6 @@
       "domain": "plugins",
       "en-US": "Installed { $id }",
       "zh-CN": "已安装 { $id }"
-    },
-    "plugin-installed-disabled": {
-      "args": [
-        "id"
-      ],
-      "domain": "plugins",
-      "en-US": "Installed { $id } and kept it disabled",
-      "zh-CN": "已安装 { $id }，并保留停用设置"
     },
     "plugin-manager": {
       "args": [],
@@ -7382,20 +7281,6 @@
       "domain": "plugins",
       "en-US": "Enable extensions to open the extensions folder, install or reload extensions.",
       "zh-CN": "启用后可打开扩展目录、安装或重新加载扩展。"
-    },
-    "plugin-panel-asset": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Right sidebar panel",
-      "zh-CN": "右侧栏面板"
-    },
-    "plugin-panel-open": {
-      "args": [
-        "title"
-      ],
-      "domain": "plugins",
-      "en-US": "Open { $title }",
-      "zh-CN": "打开{ $title }"
     },
     "plugin-processing": {
       "args": [],
@@ -7426,8 +7311,8 @@
     "plugin-resource-mode": {
       "args": [],
       "domain": "plugins",
-      "en-US": "Install writing templates, themes, file icons, and interface languages. Extensions provide resources only and cannot run programs.",
-      "zh-CN": "可安装写作模板、主题、文件图标和界面语言。扩展仅提供资源，不能运行程序。"
+      "en-US": "Install themes, file icons, and interface languages. Extensions provide resources only and cannot run programs.",
+      "zh-CN": "可安装主题、文件图标和界面语言。扩展仅提供资源，不能运行程序。"
     },
     "plugin-resources": {
       "args": [],
@@ -7461,51 +7346,11 @@
       "en-US": "ZIP File",
       "zh-CN": "ZIP 压缩包"
     },
-    "plugin-state-read-failed": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Couldn’t read extension settings. Extension loading is paused. The original file is unchanged.",
-      "zh-CN": "无法读取扩展设置。已暂停加载扩展，原文件保持不变。"
-    },
     "plugin-state-save-failed": {
       "args": [],
       "domain": "plugins",
       "en-US": "Extension settings changed or could not be saved. Settings have been reloaded. Review them and try again.",
       "zh-CN": "扩展设置已变更或无法写入。已重新加载，请检查后重试。"
-    },
-    "plugin-template-count": {
-      "args": [
-        "count"
-      ],
-      "domain": "plugins",
-      "en-US": "{ $count ->\n        [one] One writing template\n       *[other] { $count } writing templates\n    }",
-      "zh-CN": "{ $count } 个写作模板"
-    },
-    "plugin-template-empty": {
-      "args": [
-        "file"
-      ],
-      "domain": "plugins",
-      "en-US": "Add text or document properties to the empty template { $file }.",
-      "zh-CN": "模板 { $file } 为空，请添加正文或文档属性。"
-    },
-    "plugin-template-stale": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "The template changed or is unavailable. Reload extensions and select it again.",
-      "zh-CN": "模板已变更或不可用，请重新加载扩展后再选择。"
-    },
-    "plugin-template-target-changed": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "The note or selection changed. Open the command palette and choose the template again.",
-      "zh-CN": "笔记或选区已改变，请重新打开命令面板并选择模板。"
-    },
-    "plugin-template-unavailable": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Use a single selection in an editable local Markdown note and finish any text composition first.",
-      "zh-CN": "请在可编辑的本地 Markdown 笔记中使用单个选区，并先完成输入法组字。"
     },
     "plugin-theme-applied": {
       "args": [
@@ -19925,12 +19770,6 @@
       "en-US": "Templates folder is ready: { $path }",
       "zh-CN": "模板目录已就绪：{ $path }"
     },
-    "workspace-template-invalid-position": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Place the cursor in the note body or a single table cell before inserting a template.",
-      "zh-CN": "请将光标放在正文或单个表格单元格中再插入模板。"
-    },
     "workspace-template-merge-failed": {
       "args": [],
       "domain": "workspace",
@@ -19942,12 +19781,6 @@
       "domain": "workspace",
       "en-US": "Open a note before inserting a template.",
       "zh-CN": "请先打开一篇可编辑的笔记再插入模板。"
-    },
-    "workspace-template-no-change": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "The template has no text or new properties to insert. The note is unchanged.",
-      "zh-CN": "模板没有可插入的正文或新的文档属性，笔记未更改。"
     },
     "workspace-template-no-workspace": {
       "args": [],
@@ -20164,18 +19997,6 @@
       "domain": "workspace",
       "en-US": "Restore",
       "zh-CN": "还原"
-    },
-    "workspace-tip-right-sidebar-hide": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Hide Right Sidebar",
-      "zh-CN": "收起右侧边栏"
-    },
-    "workspace-tip-right-sidebar-show": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Show Right Sidebar",
-      "zh-CN": "展开右侧边栏"
     },
     "workspace-tip-search": {
       "args": [],
