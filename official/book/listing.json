@@ -1,0 +1,5 @@
+{
+  "en": "A light theme with warm paper, serif text, indented paragraphs and three horizontal rules per table.",
+  "zh": "暖白纸面，宋体正文，段首缩进两字。表格只保留顶线、表头分隔线和底线。",
+  "minPlinth": "0.1.3"
+}

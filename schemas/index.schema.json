@@ -38,7 +38,7 @@
           "id": {
             "type": "string",
             "maxLength": 80,
-            "pattern": "^plinth\\.(?:locale-[a-z0-9]+(?:-[a-z0-9]+)*|callouts)$"
+            "pattern": "^plinth\\.(?:locale-[a-z0-9]+(?:-[a-z0-9]+)*|book|callouts)$"
           },
           "name": {
             "type": "string",

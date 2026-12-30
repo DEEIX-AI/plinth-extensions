@@ -33,11 +33,11 @@ class CatalogTests(unittest.TestCase):
         rows = [catalog.entry(catalog.pack(folder), json.loads((folder / "listing.json").read_text()))
                 for folder in sorted(Path("official").iterdir()) if folder.is_dir()]
         official = [r for r in rows if not catalog.official_language(r)]
-        self.assertEqual([r["id"] for r in official], ["plinth.callouts"])
-        self.assertTrue(all(r["minPlinth"] == "0.1.4" for r in official))
+        self.assertEqual([r["id"] for r in official], ["plinth.book", "plinth.callouts"])
+        self.assertEqual([r["minPlinth"] for r in official], ["0.1.3", "0.1.4"])
         lang = next(r for r in rows if catalog.official_language(r))
         with mock.patch.object(catalog, "published_rows", return_value={}):
-            for target, expected in [("0.1.3", []), ("0.1.4", official)]:
+            for target, expected in [("0.1.3", official[:1]), ("0.1.4", official)]:
                 pack = dict(lang, minPlinth=target)
                 self.assertEqual(catalog.publication([pack, *official], "v" + target), [pack, *expected])
         with mock.patch.object(catalog, "published_rows", return_value={r["id"]: r for r in rows}):
