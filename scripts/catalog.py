@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import stat
 import subprocess
+from tempfile import TemporaryDirectory
 import time
 import tomllib
 import zipfile
@@ -263,8 +264,8 @@ def check_templates(data, manifest):
 def check_minimum(value, groups):
     matches(MINIMUM, value)
     if "templates" in groups:
-        require(pack_version(value.split("-")[0])[:3] > (0, 1, 3),
-                "minPlinth must be newer than 0.1.3 and support templates")
+        require(pack_version(value.split("-")[0])[:3] >= (0, 1, 5),
+                "minPlinth must be 0.1.5 or later and support templates")
     return value
 
 
@@ -462,6 +463,26 @@ def publication(rows, release_tag):
     return eligible
 
 
+def check_release(row, release_tag, xtask):
+    path = Path("dist") / row["asset"]
+
+    def check(source):
+        result = read_json(subprocess.check_output([xtask, "plugin", "check", str(source)]))
+        require(result["id"] == row["id"] and result["version"] == row["version"]
+                and result["compatible"] and result["canActivate"],
+                f"{path}: cannot activate on {release_tag}: {result.get('resourceIssue')}")
+
+    if pack_version(release_tag[1:])[:3] >= (0, 1, 5):
+        check(path)
+    else:
+        # Earlier desktop checkers only accept directories. Use the verified package contents.
+        data = path.read_bytes()
+        inspect(data)
+        with TemporaryDirectory() as folder, zipfile.ZipFile(io.BytesIO(data)) as archive:
+            archive.extractall(folder)
+            check(folder)
+
+
 def publish(row):
     tag, asset = row["tag"], row["asset"]
     path = Path("dist") / asset
@@ -481,7 +502,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--publish", action="store_true", help="maintainers on main only")
     parser.add_argument("--release-tag", help="verified stable Plinth release for official languages")
+    parser.add_argument("--check-with", help="validate release packages with the matching desktop xtask")
     args = parser.parse_args()
+    if args.check_with and not args.release_tag:
+        parser.error("--check-with requires --release-tag")
     extensions = build()
     if args.publish or args.release_tag:
         extensions = publication(extensions, args.release_tag)
@@ -489,6 +513,9 @@ if __name__ == "__main__":
             "duplicate or excessive IDs")
     index = json.dumps(dict(schema=1, extensions=extensions), indent=2, ensure_ascii=False) + "\n"
     require(len(index.encode()) <= 2 * 1024 * 1024, "catalog too large")
+    if args.check_with:
+        for item in extensions:
+            check_release(item, args.release_tag, args.check_with)
     if args.publish and args.release_tag:
         for item in extensions:
             publish(item)

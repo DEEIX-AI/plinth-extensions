@@ -153,7 +153,7 @@ class TemplateToolTests(unittest.TestCase):
         self.assertIn("[templates]", local)
         self.assertNotIn("Submit registry/", local)
         original = self.zip.read_bytes()
-        for version in ("0.1.3", "0.1.3-rc.1", "0.1.2", "unknown"):
+        for version in ("0.1.4", "0.1.3", "0.1.3-rc.1", "0.1.2", "unknown"):
             with self.subTest(version=version), self.assertRaises(ValueError):
                 self.output(version)
         self.assertEqual(original, self.zip.read_bytes())

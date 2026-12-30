@@ -77,16 +77,16 @@ jobs:
           .venv/bin/python -m pip install --require-hashes -r translations/requirements.txt
           .venv/bin/python scripts/translations.py
           .venv/bin/python -m unittest discover -s scripts
-      - run: python3 scripts/catalog.py --release-tag "$RELEASE_TAG"
+      - name: Build the catalog and check eligible packages with the released desktop
         env:
           RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
-      - name: Validate ZIPs with the released desktop before publishing
-        if: needs.resolve.outputs.tag != ''
         run: |
-          (cd .host && cargo build --locked -p xtask)
-          for archive in dist/*.zip; do
-            .host/target/debug/xtask plugin check "$archive"
-          done
+          if [[ -n "$RELEASE_TAG" ]]; then
+            (cd .host && cargo build --locked -p xtask)
+            python3 scripts/catalog.py --release-tag "$RELEASE_TAG" --check-with .host/target/debug/xtask
+          else
+            python3 scripts/catalog.py
+          fi
       - name: Keep the published index generated
         if: github.event_name == 'pull_request'
         run: |

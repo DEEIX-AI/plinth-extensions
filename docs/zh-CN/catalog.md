@@ -49,7 +49,7 @@
 - 扩展 ID 须匹配 `^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+$`，最长 80 个字符。
 - `plinth.*` 前缀与仓库 `DEEIX-AI/plinth-extensions` 保留给官方扩展。
 - 语言包之外的官方扩展采用严格三段式 SemVer（`MAJOR.MINOR.PATCH`）。只要包内容字节发生变化就必须递增版本；禁止版本回退或覆盖已发布的 GitHub Release 附件。
-- `minPlinth`（默认 `0.1.0-beta.5`）声明最低兼容 Plinth 版本。模板与面板须显式填写 `minPlinth`，选择经过试装并支持该功能的正式版本，且须高于 0.1.3。
+- `minPlinth`（默认 `0.1.0-beta.5`）声明最低兼容 Plinth 版本。模板与面板须显式填写 `minPlinth`，选择经过试装并支持该功能的正式版本，且须为 0.1.5 或更高版本。
 - 目录最多收录 1,000 个扩展，ID 必须唯一。分类由清单 `contributes` 自动推导：`themes` / `styleOverlays` → `themes`、`iconThemes` → `icons`、`localizations` → `languages`、`templates` / `panels` → `templates`。
 
 ## 安全与纯资源策略
