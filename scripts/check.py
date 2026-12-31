@@ -112,7 +112,7 @@ def check_extension(folder: Path):
             catalog.require(isinstance(overlay_path, str), "styleOverlay path must be a string")
             norm = _norm_ref(overlay_path)
             catalog.require(norm in names, f"missing styleOverlay file: {overlay_path}")
-        check_assets(archive, contributes)
+        ui_icons = check_assets(archive, contributes)
         for item in contributes.get("localizations", []):
             prefix = _norm_ref(item["dir"]) + "/"
             files = [n for n in names if n.rpartition("/")[0] + "/" == prefix and n.endswith(".ftl")]
@@ -125,7 +125,7 @@ def check_extension(folder: Path):
             catalog.require(any(key in messages for key in keys),
                             "no matching Plinth messages in translations/baseline.json")
 
-    return manifest, groups, data
+    return manifest, groups, data, ui_icons
 
 
 def check_folder(folder: Path, pack_out: Path | None = None, min_plinth: str | None = None):
@@ -133,9 +133,9 @@ def check_folder(folder: Path, pack_out: Path | None = None, min_plinth: str | N
     folder = folder.resolve()
     catalog.require(folder.is_dir() and not folder.is_symlink(), f"not a directory: {folder}")
     if (folder / "plugin.json").is_file():
-        manifest, groups, data = check_extension(folder)
+        manifest, groups, data, ui_icons = check_extension(folder)
         if min_plinth is not None:
-            catalog.check_minimum(min_plinth, groups)
+            catalog.check_minimum(min_plinth, groups, ui_icons=ui_icons)
         sha = catalog.digest(data)
         print(f"OK extension {manifest['id']} v{manifest['version']} [{', '.join(groups)}] ({len(data)} bytes)")
         if pack_out is not None:
@@ -150,7 +150,7 @@ def check_folder(folder: Path, pack_out: Path | None = None, min_plinth: str | N
             if catalog.example_id(key):
                 print("Local example only. Choose your own ID and content before submission.")
                 return
-            if "templates" in groups and not min_plinth:
+            if (ui_icons or "templates" in groups) and not min_plinth:
                 print("Local package only. For registration pass --min-plinth with a tested release (0.1.5 or later).")
                 return
             if not key.startswith("plinth."):

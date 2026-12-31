@@ -37,10 +37,10 @@ class CheckToolTests(unittest.TestCase):
             check.check_theme_toml(broken.encode(), "desktop")
 
     def test_valid_repo_packages(self):
-        manifest, groups, _ = check.check_extension(Path("examples/plugins/warm-paper"))
+        manifest, groups, _, _ = check.check_extension(Path("examples/plugins/warm-paper"))
         self.assertEqual(manifest["id"], "example.warm-paper")
         self.assertEqual(groups, ["themes"])
-        manifest, groups, _ = check.check_extension(Path("official/language-fr-FR"))
+        manifest, groups, _, _ = check.check_extension(Path("official/language-fr-FR"))
         self.assertEqual(manifest["id"], "plinth.locale-fr-fr")
         self.assertEqual(groups, ["languages"])
 
@@ -147,6 +147,32 @@ class TemplateToolTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()) as output:
             check.check_folder(self.folder, self.zip, minimum)
         return output.getvalue()
+
+    def test_grouped_template_actions(self):
+        group = dict(title="%insert%", icon="quote", actions=["entry"])
+        self.panel.pop("actions")
+        self.panel["groups"] = [group]
+        self.assertIn("[templates]", self.output("0.1.5"))
+        for groups in ([], [group, group], [dict(group, icon="custom")],
+                       [dict(group, actions=["missing"])], [dict(group, title="")]):
+            self.panel["groups"] = groups
+            with self.subTest(groups=groups), self.assertRaises(ValueError):
+                self.output("0.1.5")
+
+    def test_interface_icons_require_a_compatible_host_and_valid_names(self):
+        self.items.clear()
+        self.items["iconThemes"] = [dict(id="ink", label="Ink", path="icons.json")]
+        (self.folder / "note.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+        mapping = self.folder / "icons.json"
+        mapping.write_text('{"dark":{"uiIcons":{"folder-tree":"note.svg"}}}')
+        self.assertNotIn("Submit registry/", self.output())
+        with self.assertRaisesRegex(ValueError, "minPlinth"):
+            self.output("0.1.4")
+        self.assertIn("Submit registry/", self.output("0.1.5"))
+        for name in ("", "a--b", "A", "x" * 65):
+            mapping.write_text(json.dumps({"defaults": {"uiIcons": {name: "note.svg"}}}))
+            with self.assertRaisesRegex(ValueError, "invalid interface icon"):
+                self.output("0.1.5")
 
     def test_template_and_panel_share_one_category_and_require_tested_host_for_registration(self):
         local = self.output()

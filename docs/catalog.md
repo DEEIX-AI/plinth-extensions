@@ -22,6 +22,7 @@ Catalog schemas:
 - [listing.schema.json](../schemas/listing.schema.json) — official catalog metadata at `official/<folder>/listing.json`
 - [index.schema.json](../schemas/index.schema.json) — published `index.json`
 - [plugin.schema.json](../schemas/plugin.schema.json) — `plugin.json` manifest (synced from `DEEIX-AI/plinth`)
+- [icon-theme-v1.schema.json](../schemas/icon-theme-v1.schema.json) — File and interface icon mappings.
 - [theme-v1.schema.json](../schemas/theme-v1.schema.json) — `theme.toml` v1 manifest (synced from `DEEIX-AI/plinth`)
 
 ## Package and archive constraints
@@ -40,7 +41,7 @@ Package layout by contribution type:
 | --- | --- |
 | Official language packs (`localizations`) | `official/language-<BCP47>/` contains strictly `plugin.json`, `listing.json`, and `ui/main.ftl`. ID must be `plinth.locale-<tag_lower>` with a single `localizations` contribution and no permissions. |
 | Themes (`themes`, `styleOverlays`) | Include `theme.toml` (or JSONC theme / overlay TOML), `README.md`, and `LICENSE` (preserving upstream palette/font licenses). `cover.webp` is recommended. Six plain RGB hex colors (`frame`, `card`, `text`, `text_muted`/`textMuted`, `accent`, `selection`) automatically produce `themePreview`. |
-| File icon themes (`iconThemes`) | Include `README.md`, `LICENSE`, icon mapping JSON, and all referenced PNG/SVG assets inside the package. |
+| Icon themes (`iconThemes`) | Include `README.md`, `LICENSE`, icon mapping JSON, and all referenced PNG/SVG assets inside the package. |
 
 `official/<folder>/listing.json` is excluded from the packaged ZIP.
 
@@ -50,6 +51,7 @@ Package layout by contribution type:
 - The `plinth.*` prefix and the repository `DEEIX-AI/plinth-extensions` are reserved for official packages.
 - Official extensions other than language packs use strict three-part SemVer (`MAJOR.MINOR.PATCH`). Every change to packaged bytes requires incrementing the version. Never roll back a version or overwrite a published GitHub Release asset.
 - `minPlinth` (default `0.1.0-beta.5`) declares the minimum compatible Plinth release. For templates and panels, set `minPlinth` explicitly to a tested release at or above 0.1.5 that supports these features.
+- For interface icons, set `--min-plinth` to a tested release at or above 0.1.5. For example, add `"uiIcons": { "search": "search.svg" }` inside `defaults`, `light` or `dark` and include the SVG next to the mapping file. File-only packs keep their existing compatibility.
 - Catalog index supports at most 1,000 extensions with unique IDs. Categories are derived automatically from `contributes`: `themes` / `styleOverlays` → `themes`, `iconThemes` → `icons`, `localizations` → `languages`, `templates` / `panels` → `templates`.
 
 ## Security and resource-only policy

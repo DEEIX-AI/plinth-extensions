@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3226,
+  "hostTotal": 3421,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -20,14 +20,14 @@
         "folder"
       ],
       "domain": "common",
-      "en-US": "Plinth is running directly from “{ $folder }” and can’t update itself. After it moves to the Applications folder, the original is moved to the Trash and only this copy of Plinth stays on your Mac.",
-      "zh-CN": "Plinth 当前在「{ $folder }」中直接运行，无法自动更新。移到「应用程序」文件夹后，原件将移到废纸篓，系统中只保留这一份 Plinth。"
+      "en-US": "Plinth can’t update itself while running from “{ $folder }”. Moving it copies Plinth to Applications (moving any existing copy there and the original to the Trash) and restarts Plinth.",
+      "zh-CN": "Plinth 当前在「{ $folder }」中运行，无法自动更新。移动后会将 Plinth 复制到「应用程序」文件夹（已有副本与原件会移到废纸篓），并重新启动。"
     },
     "app-move-detail-image": {
       "args": [],
       "domain": "common",
-      "en-US": "Plinth is running from a disk image and can’t update itself. After it moves to the Applications folder, the disk image is ejected and only this copy of Plinth stays on your Mac.",
-      "zh-CN": "Plinth 当前从磁盘映像运行，无法自动更新。移到「应用程序」文件夹后，磁盘映像将被推出，系统中只保留这一份 Plinth。"
+      "en-US": "Plinth can’t update itself while running from a disk image. Moving it copies Plinth to Applications (moving any existing copy there to the Trash), ejects the disk image, and restarts Plinth.",
+      "zh-CN": "Plinth 当前从磁盘映像运行，无法自动更新。移动后会将 Plinth 复制到「应用程序」文件夹（已有副本会移到废纸篓）、推出磁盘映像，并重新启动。"
     },
     "app-move-failed": {
       "args": [
@@ -100,8 +100,14 @@
         "count"
       ],
       "domain": "preview",
-      "en-US": "+{ $count } more notes",
+      "en-US": "{ $count ->\n        [one] +1 more note\n       *[other] +{ $count } more notes\n    }",
       "zh-CN": "其余 { $count } 项未展开"
+    },
+    "base-embed-no-workspace": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "No workspace open",
+      "zh-CN": "尚未打开工作区"
     },
     "base-embed-not-found": {
       "args": [],
@@ -114,6 +120,20 @@
       "domain": "preview",
       "en-US": "Open",
       "zh-CN": "打开"
+    },
+    "base-embed-open-workspace": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Open workspace",
+      "zh-CN": "打开工作区"
+    },
+    "base-embed-view-missing": {
+      "args": [
+        "view"
+      ],
+      "domain": "preview",
+      "en-US": "View “{ $view }” not found",
+      "zh-CN": "找不到视图「{ $view }」"
     },
     "base-empty": {
       "args": [],
@@ -154,8 +174,8 @@
     "base-filter-empty": {
       "args": [],
       "domain": "preview",
-      "en-US": "No view filters — add one below",
-      "zh-CN": "当前视图暂无筛选条件，点击下方添加"
+      "en-US": "No filters in this view",
+      "zh-CN": "当前视图暂无筛选条件"
     },
     "base-filter-match": {
       "args": [],
@@ -198,7 +218,7 @@
         "count"
       ],
       "domain": "preview",
-      "en-US": "{ $count } items",
+      "en-US": "{ $count ->\n        [one] 1 item\n       *[other] { $count } items\n    }",
       "zh-CN": "{ $count } 项"
     },
     "base-new-note": {
@@ -229,7 +249,7 @@
       "args": [],
       "domain": "preview",
       "en-US": "in folder",
-      "zh-CN": "属于目录"
+      "zh-CN": "属于文件夹"
     },
     "base-op-is": {
       "args": [],
@@ -500,14 +520,14 @@
     "catalog-installed-empty": {
       "args": [],
       "domain": "plugins",
-      "en-US": "No extensions installed yet. Browse Discover or install a local package.",
-      "zh-CN": "还没有安装扩展，去「发现」看看或手动安装本地扩展包。"
+      "en-US": "Add themes, icon packs, writing templates, or language packs from the catalog or a local package.",
+      "zh-CN": "可从目录安装或手动导入主题、图标包、写作模板与语言包。"
     },
     "catalog-invalid": {
       "args": [],
       "domain": "plugins",
-      "en-US": "The extension catalog or archive failed verification. Refresh and try again.",
-      "zh-CN": "扩展目录或安装包校验失败，请刷新后重试。"
+      "en-US": "Couldn’t verify the extension catalog or package. Installed extensions weren’t changed. Refresh and try again.",
+      "zh-CN": "扩展目录或安装包校验失败，已安装的扩展未受影响。请刷新后重试。"
     },
     "catalog-language-coverage": {
       "args": [
@@ -545,8 +565,8 @@
     "catalog-network": {
       "args": [],
       "domain": "plugins",
-      "en-US": "Could not download the catalog or package from GitHub. Check your connection and try again.",
-      "zh-CN": "无法从 GitHub 下载扩展目录或安装包，请检查网络后重试。"
+      "en-US": "Couldn’t download from GitHub. Installed extensions weren’t changed. Check your connection and try again.",
+      "zh-CN": "无法从 GitHub 下载，已安装的扩展未受影响。请检查网络后重试。"
     },
     "catalog-no-match": {
       "args": [],
@@ -559,6 +579,12 @@
       "domain": "plugins",
       "en-US": "Official",
       "zh-CN": "官方"
+    },
+    "catalog-platform-unavailable": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Unavailable on this operating system",
+      "zh-CN": "此扩展不支持当前操作系统"
     },
     "catalog-refresh": {
       "args": [],
@@ -573,12 +599,6 @@
       "domain": "plugins",
       "en-US": "Requires Plinth { $version } or later",
       "zh-CN": "需要 Plinth { $version } 或更高版本"
-    },
-    "catalog-reveal": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Show in Folder",
-      "zh-CN": "在文件夹中显示"
     },
     "catalog-search": {
       "args": [],
@@ -597,6 +617,12 @@
       "domain": "plugins",
       "en-US": "Extension Store",
       "zh-CN": "扩展商店"
+    },
+    "catalog-templates": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Templates",
+      "zh-CN": "写作模板"
     },
     "catalog-themes": {
       "args": [],
@@ -644,7 +670,7 @@
       "args": [],
       "domain": "commands",
       "en-US": "Add Folder to Window…",
-      "zh-CN": "添加目录到窗口…"
+      "zh-CN": "添加文件夹到窗口…"
     },
     "cmd-add-next-occurrence": {
       "args": [],
@@ -661,8 +687,8 @@
     "cmd-change-end-of-line": {
       "args": [],
       "domain": "commands",
-      "en-US": "Change End of Line Sequence",
-      "zh-CN": "更改行尾序列"
+      "en-US": "Change Line Endings…",
+      "zh-CN": "更改换行符…"
     },
     "cmd-change-language-mode": {
       "args": [],
@@ -786,8 +812,8 @@
     "cmd-cli-usage": {
       "args": [],
       "domain": "commands",
-      "en-US": "Usage: plinth [options] [files or folders ...]\n    \n      plinth                  Restore the last opened folder\n      plinth .                Open the current folder\n      plinth file:line[:col]  Open a file and go to that line\n      plinth open PATH[:LINE[:COL]]           Open a file at a line or open a folder\n      plinth mv [--dry-run] SRC DST           Move a file and update links in the current folder\n      plinth workspaces [ID|NAME]             List workspaces or open one by ID or unique name\n      plinth config path                      Print the user configuration path\n      plinth config inspect-workspace         Show .plinth file counts and bytes in the current folder\n      plinth -- PATH                          Treat a command name as a path\n      plinth ssh://host/folder [ssh://host/file:line[:col]]\n                            Open a folder on a remote host and files in it (needs the Remote module)\n      plinth -                Read standard input (e.g. cargo build 2>&1 | plinth -)\n      -w, --wait            Exit after all of the files’ tabs are closed (e.g. git config core.editor \"plinth -w\")\n      -n, --new-instance    Start a separate process instead of handing off to the running Plinth\n      -h, --help            Show this help\n      -v, --version         Show the version",
-      "zh-CN": "用法：plinth [选项] [文件或目录 ...]\n    \n      plinth                  恢复上次打开的目录\n      plinth .                打开当前目录\n      plinth 文件:行[:列]     打开文件并转到指定行\n      plinth open PATH[:LINE[:COL]]           打开文件并定位，或打开目录\n      plinth mv [--dry-run] SRC DST           移动文件并更新当前目录内的链接\n      plinth workspaces [ID|NAME]             列出工作区或按 ID、唯一名称打开\n      plinth config path                      显示用户配置路径\n      plinth config inspect-workspace         统计当前目录下 .plinth 内的文件数和字节数\n      plinth -- PATH                          把与命令同名的参数作为路径打开\n      plinth ssh://主机/目录 [ssh://主机/文件:行[:列]]\n                            打开远端主机上的目录和其中的文件（需要启用远程模块）\n      plinth -                读取标准输入（例如 cargo build 2>&1 | plinth -）\n      -w, --wait            文件的标签页全部关闭后再退出（例如 git config core.editor \"plinth -w\"）\n      -n, --new-instance    不复用正在运行的 Plinth，启动新进程（例如在 Plinth 的终端中运行开发版本）\n      -h, --help            显示帮助\n      -v, --version         显示版本号"
+      "en-US": "Usage: plinth [options] [files or folders ...]\n    \n      plinth                  Follow startup settings (start page or last session)\n      plinth .                Open the current folder\n      plinth file:line[:col]  Open a file and go to that line\n      plinth open PATH[:LINE[:COL]]           Open a file at a line or open a folder\n      plinth mv [--dry-run] SRC DST           Move a file and update links in the current folder\n      plinth workspaces [ID|NAME]             List workspaces or open one by ID or unique name\n      plinth config path                      Print the user configuration path\n      plinth config inspect-workspace         Show .plinth file counts and bytes in the current folder\n      plinth -- PATH                          Treat a command name as a path\n      plinth ssh://host/folder [ssh://host/file:line[:col]]\n                            Open a folder on a remote host and files in it (needs the Remote module)\n      plinth -                Read standard input (e.g. cargo build 2>&1 | plinth -)\n      -w, --wait            Exit after all of the files’ tabs are closed (e.g. git config core.editor \"plinth -w\")\n      -n, --new-instance    Start a separate process instead of handing off to the running Plinth\n      -h, --help            Show this help\n      -v, --version         Show the version",
+      "zh-CN": "用法：plinth [选项] [文件或目录 ...]\n    \n      plinth                  按启动设置显示开始页或恢复上次会话\n      plinth .                打开当前目录\n      plinth 文件:行[:列]     打开文件并转到指定行\n      plinth open PATH[:LINE[:COL]]           打开文件并定位，或打开目录\n      plinth mv [--dry-run] SRC DST           移动文件并更新当前目录内的链接\n      plinth workspaces [ID|NAME]             列出工作区或按 ID、唯一名称打开\n      plinth config path                      显示用户配置路径\n      plinth config inspect-workspace         统计当前目录下 .plinth 内的文件数和字节数\n      plinth -- PATH                          把与命令同名的参数作为路径打开\n      plinth ssh://主机/目录 [ssh://主机/文件:行[:列]]\n                            打开远端主机上的目录和其中的文件（需要启用远程模块）\n      plinth -                读取标准输入（例如 cargo build 2>&1 | plinth -）\n      -w, --wait            文件的标签页全部关闭后再退出（例如 git config core.editor \"plinth -w\"）\n      -n, --new-instance    不复用正在运行的 Plinth，启动新进程\n      -h, --help            显示帮助\n      -v, --version         显示版本号"
     },
     "cmd-cli-wait-folder": {
       "args": [
@@ -827,7 +853,7 @@
       "args": [],
       "domain": "commands",
       "en-US": "Close Folder",
-      "zh-CN": "关闭目录"
+      "zh-CN": "关闭文件夹"
     },
     "cmd-close-other-tabs": {
       "args": [],
@@ -1079,7 +1105,7 @@
       "args": [],
       "domain": "commands",
       "en-US": "Find in Folder…",
-      "zh-CN": "在目录中查找…"
+      "zh-CN": "在文件夹中查找…"
     },
     "cmd-find-in-terminal": {
       "args": [],
@@ -1168,14 +1194,14 @@
     "cmd-fold-recursively": {
       "args": [],
       "domain": "commands",
-      "en-US": "Fold Recursively",
-      "zh-CN": "以递归方式折叠"
+      "en-US": "Fold All Sublevels",
+      "zh-CN": "折叠当前及所有子级"
     },
     "cmd-format-cjk-spacing": {
       "args": [],
       "domain": "commands",
       "en-US": "Format CJK & Latin Spacing",
-      "zh-CN": "整理文本空格"
+      "zh-CN": "整理中英文与数字间空格"
     },
     "cmd-go-back": {
       "args": [],
@@ -1264,8 +1290,8 @@
     "cmd-import-markdown-folder": {
       "args": [],
       "domain": "commands",
-      "en-US": "Import Markdown Folder…",
-      "zh-CN": "导入 Markdown 文件夹…"
+      "en-US": "Import Folder (Markdown, Obsidian and More)…",
+      "zh-CN": "从文件夹导入（Markdown、Obsidian 等）…"
     },
     "cmd-import-notion": {
       "args": [],
@@ -1498,8 +1524,8 @@
     "cmd-markdown-preserve-line-breaks": {
       "args": [],
       "domain": "commands",
-      "en-US": "Toggle Visible Line Breaks",
-      "zh-CN": "切换普通换行显示"
+      "en-US": "Toggle Single-Enter Line Breaks",
+      "zh-CN": "切换单次回车换行"
     },
     "cmd-markdown-quote": {
       "args": [],
@@ -1685,7 +1711,7 @@
       "args": [],
       "domain": "commands",
       "en-US": "Open Folder…",
-      "zh-CN": "打开目录…"
+      "zh-CN": "打开文件夹…"
     },
     "cmd-open-in-new-tab": {
       "args": [],
@@ -1715,7 +1741,7 @@
       "args": [],
       "domain": "commands",
       "en-US": "Open Templates Folder",
-      "zh-CN": "打开模板目录"
+      "zh-CN": "打开模板文件夹"
     },
     "cmd-outdent-lines": {
       "args": [],
@@ -1858,8 +1884,8 @@
     "cmd-reopen-with-encoding": {
       "args": [],
       "domain": "commands",
-      "en-US": "Reopen with Encoding",
-      "zh-CN": "通过编码重新打开"
+      "en-US": "Reopen with Encoding…",
+      "zh-CN": "用指定编码重新打开…"
     },
     "cmd-replace": {
       "args": [],
@@ -1913,7 +1939,7 @@
       "args": [],
       "domain": "commands",
       "en-US": "Show Current File in Folder",
-      "zh-CN": "在目录中显示当前文件"
+      "zh-CN": "在文件夹中显示当前文件"
     },
     "cmd-save": {
       "args": [],
@@ -1942,8 +1968,8 @@
     "cmd-save-with-encoding": {
       "args": [],
       "domain": "commands",
-      "en-US": "Save with Encoding",
-      "zh-CN": "通过编码保存"
+      "en-US": "Save with Encoding…",
+      "zh-CN": "用指定编码保存…"
     },
     "cmd-scroll-terminal-bottom": {
       "args": [],
@@ -2165,7 +2191,7 @@
       "args": [],
       "domain": "commands",
       "en-US": "Toggle Inline Diff",
-      "zh-CN": "切换差异单栏视图"
+      "zh-CN": "切换单栏对比视图"
     },
     "cmd-toggle-fold": {
       "args": [],
@@ -2215,6 +2241,12 @@
       "en-US": "Use Regular Expression",
       "zh-CN": "使用正则表达式"
     },
+    "cmd-toggle-right-sidebar": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Show or Hide Right Sidebar",
+      "zh-CN": "显示或隐藏右侧栏"
+    },
     "cmd-toggle-sidebar": {
       "args": [],
       "domain": "commands",
@@ -2242,8 +2274,8 @@
     "cmd-toggle-sticky-scroll": {
       "args": [],
       "domain": "commands",
-      "en-US": "Toggle Sticky Scroll",
-      "zh-CN": "切换粘滞滚动"
+      "en-US": "Pin Headings While Scrolling",
+      "zh-CN": "滚动时固定顶部标题"
     },
     "cmd-toggle-terminal": {
       "args": [],
@@ -2266,8 +2298,8 @@
     "cmd-toggle-text-replacements": {
       "args": [],
       "domain": "commands",
-      "en-US": "Smart Punctuation: Text Replacements",
-      "zh-CN": "智能标点：文本替换"
+      "en-US": "Smart Punctuation: Smart Symbols",
+      "zh-CN": "智能标点：符号自动替换"
     },
     "cmd-toggle-whitespace": {
       "args": [],
@@ -2308,8 +2340,8 @@
     "cmd-trim-trailing-whitespace": {
       "args": [],
       "domain": "commands",
-      "en-US": "Trim Trailing Whitespace",
-      "zh-CN": "裁剪尾随空格"
+      "en-US": "Trim Trailing Spaces",
+      "zh-CN": "删除行尾空格"
     },
     "cmd-undo": {
       "args": [],
@@ -2338,8 +2370,8 @@
     "cmd-unfold-recursively": {
       "args": [],
       "domain": "commands",
-      "en-US": "Unfold Recursively",
-      "zh-CN": "以递归方式展开"
+      "en-US": "Unfold All Sublevels",
+      "zh-CN": "展开当前及所有子级"
     },
     "cmd-uninstall-shell-command": {
       "args": [],
@@ -2370,6 +2402,12 @@
       "domain": "commands",
       "en-US": "Editor, Find Bar",
       "zh-CN": "编辑区、查找栏"
+    },
+    "cmd-when-global": {
+      "args": [],
+      "domain": "commands",
+      "en-US": "Global",
+      "zh-CN": "全局"
     },
     "cmd-when-keys-page": {
       "args": [],
@@ -2404,8 +2442,8 @@
     "cmd-when-tree": {
       "args": [],
       "domain": "commands",
-      "en-US": "File Tree",
-      "zh-CN": "文件树"
+      "en-US": "File tree focused",
+      "zh-CN": "仅文件树聚焦时"
     },
     "cmd-zoom-in": {
       "args": [],
@@ -2456,7 +2494,7 @@
         "count"
       ],
       "domain": "common",
-      "en-US": "Deleted { $count } items",
+      "en-US": "{ $count ->\n        [one] Deleted 1 item\n       *[other] Deleted { $count } items\n    }",
       "zh-CN": "已删除 { $count } 项"
     },
     "common-dont-ask": {
@@ -2504,7 +2542,7 @@
       ],
       "domain": "common",
       "en-US": "{ $platform ->\n        [windows] Reveal in File Explorer\n       *[other] Show in Folder\n    }",
-      "zh-CN": "{ $platform ->\n        [windows] 在文件资源管理器中显示\n       *[other] 在目录中显示\n    }"
+      "zh-CN": "{ $platform ->\n        [windows] 在文件资源管理器中显示\n       *[other] 在文件夹中显示\n    }"
     },
     "common-save": {
       "args": [],
@@ -2577,8 +2615,8 @@
     "common-trash-mixed": {
       "args": [],
       "domain": "common",
-      "en-US": "Select items inside and outside .trash/ separately. Permanent deletion requires confirmation.",
-      "zh-CN": "请分别处理 .trash/ 内外的条目，回收站内的条目需要确认永久删除。"
+      "en-US": "Select items inside and outside .trash/ separately. Items in .trash/ are permanently deleted after confirmation.",
+      "zh-CN": "请分别选择 .trash/ 内外的条目。.trash/ 中的条目经确认后会永久删除。"
     },
     "common-trash-move": {
       "args": [],
@@ -2611,14 +2649,14 @@
     "common-trash-unsaved": {
       "args": [],
       "domain": "common",
-      "en-US": "Save the unsaved documents in this location before deleting it.",
-      "zh-CN": "此处有未保存的文稿，请先保存或另存。"
+      "en-US": "This location has unsaved changes in open tabs. Save, save a copy elsewhere, or close them before deleting.",
+      "zh-CN": "此位置有尚未保存的已打开文档。请先保存、另存到别处，或关闭相关标签页后再删除。"
     },
     "common-trash-unsupported": {
       "args": [],
       "domain": "common",
-      "en-US": "Moving to the Recycle Bin isn’t supported on this platform",
-      "zh-CN": "此平台不支持移到回收站"
+      "en-US": "Moving to the { common-trash } isn’t supported on this platform",
+      "zh-CN": "此平台不支持移到{ common-trash }"
     },
     "common-trash-workspace-changed": {
       "args": [],
@@ -2631,7 +2669,7 @@
         "count"
       ],
       "domain": "common",
-      "en-US": "Moved { $count } to workspace .trash/",
+      "en-US": "{ $count ->\n        [one] Moved 1 item to workspace .trash/\n       *[other] Moved { $count } items to workspace .trash/\n    }",
       "zh-CN": "已将 { $count } 项移到工作区 .trash/"
     },
     "config-accent-color-invalid": {
@@ -2679,8 +2717,8 @@
         "name"
       ],
       "domain": "config",
-      "en-US": "{ $name } must be \"open\", \"insertLink\", or \"ask\"",
-      "zh-CN": "{ $name } 应为 \"open\"、\"insertLink\" 或 \"ask\""
+      "en-US": "{ $name } must be \"open\", \"insertLink\", or \"ask\"; ignored",
+      "zh-CN": "{ $name } 的值只能是 \"open\"、\"insertLink\" 或 \"ask\"，已忽略"
     },
     "config-drop-folder-invalid": {
       "args": [
@@ -2744,8 +2782,8 @@
         "name"
       ],
       "domain": "config",
-      "en-US": "{ $name } must be \"plinth\" or \"system\" and was ignored",
-      "zh-CN": "{ $name } 只能是 \"plinth\" 或 \"system\"，已忽略"
+      "en-US": "{ $name } must be \"theme\", \"plinth\", \"system\", or \"none\". Ignored.",
+      "zh-CN": "{ $name } 只能是 \"theme\"、\"plinth\"、\"system\" 或 \"none\"，已忽略"
     },
     "config-files-filter-mode-invalid": {
       "args": [
@@ -2822,8 +2860,8 @@
     "config-invalid-json": {
       "args": [],
       "domain": "config",
-      "en-US": "The configuration file isn’t valid JSON; using default settings",
-      "zh-CN": "配置文件不是有效的 JSON，已使用默认设置"
+      "en-US": "The configuration file isn’t valid JSON. Using default settings; your file wasn’t changed.",
+      "zh-CN": "配置文件不是有效的 JSON，已改用默认设置，原文件未改动。"
     },
     "config-item-not-string": {
       "args": [
@@ -2902,8 +2940,8 @@
     "config-label-content-width": {
       "args": [],
       "domain": "config",
-      "en-US": "content width",
-      "zh-CN": "内容宽度"
+      "en-US": "text width",
+      "zh-CN": "正文宽度"
     },
     "config-label-contrast": {
       "args": [],
@@ -3010,6 +3048,22 @@
       "domain": "config",
       "en-US": "{ $name } must be \"always\", \"ask\", or \"never\"; ignored",
       "zh-CN": "{ $name } 的值只能是 \"always\"、\"ask\" 或 \"never\"，已忽略"
+    },
+    "config-markdown-default-view-invalid": {
+      "args": [
+        "name"
+      ],
+      "domain": "config",
+      "en-US": "{ $name } must be \"rich\" or \"source\"; ignored",
+      "zh-CN": "{ $name } 的值只能是 \"rich\" 或 \"source\"，已忽略"
+    },
+    "config-markdown-indent-size-invalid": {
+      "args": [
+        "name"
+      ],
+      "domain": "config",
+      "en-US": "{ $name } must be 2 or 4; ignored",
+      "zh-CN": "{ $name } 的值只能是 2 或 4，已忽略"
     },
     "config-math-align-invalid": {
       "args": [
@@ -3136,7 +3190,7 @@
       ],
       "domain": "plugins",
       "en-US": "{ $key } is { $value }, expected a path inside the plugin folder, separated by \"/\", without empty, \".\" or \"..\" segments and without names or characters that Windows doesn’t allow",
-      "zh-CN": "{ $key }的值 { $value } 无效，须为插件目录中以 / 分隔的路径，不能含有空段、. 段或 .. 段，也不能使用 Windows 不允许的名称或字符"
+      "zh-CN": "{ $key }的值 { $value } 无效，须为插件文件夹中以 / 分隔的路径，不能含有空段、. 段或 .. 段，也不能使用 Windows 不允许的名称或字符"
     },
     "config-plugin-bad-plugin-id": {
       "args": [
@@ -3313,7 +3367,7 @@
       ],
       "domain": "plugins",
       "en-US": "{ $key } names { $value }, which doesn’t exist in the plugin folder",
-      "zh-CN": "{ $key }所指的文件 { $value } 在插件目录中不存在"
+      "zh-CN": "{ $key }所指的文件 { $value } 在插件文件夹中不存在"
     },
     "config-plugin-not-one-of": {
       "args": [
@@ -3324,6 +3378,61 @@
       "domain": "plugins",
       "en-US": "{ $key } is { $value }, expected { $values }",
       "zh-CN": "{ $key }的值 { $value } 无效，可用的取值为 { $values }"
+    },
+    "config-plugin-panel-actions": {
+      "args": [
+        "limit"
+      ],
+      "domain": "plugins",
+      "en-US": "List between 1 and { $limit } template IDs from this extension",
+      "zh-CN": "面板须列出 1 到 { $limit } 个本扩展的模板 ID"
+    },
+    "config-plugin-panel-count": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Declare exactly one sidebar panel or omit panels",
+      "zh-CN": "每个扩展只能声明一个右侧栏面板。如不需要，请省略 panels"
+    },
+    "config-plugin-panel-description": {
+      "args": [
+        "limit"
+      ],
+      "domain": "plugins",
+      "en-US": "Use one line of plain text up to { $limit } characters for the panel description",
+      "zh-CN": "面板说明须为单行纯文本，最多 { $limit } 个字符"
+    },
+    "config-plugin-panel-group-count": {
+      "args": [
+        "limit"
+      ],
+      "domain": "plugins",
+      "en-US": "List between 1 and { $limit } groups in the sidebar panel",
+      "zh-CN": "面板分组数量须在 1 到 { $limit } 个之间"
+    },
+    "config-plugin-panel-group-title": {
+      "args": [
+        "limit"
+      ],
+      "domain": "plugins",
+      "en-US": "Use a one-line group title with 1 to { $limit } characters",
+      "zh-CN": "面板分组标题须为一行，长度为 1 到 { $limit } 个字符"
+    },
+    "config-plugin-panel-template": {
+      "args": [
+        "key",
+        "value"
+      ],
+      "domain": "plugins",
+      "en-US": "{ $key } refers to template { $value }, which this extension does not declare",
+      "zh-CN": "{ $key }引用的模板 { $value } 未在本扩展中声明"
+    },
+    "config-plugin-panel-title": {
+      "args": [
+        "limit"
+      ],
+      "domain": "plugins",
+      "en-US": "Use a one-line panel title with 1 to { $limit } characters",
+      "zh-CN": "面板标题须为一行，长度为 1 到 { $limit } 个字符"
     },
     "config-plugin-root-not-object": {
       "args": [],
@@ -3340,6 +3449,28 @@
       "domain": "plugins",
       "en-US": "plugin.json isn’t valid JSONC at line { $line }, column { $column }: { $reason }",
       "zh-CN": "plugin.json 不是有效的 JSONC，第 { $line } 行第 { $column } 列：{ $reason }"
+    },
+    "config-plugin-template-count": {
+      "args": [
+        "limit"
+      ],
+      "domain": "plugins",
+      "en-US": "Provide between 1 and { $limit } templates",
+      "zh-CN": "模板数量须为 1 到 { $limit } 个"
+    },
+    "config-plugin-template-path": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Use a relative path to a .md or .markdown file inside the package",
+      "zh-CN": "模板须使用包内的相对路径，文件扩展名为 .md 或 .markdown"
+    },
+    "config-plugin-template-title": {
+      "args": [
+        "limit"
+      ],
+      "domain": "plugins",
+      "en-US": "Use a one-line template title with 1 to { $limit } characters",
+      "zh-CN": "模板标题须为一行，长度为 1 到 { $limit } 个字符"
     },
     "config-plugin-the-entry": {
       "args": [],
@@ -3385,32 +3516,32 @@
     "config-project-invalid-json": {
       "args": [],
       "domain": "config",
-      "en-US": "Not a valid JSON object; ignored",
-      "zh-CN": "不是有效的 JSON 对象，已忽略"
+      "en-US": "Workspace settings aren’t a valid JSON object; ignored.",
+      "zh-CN": "工作区设置不是有效的 JSON 对象，已忽略。"
     },
     "config-project-read-failed": {
       "args": [
         "error"
       ],
       "domain": "config",
-      "en-US": "Couldn’t read ({ $error }); ignored",
-      "zh-CN": "无法读取（{ $error }），已忽略"
+      "en-US": "Couldn’t read workspace settings ({ $error }); ignored.",
+      "zh-CN": "无法读取工作区设置（{ $error }），已忽略。"
     },
     "config-project-unsupported-key": {
       "args": [
         "key"
       ],
       "domain": "config",
-      "en-US": "Ignored { $key }. Project settings support format and selected markdown attachment options.",
-      "zh-CN": "项目设置仅支持 format 和部分 markdown 附件设置，已忽略 { $key }"
+      "en-US": "Ignored { $key }. Workspace settings support only format and selected markdown attachment options.",
+      "zh-CN": "工作区设置仅支持 format 和部分 markdown 附件设置，已忽略 { $key }。"
     },
     "config-read-failed": {
       "args": [
         "error"
       ],
       "domain": "config",
-      "en-US": "Couldn’t read the configuration file ({ $error }); using default settings",
-      "zh-CN": "无法读取配置文件（{ $error }），已使用默认设置"
+      "en-US": "Couldn’t read the configuration file ({ $error }). Using default settings; your file wasn’t changed.",
+      "zh-CN": "无法读取配置文件（{ $error }），已改用默认设置，原文件未改动。"
     },
     "config-render-whitespace-invalid": {
       "args": [
@@ -3423,8 +3554,8 @@
     "config-root-not-object": {
       "args": [],
       "domain": "config",
-      "en-US": "The top level of the configuration file should be an object; using default settings",
-      "zh-CN": "配置文件的顶层应为对象，已使用默认设置"
+      "en-US": "The top level of the configuration file must be an object. Using default settings; your file wasn’t changed.",
+      "zh-CN": "配置文件的顶层应为对象，已改用默认设置，原文件未改动。"
     },
     "config-shortcut-invalid-key": {
       "args": [
@@ -3488,7 +3619,7 @@
         "name"
       ],
       "domain": "config",
-      "en-US": "Expected \"theme\", \"flat\", or \"card\" for { $name }. Ignored this value.",
+      "en-US": "{ $name } must be \"theme\", \"flat\", or \"card\"; ignored",
       "zh-CN": "{ $name } 仅支持 \"theme\"、\"flat\" 或 \"card\"，已忽略"
     },
     "config-sync-conflict-policy-invalid": {
@@ -3536,8 +3667,8 @@
         "name"
       ],
       "domain": "config",
-      "en-US": "{ $name } must be standard, wide, or full; ignored",
-      "zh-CN": "{ $name } 的值只能是 standard、wide 或 full，已忽略"
+      "en-US": "{ $name } must be narrow, standard, wide, or full; ignored",
+      "zh-CN": "{ $name } 的值只能是 narrow、standard、wide 或 full，已忽略"
     },
     "config-theme-invalid": {
       "args": [
@@ -3562,6 +3693,14 @@
       "domain": "config",
       "en-US": "{ $name } must be \"system-trash\", \"workspace-trash\", or \"permanent\"; ignored",
       "zh-CN": "{ $name } 的值只能是 \"system-trash\"、\"workspace-trash\" 或 \"permanent\"，已忽略"
+    },
+    "config-tree-double-click-invalid": {
+      "args": [
+        "name"
+      ],
+      "domain": "config",
+      "en-US": "{ $name } must be \"standalone-window\" or \"current-window\"; ignored",
+      "zh-CN": "{ $name } 的值只能是 \"standalone-window\" 或 \"current-window\"，已忽略"
     },
     "config-tree-menu-style-invalid": {
       "args": [
@@ -3701,8 +3840,8 @@
         "name"
       ],
       "domain": "editor",
-      "en-US": "“{ $name }” was modified by another app. First choose which version to keep in the conflict notice at the top right",
-      "zh-CN": "「{ $name }」已被其他程序修改，请先在右上角的冲突提示中选择要保留的版本"
+      "en-US": "“{ $name }” was modified by another app. Choose which version to keep before saving.",
+      "zh-CN": "「{ $name }」已被其他程序修改，请先在冲突提示中选择要保留的版本，再保存。"
     },
     "editor-disk-conflict-compare": {
       "args": [],
@@ -3771,14 +3910,14 @@
     "editor-disk-conflict-modified-detail": {
       "args": [],
       "domain": "editor",
-      "en-US": "Saving will overwrite the version on disk with the contents of this window. Consider comparing the two first.",
-      "zh-CN": "保存将以本窗口中的内容覆盖磁盘上的版本，建议先比较两者的差异。"
+      "en-US": "Saving replaces the file on disk with your draft. Plinth saves a recovery copy of the overwritten file.",
+      "zh-CN": "保存将用当前草稿覆盖磁盘上的版本，覆盖前会为原文件保留恢复副本。"
     },
     "editor-disk-conflict-overwrite": {
       "args": [],
       "domain": "editor",
-      "en-US": "Overwrite",
-      "zh-CN": "覆盖"
+      "en-US": "Overwrite Disk Version",
+      "zh-CN": "覆盖磁盘版本"
     },
     "editor-disk-conflict-reloaded": {
       "args": [
@@ -3904,8 +4043,8 @@
     "editor-disk-review-both-hint": {
       "args": [],
       "domain": "editor",
-      "en-US": "Keep the original and save the draft separately",
-      "zh-CN": "原文件不变，将草稿另存为副本"
+      "en-US": "Keep the version on disk and save your draft as a separate copy",
+      "zh-CN": "保留磁盘版本，将草稿另存为副本"
     },
     "editor-disk-review-busy": {
       "args": [],
@@ -3959,13 +4098,13 @@
       "args": [],
       "domain": "editor",
       "en-US": "Keep My Changes",
-      "zh-CN": "保留我的修改"
+      "zh-CN": "保留当前修改"
     },
     "editor-disk-review-mine-hint": {
       "args": [],
       "domain": "editor",
-      "en-US": "Overwrite the version on disk on the next save",
-      "zh-CN": "下次保存时覆盖磁盘版本"
+      "en-US": "Next save overwrites the disk version (a recovery copy is saved)",
+      "zh-CN": "下次保存时覆盖磁盘版本（会保留恢复副本）"
     },
     "editor-disk-review-refresh": {
       "args": [],
@@ -4051,8 +4190,8 @@
         "encoding"
       ],
       "domain": "editor",
-      "en-US": "“{ $char }” can’t be saved in { $encoding }; use “Save with Encoding” to save as UTF-8",
-      "zh-CN": "「{ $char }」无法以 { $encoding } 编码保存，请使用「通过编码保存」另存为 UTF-8"
+      "en-US": "“{ $char }” can’t be saved in { $encoding }. The file wasn’t changed; use “Save with Encoding” to save as UTF-8.",
+      "zh-CN": "「{ $char }」无法以 { $encoding } 编码保存。文件未修改，请使用「用指定编码保存」保存为 UTF-8。"
     },
     "editor-encoding-windows-1250": {
       "args": [],
@@ -4148,7 +4287,7 @@
       "args": [],
       "domain": "editor",
       "en-US": "Cannot save images here. Check the location and workspace boundaries.",
-      "zh-CN": "无法在此目录保存图片，请检查图片保存位置和工作区范围"
+      "zh-CN": "无法在此文件夹保存图片，请检查图片保存位置和工作区范围"
     },
     "editor-image-prompt-hint": {
       "args": [],
@@ -4180,8 +4319,8 @@
         "path"
       ],
       "domain": "editor",
-      "en-US": "{ $error }. Could not restore the original file. A copy is available at { $path }.",
-      "zh-CN": "{ $error }。未能自动恢复原文，旧正文副本保存在 { $path }。"
+      "en-US": "{ $error }. Could not restore the original file. A recovery copy is available at { $path }.",
+      "zh-CN": "{ $error }。未能自动恢复原文，恢复副本保存在 { $path }。"
     },
     "editor-large-cannot-compare": {
       "args": [],
@@ -4261,7 +4400,7 @@
       "args": [],
       "domain": "editor",
       "en-US": "The document or comparison has changed. Action canceled.",
-      "zh-CN": "文稿或比较页已变化，操作已取消。"
+      "zh-CN": "文档或比较页已变化，操作已取消。"
     },
     "editor-merge-title": {
       "args": [
@@ -4605,7 +4744,7 @@
       "args": [],
       "domain": "editor",
       "en-US": "The file can’t be previewed or edited",
-      "zh-CN": "文件无法预览，无法编辑"
+      "zh-CN": "无法预览或编辑此文件"
     },
     "editor-remote-save-unconfirmed": {
       "args": [],
@@ -4687,7 +4826,7 @@
       "args": [],
       "domain": "editor",
       "en-US": "Show Source",
-      "zh-CN": "显示源代码"
+      "zh-CN": "显示源码"
     },
     "editor-size-bytes": {
       "args": [
@@ -4725,7 +4864,7 @@
       "args": [],
       "domain": "editor",
       "en-US": "Section",
-      "zh-CN": "小节"
+      "zh-CN": "章节"
     },
     "editor-symbol-type": {
       "args": [],
@@ -4870,7 +5009,7 @@
       "args": [],
       "domain": "editor",
       "en-US": "Open File or Folder",
-      "zh-CN": "打开文件或目录"
+      "zh-CN": "打开文件或文件夹"
     },
     "editor-welcome-open-file": {
       "args": [],
@@ -4882,7 +5021,7 @@
       "args": [],
       "domain": "editor",
       "en-US": "Open Folder",
-      "zh-CN": "打开目录"
+      "zh-CN": "打开文件夹"
     },
     "editor-welcome-settings": {
       "args": [],
@@ -4932,7 +5071,7 @@
       ],
       "domain": "settings",
       "en-US": "An existing item at { $path } prevents export. Choose a different file name or directory.",
-      "zh-CN": "资源路径 { $path } 已被占用。请换用其他导出文件名或目录。"
+      "zh-CN": "资源路径 { $path } 已被占用。请换用其他导出文件名或文件夹。"
     },
     "export-copied-html": {
       "args": [],
@@ -5011,8 +5150,8 @@
     "export-pdf-raster-notice": {
       "args": [],
       "domain": "settings",
-      "en-US": "PDF export is currently rasterized; text in the exported PDF cannot be selected.",
-      "zh-CN": "当前 PDF 为光栅渲染，导出后文字不可选中。"
+      "en-US": "PDF pages are currently exported as images; text in the exported file cannot be selected.",
+      "zh-CN": "当前 PDF 按页面图像导出，导出后文字暂不支持选中或搜索。"
     },
     "export-pdf-raster-title": {
       "args": [],
@@ -5031,26 +5170,26 @@
     "export-preset-compact": {
       "args": [],
       "domain": "settings",
-      "en-US": "Compact Reading",
-      "zh-CN": "紧凑阅读"
+      "en-US": "A5 Compact",
+      "zh-CN": "A5 小版面"
     },
     "export-preset-default": {
       "args": [],
       "domain": "settings",
       "en-US": "Default",
-      "zh-CN": "默认标准"
+      "zh-CN": "默认"
     },
     "export-preset-share": {
       "args": [],
       "domain": "settings",
-      "en-US": "Clean Share",
-      "zh-CN": "简洁分享"
+      "en-US": "Body Only",
+      "zh-CN": "纯正文（无页眉与属性）"
     },
     "export-presets-unavailable": {
       "args": [],
       "domain": "settings",
       "en-US": "Could not locate configuration directory for export presets",
-      "zh-CN": "无法定位用于保存导出预设的配置目录"
+      "zh-CN": "无法定位用于保存导出预设的配置文件夹"
     },
     "export-started": {
       "args": [
@@ -5138,7 +5277,7 @@
       "args": [],
       "domain": "git",
       "en-US": "The current folder isn’t a Git repository",
-      "zh-CN": "当前目录不是 Git 仓库"
+      "zh-CN": "当前文件夹不是 Git 仓库"
     },
     "git-operation-cherry-pick": {
       "args": [],
@@ -5325,8 +5464,8 @@
     "host-auto-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Upload new local images without asking. Keep originals and skip links in pasted text.",
-      "zh-CN": "新插入的本地图片会直接上传，不再逐次确认。保留原件，跳过文本中的链接。"
+      "en-US": "Upload new local images without asking. Existing originals stay in place; pasted links are skipped.",
+      "zh-CN": "新插入的本地图片会直接上传，不再逐次确认。保留已有原件，跳过文本中的链接。"
     },
     "host-automatic": {
       "args": [],
@@ -5387,12 +5526,6 @@
       "domain": "settings",
       "en-US": "Check the image host address, bucket, region or arguments.",
       "zh-CN": "图床配置有误，请检查地址、存储桶、区域或参数。"
-    },
-    "host-confirm": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Confirm",
-      "zh-CN": "确认"
     },
     "host-connection": {
       "args": [],
@@ -5471,6 +5604,12 @@
       "domain": "settings",
       "en-US": "Remove…",
       "zh-CN": "移除…"
+    },
+    "host-forget-confirm": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Remove secret",
+      "zh-CN": "移除凭证"
     },
     "host-forget-desc": {
       "args": [],
@@ -5616,6 +5755,12 @@
       "en-US": "Delete profile…",
       "zh-CN": "删除配置…"
     },
+    "host-remove-confirm": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Delete profile",
+      "zh-CN": "删除配置"
+    },
     "host-remove-desc": {
       "args": [],
       "domain": "settings",
@@ -5640,6 +5785,12 @@
       "en-US": "Secret key or token",
       "zh-CN": "密钥或令牌"
     },
+    "host-secret-confirm": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Save secret",
+      "zh-CN": "保存密钥"
+    },
     "host-secret-desc": {
       "args": [],
       "domain": "settings",
@@ -5658,6 +5809,54 @@
       "en-US": "Image host settings updated.",
       "zh-CN": "图床配置已更新。"
     },
+    "import-all": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "All files",
+      "zh-CN": "全部输入"
+    },
+    "import-back": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Back",
+      "zh-CN": "返回"
+    },
+    "import-cancelled": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Import cancelled",
+      "zh-CN": "已取消导入"
+    },
+    "import-confirm": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Import",
+      "zh-CN": "开始导入"
+    },
+    "import-continue": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Continue",
+      "zh-CN": "继续"
+    },
+    "import-degraded": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Degraded",
+      "zh-CN": "降级"
+    },
+    "import-details": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Details",
+      "zh-CN": "逐项核对"
+    },
+    "import-direct": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Open original",
+      "zh-CN": "打开原库"
+    },
     "import-done": {
       "args": [
         "assets",
@@ -5675,8 +5874,8 @@
         "warnings"
       ],
       "domain": "settings",
-      "en-US": "Imported { $docs } notes, { $assets } assets ({ $warnings } items need review in import-report.md)",
-      "zh-CN": "已导入 { $docs } 篇文档、{ $assets } 个资源（有 { $warnings } 项请在 import-report.md 核对）"
+      "en-US": "Imported { $docs } notes and { $assets } assets with { $warnings } warnings",
+      "zh-CN": "已导入 { $docs } 篇文档、{ $assets } 个附件，请核对 { $warnings } 项警告"
     },
     "import-failed": {
       "args": [
@@ -5686,17 +5885,164 @@
       "en-US": "Import failed: { $error }",
       "zh-CN": "导入失败：{ $error }"
     },
+    "import-failed-items": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Failed",
+      "zh-CN": "失败"
+    },
+    "import-filter": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Filter",
+      "zh-CN": "筛选"
+    },
+    "import-format": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Format",
+      "zh-CN": "更改格式"
+    },
     "import-in-progress": {
       "args": [],
       "domain": "settings",
       "en-US": "An import is already in progress",
       "zh-CN": "正在导入，请等待当前任务完成"
     },
+    "import-linked-folder": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Import stopped because the workspace Imported folder is a symbolic link",
+      "zh-CN": "工作区的 Imported 文件夹是符号链接，已停止导入"
+    },
+    "import-more": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Next",
+      "zh-CN": "下一页"
+    },
+    "import-offline": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Remote links stay online. Select a folder to include adjacent assets.",
+      "zh-CN": "保留网络链接。单个文件不会读取旁边的附件，请选文件夹一并导入。"
+    },
+    "import-open": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Open first note after import",
+      "zh-CN": "导入后打开首篇文档"
+    },
+    "import-options": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Options",
+      "zh-CN": "详情与选项"
+    },
+    "import-prev": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Previous",
+      "zh-CN": "上一页"
+    },
+    "import-report": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Report",
+      "zh-CN": "打开报告"
+    },
+    "import-report-normal": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Normal",
+      "zh-CN": "正常"
+    },
+    "import-reveal": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Reveal",
+      "zh-CN": "显示位置"
+    },
+    "import-review": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Review offline import",
+      "zh-CN": "核对离线导入计划"
+    },
+    "import-scanning": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Scanning offline. Choose Import again to cancel…",
+      "zh-CN": "正在离线预检，重新选择导入可取消…"
+    },
+    "import-sibling": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "The requested folder exists. The new folder above will be used.",
+      "zh-CN": "原目标已存在，将使用上面的新文件夹。"
+    },
+    "import-skipped": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Skipped",
+      "zh-CN": "跳过"
+    },
+    "import-stale": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Workspace changed. Start a new import.",
+      "zh-CN": "工作区已变化，请重新导入"
+    },
     "import-started": {
       "args": [],
       "domain": "settings",
-      "en-US": "Importing notes…",
-      "zh-CN": "正在导入笔记…"
+      "en-US": "Importing. Choose Import again to cancel…",
+      "zh-CN": "正在导入，重新选择导入可取消…"
+    },
+    "import-stop": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Stop",
+      "zh-CN": "停止导入"
+    },
+    "import-stop-detail": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Stopping keeps staged files. The current step may take time to finish.",
+      "zh-CN": "停止后会保留已暂存的文件，正在执行的步骤可能需要一些时间。"
+    },
+    "import-summary": {
+      "args": [
+        "assets",
+        "bytes",
+        "degraded",
+        "docs",
+        "failed",
+        "kind",
+        "skipped",
+        "warnings"
+      ],
+      "domain": "settings",
+      "en-US": "{ $kind } · { $docs } notes, { $assets } assets, { $bytes } bytes. Skipped { $skipped }, failed { $failed }, degraded { $degraded }, warnings { $warnings }. New folder",
+      "zh-CN": "{ $kind } · { $docs } 篇文档，{ $assets } 个附件，{ $bytes } 字节。跳过 { $skipped }，失败 { $failed }，降级 { $degraded }，警告 { $warnings }。将写入新文件夹"
+    },
+    "import-target": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Location",
+      "zh-CN": "更改位置"
+    },
+    "import-unavailable": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Check the format and destination",
+      "zh-CN": "无法导入，请核对格式和位置"
+    },
+    "import-warnings": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Warnings",
+      "zh-CN": "警告"
     },
     "import-web-unsupported": {
       "args": [],
@@ -5781,6 +6127,138 @@
       "domain": "settings",
       "en-US": "Block gap",
       "zh-CN": "块间隔"
+    },
+    "markdown-trace-caret": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Caret",
+      "zh-CN": "光标"
+    },
+    "markdown-trace-changed": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Edited",
+      "zh-CN": "改原文"
+    },
+    "markdown-trace-clear": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "End preedit",
+      "zh-CN": "清除预编辑"
+    },
+    "markdown-trace-click": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Click",
+      "zh-CN": "单击"
+    },
+    "markdown-trace-command": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Shortcut",
+      "zh-CN": "快捷键"
+    },
+    "markdown-trace-commit": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Commit",
+      "zh-CN": "提交组字"
+    },
+    "markdown-trace-compose": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Compose",
+      "zh-CN": "组字"
+    },
+    "markdown-trace-double": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Double click",
+      "zh-CN": "双击"
+    },
+    "markdown-trace-heading": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Draft heading",
+      "zh-CN": "标题草稿"
+    },
+    "markdown-trace-line": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Left line",
+      "zh-CN": "跨行"
+    },
+    "markdown-trace-no-change": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Unchanged",
+      "zh-CN": "原文选区未变"
+    },
+    "markdown-trace-parser": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Parse",
+      "zh-CN": "解析"
+    },
+    "markdown-trace-position": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Moved",
+      "zh-CN": "改选区"
+    },
+    "markdown-trace-recent": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Recent input",
+      "zh-CN": "最近操作"
+    },
+    "markdown-trace-rule": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Rule selected",
+      "zh-CN": "整线选中"
+    },
+    "markdown-trace-source": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Text",
+      "zh-CN": "原文"
+    },
+    "markdown-trace-span": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Selection",
+      "zh-CN": "选中文字"
+    },
+    "markdown-trace-tail": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "End row",
+      "zh-CN": "文末空行"
+    },
+    "markdown-trace-task": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Task pending",
+      "zh-CN": "任务待确认"
+    },
+    "markdown-trace-triple": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Multi-click",
+      "zh-CN": "连击"
+    },
+    "markdown-trace-type": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Type",
+      "zh-CN": "输入"
+    },
+    "markdown-trace-writing": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Possible rule",
+      "zh-CN": "横线候选"
     },
     "menu-add-bookmark": {
       "args": [],
@@ -5870,12 +6348,6 @@
       "en-US": "Auto-Space CJK & Latin While Typing",
       "zh-CN": "输入时自动在中英文间加空格"
     },
-    "menu-auto-typography-group": {
-      "args": [],
-      "domain": "menu",
-      "en-US": "Auto Typography",
-      "zh-CN": "自动排版"
-    },
     "menu-callout-caution": {
       "args": [],
       "domain": "menu",
@@ -5886,7 +6358,7 @@
       "args": [],
       "domain": "menu",
       "en-US": "Callout",
-      "zh-CN": "标注"
+      "zh-CN": "提示块"
     },
     "menu-callout-important": {
       "args": [],
@@ -5933,8 +6405,8 @@
     "menu-cjk-markdown-shortcuts": {
       "args": [],
       "domain": "menu",
-      "en-US": "CJK Markdown Shortcuts",
-      "zh-CN": "中文 Markdown 快捷输入"
+      "en-US": "Full-Width Markdown Shortcuts",
+      "zh-CN": "全角符号快捷排版"
     },
     "menu-clear-formatting": {
       "args": [],
@@ -6026,7 +6498,13 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Copy Folder Contents as Markdown",
-      "zh-CN": "合并复制目录内容"
+      "zh-CN": "合并复制文件夹内容"
+    },
+    "menu-copy-heading": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Copy Heading Text",
+      "zh-CN": "复制标题文本"
     },
     "menu-copy-image-failed": {
       "args": [],
@@ -6061,13 +6539,13 @@
     "menu-current-date": {
       "args": [],
       "domain": "menu",
-      "en-US": "Current Date & Time",
-      "zh-CN": "当前日期与时间"
+      "en-US": "Current Date",
+      "zh-CN": "当前日期"
     },
     "menu-demote-heading": {
       "args": [],
       "domain": "menu",
-      "en-US": "Decrease Heading Level",
+      "en-US": "Demote Heading",
       "zh-CN": "降低标题级别"
     },
     "menu-detect-language": {
@@ -6091,8 +6569,8 @@
     "menu-editor-options-group": {
       "args": [],
       "domain": "menu",
-      "en-US": "Editor & Source Options",
-      "zh-CN": "编辑器与源码选项"
+      "en-US": "Source & Diff View",
+      "zh-CN": "源码与差异视图"
     },
     "menu-encoding-group": {
       "args": [],
@@ -6104,7 +6582,7 @@
       "args": [],
       "domain": "menu",
       "en-US": "Ensure Final Newline on Save",
-      "zh-CN": "保存时在文末添加空行"
+      "zh-CN": "保存时补齐文末换行符"
     },
     "menu-export-group": {
       "args": [],
@@ -6115,8 +6593,8 @@
     "menu-export-last": {
       "args": [],
       "domain": "menu",
-      "en-US": "Export with Last Settings",
-      "zh-CN": "使用上次设置导出"
+      "en-US": "Export with Last Settings…",
+      "zh-CN": "使用上次设置导出…"
     },
     "menu-export-settings": {
       "args": [],
@@ -6133,8 +6611,14 @@
     "menu-file-location-group": {
       "args": [],
       "domain": "menu",
-      "en-US": "File Location & Path",
-      "zh-CN": "文件位置与路径"
+      "en-US": "Location & Path",
+      "zh-CN": "位置与路径"
+    },
+    "menu-files-panel": {
+      "args": [],
+      "domain": "menu",
+      "en-US": "Files",
+      "zh-CN": "文件树"
     },
     "menu-filter-no-match": {
       "args": [],
@@ -6164,7 +6648,7 @@
       "args": [],
       "domain": "menu",
       "en-US": "Focus Sentence",
-      "zh-CN": "句子高亮"
+      "zh-CN": "句子聚焦"
     },
     "menu-fold-group": {
       "args": [],
@@ -6218,13 +6702,13 @@
       "args": [],
       "domain": "menu",
       "en-US": "Image Settings…",
-      "zh-CN": "全局图像设置…"
+      "zh-CN": "图片设置…"
     },
     "menu-image-group": {
       "args": [],
       "domain": "menu",
       "en-US": "Image",
-      "zh-CN": "图像"
+      "zh-CN": "图片"
     },
     "menu-image-original-size": {
       "args": [],
@@ -6280,11 +6764,17 @@
       "en-US": "Insert Paragraph Below",
       "zh-CN": "在下方插入段落"
     },
+    "menu-insert-template-date-group": {
+      "args": [],
+      "domain": "menu",
+      "en-US": "Insert Template & Date",
+      "zh-CN": "插入模板与时间"
+    },
     "menu-layout-preset-document": {
       "args": [],
       "domain": "menu",
-      "en-US": "Document",
-      "zh-CN": "清透文档"
+      "en-US": "Standard",
+      "zh-CN": "标准"
     },
     "menu-layout-preset-group": {
       "args": [],
@@ -6296,25 +6786,19 @@
       "args": [],
       "domain": "menu",
       "en-US": "Minimal",
-      "zh-CN": "极简沉浸"
+      "zh-CN": "简洁"
     },
     "menu-layout-preset-workbench": {
       "args": [],
       "domain": "menu",
-      "en-US": "Workbench",
-      "zh-CN": "全面工作台"
-    },
-    "menu-line-ending-group": {
-      "args": [],
-      "domain": "menu",
-      "en-US": "Line Endings",
-      "zh-CN": "换行符"
+      "en-US": "Full",
+      "zh-CN": "完整"
     },
     "menu-line-ops-group": {
       "args": [],
       "domain": "menu",
-      "en-US": "Line & Block",
-      "zh-CN": "行与块操作"
+      "en-US": "Line & Indent",
+      "zh-CN": "行与缩进"
     },
     "menu-link-group": {
       "args": [],
@@ -6380,7 +6864,7 @@
       "args": [],
       "domain": "menu",
       "en-US": "New Note from Selection",
-      "zh-CN": "以选中部分创建笔记"
+      "zh-CN": "用选中文字新建笔记"
     },
     "menu-open-default-app": {
       "args": [],
@@ -6398,7 +6882,7 @@
       "args": [],
       "domain": "menu",
       "en-US": "Open This Folder Group",
-      "zh-CN": "打开此目录组"
+      "zh-CN": "打开此文件夹组"
     },
     "menu-open-image": {
       "args": [],
@@ -6415,8 +6899,8 @@
     "menu-open-in-standalone-window": {
       "args": [],
       "domain": "menu",
-      "en-US": "Open in Standalone Window",
-      "zh-CN": "在独立窗口中打开"
+      "en-US": "Open in Single-File Window",
+      "zh-CN": "在单文件窗口中打开"
     },
     "menu-open-in-terminal": {
       "args": [],
@@ -6438,17 +6922,17 @@
       "en-US": "Open “{ $name }” in New Window",
       "zh-CN": "在新窗口中打开「{ $name }」"
     },
+    "menu-outline": {
+      "args": [],
+      "domain": "menu",
+      "en-US": "Outline",
+      "zh-CN": "大纲"
+    },
     "menu-page-setup": {
       "args": [],
       "domain": "menu",
       "en-US": "Page Setup…",
       "zh-CN": "页面设置…"
-    },
-    "menu-paste-from-group": {
-      "args": [],
-      "domain": "menu",
-      "en-US": "Paste From",
-      "zh-CN": "粘贴自"
     },
     "menu-paste-plain": {
       "args": [],
@@ -6471,7 +6955,7 @@
     "menu-promote-heading": {
       "args": [],
       "domain": "menu",
-      "en-US": "Increase Heading Level",
+      "en-US": "Promote Heading",
       "zh-CN": "提升标题级别"
     },
     "menu-quick-start": {
@@ -6514,13 +6998,19 @@
       "args": [],
       "domain": "menu",
       "en-US": "Rename This Folder Group…",
-      "zh-CN": "重命名此目录组…"
+      "zh-CN": "重命名此文件夹组…"
     },
     "menu-reopen-with-encoding": {
       "args": [],
       "domain": "menu",
       "en-US": "Reopen with Encoding",
-      "zh-CN": "通过编码重新打开"
+      "zh-CN": "用指定编码重新打开"
+    },
+    "menu-reopen-with-encoding-ellipsis": {
+      "args": [],
+      "domain": "menu",
+      "en-US": "Reopen with Encoding…",
+      "zh-CN": "用指定编码重新打开…"
     },
     "menu-report-issue": {
       "args": [],
@@ -6534,11 +7024,23 @@
       "en-US": "Reveal in File Tree",
       "zh-CN": "在文件树中显示"
     },
+    "menu-right-sidebar": {
+      "args": [],
+      "domain": "menu",
+      "en-US": "Right Sidebar",
+      "zh-CN": "右侧栏"
+    },
     "menu-save-with-encoding": {
       "args": [],
       "domain": "menu",
       "en-US": "Save with Encoding",
-      "zh-CN": "通过编码保存"
+      "zh-CN": "用指定编码保存"
+    },
+    "menu-save-with-encoding-ellipsis": {
+      "args": [],
+      "domain": "menu",
+      "en-US": "Save with Encoding…",
+      "zh-CN": "用指定编码保存…"
     },
     "menu-search-commands": {
       "args": [],
@@ -6592,19 +7094,13 @@
       "args": [],
       "domain": "menu",
       "en-US": "Sidebar",
-      "zh-CN": "侧边栏"
+      "zh-CN": "侧栏"
     },
     "menu-smart-dashes": {
       "args": [],
       "domain": "menu",
       "en-US": "Smart Dashes",
       "zh-CN": "智能破折号"
-    },
-    "menu-smart-punctuation-group": {
-      "args": [],
-      "domain": "menu",
-      "en-US": "Smart Punctuation",
-      "zh-CN": "智能标点"
     },
     "menu-smart-quotes": {
       "args": [],
@@ -6645,8 +7141,8 @@
     "menu-switch-installed-theme": {
       "args": [],
       "domain": "menu",
-      "en-US": "Switch Installed Theme",
-      "zh-CN": "切换已安装主题"
+      "en-US": "Switch Theme…",
+      "zh-CN": "切换主题…"
     },
     "menu-tab-pin": {
       "args": [],
@@ -6675,7 +7171,7 @@
     "menu-table-align": {
       "args": [],
       "domain": "menu",
-      "en-US": "Format",
+      "en-US": "Align",
       "zh-CN": "对齐方式"
     },
     "menu-table-align-center": {
@@ -6849,8 +7345,8 @@
     "menu-text-replacements": {
       "args": [],
       "domain": "menu",
-      "en-US": "Text Replacements",
-      "zh-CN": "文本替换"
+      "en-US": "Smart Symbols",
+      "zh-CN": "符号自动替换"
     },
     "menu-text-width": {
       "args": [],
@@ -6886,7 +7382,7 @@
       "args": [],
       "domain": "menu",
       "en-US": "Collapse All Folders",
-      "zh-CN": "折叠所有目录"
+      "zh-CN": "折叠所有文件夹"
     },
     "menu-tree-copy-as-group": {
       "args": [],
@@ -6916,7 +7412,7 @@
       "args": [],
       "domain": "menu",
       "en-US": "Copy Note Link",
-      "zh-CN": "拷贝笔记链接"
+      "zh-CN": "复制笔记链接"
     },
     "menu-tree-duplicate-note": {
       "args": [],
@@ -6939,8 +7435,14 @@
     "menu-tree-merge-notes": {
       "args": [],
       "domain": "menu",
-      "en-US": "Merge Selected Notes",
-      "zh-CN": "合并所选笔记"
+      "en-US": "Merge into New Note",
+      "zh-CN": "合并为新笔记"
+    },
+    "menu-tree-open-split-down": {
+      "args": [],
+      "domain": "menu",
+      "en-US": "Open Below",
+      "zh-CN": "在下方分栏打开"
     },
     "menu-tree-open-split-right": {
       "args": [],
@@ -6959,6 +7461,12 @@
       "domain": "menu",
       "en-US": "Unpin",
       "zh-CN": "取消置顶"
+    },
+    "menu-typing-preferences-group": {
+      "args": [],
+      "domain": "menu",
+      "en-US": "Typing & Punctuation",
+      "zh-CN": "输入与标点"
     },
     "menu-underline": {
       "args": [],
@@ -6982,7 +7490,7 @@
       "args": [],
       "domain": "menu",
       "en-US": "Full-Width / Half-Width Conversion",
-      "zh-CN": "半角 / 全角转换"
+      "zh-CN": "全角 / 半角转换"
     },
     "menu-window": {
       "args": [],
@@ -7011,8 +7519,8 @@
     "menu-yaml-front-matter": {
       "args": [],
       "domain": "menu",
-      "en-US": "YAML Front Matter",
-      "zh-CN": "YAML 属性头"
+      "en-US": "Document Properties",
+      "zh-CN": "文档属性"
     },
     "net-certificate": {
       "args": [],
@@ -7169,14 +7677,14 @@
         "id"
       ],
       "domain": "plugins",
-      "en-US": "{ $id } is already installed. Choose Update on its card to replace it.",
-      "zh-CN": "{ $id } 已安装。如需更换版本，请在扩展卡片上选择「更新…」。"
+      "en-US": "{ $id } is already installed. Open its ⋯ menu and choose Update… to replace it.",
+      "zh-CN": "{ $id } 已安装。如需更换版本，请打开其 ⋯ 菜单并选择「更新…」。"
     },
     "plugin-asset-icons": {
       "args": [],
       "domain": "plugins",
-      "en-US": "File icons",
-      "zh-CN": "文件图标"
+      "en-US": "Icon themes",
+      "zh-CN": "图标主题"
     },
     "plugin-asset-style-overlays": {
       "args": [],
@@ -7219,8 +7727,8 @@
         "id"
       ],
       "domain": "plugins",
-      "en-US": "The plugin folder must be named { $id }.",
-      "zh-CN": "插件文件夹必须命名为 { $id }。"
+      "en-US": "The extension folder must be named { $id }.",
+      "zh-CN": "扩展文件夹必须命名为 { $id }。"
     },
     "plugin-edit-manifest": {
       "args": [],
@@ -7239,14 +7747,22 @@
         "name"
       ],
       "domain": "plugins",
-      "en-US": "Switched file icons to { $name }",
-      "zh-CN": "已切换文件图标为 { $name }"
+      "en-US": "Switched icon theme to { $name }",
+      "zh-CN": "已切换图标主题为 { $name }"
     },
     "plugin-install": {
       "args": [],
       "domain": "plugins",
       "en-US": "Install",
       "zh-CN": "安装"
+    },
+    "plugin-install-enable-failed": {
+      "args": [
+        "id"
+      ],
+      "domain": "plugins",
+      "en-US": "Installed { $id } but couldn’t save its enabled state. Check extension settings and enable it manually.",
+      "zh-CN": "已安装 { $id }，但无法保存启用状态。请检查扩展设置后手动启用。"
     },
     "plugin-installed": {
       "args": [
@@ -7255,6 +7771,14 @@
       "domain": "plugins",
       "en-US": "Installed { $id }",
       "zh-CN": "已安装 { $id }"
+    },
+    "plugin-installed-disabled": {
+      "args": [
+        "id"
+      ],
+      "domain": "plugins",
+      "en-US": "Installed { $id } and kept it disabled",
+      "zh-CN": "已安装 { $id }，并保留停用设置"
     },
     "plugin-manager": {
       "args": [],
@@ -7265,8 +7789,8 @@
     "plugin-no-supported-assets": {
       "args": [],
       "domain": "plugins",
-      "en-US": "This plugin has no assets supported by this version of Plinth.",
-      "zh-CN": "此插件不含当前 Plinth 支持的资源。"
+      "en-US": "This extension has no assets supported by this version of Plinth.",
+      "zh-CN": "此扩展不含当前 Plinth 支持的资源。"
     },
     "plugin-nothing-supported": {
       "args": [
@@ -7280,12 +7804,26 @@
       "args": [],
       "domain": "plugins",
       "en-US": "Enable extensions to open the extensions folder, install or reload extensions.",
-      "zh-CN": "启用后可打开扩展目录、安装或重新加载扩展。"
+      "zh-CN": "启用后可打开扩展文件夹、安装或重新加载扩展。"
+    },
+    "plugin-panel-asset": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Right sidebar panel",
+      "zh-CN": "右侧栏面板"
+    },
+    "plugin-panel-open": {
+      "args": [
+        "title"
+      ],
+      "domain": "plugins",
+      "en-US": "Open { $title }",
+      "zh-CN": "打开{ $title }"
     },
     "plugin-processing": {
       "args": [],
       "domain": "plugins",
-      "en-US": "Processing plugin…",
+      "en-US": "Working on extension…",
       "zh-CN": "正在处理扩展…"
     },
     "plugin-remove": {
@@ -7311,14 +7849,14 @@
     "plugin-resource-mode": {
       "args": [],
       "domain": "plugins",
-      "en-US": "Install themes, file icons, and interface languages. Extensions provide resources only and cannot run programs.",
-      "zh-CN": "可安装主题、文件图标和界面语言。扩展仅提供资源，不能运行程序。"
+      "en-US": "Install writing templates, themes, icon packs, and interface languages. Extensions provide resources only and cannot run programs.",
+      "zh-CN": "可安装写作模板、主题、图标包和界面语言。扩展仅提供资源，不能运行程序。"
     },
     "plugin-resources": {
       "args": [],
       "domain": "plugins",
-      "en-US": "No local programs required",
-      "zh-CN": "无需运行本机程序"
+      "en-US": "Resources only · Can’t run programs",
+      "zh-CN": "仅含资源 · 不能运行程序"
     },
     "plugin-restore": {
       "args": [],
@@ -7346,11 +7884,51 @@
       "en-US": "ZIP File",
       "zh-CN": "ZIP 压缩包"
     },
+    "plugin-state-read-failed": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Couldn’t read extension settings. Extension loading is paused. The original file is unchanged.",
+      "zh-CN": "无法读取扩展设置。已暂停加载扩展，原文件保持不变。"
+    },
     "plugin-state-save-failed": {
       "args": [],
       "domain": "plugins",
       "en-US": "Extension settings changed or could not be saved. Settings have been reloaded. Review them and try again.",
       "zh-CN": "扩展设置已变更或无法写入。已重新加载，请检查后重试。"
+    },
+    "plugin-template-count": {
+      "args": [
+        "count"
+      ],
+      "domain": "plugins",
+      "en-US": "{ $count ->\n        [one] One writing template\n       *[other] { $count } writing templates\n    }",
+      "zh-CN": "{ $count } 个写作模板"
+    },
+    "plugin-template-empty": {
+      "args": [
+        "file"
+      ],
+      "domain": "plugins",
+      "en-US": "Add text or document properties to the empty template { $file }.",
+      "zh-CN": "模板 { $file } 为空，请添加正文或文档属性。"
+    },
+    "plugin-template-stale": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "The template changed or is unavailable. Reload extensions and select it again.",
+      "zh-CN": "模板已变更或不可用，请重新加载扩展后再选择。"
+    },
+    "plugin-template-target-changed": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "The note or selection changed. Open the command palette and choose the template again.",
+      "zh-CN": "笔记或选区已改变，请重新打开命令面板并选择模板。"
+    },
+    "plugin-template-unavailable": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Use a single selection in an editable local Markdown note and finish any text composition first.",
+      "zh-CN": "请在可编辑的本地 Markdown 笔记中使用单个选区，并先完成输入法组字。"
     },
     "plugin-theme-applied": {
       "args": [
@@ -7383,6 +7961,14 @@
       "en-US": "Choose a package for { $expected }. The selected package has the ID { $found }.",
       "zh-CN": "请选择 { $expected } 的扩展包。所选包的 ID 是 { $found }。"
     },
+    "plugin-updated": {
+      "args": [
+        "id"
+      ],
+      "domain": "plugins",
+      "en-US": "Updated { $id }",
+      "zh-CN": "已更新 { $id }"
+    },
     "plugin-use-icons": {
       "args": [],
       "domain": "plugins",
@@ -7405,7 +7991,7 @@
       "args": [],
       "domain": "preview",
       "en-US": "Apply",
-      "zh-CN": "确定"
+      "zh-CN": "应用"
     },
     "popover-link-copied": {
       "args": [],
@@ -7441,7 +8027,7 @@
       "args": [],
       "domain": "preview",
       "en-US": "Apply",
-      "zh-CN": "确定"
+      "zh-CN": "应用"
     },
     "popover-math-latex": {
       "args": [],
@@ -7732,7 +8318,7 @@
       "args": [],
       "domain": "preview",
       "en-US": "This JSON exceeds the graph preview limits. Use the source view instead.",
-      "zh-CN": "此 JSON 超出结构图的预览上限，请在源代码视图中查看"
+      "zh-CN": "此 JSON 超出结构图的预览上限，请切换到源码视图查看"
     },
     "preview-json-loading": {
       "args": [],
@@ -7753,7 +8339,7 @@
       "args": [],
       "domain": "preview",
       "en-US": "Invalid cache folder",
-      "zh-CN": "缓存目录无效"
+      "zh-CN": "缓存文件夹无效"
     },
     "preview-markdown-code-plain": {
       "args": [],
@@ -7783,7 +8369,7 @@
       "args": [],
       "domain": "preview",
       "en-US": "Choose a matching note",
-      "zh-CN": "同名笔记，点击选择"
+      "zh-CN": "选择同名笔记"
     },
     "preview-markdown-embed-loading": {
       "args": [],
@@ -7833,7 +8419,7 @@
       "args": [],
       "domain": "preview",
       "en-US": "More than one note has this name. Include the folder in the link.",
-      "zh-CN": "有多篇同名笔记，请在链接里加上目录"
+      "zh-CN": "有多篇同名笔记，请在链接里加上文件夹"
     },
     "preview-markdown-link-file-not-found": {
       "args": [],
@@ -7863,7 +8449,7 @@
         "level"
       ],
       "domain": "preview",
-      "en-US": "H{ $level } · { $count } blocks",
+      "en-US": "H{ $level } · { $count ->\n        [one] 1 block\n       *[other] { $count } blocks\n    }",
       "zh-CN": "H{ $level } · { $count } 块"
     },
     "preview-mermaid-error-empty": {
@@ -7928,7 +8514,7 @@
       "args": [],
       "domain": "preview",
       "en-US": "Source",
-      "zh-CN": "代码"
+      "zh-CN": "源码"
     },
     "preview-mode-split": {
       "args": [],
@@ -7939,8 +8525,8 @@
     "preview-mode-unsupported": {
       "args": [],
       "domain": "preview",
-      "en-US": "Only SVG, JSON, Markdown, CSV, and TSV files can be previewed",
-      "zh-CN": "仅支持预览 SVG、JSON、Markdown、CSV 和 TSV 文件"
+      "en-US": "Preview is only available for Markdown, HTML, SVG, Mermaid, JSON, Base, CSV, and TSV files",
+      "zh-CN": "仅支持预览 Markdown、HTML、SVG、Mermaid、JSON、Base、CSV 和 TSV 文件"
     },
     "preview-office-damaged": {
       "args": [
@@ -8076,8 +8662,8 @@
     "preview-slash-diagram": {
       "args": [],
       "domain": "preview",
-      "en-US": "Diagram",
-      "zh-CN": "流程图"
+      "en-US": "Mermaid diagram",
+      "zh-CN": "Mermaid 图表"
     },
     "preview-slash-divider": {
       "args": [],
@@ -8088,8 +8674,8 @@
     "preview-slash-file": {
       "args": [],
       "domain": "preview",
-      "en-US": "Attach files…",
-      "zh-CN": "插入文件…"
+      "en-US": "Link file…",
+      "zh-CN": "插入文件链接…"
     },
     "preview-slash-heading-1": {
       "args": [],
@@ -8112,7 +8698,7 @@
     "preview-slash-image": {
       "args": [],
       "domain": "preview",
-      "en-US": "Insert media…",
+      "en-US": "Insert image…",
       "zh-CN": "插入图片…"
     },
     "preview-slash-math": {
@@ -8296,14 +8882,14 @@
     "preview-syntax-hidden-off": {
       "args": [],
       "domain": "preview",
-      "en-US": "Live preview mode: show syntax at cursor",
-      "zh-CN": "已切换为即时预览模式（显示光标处语法）"
+      "en-US": "Showing Markdown syntax at cursor",
+      "zh-CN": "已显示光标处 Markdown 语法标记"
     },
     "preview-syntax-hidden-on": {
       "args": [],
       "domain": "preview",
-      "en-US": "Pure writing mode: Markdown syntax hidden",
-      "zh-CN": "已切换为纯净写作模式（隐藏语法标记）"
+      "en-US": "Markdown syntax hidden",
+      "zh-CN": "已隐藏 Markdown 语法标记"
     },
     "preview-table-column-copied": {
       "args": [],
@@ -8326,7 +8912,7 @@
     "preview-table-delete": {
       "args": [],
       "domain": "preview",
-      "en-US": "Remove table",
+      "en-US": "Delete table",
       "zh-CN": "删除表格"
     },
     "preview-table-delete-column": {
@@ -8350,13 +8936,13 @@
     "preview-table-insert-column": {
       "args": [],
       "domain": "preview",
-      "en-US": "Insert Column",
+      "en-US": "Insert column",
       "zh-CN": "插入列"
     },
     "preview-table-insert-row": {
       "args": [],
       "domain": "preview",
-      "en-US": "Insert Row",
+      "en-US": "Insert row",
       "zh-CN": "插入行"
     },
     "preview-table-invalid": {
@@ -8487,7 +9073,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Apply",
-      "zh-CN": "确定"
+      "zh-CN": "应用"
     },
     "properties-array": {
       "args": [],
@@ -8513,8 +9099,8 @@
     "properties-cannot-edit": {
       "args": [],
       "domain": "workspace",
-      "en-US": "This change cannot be safely applied to the existing YAML.",
-      "zh-CN": "无法安全地修改这段 YAML，原文未更改。"
+      "en-US": "Couldn’t update this property safely. The existing YAML wasn’t changed—edit it in the YAML tab instead.",
+      "zh-CN": "无法安全地修改此属性，原 YAML 未更改。请切换到 YAML 标签页直接编辑。"
     },
     "properties-check": {
       "args": [],
@@ -8747,8 +9333,8 @@
     "properties-reset-warning": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Current value cannot be converted losslessly and will be reset on apply.",
-      "zh-CN": "当前值无法无损转换为目标类型，确认后将重置。"
+      "en-US": "The current value can’t be kept for this type and will be cleared when you click Apply.",
+      "zh-CN": "当前值无法保留为目标类型，点击「应用」后将清空。"
     },
     "properties-select": {
       "args": [],
@@ -8924,7 +9510,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Terminal module, developer tools, warnings, and logs",
-      "zh-CN": "终端模块、开发者选项、提示重置与日志目录"
+      "zh-CN": "终端模块、开发者选项、提示重置与日志文件夹"
     },
     "settings-app-menu-button": {
       "args": [],
@@ -8977,14 +9563,14 @@
     "settings-auto-space-cjk-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Add spacing between CJK text and Latin words or numbers",
-      "zh-CN": "在中文与英文或数字之间自动插入空格，跳过代码和链接"
+      "en-US": "Insert spaces between CJK text and Latin words or numbers; skips code and links",
+      "zh-CN": "在中日韩文字与英文或数字之间自动加空格，跳过代码和链接"
     },
     "settings-auto-update-links": {
       "args": [],
       "domain": "settings",
-      "en-US": "Update Links on Rename",
-      "zh-CN": "重命名自动更新链接"
+      "en-US": "Update Links on Rename or Move",
+      "zh-CN": "移动或重命名时更新链接"
     },
     "settings-auto-update-links-always": {
       "args": [],
@@ -9001,8 +9587,8 @@
     "settings-auto-update-links-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Update wiki and relative Markdown links when renaming notes",
-      "zh-CN": "移动或重命名笔记时，同步更新工作区内的引用链接"
+      "en-US": "Rewrite wiki links and relative Markdown links across the workspace when renaming or moving notes or folders",
+      "zh-CN": "移动或重命名文档与文件夹时，同步更新工作区内的双链和相对链接"
     },
     "settings-auto-update-links-never": {
       "args": [],
@@ -9065,14 +9651,14 @@
     "settings-cjk-shortcuts": {
       "args": [],
       "domain": "settings",
-      "en-US": "Fullwidth Shortcuts",
-      "zh-CN": "中文全角快捷输入"
+      "en-US": "Full-Width Markdown Shortcuts",
+      "zh-CN": "全角符号快捷排版"
     },
     "settings-cjk-shortcuts-desc": {
       "args": [],
       "domain": "settings",
       "en-US": "Type ＃, ＞ or 1、 at the start of a line, then press Space",
-      "zh-CN": "在行首输入 ＃、＞ 或 1、，再按空格快速排版"
+      "zh-CN": "在行首输入全角 ＃、＞ 或 1、 再按空格，自动转为标题、引用或列表"
     },
     "settings-clean-recovery": {
       "args": [],
@@ -9095,14 +9681,14 @@
     "settings-clear-recent-btn": {
       "args": [],
       "domain": "settings",
-      "en-US": "Clear…",
-      "zh-CN": "清空…"
+      "en-US": "Clear",
+      "zh-CN": "清空"
     },
     "settings-clear-recent-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Clear all recently opened folders and files from history",
-      "zh-CN": "立即清除「打开最近的项目」中的历史文件夹与文件列表"
+      "en-US": "Immediately clears Open Recent. Files on disk and pinned workspaces are kept.",
+      "zh-CN": "立即清空「打开最近的项目」列表，不会删除本地文件或置顶工作区"
     },
     "settings-cli-installed": {
       "args": [],
@@ -9132,13 +9718,13 @@
       "args": [],
       "domain": "settings",
       "en-US": "Compact Folders",
-      "zh-CN": "紧凑目录"
+      "zh-CN": "紧凑文件夹"
     },
     "settings-compact-folders-desc": {
       "args": [],
       "domain": "settings",
       "en-US": "Show chains of single child folders as one row in the file tree",
-      "zh-CN": "在文件树中将只含一个子目录的目录合并为一行"
+      "zh-CN": "在文件树中将只含一个子文件夹的文件夹合并为一行"
     },
     "settings-config-backed-up": {
       "args": [
@@ -9173,8 +9759,8 @@
     "settings-confirm-close-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Ask before closing a window or quitting",
-      "zh-CN": "关闭窗口或退出前先确认"
+      "en-US": "Ask before closing a window or quitting, even when all documents are saved",
+      "zh-CN": "关闭窗口或退出前始终确认，即使没有未保存的修改"
     },
     "settings-confirm-delete": {
       "args": [],
@@ -9185,8 +9771,8 @@
     "settings-confirm-delete-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Ask before moving files or folders to trash. Permanent deletion always requires confirmation.",
-      "zh-CN": "将文件或文件夹移到回收站前询问。永久删除始终需要确认。"
+      "en-US": "Ask before moving items to the { common-trash } or .trash/. Permanent deletion always asks.",
+      "zh-CN": "将文件或文件夹移入系统{ common-trash }或工作区 .trash/ 前询问。永久删除始终需要确认。"
     },
     "settings-confirm-drag": {
       "args": [],
@@ -9203,44 +9789,8 @@
     "settings-content-width": {
       "args": [],
       "domain": "settings",
-      "en-US": "Content Width",
-      "zh-CN": "内容宽度"
-    },
-    "settings-content-width-2xl": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "2XL",
-      "zh-CN": "极宽"
-    },
-    "settings-content-width-full": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Full",
-      "zh-CN": "全宽"
-    },
-    "settings-content-width-lg": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "LG",
-      "zh-CN": "宽"
-    },
-    "settings-content-width-md": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "MD",
-      "zh-CN": "中"
-    },
-    "settings-content-width-sm": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "SM",
-      "zh-CN": "窄"
-    },
-    "settings-content-width-xl": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "XL",
-      "zh-CN": "超宽"
+      "en-US": "Text Width",
+      "zh-CN": "正文宽度"
     },
     "settings-copied": {
       "args": [],
@@ -9289,12 +9839,6 @@
       "domain": "settings",
       "en-US": "Convert Chinese quotation marks to 「」 and 『』",
       "zh-CN": "将中文双引号自动转为「」和『』"
-    },
-    "settings-custom-value": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Custom…",
-      "zh-CN": "自定义…"
     },
     "settings-dark-theme": {
       "args": [],
@@ -9620,7 +10164,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "> Hover gutter to reveal",
-      "zh-CN": "> 悬停行号栏显影逐行"
+      "zh-CN": "> 悬停行号栏显示全部行号"
     },
     "settings-demo-line-num-4": {
       "args": [],
@@ -9800,13 +10344,13 @@
       "args": [],
       "domain": "settings",
       "en-US": "Inline Diff View",
-      "zh-CN": "单栏差异视图"
+      "zh-CN": "单栏对比视图"
     },
     "settings-diff-inline-desc": {
       "args": [],
       "domain": "settings",
       "en-US": "Stack old and new content; when off, show them side by side",
-      "zh-CN": "新旧内容上下排列，关闭后左右并排"
+      "zh-CN": "上下单栏展示修改前后内容；关闭后左右并排对比"
     },
     "settings-discarded-drafts-folder": {
       "args": [],
@@ -9895,14 +10439,14 @@
     "settings-drop-folder-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "How to handle external folders dropped from the system",
-      "zh-CN": "从系统拖入外部文件夹时的处理方式"
+      "en-US": "When dropping an external folder: add it to the window, or open it in the editor / copy into the file tree",
+      "zh-CN": "从系统拖入文件夹时：并列加入当前窗口，或拖到编辑区直接打开、拖到文件树复制"
     },
     "settings-drop-folder-open": {
       "args": [],
       "domain": "settings",
-      "en-US": "Don’t Add",
-      "zh-CN": "不添加"
+      "en-US": "Open or Copy",
+      "zh-CN": "按落点打开或复制"
     },
     "settings-editor-font": {
       "args": [],
@@ -9919,14 +10463,8 @@
     "settings-editor-surface": {
       "args": [],
       "domain": "settings",
-      "en-US": "Editor surface",
-      "zh-CN": "主区域样式"
-    },
-    "settings-editor-surface-desc": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Fill the editor area or use an inset card with rounded corners",
-      "zh-CN": "平铺时铺满编辑区，卡片保留圆角和外边距"
+      "en-US": "Main area",
+      "zh-CN": "主区域"
     },
     "settings-enable-terminal-module": {
       "args": [],
@@ -9994,6 +10532,18 @@
       "en-US": "Bundle styles and local images into a standalone HTML file",
       "zh-CN": "将样式与本地图片打包进单个 HTML 文件，方便离线阅读"
     },
+    "settings-export-html-outline": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "HTML Table of Contents",
+      "zh-CN": "HTML 侧边目录"
+    },
+    "settings-export-html-outline-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Generate a clickable heading sidebar in exported HTML",
+      "zh-CN": "在导出的 HTML 左侧生成可跳转的标题目录"
+    },
     "settings-export-image-scale": {
       "args": [],
       "domain": "settings",
@@ -10027,14 +10577,14 @@
     "settings-export-markdown-front-matter": {
       "args": [],
       "domain": "settings",
-      "en-US": "YAML Front Matter on Export",
-      "zh-CN": "导出时 YAML 属性"
+      "en-US": "Document Properties on Export",
+      "zh-CN": "导出文档属性"
     },
     "settings-export-markdown-front-matter-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Keep or strip YAML properties when exporting standard Markdown",
-      "zh-CN": "导出标准 Markdown 时保留或移除顶部的 YAML 属性头"
+      "en-US": "Keep or strip top document properties (YAML) when exporting standard Markdown",
+      "zh-CN": "导出标准 Markdown 时保留或移除顶部的文档属性（YAML）"
     },
     "settings-export-markdown-wikilinks": {
       "args": [],
@@ -10117,8 +10667,8 @@
     "settings-export-pdf-page-size-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Default paper size for PDF export and printing (exported PDFs are rasterized; text is not selectable)",
-      "zh-CN": "导出 PDF 或打印时默认使用的纸张大小（当前 PDF 为光栅渲染，文字不可选中）"
+      "en-US": "Default paper size for PDF export and printing (pages render as images; text is not selectable)",
+      "zh-CN": "导出 PDF 或打印时默认使用的纸张大小（当前按页面图像生成，文字暂不支持选中）"
     },
     "settings-export-preset": {
       "args": [],
@@ -10203,8 +10753,8 @@
     "settings-export-subpage-delete": {
       "args": [],
       "domain": "settings",
-      "en-US": "Delete Custom Preset",
-      "zh-CN": "删除自定义预设"
+      "en-US": "Delete Preset",
+      "zh-CN": "删除当前预设"
     },
     "settings-export-subpage-delete-btn": {
       "args": [],
@@ -10215,8 +10765,8 @@
     "settings-export-subpage-deleted": {
       "args": [],
       "domain": "settings",
-      "en-US": "Custom preset deleted",
-      "zh-CN": "已删除自定义预设"
+      "en-US": "Preset deleted",
+      "zh-CN": "已删除预设"
     },
     "settings-export-subpage-duplicate": {
       "args": [],
@@ -10254,12 +10804,6 @@
       "en-US": "Preset to Edit",
       "zh-CN": "选择预设"
     },
-    "settings-export-subpage-preset-desc": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Choose any built-in or custom preset profile to edit below",
-      "zh-CN": "选择要编辑的内置或自定义导出预设"
-    },
     "settings-extensions-alias": {
       "args": [],
       "domain": "settings",
@@ -10270,13 +10814,13 @@
       "args": [],
       "domain": "settings",
       "en-US": "Extensions Folder",
-      "zh-CN": "扩展目录"
+      "zh-CN": "扩展文件夹"
     },
     "settings-extensions-directory-desc": {
       "args": [],
       "domain": "settings",
       "en-US": "Open the local extensions folder",
-      "zh-CN": "在文件管理器中打开本地扩展目录"
+      "zh-CN": "在文件管理器中打开本地扩展文件夹"
     },
     "settings-extensions-empty-title": {
       "args": [],
@@ -10306,7 +10850,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Rescan the extensions folder and refresh loaded packs",
-      "zh-CN": "重新扫描本地扩展目录并刷新能力"
+      "zh-CN": "重新扫描本地扩展文件夹并刷新能力"
     },
     "settings-extensions-unsupported-os": {
       "args": [],
@@ -10317,14 +10861,14 @@
     "settings-external-file-open": {
       "args": [],
       "domain": "settings",
-      "en-US": "Default Open Mode",
-      "zh-CN": "默认打开方式"
+      "en-US": "Open External Files In",
+      "zh-CN": "打开外部文件时"
     },
     "settings-external-file-open-desc": {
       "args": [],
       "domain": "settings",
       "en-US": "Single-file windows start with the sidebar closed. Browse the containing folder without adding it to your workspaces.",
-      "zh-CN": "单独打开文件时默认收起侧栏，展开可浏览所在目录，不会自动添加到工作区"
+      "zh-CN": "单独打开文件时默认收起侧栏，展开可浏览所在文件夹，不会自动添加到工作区"
     },
     "settings-external-file-open-new-tab": {
       "args": [],
@@ -10347,14 +10891,14 @@
     "settings-file-icons": {
       "args": [],
       "domain": "settings",
-      "en-US": "File Icons",
-      "zh-CN": "文件图标"
+      "en-US": "Icon Theme",
+      "zh-CN": "图标主题"
     },
     "settings-file-icons-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Choose a file icon source. Missing icons fall back to Plinth.",
-      "zh-CN": "选择文件图标来源。缺少图标时使用 Plinth 内置图标。"
+      "en-US": "Missing icons use the built-in Plinth style.",
+      "zh-CN": "图标包未提供的图标使用 Plinth 默认样式。"
     },
     "settings-file-icons-plinth": {
       "args": [],
@@ -10366,7 +10910,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "System",
-      "zh-CN": "跟随系统"
+      "zh-CN": "系统图标"
     },
     "settings-file-recovery-folder": {
       "args": [],
@@ -10389,14 +10933,14 @@
     "settings-files-custom-formats-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Extensions hidden in Blacklist mode or allowed in Whitelist mode (e.g. excalidraw, csv)",
-      "zh-CN": "黑名单下隐藏、白名单下放行的扩展名（如 excalidraw, csv）"
+      "en-US": "Extensions hidden in Exclude mode or added in Include Only mode (e.g. excalidraw, csv)",
+      "zh-CN": "在排除模式下隐藏、在仅显示所选下额外显示的扩展名（如 excalidraw, csv）"
     },
     "settings-files-custom-formats-placeholder": {
       "args": [],
       "domain": "settings",
-      "en-US": "e.g. excalidraw, csv, log",
-      "zh-CN": "例如 excalidraw, csv, log"
+      "en-US": "e.g. csv, json, log",
+      "zh-CN": "例如 csv, json, log"
     },
     "settings-files-exclude": {
       "args": [],
@@ -10408,7 +10952,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Comma-separated glob patterns hidden from the tree and search",
-      "zh-CN": "用逗号分隔文件或目录规则，例如 target, *.log"
+      "zh-CN": "用逗号分隔 glob 规则，从文件树和搜索中隐藏匹配项"
     },
     "settings-files-exclude-paused": {
       "args": [],
@@ -10425,26 +10969,26 @@
     "settings-files-filter-mode": {
       "args": [],
       "domain": "settings",
-      "en-US": "Format Filter Mode",
-      "zh-CN": "格式筛选模式"
+      "en-US": "Filter Rule",
+      "zh-CN": "筛选方式"
     },
     "settings-files-filter-mode-blacklist": {
       "args": [],
       "domain": "settings",
-      "en-US": "Blacklist",
-      "zh-CN": "黑名单"
+      "en-US": "Exclude",
+      "zh-CN": "排除模式"
     },
     "settings-files-filter-mode-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Blacklist hides disabled categories and custom extensions; Whitelist shows only enabled ones",
-      "zh-CN": "黑名单隐藏关闭的类别与自定义扩展名，白名单仅显示开启项"
+      "en-US": "Exclude hides turned-off types and listed extensions; Include Only shows only turned-on types and listed extensions",
+      "zh-CN": "排除模式隐藏下方关闭的类型和填写的扩展名；仅显示所选只展示开启的类型和填写的扩展名"
     },
     "settings-files-filter-mode-whitelist": {
       "args": [],
       "domain": "settings",
-      "en-US": "Whitelist",
-      "zh-CN": "白名单"
+      "en-US": "Include Only",
+      "zh-CN": "仅显示所选"
     },
     "settings-files-respect-gitignore": {
       "args": [],
@@ -10456,7 +11000,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Hide files and folders ignored by .gitignore and .ignore rules",
-      "zh-CN": "隐藏被 .gitignore 与 .ignore 忽略的文件和目录"
+      "zh-CN": "隐藏被 .gitignore 与 .ignore 忽略的文件和文件夹"
     },
     "settings-files-show-attachments": {
       "args": [],
@@ -10498,7 +11042,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Show hidden items like .env. Choose “All” to also show system folders like .git",
-      "zh-CN": "显示 .env 等隐藏项。选择“全部”时也显示 .git 等系统目录"
+      "zh-CN": "显示 .env 等隐藏项。选择“全部”时也显示 .git 等系统文件夹"
     },
     "settings-files-show-notes": {
       "args": [],
@@ -10557,22 +11101,14 @@
     "settings-finder-service-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Manage “Open in Plinth” in Finder’s Services menu",
-      "zh-CN": "在访达右键「服务」中快速打开文件或文本"
+      "en-US": "Enable or disable “Open in Plinth” for files and text in Finder’s Services menu",
+      "zh-CN": "在系统设置中管理访达「服务」里的「在 Plinth 中打开」（支持文件与文本）"
     },
     "settings-first-line-indent": {
       "args": [],
       "domain": "settings",
       "en-US": "First-line Paragraph Indent",
       "zh-CN": "段落首行缩进"
-    },
-    "settings-first-line-indent-chars": {
-      "args": [
-        "count"
-      ],
-      "domain": "settings",
-      "en-US": "{ $count ->\n        [one] 1 char\n       *[other] { $count } chars\n    }",
-      "zh-CN": "{ $count } 字符"
     },
     "settings-first-line-indent-off": {
       "args": [],
@@ -11168,24 +11704,6 @@
       "en-US": "Source font size { $size }px",
       "zh-CN": "源码字号 { $size }px"
     },
-    "settings-font-size-2xl": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "2XL",
-      "zh-CN": "极大"
-    },
-    "settings-font-size-base": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Base",
-      "zh-CN": "标准"
-    },
-    "settings-font-size-lg": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "LG",
-      "zh-CN": "大"
-    },
     "settings-font-size-limit": {
       "args": [
         "size"
@@ -11193,24 +11711,6 @@
       "domain": "settings",
       "en-US": "Source font size is already { $size }px and can’t be adjusted further",
       "zh-CN": "源码字号已为 { $size }px，无法继续调整"
-    },
-    "settings-font-size-sm": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "SM",
-      "zh-CN": "小"
-    },
-    "settings-font-size-xl": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "XL",
-      "zh-CN": "较大"
-    },
-    "settings-font-size-xs": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "XS",
-      "zh-CN": "极小"
     },
     "settings-font-tag-mono": {
       "args": [],
@@ -11228,7 +11728,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Could not save font tags. Check the font library folder and file.",
-      "zh-CN": "无法保存字体标签，请检查字库目录和文件。"
+      "zh-CN": "无法保存字体标签，请检查字库文件夹和文件。"
     },
     "settings-font-tags-hint": {
       "args": [],
@@ -11319,38 +11819,8 @@
     "settings-hot-exit-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Restore drafts on launch without overwriting the originals",
-      "zh-CN": "下次启动时恢复，不会覆盖原文件"
-    },
-    "settings-icon-style": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Icon Style",
-      "zh-CN": "图标风格"
-    },
-    "settings-icon-style-desc": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Smart uses outlines for actions and fills folders, active states, and status badges",
-      "zh-CN": "智能模式：操作图标常态线性，文件夹、激活态与状态标识自动使用填充"
-    },
-    "settings-icon-style-filled": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Filled",
-      "zh-CN": "填充"
-    },
-    "settings-icon-style-regular": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Outline",
-      "zh-CN": "线性"
-    },
-    "settings-icon-style-smart": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Smart",
-      "zh-CN": "智能"
+      "en-US": "Skip save prompts on quit and restore draft backups next launch without modifying original files",
+      "zh-CN": "退出时跳过保存询问，通过草稿备份在下次启动时恢复，不修改原文件"
     },
     "settings-image-alt": {
       "args": [],
@@ -11380,7 +11850,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Ask for a name when pasting an image",
-      "zh-CN": "粘贴截图时询问文件名"
+      "zh-CN": "粘贴图片时询问文件名"
     },
     "settings-image-cancel-scope": {
       "args": [],
@@ -11398,7 +11868,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Enter an absolute path or start with ../",
-      "zh-CN": "输入绝对路径，或用 ../ 表示上一级目录"
+      "zh-CN": "输入绝对路径，或用 ../ 表示上一级文件夹"
     },
     "settings-image-custom-invalid": {
       "args": [],
@@ -11410,7 +11880,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Choose a path inside this workspace. Use ../ to go up a folder.",
-      "zh-CN": "目录需在工作区内，可用 ../ 表示上一级目录"
+      "zh-CN": "文件夹需在工作区内，可用 ../ 表示上一级文件夹"
     },
     "settings-image-details": {
       "args": [],
@@ -11422,13 +11892,13 @@
       "args": [],
       "domain": "settings",
       "en-US": "Document folder",
-      "zh-CN": "文档所在目录"
+      "zh-CN": "文档所在文件夹"
     },
     "settings-image-document-folder": {
       "args": [],
       "domain": "settings",
       "en-US": "Document subfolder",
-      "zh-CN": "文档子目录"
+      "zh-CN": "文档子文件夹"
     },
     "settings-image-escape-url": {
       "args": [],
@@ -11446,7 +11916,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Folder",
-      "zh-CN": "目录"
+      "zh-CN": "文件夹"
     },
     "settings-image-folder-desc": {
       "args": [],
@@ -11458,7 +11928,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Enter a subfolder name",
-      "zh-CN": "请输入子目录名称"
+      "zh-CN": "请输入子文件夹名称"
     },
     "settings-image-global-desc": {
       "args": [],
@@ -11469,13 +11939,13 @@
     "settings-image-insert-action": {
       "args": [],
       "domain": "settings",
-      "en-US": "Local Images",
+      "en-US": "Copy Local Images",
       "zh-CN": "插入本地图片"
     },
     "settings-image-insert-action-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "External images come from outside the workspace.",
+      "en-US": "Copy inserted images into your image folder. External means outside the workspace.",
       "zh-CN": "外部图片指工作区以外的图片。"
     },
     "settings-image-insert-always": {
@@ -11578,7 +12048,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Select a subfolder of the current note’s folder.",
-      "zh-CN": "请选择当前文档所在目录下的子文件夹。"
+      "zh-CN": "请选择当前文档所在文件夹下的子文件夹。"
     },
     "settings-image-pick-invalid": {
       "args": [],
@@ -11602,7 +12072,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Enter a valid folder",
-      "zh-CN": "请输入有效目录"
+      "zh-CN": "请输入有效文件夹"
     },
     "settings-image-restore-scope": {
       "args": [],
@@ -11645,6 +12115,18 @@
       "domain": "settings",
       "en-US": "Only user settings can authorize uploads. Confirm each upload by default.",
       "zh-CN": "仅用户设置可授权上传。默认每次发送前确认。"
+    },
+    "settings-image-upload-keep-local": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Keep Local Copy",
+      "zh-CN": "保留本地副本"
+    },
+    "settings-image-upload-keep-local-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Keep attachment copies created on paste or drop after automatic upload succeeds. Existing source files and failed uploads are always kept.",
+      "zh-CN": "自动上传成功后仍保留粘贴或拖入生成的附件副本。已有原件和上传失败的文件始终保留。"
     },
     "settings-image-upload-port": {
       "args": [],
@@ -11698,7 +12180,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Workspace subfolder",
-      "zh-CN": "工作区子目录"
+      "zh-CN": "工作区子文件夹"
     },
     "settings-image-workspace-name": {
       "args": [],
@@ -11715,32 +12197,32 @@
     "settings-import-localize-images-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Save linked web images into workspace attachments when importing",
-      "zh-CN": "自动将外部文档中的网络图片保存到工作区附件目录"
+      "en-US": "Inactive in desktop import. Remote image URLs are always kept as-is.",
+      "zh-CN": "当前桌面导入不生效，始终离线导入并保留网络图片链接。"
     },
     "settings-import-open-after": {
       "args": [],
       "domain": "settings",
-      "en-US": "Open Folder After Import",
-      "zh-CN": "导入后打开目录"
+      "en-US": "Open the first note after import",
+      "zh-CN": "导入后打开首篇文档"
     },
     "settings-import-open-after-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Automatically open the destination folder once import finishes",
-      "zh-CN": "导入完成后自动打开目标文件夹"
+      "en-US": "You can change this for each import before confirming.",
+      "zh-CN": "每次导入可在确认前单独调整"
     },
     "settings-insert-final-newline": {
       "args": [],
       "domain": "settings",
-      "en-US": "Insert Final Newline",
-      "zh-CN": "末尾自动补换行"
+      "en-US": "Insert Final Newline on Save",
+      "zh-CN": "保存时补齐文末换行符"
     },
     "settings-insert-final-newline-desc": {
       "args": [],
       "domain": "settings",
       "en-US": "Add a missing newline at the end of the file on save",
-      "zh-CN": "末尾缺少换行符时，在保存时补上"
+      "zh-CN": "文件末尾缺少换行符时，在保存时自动补上"
     },
     "settings-install-cli": {
       "args": [],
@@ -11861,12 +12343,6 @@
       "en-US": "Follow System",
       "zh-CN": "跟随系统"
     },
-    "settings-language-menu-desc": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Restart Plinth for the macOS menu bar to use this language",
-      "zh-CN": "重启 Plinth 后，菜单栏将使用此语言"
-    },
     "settings-layout-preset": {
       "args": [],
       "domain": "settings",
@@ -11876,68 +12352,32 @@
     "settings-layout-preset-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Switch between Minimal, Document, and Workbench layouts",
-      "zh-CN": "一键切换极简、文档或工作台布局"
+      "en-US": "Minimal shows only the editor; Standard adds the sidebar; Full keeps the sidebar, tab bar, and status bar",
+      "zh-CN": "简洁仅保留编辑区；标准显示侧边栏；完整常驻侧边栏、标签栏与状态栏"
     },
     "settings-layout-preset-document": {
       "args": [],
       "domain": "settings",
-      "en-US": "Document",
-      "zh-CN": "清透文档"
+      "en-US": "Standard",
+      "zh-CN": "标准"
     },
     "settings-layout-preset-minimal": {
       "args": [],
       "domain": "settings",
       "en-US": "Minimal",
-      "zh-CN": "极简沉浸"
+      "zh-CN": "简洁"
     },
     "settings-layout-preset-workbench": {
       "args": [],
       "domain": "settings",
-      "en-US": "Workbench",
-      "zh-CN": "全面工作台"
+      "en-US": "Full",
+      "zh-CN": "完整"
     },
     "settings-letter-spacing": {
       "args": [],
       "domain": "settings",
       "en-US": "Letter Spacing",
       "zh-CN": "字间距"
-    },
-    "settings-letter-spacing-normal": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Normal",
-      "zh-CN": "标准"
-    },
-    "settings-letter-spacing-tight": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Tight",
-      "zh-CN": "紧凑"
-    },
-    "settings-letter-spacing-tighter": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Tighter",
-      "zh-CN": "极紧"
-    },
-    "settings-letter-spacing-wide": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Wide",
-      "zh-CN": "宽松"
-    },
-    "settings-letter-spacing-wider": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Wider",
-      "zh-CN": "较宽"
-    },
-    "settings-letter-spacing-widest": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Widest",
-      "zh-CN": "极宽"
     },
     "settings-light-theme": {
       "args": [],
@@ -11950,42 +12390,6 @@
       "domain": "settings",
       "en-US": "Line Height",
       "zh-CN": "行高"
-    },
-    "settings-line-height-loose": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Loose",
-      "zh-CN": "很宽"
-    },
-    "settings-line-height-none": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "None",
-      "zh-CN": "极紧"
-    },
-    "settings-line-height-normal": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Normal",
-      "zh-CN": "标准"
-    },
-    "settings-line-height-relaxed": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Relaxed",
-      "zh-CN": "宽松"
-    },
-    "settings-line-height-snug": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Snug",
-      "zh-CN": "偏紧"
-    },
-    "settings-line-height-tight": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Tight",
-      "zh-CN": "紧凑"
     },
     "settings-line-numbers": {
       "args": [],
@@ -12003,7 +12407,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Sparse in Markdown source with hover reveal by default; code and diff views always show all lines",
-      "zh-CN": "写作源码默认稀疏显示并在悬停行号栏时显影；代码文件与差异视图始终逐行"
+      "zh-CN": "Markdown 源码默认隔行显示行号，鼠标移入行号栏时显示全部；代码文件与对比视图始终逐行显示"
     },
     "settings-line-numbers-off": {
       "args": [],
@@ -12059,7 +12463,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Local logs directory is unavailable in this environment",
-      "zh-CN": "当前运行环境无可用本地日志目录"
+      "zh-CN": "当前运行环境无可用本地日志文件夹"
     },
     "settings-markdown-auto-pair": {
       "args": [],
@@ -12136,8 +12540,34 @@
     "settings-markdown-collapsible-headings-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Show fold toggles next to Markdown headings (H1–H6) with nested folding and per-document state",
-      "zh-CN": "在 Markdown 标题旁显示折叠按钮，支持 H1–H6 嵌套收起与展开并记住每篇文档的折叠状态"
+      "en-US": "Fold H1–H6 sections; fold state is saved per document",
+      "zh-CN": "按 H1–H6 嵌套折叠章节，并按文档记住状态"
+    },
+    "settings-markdown-default-view": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Default Writing View",
+      "zh-CN": "默认写作视图"
+    },
+    "settings-markdown-default-view-desc": {
+      "args": [
+        "platform"
+      ],
+      "domain": "settings",
+      "en-US": "{ $platform ->\n        [macos] Initial view for new or opened Markdown notes. Press ⌘/ to switch the current note.\n       *[other] Initial view for new or opened Markdown notes. Press Ctrl+/ to switch the current note.\n    }",
+      "zh-CN": "{ $platform ->\n        [macos] 新建或打开 Markdown 文档时的初始视图，可按 ⌘/ 切换当前文档\n       *[other] 新建或打开 Markdown 文档时的初始视图，可按 Ctrl+/ 切换当前文档\n    }"
+    },
+    "settings-markdown-default-view-rich": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Live Preview",
+      "zh-CN": "实时预览"
+    },
+    "settings-markdown-default-view-source": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Source",
+      "zh-CN": "源码"
     },
     "settings-markdown-diagram-collapse-tall": {
       "args": [],
@@ -12263,7 +12693,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Wiki Links ([[Note]])",
-      "zh-CN": "双链（[[笔记]]）"
+      "zh-CN": "笔记双链（[[笔记]]）"
     },
     "settings-markdown-ext-wiki-links-desc": {
       "args": [],
@@ -12328,26 +12758,26 @@
     "settings-markdown-front-matter-view": {
       "args": [],
       "domain": "settings",
-      "en-US": "Front Matter Display",
-      "zh-CN": "属性头显示"
+      "en-US": "Properties Display",
+      "zh-CN": "文档属性显示"
     },
     "settings-markdown-front-matter-view-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "How YAML front matter renders at the top of a note",
-      "zh-CN": "选择文档顶部 YAML 属性的展示形式"
+      "en-US": "YAML front matter at the top of a note",
+      "zh-CN": "笔记顶部的 YAML 文档属性"
     },
     "settings-markdown-hide-empty-front-matter": {
       "args": [],
       "domain": "settings",
       "en-US": "Hide Empty Properties",
-      "zh-CN": "隐藏空属性头"
+      "zh-CN": "隐藏空白属性栏"
     },
     "settings-markdown-hide-empty-front-matter-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Hide the top panel when YAML front matter has no fields",
-      "zh-CN": "文档顶部的 YAML 属性为空时不显示面板"
+      "en-US": "Hide the properties panel when a note has no fields",
+      "zh-CN": "笔记顶部没有填写任何属性时不显示属性面板"
     },
     "settings-markdown-hide-syntax": {
       "args": [],
@@ -12358,8 +12788,44 @@
     "settings-markdown-hide-syntax-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Hide raw syntax characters (*, #, link URLs) while writing in rich text; edit links and math with popovers",
-      "zh-CN": "富文本写作时隐藏星号、井号、链接地址等原始语法符号，点击链接或公式通过浮层编辑"
+      "en-US": "Hide raw syntax characters (*, #, link URLs) in Live Preview; edit links and math with popovers",
+      "zh-CN": "实时预览写作时隐藏星号、井号、链接地址等语法符号，点击链接或公式通过浮层编辑"
+    },
+    "settings-markdown-indent-four": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "4 spaces",
+      "zh-CN": "4 空格"
+    },
+    "settings-markdown-indent-size": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Indentation Spaces",
+      "zh-CN": "缩进空格数"
+    },
+    "settings-markdown-indent-size-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Spaces inserted per Tab level in Markdown lists, code blocks, and source mode",
+      "zh-CN": "Markdown 列表、代码块及源码模式下每级缩进使用的空格数"
+    },
+    "settings-markdown-indent-two": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "2 spaces",
+      "zh-CN": "2 空格"
+    },
+    "settings-markdown-input-trace": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Markdown input trace",
+      "zh-CN": "Markdown 操作记录"
+    },
+    "settings-markdown-input-trace-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show the last four actions and their results at the bottom right. Excludes text and clipboard content. Clears on document switch.",
+      "zh-CN": "在编辑区右下角显示最近四次操作及结果。不记录文字或剪贴板内容，切换文档时清空。"
     },
     "settings-markdown-layout-guides": {
       "args": [],
@@ -12456,14 +12922,14 @@
     "settings-markdown-preserve-line-breaks": {
       "args": [],
       "domain": "settings",
-      "en-US": "Preserve Line Breaks",
-      "zh-CN": "保留换行"
+      "en-US": "Single-Enter Line Breaks",
+      "zh-CN": "单次回车直接换行"
     },
     "settings-markdown-preserve-line-breaks-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Show single newlines as line breaks; off folds them per CommonMark",
-      "zh-CN": "将单个回车直接显示为换行；关闭后按标准规则合并为段落空格"
+      "en-US": "Show single Enter presses as line breaks; when off, single newlines join into one paragraph",
+      "zh-CN": "将正文中的单个回车直接显示为换行；关闭后需空一行才分段"
     },
     "settings-markdown-shortcuts": {
       "args": [],
@@ -12510,8 +12976,8 @@
     "settings-markdown-strict-mode-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Follow standard CommonMark + GFM rules and disable extensions below",
-      "zh-CN": "严格遵循 CommonMark 与 GFM 标准，启用后将停用下方扩展语法"
+      "en-US": "Follow standard CommonMark + GFM rules; pauses highlight, super/subscript, wiki links, callouts, and other extensions below without erasing your preferences",
+      "zh-CN": "严格遵循 CommonMark 与 GFM 标准；启用后暂停高亮、上下标、双链、提示块等扩展语法，关闭后恢复原偏好"
     },
     "settings-markdown-tab-escape": {
       "args": [],
@@ -12522,7 +12988,7 @@
     "settings-markdown-tab-escape-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Press Tab to jump past closing formatting marks or pairs",
+      "en-US": "Press Tab or Shift+Tab to jump out of bold, code, math, or paired marks",
       "zh-CN": "按 Tab / Shift+Tab 跳出加粗、代码、公式或配对符号"
     },
     "settings-markdown-table-horizontal-scroll": {
@@ -12552,14 +13018,14 @@
     "settings-markdown-text-replacements": {
       "args": [],
       "domain": "settings",
-      "en-US": "Text Replacements",
-      "zh-CN": "文本替换"
+      "en-US": "Smart Symbols",
+      "zh-CN": "符号自动替换"
     },
     "settings-markdown-text-replacements-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Automatically expand short sequences like ..., ->, !=, and (c) into symbols",
-      "zh-CN": "将 ...、->、!=、(c) 等短序列自动替换为对应排版符号"
+      "en-US": "Automatically turn ..., ->, !=, and (c) into …, →, ≠, and ©",
+      "zh-CN": "输入 ...、->、!=、(c) 等组合时自动替换为 …、→、≠、© 等符号"
     },
     "settings-markdown-typewriter": {
       "args": [],
@@ -12601,7 +13067,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Animate folders, search results and folded text as they open or close",
-      "zh-CN": "平滑展开或收起目录、搜索结果和折叠的文本"
+      "zh-CN": "平滑展开或收起文件夹、搜索结果和折叠的文本"
     },
     "settings-motion-highlight": {
       "args": [],
@@ -12699,6 +13165,18 @@
       "en-US": "Slide cells aside when you drag a row or column",
       "zh-CN": "拖动行或列时，其他单元格平滑让位"
     },
+    "settings-native-menus": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Native menus",
+      "zh-CN": "原生菜单"
+    },
+    "settings-native-menus-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Use macOS system menus for context menus and dropdowns; turn off to use themed in-app menus",
+      "zh-CN": "右键菜单与下拉选项使用 macOS 系统菜单；关闭后改用跟随主题的应用内菜单"
+    },
     "settings-network-proxy": {
       "args": [],
       "domain": "settings",
@@ -12714,8 +13192,8 @@
     "settings-network-proxy-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Used for update checks, remote images, and sync",
-      "zh-CN": "用于检查更新、加载网络图片和同步"
+      "en-US": "Used for updates, online fonts, remote images, and sync (local image uploaders connect directly)",
+      "zh-CN": "用于更新、在线字体、网络图片和同步（本机图床工具始终直连）"
     },
     "settings-network-proxy-direct": {
       "args": [],
@@ -12756,8 +13234,8 @@
     "settings-open-folder": {
       "args": [],
       "domain": "settings",
-      "en-US": "Open Another Folder",
-      "zh-CN": "打开新文件夹"
+      "en-US": "Opening Another Folder",
+      "zh-CN": "打开其他文件夹时"
     },
     "settings-open-folder-ask": {
       "args": [],
@@ -12787,13 +13265,13 @@
       "args": [],
       "domain": "settings",
       "en-US": "Open Logs Directory",
-      "zh-CN": "打开日志目录"
+      "zh-CN": "打开日志文件夹"
     },
     "settings-open-logs-dir-btn": {
       "args": [],
       "domain": "settings",
       "en-US": "Open Folder",
-      "zh-CN": "打开目录"
+      "zh-CN": "打开文件夹"
     },
     "settings-open-logs-dir-desc": {
       "args": [],
@@ -12805,7 +13283,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Open Folder…",
-      "zh-CN": "打开目录…"
+      "zh-CN": "打开文件夹…"
     },
     "settings-open-templates-folder": {
       "args": [],
@@ -12817,25 +13295,13 @@
       "args": [],
       "domain": "settings",
       "en-US": "Open Folder",
-      "zh-CN": "打开目录"
+      "zh-CN": "打开文件夹"
     },
     "settings-open-templates-folder-desc": {
       "args": [],
       "domain": "settings",
       "en-US": "Reveal the resolved templates folder in your file manager (creates templates/ if missing).",
-      "zh-CN": "在文件管理器中打开当前模板目录（若不存在则创建 templates/）。"
-    },
-    "settings-outline": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Outline",
-      "zh-CN": "大纲"
-    },
-    "settings-outline-desc": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Show a hoverable, pinnable heading outline in the left margin of Markdown documents",
-      "zh-CN": "在 Markdown 文档左侧边距显示可悬停展开与固定停靠的标题大纲"
+      "zh-CN": "在文件管理器中打开当前模板文件夹（若不存在则创建 templates/）。"
     },
     "settings-page-about": {
       "args": [],
@@ -12933,42 +13399,6 @@
       "en-US": "Paragraph Spacing",
       "zh-CN": "段落间距"
     },
-    "settings-paragraph-spacing-loose": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Loose",
-      "zh-CN": "很宽"
-    },
-    "settings-paragraph-spacing-none": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "None",
-      "zh-CN": "无"
-    },
-    "settings-paragraph-spacing-normal": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Normal",
-      "zh-CN": "标准"
-    },
-    "settings-paragraph-spacing-relaxed": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Relaxed",
-      "zh-CN": "宽松"
-    },
-    "settings-paragraph-spacing-snug": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Snug",
-      "zh-CN": "偏紧"
-    },
-    "settings-paragraph-spacing-tight": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Tight",
-      "zh-CN": "紧凑"
-    },
     "settings-paste-html-as-markdown": {
       "args": [],
       "domain": "settings",
@@ -13065,7 +13495,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "The recovery folder changed. Check again.",
-      "zh-CN": "恢复目录已变化，请重新检查"
+      "zh-CN": "恢复文件夹已变化，请重新检查"
     },
     "settings-recovery-confirm": {
       "args": [
@@ -13074,6 +13504,18 @@
       "domain": "settings",
       "en-US": "Move { $count } old recovery copies to the system trash?",
       "zh-CN": "将 { $count } 份旧恢复副本移入系统废纸篓？"
+    },
+    "settings-recovery-copies": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Manage Recovery Copies",
+      "zh-CN": "管理恢复副本"
+    },
+    "settings-recovery-copies-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Inspect originals saved before overwriting, sync copies, or clean up copies older than 30 days",
+      "zh-CN": "查看覆盖前保留的磁盘原件、同步副本，或清理超过 30 天的旧副本"
     },
     "settings-recovery-detail": {
       "args": [],
@@ -13150,8 +13592,8 @@
     "settings-reset-warnings": {
       "args": [],
       "domain": "settings",
-      "en-US": "Reset Warnings",
-      "zh-CN": "重置所有警告"
+      "en-US": "Reset Prompts & Warnings",
+      "zh-CN": "重置确认与询问提示"
     },
     "settings-reset-warnings-btn": {
       "args": [],
@@ -13162,14 +13604,14 @@
     "settings-reset-warnings-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Show confirmation dialogs again even if “Don’t ask again” was checked",
-      "zh-CN": "重新显示之前勾选「不再询问」的提示"
+      "en-US": "Reset delete, close, drag, and folder or file drop choices back to Always Ask",
+      "zh-CN": "将删除、关闭、拖放以及打开或拖入文件夹/文件的行为恢复为每次询问"
     },
     "settings-reset-warnings-toast": {
       "args": [],
       "domain": "settings",
-      "en-US": "All confirmation dialogs have been restored",
-      "zh-CN": "已恢复所有确认提示框"
+      "en-US": "Reset confirmation and drop prompts to Ask",
+      "zh-CN": "已将确认与拖放提示恢复为每次询问"
     },
     "settings-restore-window": {
       "args": [],
@@ -13225,12 +13667,6 @@
       "en-US": "Language & Windows",
       "zh-CN": "语言与窗口"
     },
-    "settings-section-cjk-typography": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "CJK Typography",
-      "zh-CN": "中文排版"
-    },
     "settings-section-clipboard": {
       "args": [],
       "domain": "settings",
@@ -13267,11 +13703,11 @@
       "en-US": "External Tools",
       "zh-CN": "外部工具"
     },
-    "settings-section-focus-flow": {
+    "settings-section-focus-and-proofing": {
       "args": [],
       "domain": "settings",
-      "en-US": "Focus & Typewriter",
-      "zh-CN": "专注与打字机"
+      "en-US": "Focus & Proofing",
+      "zh-CN": "专注与拼写"
     },
     "settings-section-icons": {
       "args": [],
@@ -13290,12 +13726,6 @@
       "domain": "settings",
       "en-US": "Import Defaults",
       "zh-CN": "导入默认设置"
-    },
-    "settings-section-input-assistance": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Typing Assistance",
-      "zh-CN": "输入辅助"
     },
     "settings-section-interface": {
       "args": [],
@@ -13318,14 +13748,14 @@
     "settings-section-markdown-extensions": {
       "args": [],
       "domain": "settings",
-      "en-US": "Inline Syntax",
-      "zh-CN": "行内语法"
+      "en-US": "Extensions & Compatibility",
+      "zh-CN": "扩展语法与兼容"
     },
     "settings-section-markdown-front-matter": {
       "args": [],
       "domain": "settings",
-      "en-US": "YAML Front Matter",
-      "zh-CN": "YAML 属性头"
+      "en-US": "Document Properties",
+      "zh-CN": "文档属性"
     },
     "settings-section-markdown-math": {
       "args": [],
@@ -13342,8 +13772,8 @@
     "settings-section-markdown-syntax": {
       "args": [],
       "domain": "settings",
-      "en-US": "Syntax & Formatting",
-      "zh-CN": "语法与格式"
+      "en-US": "Writing & Headings",
+      "zh-CN": "写作与标题习惯"
     },
     "settings-section-motion": {
       "args": [],
@@ -13363,6 +13793,24 @@
       "en-US": "Operating System",
       "zh-CN": "操作系统"
     },
+    "settings-section-pairing-shortcuts": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Pairing & Shortcuts",
+      "zh-CN": "自动配对与快捷输入"
+    },
+    "settings-section-privacy": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Privacy",
+      "zh-CN": "隐私"
+    },
+    "settings-section-punctuation-spacing": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Punctuation & Spacing",
+      "zh-CN": "标点与空格优化"
+    },
     "settings-section-remote-images": {
       "args": [],
       "domain": "settings",
@@ -13375,29 +13823,23 @@
       "en-US": "Saving & Recovery",
       "zh-CN": "保存与恢复"
     },
-    "settings-section-smart-punctuation": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Smart Punctuation & Replacements",
-      "zh-CN": "智能标点与文本替换"
-    },
     "settings-section-source-diff": {
       "args": [],
       "domain": "settings",
       "en-US": "Source & Diff",
       "zh-CN": "源码与差异对比"
     },
-    "settings-section-spell-check": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Spell Check",
-      "zh-CN": "拼写检查"
-    },
     "settings-section-status-bar": {
       "args": [],
       "domain": "settings",
       "en-US": "Status Bar",
       "zh-CN": "状态栏"
+    },
+    "settings-section-surfaces": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Workspace Appearance",
+      "zh-CN": "工作区外观"
     },
     "settings-section-sync-folders": {
       "args": [],
@@ -13471,17 +13913,17 @@
       "en-US": "Customize themes",
       "zh-CN": "主题定制"
     },
+    "settings-section-tree": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Sidebar",
+      "zh-CN": "侧栏"
+    },
     "settings-section-tree-filters": {
       "args": [],
       "domain": "settings",
       "en-US": "File Tree & Filters",
       "zh-CN": "文件树与筛选"
-    },
-    "settings-section-tree-outline": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Sidebar & Outline",
-      "zh-CN": "侧栏与大纲"
     },
     "settings-section-typography": {
       "args": [],
@@ -13561,11 +14003,17 @@
       "en-US": "Move Plinth to Applications first to install the command",
       "zh-CN": "需先将 Plinth 移入「应用程序」文件夹后再安装"
     },
+    "settings-show-file-icons": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show File Icons",
+      "zh-CN": "显示文件图标"
+    },
     "settings-sidebar-density": {
       "args": [],
       "domain": "settings",
-      "en-US": "Sidebar & Outline Density",
-      "zh-CN": "侧栏与大纲密度"
+      "en-US": "Sidebar Density",
+      "zh-CN": "侧栏密度"
     },
     "settings-sidebar-density-comfortable": {
       "args": [],
@@ -13582,20 +14030,14 @@
     "settings-sidebar-density-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Adjust vertical spacing across sidebar tree and document outline rows",
-      "zh-CN": "调节侧栏文件树与文档大纲行的纵向紧凑程度"
+      "en-US": "Adjust vertical spacing between file tree rows",
+      "zh-CN": "调节侧栏文件树的行间距"
     },
     "settings-sidebar-surface": {
       "args": [],
       "domain": "settings",
-      "en-US": "Sidebar surface",
-      "zh-CN": "侧栏样式"
-    },
-    "settings-sidebar-surface-desc": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Choose the docked sidebar style. The temporary sidebar stays floating",
-      "zh-CN": "选择固定侧栏的外观，临时侧栏保持浮动"
+      "en-US": "Left sidebar",
+      "zh-CN": "左侧栏"
     },
     "settings-sidebar-transparency": {
       "args": [],
@@ -13615,10 +14057,22 @@
       "en-US": "Frost the workspace sidebar, window frame, and settings sidebar. Turns off in full screen or when Reduce Transparency is on.",
       "zh-CN": "用于工作区侧栏、窗口外缘和设置侧栏。全屏或开启「降低透明度」时停用。"
     },
+    "settings-source-diff-entry": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Source & Diff Editing",
+      "zh-CN": "源码与差异编辑"
+    },
+    "settings-source-diff-entry-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Font, tab width, line numbers, wrap, and diff view",
+      "zh-CN": "字体、缩进、行号、自动换行与对比视图"
+    },
     "settings-source-diff-reset": {
       "args": [],
       "domain": "settings",
-      "en-US": "Reset",
+      "en-US": "Reset Defaults",
       "zh-CN": "恢复默认"
     },
     "settings-spell-auto-correct": {
@@ -13630,8 +14084,8 @@
     "settings-spell-auto-correct-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Automatically correct common English typos while typing (single-step undoable)",
-      "zh-CN": "输入英文单词时按词典自动更正常见拼写错误，可单步撤销"
+      "en-US": "Correct common typos while typing, independently of spell check. Undo once to restore.",
+      "zh-CN": "输入时更正常见拼写错误，独立于拼写检查，可单步撤销。"
     },
     "settings-spell-check": {
       "args": [],
@@ -13642,8 +14096,8 @@
     "settings-spell-check-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Underline misspelled English words; skips code, links, and CJK",
-      "zh-CN": "标注疑似英文拼写错误，自动跳过中文、代码和链接"
+      "en-US": "Check American English offline. Underlining never changes your text.",
+      "zh-CN": "离线检查美式英语。标线不会修改原文。"
     },
     "settings-spell-dict": {
       "args": [],
@@ -13654,8 +14108,8 @@
     "settings-spell-dict-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Words always accepted as valid, separated by commas",
-      "zh-CN": "始终视为正确拼写的词汇，用逗号分隔"
+      "en-US": "Right-click an underlined word to add it. Separate words with commas.",
+      "zh-CN": "右键点击标线词可加入词典。多个词用逗号分隔。"
     },
     "settings-spell-dict-placeholder": {
       "args": [],
@@ -13672,8 +14126,8 @@
     "settings-startup-behavior-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Choose what opens when launching without a file or folder argument",
-      "zh-CN": "选择直接启动应用时打开的内容"
+      "en-US": "Applies when launching Plinth without opening a specific file or folder",
+      "zh-CN": "直接启动应用（未指定文件或文件夹）时生效"
     },
     "settings-startup-behavior-restore-files-and-folders": {
       "args": [],
@@ -13696,14 +14150,14 @@
     "settings-status-bar-auto-fade": {
       "args": [],
       "domain": "settings",
-      "en-US": "Dim When Idle",
-      "zh-CN": "闲时淡化"
+      "en-US": "Auto-Dim When Idle",
+      "zh-CN": "自动半透明"
     },
     "settings-status-bar-auto-fade-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Move the pointer over the floating bar to bring it back into focus",
-      "zh-CN": "鼠标移到悬浮栏上时恢复清晰"
+      "en-US": "Fade the floating status bar while idle; hover to restore",
+      "zh-CN": "未操作时降低悬浮状态栏透明度，鼠标移入后恢复"
     },
     "settings-status-bar-entry": {
       "args": [],
@@ -13714,8 +14168,8 @@
     "settings-status-bar-entry-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Visibility, word count unit, reading time, and auto-fade",
-      "zh-CN": "显示模式、字数单位、阅读时间与自动淡出"
+      "en-US": "Visibility, word count unit, reading time, and auto-dim",
+      "zh-CN": "显示模式、字数单位、阅读时间与自动半透明"
     },
     "settings-status-bar-mode": {
       "args": [],
@@ -13900,8 +14354,8 @@
     "settings-studio-reroll": {
       "args": [],
       "domain": "settings",
-      "en-US": "Reroll",
-      "zh-CN": "重随"
+      "en-US": "Shuffle",
+      "zh-CN": "换一组"
     },
     "settings-studio-save": {
       "args": [],
@@ -13962,8 +14416,8 @@
     "settings-studio-section-layers": {
       "args": [],
       "domain": "settings",
-      "en-US": "Multi-Layer Harmonious Mixer",
-      "zh-CN": "多层级和谐随机器"
+      "en-US": "Random Color Mixer",
+      "zh-CN": "随机配色组合"
     },
     "settings-studio-section-metrics": {
       "args": [],
@@ -14040,8 +14494,8 @@
     "settings-studio-tab-recipes": {
       "args": [],
       "domain": "settings",
-      "en-US": "Recipes",
-      "zh-CN": "配方混合"
+      "en-US": "Generator",
+      "zh-CN": "配色生成"
     },
     "settings-studio-tab-source": {
       "args": [],
@@ -14094,8 +14548,8 @@
     "settings-surface-card": {
       "args": [],
       "domain": "settings",
-      "en-US": "Card",
-      "zh-CN": "卡片"
+      "en-US": "Inset",
+      "zh-CN": "内嵌"
     },
     "settings-surface-flat": {
       "args": [],
@@ -14106,7 +14560,7 @@
     "settings-surface-theme": {
       "args": [],
       "domain": "settings",
-      "en-US": "Theme",
+      "en-US": "Follow Theme",
       "zh-CN": "跟随主题"
     },
     "settings-sync-add-folder": {
@@ -14143,7 +14597,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Create or open a Plinth folder in iCloud Drive, synced automatically by the system",
-      "zh-CN": "在 iCloud 云盘中创建或打开 Plinth 目录，由系统自动同步"
+      "zh-CN": "在 iCloud 云盘中创建或打开 Plinth 文件夹，由系统自动同步"
     },
     "settings-sync-channel-git": {
       "args": [],
@@ -14202,8 +14656,8 @@
     "settings-sync-conflict-policy-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Auto-merge non-overlapping disk or sync changes when possible",
-      "zh-CN": "外部或云端改动命中同一笔记时是否自动三方合并"
+      "en-US": "Merge non-overlapping disk or sync edits automatically; overlapping edits create a conflict copy or ask",
+      "zh-CN": "外部或同步改动不重叠时自动合并；发生重叠时保留冲突副本或询问处理"
     },
     "settings-sync-demo-no-workspace": {
       "args": [],
@@ -14232,7 +14686,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "No favorite folders yet. Add iCloud Drive or a local folder below.",
-      "zh-CN": "暂无常用文件夹，可在下方添加 iCloud 云盘或本地目录"
+      "zh-CN": "暂无常用文件夹，可在下方添加 iCloud 云盘或本地文件夹"
     },
     "settings-sync-form-bucket-or-repo": {
       "args": [],
@@ -14267,8 +14721,8 @@
     "settings-sync-form-e2ee-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Encrypt objects locally before uploading to remote storage",
-      "zh-CN": "上传前在本地加密文档与附件内容"
+      "en-US": "Encrypt files locally before uploading. Requires a passphrase in sync-credentials.json; lost passphrases cannot be recovered.",
+      "zh-CN": "上传前在本地加密文档与附件。需在 sync-credentials.json 中配置口令，遗失口令无法恢复远端数据。"
     },
     "settings-sync-form-enabled": {
       "args": [],
@@ -14279,8 +14733,8 @@
     "settings-sync-form-enabled-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Sync this workspace when running manual or scheduled sync",
-      "zh-CN": "触发手动或定时同步时包含当前工作区"
+      "en-US": "Allow Sync Now and sync commands to run for this workspace",
+      "zh-CN": "允许对此工作区执行「立即同步」和同步命令"
     },
     "settings-sync-form-prefix-or-branch": {
       "args": [],
@@ -14315,8 +14769,8 @@
     "settings-sync-form-remote-url-placeholder": {
       "args": [],
       "domain": "settings",
-      "en-US": "https://s3.example.com or WebDAV URL",
-      "zh-CN": "https://s3.example.com 或 WebDAV URL"
+      "en-US": "https://s3.example.com",
+      "zh-CN": "https://s3.example.com"
     },
     "settings-sync-form-remove": {
       "args": [],
@@ -14405,7 +14859,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Run the configured Git or E2EE sync channel for this folder",
-      "zh-CN": "按当前目录绑定的 Git 或端到端加密通道执行同步"
+      "zh-CN": "按当前文件夹绑定的 Git 或端到端加密通道执行同步"
     },
     "settings-sync-pin-label": {
       "args": [],
@@ -14530,7 +14984,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "View cloud-drive detection and favorite folders; click to copy summary",
-      "zh-CN": "查看当前工作区云盘状态与常用目录数，点击可复制摘要"
+      "zh-CN": "查看当前工作区云盘状态与常用文件夹数，点击可复制摘要"
     },
     "settings-sync-unpin-label": {
       "args": [],
@@ -14559,8 +15013,8 @@
     "settings-tab-bar-mode-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Show breadcrumbs for one file, or always show the tab bar",
-      "zh-CN": "单文档显示路径，多文档时自动显示标签栏"
+      "en-US": "When set to Multi-Tab, a single file shows its path instead of a tab",
+      "zh-CN": "选「多文档」时，单文档仅显示路径栏"
     },
     "settings-tab-bar-mode-multi-only": {
       "args": [],
@@ -14577,25 +15031,19 @@
     "settings-tab-style": {
       "args": [],
       "domain": "settings",
-      "en-US": "Tab Style",
-      "zh-CN": "标签样式"
-    },
-    "settings-tab-style-desc": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "How tabs look when several documents are open: joined to the editor card or soft pills inside its top bar",
-      "zh-CN": "多个文档打开时标签的外观：与编辑卡片相连，或作为柔和胶囊嵌在卡片顶部"
+      "en-US": "Tabs",
+      "zh-CN": "标签页"
     },
     "settings-tab-style-joined": {
       "args": [],
       "domain": "settings",
       "en-US": "Joined",
-      "zh-CN": "连体"
+      "zh-CN": "书签"
     },
     "settings-tab-style-pill": {
       "args": [],
       "domain": "settings",
-      "en-US": "Pills",
+      "en-US": "Pill",
       "zh-CN": "胶囊"
     },
     "settings-tab-width": {
@@ -14607,8 +15055,26 @@
     "settings-tab-width-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Number of spaces per indent level in source mode and Markdown code blocks",
-      "zh-CN": "源码视图及 Markdown 代码块使用的缩进空格数"
+      "en-US": "Display width of tab characters and default indentation in plain-text or code files",
+      "zh-CN": "制表符显示宽度，以及纯文本与代码文件的默认缩进宽度"
+    },
+    "settings-telemetry": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Help Improve Plinth",
+      "zh-CN": "使用体验改进"
+    },
+    "settings-telemetry-blocked": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Your environment blocks reports even when this preference is on.",
+      "zh-CN": "当前环境已禁用统计，开启此选项也不会发送数据。"
+    },
+    "settings-telemetry-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Send usage statistics to help improve Plinth.",
+      "zh-CN": "发送使用统计，帮助我们改进 Plinth。"
     },
     "settings-template-date-format": {
       "args": [],
@@ -14634,17 +15100,29 @@
       "en-US": "Default format for { \"{{\" }time{ \"}}\" } and Insert Current Time (e.g. HH:mm).",
       "zh-CN": "用于 { \"{{\" }time{ \"}}\" } 与插入当前时间的默认格式（如 HH:mm）。"
     },
+    "settings-templates-entry": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Note Templates",
+      "zh-CN": "笔记模板"
+    },
+    "settings-templates-entry-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Template folder and default date/time formats",
+      "zh-CN": "模板存放文件夹以及日期与时间变量格式"
+    },
     "settings-templates-folder": {
       "args": [],
       "domain": "settings",
       "en-US": "Templates Folder",
-      "zh-CN": "模板目录"
+      "zh-CN": "模板文件夹"
     },
     "settings-templates-folder-absolute": {
       "args": [],
       "domain": "settings",
       "en-US": "Templates folder must be relative to the workspace.",
-      "zh-CN": "模板目录必须是相对于工作区的路径。"
+      "zh-CN": "模板文件夹必须是相对于工作区的路径。"
     },
     "settings-templates-folder-desc": {
       "args": [],
@@ -14656,19 +15134,19 @@
       "args": [],
       "domain": "settings",
       "en-US": "Templates folder path contains an invalid character.",
-      "zh-CN": "模板目录路径包含无效字符。"
+      "zh-CN": "模板文件夹路径包含无效字符。"
     },
     "settings-templates-folder-placeholder": {
       "args": [],
       "domain": "settings",
-      "en-US": "Auto (.templates / templates)",
-      "zh-CN": "自动识别（.templates / templates）"
+      "en-US": "Auto-detect",
+      "zh-CN": "自动识别"
     },
     "settings-templates-folder-traversal": {
       "args": [],
       "domain": "settings",
       "en-US": "Templates folder cannot contain \"..\".",
-      "zh-CN": "模板目录不能包含 “..”。"
+      "zh-CN": "模板文件夹不能包含 “..”。"
     },
     "settings-terminal-application-priority": {
       "args": [],
@@ -14743,8 +15221,8 @@
     "settings-terminal-module-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Enable the built-in terminal, its commands and its settings page",
-      "zh-CN": "启用内置终端、终端命令和终端设置页"
+      "en-US": "Show the terminal panel, commands, and settings. Turning off closes running terminal sessions.",
+      "zh-CN": "显示终端面板、命令与设置页。关闭后会立即结束正在运行的终端会话。"
     },
     "settings-terminal-option-as-meta": {
       "args": [],
@@ -14810,7 +15288,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Replace the default prompt with the folder, Git branch and exit status",
-      "zh-CN": "替换默认提示符，显示目录、Git 分支和退出状态"
+      "zh-CN": "替换默认提示符，显示文件夹、Git 分支和退出状态"
     },
     "settings-terminal-shell": {
       "args": [],
@@ -15032,7 +15510,7 @@
       ],
       "domain": "settings",
       "en-US": "This permanently deletes the local theme package { $id }. Any appearance using it will return to Default. Documents are unaffected.",
-      "zh-CN": "将永久删除本机主题包 { $id }。使用它的浅色或深色外观将恢复默认，文稿不受影响。"
+      "zh-CN": "将永久删除本机主题包 { $id }。使用它的浅色或深色外观将恢复默认，文档不受影响。"
     },
     "settings-theme-edit-file-btn": {
       "args": [],
@@ -15060,7 +15538,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Theme directory not found.",
-      "zh-CN": "找不到主题目录。"
+      "zh-CN": "找不到主题文件夹。"
     },
     "settings-theme-error-invalid-id": {
       "args": [
@@ -15074,7 +15552,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "theme.toml has no package directory.",
-      "zh-CN": "theme.toml 缺少所在的主题包目录。"
+      "zh-CN": "theme.toml 缺少所在的主题包文件夹。"
     },
     "settings-theme-error-not-package-dir": {
       "args": [
@@ -15082,13 +15560,13 @@
       ],
       "domain": "settings",
       "en-US": "{ $id } is not a theme package directory.",
-      "zh-CN": "{ $id } 不是有效的主题包目录。"
+      "zh-CN": "{ $id } 不是有效的主题包文件夹。"
     },
     "settings-theme-error-select-package": {
       "args": [],
       "domain": "settings",
       "en-US": "Select a .toml file or a theme package folder.",
-      "zh-CN": "请选择 .toml 文件或主题包目录。"
+      "zh-CN": "请选择 .toml 文件或主题包文件夹。"
     },
     "settings-theme-export": {
       "args": [],
@@ -15121,6 +15599,18 @@
       "domain": "settings",
       "en-US": "Current theme exported",
       "zh-CN": "已导出当前主题"
+    },
+    "settings-theme-files-entry": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Manage Local Themes",
+      "zh-CN": "管理本地主题"
+    },
+    "settings-theme-files-entry-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Customize online, import, export, or reset local theme files",
+      "zh-CN": "在线定制、导入、导出或恢复本地主题文件"
     },
     "settings-theme-import-changed": {
       "args": [],
@@ -15276,25 +15766,19 @@
       "args": [],
       "domain": "settings",
       "en-US": "Reveal in Folder",
-      "zh-CN": "打开所在目录"
+      "zh-CN": "打开所在文件夹"
     },
     "settings-theme-rhythm": {
       "args": [],
       "domain": "settings",
-      "en-US": "Reading rhythm",
-      "zh-CN": "阅读节奏"
+      "en-US": "Spacing Preset",
+      "zh-CN": "排版预设"
     },
     "settings-theme-rhythm-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Adjusts line spacing, paragraph gaps and width. Your manual settings take priority.",
-      "zh-CN": "调整行高、段距和栏宽。手动设置的值优先。"
-    },
-    "settings-theme-search-placeholder": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Search theme…",
-      "zh-CN": "搜索主题…"
+      "en-US": "Line spacing, paragraph gaps, and width bundled with the theme. Manual settings take priority.",
+      "zh-CN": "主题自带的行高、段距与正文宽度组合；手动修改的排版设置优先"
     },
     "settings-theme-shared": {
       "args": [],
@@ -15340,13 +15824,13 @@
       "args": [],
       "domain": "settings",
       "en-US": "Theme directory",
-      "zh-CN": "主题目录"
+      "zh-CN": "主题文件夹"
     },
     "settings-themes-open": {
       "args": [],
       "domain": "settings",
       "en-US": "Open folder",
-      "zh-CN": "打开目录"
+      "zh-CN": "打开文件夹"
     },
     "settings-title": {
       "args": [],
@@ -15357,8 +15841,8 @@
     "settings-trash-dest-permanent": {
       "args": [],
       "domain": "settings",
-      "en-US": "Delete",
-      "zh-CN": "永久"
+      "en-US": "Permanent",
+      "zh-CN": "永久删除"
     },
     "settings-trash-dest-system": {
       "args": [],
@@ -15381,8 +15865,32 @@
     "settings-trash-destination-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Move deleted files to system Trash, .trash/, or delete permanently",
-      "zh-CN": "删除条目时移至废纸篓、工作区 .trash/ 目录或直接删除"
+      "en-US": "Where deleted items go. Permanent deletion cannot be undone.",
+      "zh-CN": "选择删除后的去向。永久删除无法撤销。"
+    },
+    "settings-tree-double-click": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Double-Click File",
+      "zh-CN": "双击文件"
+    },
+    "settings-tree-double-click-current-window": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Current Window",
+      "zh-CN": "当前窗口"
+    },
+    "settings-tree-double-click-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Where a note opens when double-clicked in the sidebar file list",
+      "zh-CN": "在侧栏文件列表中双击笔记时的打开位置"
+    },
+    "settings-tree-double-click-new-window": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Single-File Window",
+      "zh-CN": "单文件窗口"
     },
     "settings-tree-menu-style": {
       "args": [],
@@ -15438,17 +15946,11 @@
       "en-US": "Sort Order",
       "zh-CN": "排序方式"
     },
-    "settings-tree-sort-order-desc": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "How folders and notes in the sidebar are ordered",
-      "zh-CN": "设置侧栏文件树按名称、修改时间或创建时间排列"
-    },
     "settings-trim-trailing": {
       "args": [],
       "domain": "settings",
       "en-US": "Trim Trailing Whitespace",
-      "zh-CN": "保存时清除行尾空白"
+      "zh-CN": "保存时删除行尾空格"
     },
     "settings-trim-trailing-desc": {
       "args": [],
@@ -15687,7 +16189,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Unknown installer type. Check the installation folder.",
-      "zh-CN": "无法识别安装类型，请检查安装目录"
+      "zh-CN": "无法识别安装类型，请检查安装文件夹"
     },
     "settings-updates-package-signature": {
       "args": [],
@@ -15971,6 +16473,140 @@
       "en-US": "Uninstalled the plinth command",
       "zh-CN": "已卸载 plinth 命令"
     },
+    "sidebar-drill-back": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Back",
+      "zh-CN": "返回"
+    },
+    "sidebar-links-all": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "All",
+      "zh-CN": "全部"
+    },
+    "sidebar-links-in": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "In",
+      "zh-CN": "入"
+    },
+    "sidebar-links-out": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Out",
+      "zh-CN": "出"
+    },
+    "sidebar-new-short": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "New",
+      "zh-CN": "新建"
+    },
+    "sidebar-tools-add": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Add property",
+      "zh-CN": "添加笔记属性"
+    },
+    "sidebar-tools-empty": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "No items",
+      "zh-CN": "暂无内容"
+    },
+    "sidebar-tools-folder": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open a folder to get started",
+      "zh-CN": "打开文件夹后可用"
+    },
+    "sidebar-tools-history": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Local History",
+      "zh-CN": "本地历史"
+    },
+    "sidebar-tools-incoming": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Backlinks",
+      "zh-CN": "反向链接"
+    },
+    "sidebar-tools-links": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Links",
+      "zh-CN": "关联"
+    },
+    "sidebar-tools-loading": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Reading notes…",
+      "zh-CN": "正在读取笔记…"
+    },
+    "sidebar-tools-move-left": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Move Left",
+      "zh-CN": "向左移动"
+    },
+    "sidebar-tools-move-right": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Move Right",
+      "zh-CN": "向右移动"
+    },
+    "sidebar-tools-outgoing": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Outgoing links",
+      "zh-CN": "当前笔记的链接"
+    },
+    "sidebar-tools-plugins": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Plugins",
+      "zh-CN": "插件"
+    },
+    "sidebar-tools-properties": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Properties",
+      "zh-CN": "属性"
+    },
+    "sidebar-tools-reset": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Reset Toolbar",
+      "zh-CN": "恢复默认工具栏"
+    },
+    "sidebar-tools-tags": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Tags",
+      "zh-CN": "标签"
+    },
+    "sidebar-tools-tooltip": {
+      "args": [
+        "name"
+      ],
+      "domain": "workspace",
+      "en-US": "{ $name } · Right-click to customize",
+      "zh-CN": "{ $name } · 右键调整工具栏"
+    },
+    "sidebar-tools-unsupported": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "View properties in source",
+      "zh-CN": "请在源码中查看属性"
+    },
+    "sidebar-tools-visible": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Visible tools",
+      "zh-CN": "显示的工具"
+    },
     "source-fence-preview": {
       "args": [],
       "domain": "editor",
@@ -15982,7 +16618,7 @@
         "lines"
       ],
       "domain": "editor",
-      "en-US": "Code block · { $lines } lines",
+      "en-US": "Code block · { $lines ->\n        [one] 1 line\n       *[other] { $lines } lines\n    }",
       "zh-CN": "代码块 · { $lines } 行"
     },
     "source-fold-tip-fence-lang": {
@@ -15991,7 +16627,7 @@
         "lines"
       ],
       "domain": "editor",
-      "en-US": "{ $lang } code block · { $lines } lines",
+      "en-US": "{ $lang } code block · { $lines ->\n        [one] 1 line\n       *[other] { $lines } lines\n    }",
       "zh-CN": "{ $lang } 代码块 · { $lines } 行"
     },
     "source-fold-tip-frontmatter": {
@@ -15999,7 +16635,7 @@
         "lines"
       ],
       "domain": "editor",
-      "en-US": "Frontmatter · { $lines } lines",
+      "en-US": "Frontmatter · { $lines ->\n        [one] 1 line\n       *[other] { $lines } lines\n    }",
       "zh-CN": "文档属性 · { $lines } 行"
     },
     "source-fold-tip-heading": {
@@ -16008,7 +16644,7 @@
         "words"
       ],
       "domain": "editor",
-      "en-US": "Section: { $lines } lines · { $words } words",
+      "en-US": "Section: { $lines ->\n        [one] 1 line\n       *[other] { $lines } lines\n    } · { $words ->\n        [one] 1 word\n       *[other] { $words } words\n    }",
       "zh-CN": "本节 { $lines } 行 · { $words } 字"
     },
     "source-folded-lines": {
@@ -16016,7 +16652,7 @@
         "count"
       ],
       "domain": "editor",
-      "en-US": "{ $count } lines",
+      "en-US": "{ $count ->\n        [one] 1 line\n       *[other] { $count } lines\n    }",
       "zh-CN": "{ $count } 行"
     },
     "source-preview-esc-hint": {
@@ -16078,6 +16714,12 @@
       "en-US": "No spelling issues found",
       "zh-CN": "未发现拼写问题"
     },
+    "spell-check-failed": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Dictionary unavailable. Run Check Document Now to retry.",
+      "zh-CN": "无法加载词典，请用「立即检查文档」重试"
+    },
     "spell-check-found": {
       "args": [
         "count"
@@ -16085,6 +16727,18 @@
       "domain": "editor",
       "en-US": "Found { $count ->\n        [one] { $count } spelling issue\n       *[other] { $count } spelling issues\n    }",
       "zh-CN": "发现 { $count } 处拼写问题"
+    },
+    "spell-check-pending": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Checking spelling…",
+      "zh-CN": "正在检查拼写…"
+    },
+    "spell-check-truncated": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Showing the first 8,192 spelling issues",
+      "zh-CN": "仅显示前 8,192 处拼写问题"
     },
     "sync-deleted": {
       "args": [
@@ -16099,7 +16753,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Sync is paused for this folder profile in sync-profiles.json",
-      "zh-CN": "该目录的同步通道已在 sync-profiles.json 中暂停"
+      "zh-CN": "该文件夹的同步通道已在 sync-profiles.json 中暂停"
     },
     "sync-done": {
       "args": [
@@ -16129,7 +16783,7 @@
       ],
       "domain": "settings",
       "en-US": "“{ $provider }” already manages this folder. To prevent double-sync conflicts, built-in sync cannot bind system cloud folders.",
-      "zh-CN": "当前目录已由「{ $provider }」系统托管，为防止双重同步冲突，内置同步引擎禁止绑定该目录。"
+      "zh-CN": "当前文件夹已由「{ $provider }」系统托管，为防止双重同步冲突，内置同步引擎禁止绑定该文件夹。"
     },
     "sync-e2ee-passphrase-missing": {
       "args": [],
@@ -16215,7 +16869,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "Choose the folder containing your notes. You can’t sync .plinth or its subfolders on their own.",
-      "zh-CN": "请选择笔记所在的工作区，不能单独同步 .plinth 或其子目录。"
+      "zh-CN": "请选择笔记所在的工作区，不能单独同步 .plinth 或其子文件夹。"
     },
     "sync-no-workspace": {
       "args": [],
@@ -16227,7 +16881,7 @@
       "args": [],
       "domain": "settings",
       "en-US": "No custom sync profile found for this folder. Edit sync-profiles.json or bind a local Git repository.",
-      "zh-CN": "当前目录未配置自定义同步通道，可点击「编辑同步配置…」绑定通道或在目录中初始化 Git 仓库"
+      "zh-CN": "当前文件夹未配置自定义同步通道，可点击「编辑配置…」或在文件夹中初始化 Git 仓库"
     },
     "sync-pending": {
       "args": [
@@ -16247,13 +16901,13 @@
       "args": [],
       "domain": "settings",
       "en-US": "This folder overlaps private Plinth recovery data or sync records. Choose another workspace.",
-      "zh-CN": "此目录与 Plinth 的私有恢复数据或同步记录重叠。请改用其他工作区。"
+      "zh-CN": "此文件夹与 Plinth 的私有恢复数据或同步记录重叠。请改用其他工作区。"
     },
     "sync-profiles-unavailable": {
       "args": [],
       "domain": "settings",
       "en-US": "Could not locate configuration directory for sync profiles",
-      "zh-CN": "无法定位用于保存同步通道配置的配置目录"
+      "zh-CN": "无法定位用于保存同步通道配置的配置文件夹"
     },
     "sync-project-config-limit": {
       "args": [
@@ -16309,7 +16963,7 @@
       "args": [],
       "domain": "terminal",
       "en-US": "Programs are still running in the terminal. Closing the folder will end them.",
-      "zh-CN": "终端中仍有程序在运行，关闭目录将结束这些程序。"
+      "zh-CN": "终端中仍有程序在运行，关闭文件夹将结束这些程序。"
     },
     "terminal-close-folder-confirm-many": {
       "args": [
@@ -16317,7 +16971,7 @@
       ],
       "domain": "terminal",
       "en-US": "{ $count ->\n        [one] Close the folder and end { $count } running program?\n       *[other] Close the folder and end { $count } running programs?\n    }",
-      "zh-CN": "要关闭目录并结束 { $count } 个正在运行的程序吗？"
+      "zh-CN": "要关闭文件夹并结束 { $count } 个正在运行的程序吗？"
     },
     "terminal-close-folder-confirm-one": {
       "args": [
@@ -16325,7 +16979,7 @@
       ],
       "domain": "terminal",
       "en-US": "Close the folder and end “{ $name }”?",
-      "zh-CN": "要关闭目录并结束「{ $name }」吗？"
+      "zh-CN": "要关闭文件夹并结束「{ $name }」吗？"
     },
     "terminal-close-window-confirm-detail": {
       "args": [],
@@ -16636,7 +17290,7 @@
       "args": [],
       "domain": "terminal",
       "en-US": "Programs are still running in the terminal. Opening another folder in this window closes the current folder’s terminals and ends them.",
-      "zh-CN": "终端中仍有程序在运行。在此窗口中打开其他目录将关闭当前目录的终端，并结束这些程序。"
+      "zh-CN": "终端中仍有程序在运行。在此窗口中打开其他文件夹将关闭当前文件夹的终端，并结束这些程序。"
     },
     "terminal-switch-folder-confirm-many": {
       "args": [
@@ -16644,7 +17298,7 @@
       ],
       "domain": "terminal",
       "en-US": "{ $count ->\n        [one] Open another folder and end { $count } running program?\n       *[other] Open another folder and end { $count } running programs?\n    }",
-      "zh-CN": "要打开另一个目录并结束 { $count } 个正在运行的程序吗？"
+      "zh-CN": "要打开另一个文件夹并结束 { $count } 个正在运行的程序吗？"
     },
     "terminal-switch-folder-confirm-one": {
       "args": [
@@ -16652,7 +17306,7 @@
       ],
       "domain": "terminal",
       "en-US": "Open another folder and end “{ $name }”?",
-      "zh-CN": "要打开另一个目录并结束「{ $name }」吗？"
+      "zh-CN": "要打开另一个文件夹并结束「{ $name }」吗？"
     },
     "terminal-tab-default-name": {
       "args": [],
@@ -16666,11 +17320,31 @@
       "en-US": "An image upload is in progress…",
       "zh-CN": "图片上传任务正在进行…"
     },
+    "upload-image-cancel-all": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Cancel Upload",
+      "zh-CN": "取消上传"
+    },
     "upload-image-cancelled": {
       "args": [],
       "domain": "editor",
       "en-US": "Stopped queued uploads. Requests already sent may still complete.",
       "zh-CN": "已停止后续上传。已发出的请求仍可能完成。"
+    },
+    "upload-image-cleanup-failed": {
+      "args": [
+        "error"
+      ],
+      "domain": "editor",
+      "en-US": "Uploaded, but could not remove the local copy: { $error }",
+      "zh-CN": "上传已完成，但未能删除本地副本：{ $error }"
+    },
+    "upload-image-cleanup-kept": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Local copy kept because it is still referenced, history changed, or the file could not be verified.",
+      "zh-CN": "已保留本地副本（可能仍有其他引用、撤销历史已变化或文件无法确认）。"
     },
     "upload-image-confirm": {
       "args": [
@@ -16679,7 +17353,7 @@
         "size"
       ],
       "domain": "editor",
-      "en-US": "Upload { $files } images ({ $size }) and update { $refs } references?",
+      "en-US": "Upload { $files ->\n        [one] 1 image\n       *[other] { $files } images\n    } ({ $size }) and update { $refs ->\n        [one] 1 reference\n       *[other] { $refs } references\n    }?",
       "zh-CN": "上传 { $files } 张图片（{ $size }），更新 { $refs } 处引用？"
     },
     "upload-image-copy": {
@@ -16736,7 +17410,7 @@
       "args": [],
       "domain": "editor",
       "en-US": "Check the document folder. Each upload supports up to 100 images, 128 MiB in total and 1,000 local references.",
-      "zh-CN": "请检查文档目录。单次最多上传 100 张、合计 128 MiB，最多检查 1000 处本地引用。"
+      "zh-CN": "请检查文档文件夹。单次最多上传 100 张、合计 128 MiB，最多检查 1000 处本地引用。"
     },
     "upload-image-none": {
       "args": [
@@ -16821,7 +17495,7 @@
         "unsupported"
       ],
       "domain": "editor",
-      "en-US": "Skipped { $unavailable } unavailable or out-of-scope references, { $unsupported } unsupported formats and { $oversized } files over 20 MiB.",
+      "en-US": "Skipped { $unavailable ->\n        [one] 1 unavailable or out-of-scope reference\n       *[other] { $unavailable } unavailable or out-of-scope references\n    }, { $unsupported ->\n        [one] 1 unsupported format\n       *[other] { $unsupported } unsupported formats\n    } and { $oversized ->\n        [one] 1 file over 20 MiB\n       *[other] { $oversized } files over 20 MiB\n    }.",
       "zh-CN": "已跳过路径不可用或越界的引用 { $unavailable } 处、格式不支持的引用 { $unsupported } 处、超过 20 MiB 的引用 { $oversized } 处。"
     },
     "upload-image-source": {
@@ -16850,7 +17524,7 @@
         "total"
       ],
       "domain": "editor",
-      "en-US": "Uploaded { $sent }/{ $total } images. Updated { $count }/{ $refs } references.",
+      "en-US": "Uploaded { $sent }/{ $total } { $total ->\n        [one] image\n       *[other] images\n    }. Updated { $count }/{ $refs } { $refs ->\n        [one] reference\n       *[other] references\n    }.",
       "zh-CN": "已上传 { $sent }/{ $total } 张图片，已更新 { $count }/{ $refs } 处引用。"
     },
     "upload-image-test-confirm": {
@@ -16906,19 +17580,19 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Open a folder first",
-      "zh-CN": "请先打开目录"
+      "zh-CN": "请先打开文件夹"
     },
     "workspace-add-folder-overlaps": {
       "args": [],
       "domain": "workspace",
       "en-US": "That folder is already in the window, or contains a folder that is",
-      "zh-CN": "该目录已在窗口中，或包含窗口中的目录"
+      "zh-CN": "该文件夹已在窗口中，或包含窗口中的文件夹"
     },
     "workspace-add-folder-remote": {
       "args": [],
       "domain": "workspace",
       "en-US": "Adding folders isn’t supported for remote folders yet",
-      "zh-CN": "远端目录暂不支持添加目录"
+      "zh-CN": "远端文件夹暂不支持添加文件夹"
     },
     "workspace-add-folder-skipped": {
       "args": [
@@ -16926,7 +17600,7 @@
       ],
       "domain": "workspace",
       "en-US": "These folders are no longer available and were not restored: { $names }",
-      "zh-CN": "以下目录已不可用，未恢复：{ $names }"
+      "zh-CN": "以下文件夹已不可用，未恢复：{ $names }"
     },
     "workspace-add-notebook": {
       "args": [],
@@ -16958,7 +17632,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "This folder is open in another Plinth window; unsaved changes in this window won’t be backed up automatically",
-      "zh-CN": "此目录已在另一个 Plinth 窗口中打开，此窗口未保存的修改不会自动备份"
+      "zh-CN": "此文件夹已在另一个 Plinth 窗口中打开，此窗口未保存的修改不会自动备份"
     },
     "workspace-backup-unavailable": {
       "args": [],
@@ -16984,7 +17658,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Empty folder",
-      "zh-CN": "空目录"
+      "zh-CN": "空文件夹"
     },
     "workspace-breadcrumb-more": {
       "args": [
@@ -17053,8 +17727,8 @@
     "workspace-close-save-recoverable": {
       "args": [],
       "domain": "workspace",
-      "en-US": "“Don’t Save” leaves the original files unchanged. Nonempty text drafts are kept for 30 days in Settings → Recover Drafts.",
-      "zh-CN": "选择「不保存」不会写入原文件。非空文本草稿会保留 30 天，可在「设置 → 恢复草稿」中找回。"
+      "en-US": "“Don’t Save” leaves the original files unchanged. Nonempty text drafts are kept for 30 days in Settings → Files → Recover Drafts.",
+      "zh-CN": "选择「不保存」不会写入原文件。非空文本草稿会保留 30 天，可在「设置 → 文件 → 恢复草稿」中找回。"
     },
     "workspace-compare-binary": {
       "args": [
@@ -17117,8 +17791,8 @@
         "name"
       ],
       "domain": "workspace",
-      "en-US": "“{ $name }” was deleted from disk and wasn’t auto-saved; save it to recreate it",
-      "zh-CN": "「{ $name }」已从磁盘上删除，未自动保存；重新创建"
+      "en-US": "“{ $name }” was deleted from disk and wasn’t auto-saved. Save it to recreate the file.",
+      "zh-CN": "「{ $name }」已从磁盘上删除，未自动保存。手动保存以重新创建文件。"
     },
     "workspace-deleted-on-disk-key": {
       "args": [
@@ -17145,7 +17819,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "This file and any removed parent folders no longer exist on disk. Recreate them with the contents of this tab?",
-      "zh-CN": "该文件或所在目录已从磁盘上移除，是否按当前标签中的内容重新创建？"
+      "zh-CN": "该文件或所在文件夹已从磁盘上移除，是否按当前标签中的内容重新创建？"
     },
     "workspace-deleted-recreate-title": {
       "args": [
@@ -17171,18 +17845,6 @@
       "en-US": "{ $names } changed on disk and conflict with unsaved changes; switch to each tab to choose which version to keep",
       "zh-CN": "{ $names } 已被其他程序修改，与未保存的修改冲突，请切换到对应的标签页选择要保留的版本"
     },
-    "workspace-doc-outline-pin": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Pin Outline",
-      "zh-CN": "固定大纲"
-    },
-    "workspace-doc-outline-unpin": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Unpin Outline",
-      "zh-CN": "取消固定大纲"
-    },
     "workspace-drop-action-embed-image": {
       "args": [],
       "domain": "workspace",
@@ -17193,7 +17855,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Add or Open Folder",
-      "zh-CN": "添加或打开目录"
+      "zh-CN": "添加或打开文件夹"
     },
     "workspace-drop-action-insert-link": {
       "args": [],
@@ -17258,8 +17920,8 @@
     "workspace-drop-folder-add": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Add",
-      "zh-CN": "添加"
+      "en-US": "Add to Workspace",
+      "zh-CN": "添加到工作区"
     },
     "workspace-drop-folder-ask": {
       "args": [
@@ -17267,7 +17929,7 @@
       ],
       "domain": "workspace",
       "en-US": "Add “{ $name }” as a folder, or open it?",
-      "zh-CN": "添加目录「{ $name }」，还是打开它？"
+      "zh-CN": "要将文件夹「{ $name }」添加到工作区，还是直接打开？"
     },
     "workspace-drop-folder-ask-copy": {
       "args": [
@@ -17276,43 +17938,43 @@
       ],
       "domain": "workspace",
       "en-US": "Add “{ $name }” as a folder, or copy it into “{ $folder }”?",
-      "zh-CN": "添加目录「{ $name }」，还是复制到「{ $folder }」？"
+      "zh-CN": "要将文件夹「{ $name }」添加到工作区，还是复制到「{ $folder }」？"
     },
     "workspace-drop-folder-ask-detail": {
       "args": [],
       "domain": "workspace",
       "en-US": "An added folder is listed beside the current one; opening replaces the current folder.",
-      "zh-CN": "添加后与当前目录并列显示；打开将替换当前目录。"
+      "zh-CN": "添加会将其与当前文件夹并列显示；打开会替换当前文件夹。"
     },
     "workspace-drop-folder-copy": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Copy",
-      "zh-CN": "复制"
+      "en-US": "Copy Here",
+      "zh-CN": "复制到此处"
     },
     "workspace-drop-folder-copy-detail": {
       "args": [],
       "domain": "workspace",
-      "en-US": "An added folder is listed beside the current one, and nothing on disk changes.",
-      "zh-CN": "添加后与当前目录并列显示，不改动磁盘上的文件。"
+      "en-US": "Adding lists the folder beside the current one without changing files on disk. Copying duplicates its contents into the target folder.",
+      "zh-CN": "添加会将其与当前文件夹并列显示，不改动磁盘文件；复制会将其内容复制到目标文件夹。"
     },
     "workspace-drop-folder-open": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Open",
-      "zh-CN": "打开"
+      "en-US": "Open Folder",
+      "zh-CN": "打开文件夹"
     },
     "workspace-drop-to-open": {
       "args": [],
       "domain": "workspace",
       "en-US": "Drag a file or folder into the window to open it",
-      "zh-CN": "将文件或目录拖到窗口中即可打开"
+      "zh-CN": "将文件或文件夹拖到窗口中即可打开"
     },
     "workspace-export-private-asset": {
       "args": [],
       "domain": "workspace",
       "en-US": "Export stopped. A linked .plinth file could not be included safely. Move the attachment into a regular folder and update the link.",
-      "zh-CN": "导出已停止。无法安全导出引用的 .plinth 文件，请将附件移到普通目录并更新链接。"
+      "zh-CN": "导出已停止。无法安全导出引用的 .plinth 文件，请将附件移到普通文件夹并更新链接。"
     },
     "workspace-find-close": {
       "args": [],
@@ -17407,6 +18069,20 @@
       "en-US": "Match whole word",
       "zh-CN": "全字匹配"
     },
+    "workspace-flat-empty-body": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "No additional text",
+      "zh-CN": "暂无正文"
+    },
+    "workspace-flat-truncated": {
+      "args": [
+        "count"
+      ],
+      "domain": "workspace",
+      "en-US": "Showing first { $count } notes",
+      "zh-CN": "仅显示前 { $count } 篇笔记"
+    },
     "workspace-folder-missing": {
       "args": [
         "path"
@@ -17492,13 +18168,13 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Leave empty to use the folder name",
-      "zh-CN": "留空时使用目录名"
+      "zh-CN": "留空时使用文件夹名"
     },
     "workspace-group-rename-title": {
       "args": [],
       "domain": "workspace",
       "en-US": "Rename This Folder Group",
-      "zh-CN": "重命名此目录组"
+      "zh-CN": "重命名此文件夹组"
     },
     "workspace-hidden-toast": {
       "args": [
@@ -17572,7 +18248,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Recent Folders",
-      "zh-CN": "最近打开的目录"
+      "zh-CN": "最近打开的文件夹"
     },
     "workspace-jump-list-recent-files": {
       "args": [],
@@ -17620,8 +18296,8 @@
         "links"
       ],
       "domain": "common",
-      "en-US": "Found { $links } link(s) across { $files } note(s) referencing the previous path.",
-      "zh-CN": "在 { $files } 篇笔记中检测到 { $links } 处旧路径引用。"
+      "en-US": "{ $links ->\n        [one] Found 1 link\n       *[other] Found { $links } links\n    } in { $files ->\n        [one] 1 note\n       *[other] { $files } notes\n    } to the previous path. Closed notes are saved to disk with a Local Version History snapshot; skipping keeps the new location with links unchanged.",
+      "zh-CN": "在 { $files } 篇笔记中检测到 { $links } 处旧路径链接。未打开的笔记会直接保存并留存本地版本历史快照；跳过不会撤销移动或重命名。"
     },
     "workspace-links-confirm-title": {
       "args": [
@@ -17637,12 +18313,18 @@
       "en-US": "Link scan incomplete. Some references may still need updating.",
       "zh-CN": "链接扫描不完整，部分引用可能未更新。"
     },
+    "workspace-links-skip-button": {
+      "args": [],
+      "domain": "common",
+      "en-US": "Skip",
+      "zh-CN": "暂不更新"
+    },
     "workspace-links-skipped": {
       "args": [
         "files"
       ],
       "domain": "workspace",
-      "en-US": "Skipped { $files } notes that changed or could not be written safely. Check their links.",
+      "en-US": "{ $files ->\n        [one] Skipped 1 note that changed or could not be written safely. Check its links.\n       *[other] Skipped { $files } notes that changed or could not be written safely. Check their links.\n    }",
       "zh-CN": "有 { $files } 篇笔记已变化或无法安全写入，已跳过。请检查这些笔记中的链接。"
     },
     "workspace-links-updated": {
@@ -17651,7 +18333,7 @@
         "links"
       ],
       "domain": "workspace",
-      "en-US": "Updated { $links } links in { $files } notes",
+      "en-US": "{ $links ->\n        [one] Updated 1 link\n       *[other] Updated { $links } links\n    } in { $files ->\n        [one] 1 note\n       *[other] { $files } notes\n    }",
       "zh-CN": "已同步更新 { $files } 篇笔记中的 { $links } 处链接"
     },
     "workspace-list-separator": {
@@ -17879,13 +18561,13 @@
       ],
       "domain": "workspace",
       "en-US": "Couldn’t open folder “{ $name }”: { $error }",
-      "zh-CN": "无法打开目录「{ $name }」：{ $error }"
+      "zh-CN": "无法打开文件夹「{ $name }」：{ $error }"
     },
     "workspace-open-folder-first": {
       "args": [],
       "domain": "workspace",
       "en-US": "Open a folder first",
-      "zh-CN": "请先打开一个目录"
+      "zh-CN": "请先打开一个文件夹"
     },
     "workspace-open-folder-new-window": {
       "args": [],
@@ -17924,17 +18606,23 @@
       "en-US": "{ $name } overlaps { $other }, which is open in this window; it was not opened again",
       "zh-CN": "{ $name } 与此窗口打开的 { $other } 互相包含，未再另外打开"
     },
-    "workspace-outline-off": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "The outline is turned off in Settings",
-      "zh-CN": "大纲已在设置中关闭"
-    },
     "workspace-outline-title": {
       "args": [],
       "domain": "workspace",
       "en-US": "Outline",
       "zh-CN": "大纲"
+    },
+    "workspace-paste-table-boundary": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Pasting here would change the table. Try another position inside the cell.",
+      "zh-CN": "粘贴会改变表格结构，请换到单元格内的其他位置。"
+    },
+    "workspace-paste-table-pending": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "The table is still updating. Nothing was pasted. Try again in a moment.",
+      "zh-CN": "表格还在更新，内容未粘贴。请稍后再试。"
     },
     "workspace-personal-name": {
       "args": [],
@@ -17953,8 +18641,8 @@
     "workspace-picker-confirm-enter": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Press ↩ again to confirm",
-      "zh-CN": "再次回车确认"
+      "en-US": "Press { common-key-enter } again to confirm",
+      "zh-CN": "再次按 { common-key-enter } 确认"
     },
     "workspace-picker-failed": {
       "args": [
@@ -17993,7 +18681,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "No files in this folder",
-      "zh-CN": "此目录中无文件"
+      "zh-CN": "此文件夹中无文件"
     },
     "workspace-picker-folders-new-window": {
       "args": [
@@ -18076,7 +18764,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "No matching folders or files",
-      "zh-CN": "无匹配的目录或文件"
+      "zh-CN": "无匹配的文件夹或文件"
     },
     "workspace-picker-no-matching-languages": {
       "args": [],
@@ -18106,7 +18794,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "No recently opened folders or files",
-      "zh-CN": "暂无最近打开的目录或文件"
+      "zh-CN": "暂无最近打开的文件夹或文件"
     },
     "workspace-picker-no-results": {
       "args": [],
@@ -18172,7 +18860,7 @@
       ],
       "domain": "workspace",
       "en-US": "No templates in { $folder } — press Enter to open the templates folder",
-      "zh-CN": "{ $folder } 中暂无模板 — 按回车打开模板目录"
+      "zh-CN": "{ $folder } 中暂无模板 — 按回车打开模板文件夹"
     },
     "workspace-picker-templates-insert-placeholder": {
       "args": [],
@@ -18216,7 +18904,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "No file chooser is available. Install xdg-desktop-portal, or drag files and folders into the window to open them",
-      "zh-CN": "系统中无可用的选择面板。请安装 xdg-desktop-portal，或将文件、目录拖到窗口中打开"
+      "zh-CN": "系统中无可用的选择面板。请安装 xdg-desktop-portal，或将文件、文件夹拖到窗口中打开"
     },
     "workspace-picker-unified-results": {
       "args": [
@@ -18237,7 +18925,7 @@
         "count"
       ],
       "domain": "workspace",
-      "en-US": "Copied { $count } text files",
+      "en-US": "{ $count ->\n        [one] Copied 1 text file\n       *[other] Copied { $count } text files\n    }",
       "zh-CN": "已复制 { $count } 个文本文件"
     },
     "workspace-prompt-copied-limited": {
@@ -18245,14 +18933,14 @@
         "count"
       ],
       "domain": "workspace",
-      "en-US": "Copied { $count } text files and reached the clipboard export limit",
+      "en-US": "{ $count ->\n        [one] Copied 1 text file and reached the clipboard export limit\n       *[other] Copied { $count } text files and reached the clipboard export limit\n    }",
       "zh-CN": "已复制 { $count } 个文本文件，已达到复制上限"
     },
     "workspace-prompt-no-files": {
       "args": [],
       "domain": "workspace",
       "en-US": "This folder has no eligible text files",
-      "zh-CN": "这个目录没有符合条件的文本文件"
+      "zh-CN": "这个文件夹没有符合条件的文本文件"
     },
     "workspace-quoted-name": {
       "args": [
@@ -18266,7 +18954,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Cleared recent files and folders",
-      "zh-CN": "已清空最近打开的文件与目录"
+      "zh-CN": "已清空最近打开的文件与文件夹"
     },
     "workspace-recent-missing": {
       "args": [
@@ -18303,7 +18991,7 @@
         "count"
       ],
       "domain": "workspace",
-      "en-US": "{ $count } open files have unsaved changes. Reloading will discard those changes.",
+      "en-US": "{ $count ->\n        [one] 1 open file has unsaved changes. Reloading will discard those changes.\n       *[other] { $count } open files have unsaved changes. Reloading will discard those changes.\n    }",
       "zh-CN": "有 { $count } 个文件包含未保存的修改。重新加载会放弃这些修改。"
     },
     "workspace-reload-all-discard": {
@@ -18381,8 +19069,8 @@
     "workspace-replace-all-button": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Replace",
-      "zh-CN": "替换"
+      "en-US": "Replace All",
+      "zh-CN": "全部替换"
     },
     "workspace-replace-all-changed": {
       "args": [],
@@ -18408,6 +19096,12 @@
       "domain": "workspace",
       "en-US": "Delete { $total ->\n        [one] { $total } match\n       *[other] { $total } matches\n    } in { $files ->\n        [one] { $files } file\n       *[other] { $files } files\n    }?",
       "zh-CN": "要删除 { $files } 个文件中的 { $total } 处匹配吗？"
+    },
+    "workspace-replace-all-delete-button": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Delete Matches",
+      "zh-CN": "删除匹配"
     },
     "workspace-replace-all-done": {
       "args": [
@@ -18466,8 +19160,14 @@
     "workspace-replace-all-warning": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Files that aren’t open will be modified directly. This can’t be undone.",
-      "zh-CN": "未打开的文件将被直接修改，且无法撤销。"
+      "en-US": "Open files stay unsaved and can be undone. Closed files are updated on disk after saving a Local Version History snapshot.",
+      "zh-CN": "已打开的文件不会保存，可在编辑器内撤销。未打开的文件将直接写入磁盘，写入前会保存本地版本历史快照。"
+    },
+    "workspace-replace-all-warning-open": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open files stay unsaved and can be undone.",
+      "zh-CN": "这些文件已打开，替换后不会自动保存，可在编辑器内撤销。"
     },
     "workspace-replace-failed": {
       "args": [
@@ -18506,7 +19206,7 @@
         "count"
       ],
       "domain": "workspace",
-      "en-US": "Skipped { $count } files because they changed or are missing on disk. Review them before saving.",
+      "en-US": "{ $count ->\n        [one] Skipped 1 file because it changed or is missing on disk. Review it before saving.\n       *[other] Skipped { $count } files because they changed or are missing on disk. Review them before saving.\n    }",
       "zh-CN": "已跳过 { $count } 个磁盘内容有冲突或原件已移走的文件，请确认后再保存。"
     },
     "workspace-save-as-dirty-elsewhere": {
@@ -18554,7 +19254,7 @@
         "path"
       ],
       "domain": "workspace",
-      "en-US": "{ $count } notes need downloading, including { $path }.",
+      "en-US": "{ $count ->\n        [one] 1 note needs downloading: { $path }.\n       *[other] { $count } notes need downloading, including { $path }.\n    }",
       "zh-CN": "{ $count } 篇笔记尚未从云端下载，包括 { $path }。"
     },
     "workspace-scan-decode": {
@@ -18563,7 +19263,7 @@
         "path"
       ],
       "domain": "workspace",
-      "en-US": "{ $count } notes could not be decoded without loss, including { $path }.",
+      "en-US": "{ $count ->\n        [one] 1 note could not be decoded without loss: { $path }.\n       *[other] { $count } notes could not be decoded without loss, including { $path }.\n    }",
       "zh-CN": "{ $count } 篇笔记无法无损解码，包括 { $path }。"
     },
     "workspace-scan-large": {
@@ -18572,7 +19272,7 @@
         "path"
       ],
       "domain": "workspace",
-      "en-US": "{ $count } notes exceeded the size limit, including { $path }.",
+      "en-US": "{ $count ->\n        [one] 1 note exceeded the size limit: { $path }.\n       *[other] { $count } notes exceeded the size limit, including { $path }.\n    }",
       "zh-CN": "{ $count } 篇笔记过大，包括 { $path }。"
     },
     "workspace-scan-limit": {
@@ -18589,7 +19289,7 @@
         "path"
       ],
       "domain": "workspace",
-      "en-US": "Access denied for { $count } entries, including { $path }.",
+      "en-US": "{ $count ->\n        [one] Access denied for 1 entry: { $path }.\n       *[other] Access denied for { $count } entries, including { $path }.\n    }",
       "zh-CN": "没有权限读取 { $count } 项，包括 { $path }。"
     },
     "workspace-scan-read": {
@@ -18598,7 +19298,7 @@
         "path"
       ],
       "domain": "workspace",
-      "en-US": "{ $count } entries could not be read, including { $path }.",
+      "en-US": "{ $count ->\n        [one] 1 entry could not be read: { $path }.\n       *[other] { $count } entries could not be read, including { $path }.\n    }",
       "zh-CN": "{ $count } 项无法读取，包括 { $path }。"
     },
     "workspace-search-command": {
@@ -18606,6 +19306,12 @@
       "domain": "workspace",
       "en-US": "Command",
       "zh-CN": "命令"
+    },
+    "workspace-search-copy-stale": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Could not copy this line. Search again.",
+      "zh-CN": "无法复制此行，请重新搜索"
     },
     "workspace-search-dialog-add-filter": {
       "args": [],
@@ -18672,8 +19378,8 @@
     "workspace-search-dialog-goto-hint": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Press Enter to jump to this position in the current file",
-      "zh-CN": "按回车跳转到当前文档的指定位置"
+      "en-US": "{ common-key-enter } Go to position",
+      "zh-CN": "{ common-key-enter } 跳转位置"
     },
     "workspace-search-dialog-indexing": {
       "args": [],
@@ -18739,7 +19445,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Try a shorter query or widen your filters and folder scope",
-      "zh-CN": "可尝试更短的关键词，或放宽筛选与目录范围"
+      "zh-CN": "可尝试更短的关键词，或放宽筛选与文件夹范围"
     },
     "workspace-search-dialog-only-attachments": {
       "args": [],
@@ -18818,8 +19524,8 @@
     "workspace-search-dialog-preview-open-hint": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Press Enter to open this item",
-      "zh-CN": "按回车打开此项目"
+      "en-US": "{ common-key-enter } Open",
+      "zh-CN": "{ common-key-enter } 打开"
     },
     "workspace-search-dialog-preview-open-tab": {
       "args": [],
@@ -18830,14 +19536,14 @@
     "workspace-search-dialog-preview-run-hint": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Press Enter to run this command",
-      "zh-CN": "按回车立即执行此命令"
+      "en-US": "{ common-key-enter } Run command",
+      "zh-CN": "{ common-key-enter } 执行命令"
     },
     "workspace-search-dialog-preview-setting-hint": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Press Enter to jump to this setting",
-      "zh-CN": "按回车跳转到此设置项"
+      "en-US": "{ common-key-enter } Open setting",
+      "zh-CN": "{ common-key-enter } 打开设置"
     },
     "workspace-search-dialog-preview-start-writing": {
       "args": [],
@@ -18855,7 +19561,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Entire workspace",
-      "zh-CN": "全部工作区目录"
+      "zh-CN": "全部工作区文件夹"
     },
     "workspace-search-dialog-scope-all-workspaces": {
       "args": [],
@@ -18892,8 +19598,8 @@
     "workspace-search-dialog-title-only": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Titles only",
-      "zh-CN": "仅搜索标题"
+      "en-US": "File names only",
+      "zh-CN": "仅文件名"
     },
     "workspace-search-dialog-workspaces": {
       "args": [],
@@ -18963,7 +19669,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Some folders or files could not be searched. Check permissions, file sizes and offline files, then search again.",
-      "zh-CN": "部分目录或文件无法搜索，请检查权限、文件大小及云端下载状态后重新搜索。"
+      "zh-CN": "部分文件夹或文件无法搜索，请检查权限、文件大小及云端下载状态后重新搜索。"
     },
     "workspace-search-line-copied": {
       "args": [],
@@ -18995,8 +19701,8 @@
     "workspace-search-no-results-hint-ignored": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Try other keywords or match options. Ignored files aren’t searched; turn them on next to Exclude.",
-      "zh-CN": "请尝试其他关键词或调整匹配选项；被忽略的文件不在搜索范围内，可在「排除」中开启"
+      "en-US": "Try other keywords or match options. Ignored files are skipped; expand Filter files to turn them on next to Exclude.",
+      "zh-CN": "尝试其他关键词或匹配选项。被忽略的文件未包含在内，展开「过滤文件」后可在「排除」右侧开启。"
     },
     "workspace-search-not-utf8": {
       "args": [],
@@ -19136,17 +19842,83 @@
       "en-US": "Workspace",
       "zh-CN": "工作区"
     },
+    "workspace-setup-appearance-step": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "1 / 2   Appearance and type",
+      "zh-CN": "1 / 2   外观与排版"
+    },
+    "workspace-setup-back": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Back",
+      "zh-CN": "上一步"
+    },
+    "workspace-setup-body": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "A heron stood still at the water’s edge.",
+      "zh-CN": "河岸边，一只白鹭静静地站在浅水里。"
+    },
+    "workspace-setup-create-error": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Couldn’t create a personal workspace. Try another folder.",
+      "zh-CN": "无法创建个人工作区，请尝试其他文件夹。"
+    },
+    "workspace-setup-folder": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open an existing folder",
+      "zh-CN": "打开已有文件夹"
+    },
+    "workspace-setup-next": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Continue",
+      "zh-CN": "继续"
+    },
+    "workspace-setup-personal": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Create a personal workspace",
+      "zh-CN": "创建个人工作区"
+    },
+    "workspace-setup-sample": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Morning walk",
+      "zh-CN": "清晨散步"
+    },
+    "workspace-setup-skip": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Skip setup",
+      "zh-CN": "跳过设置"
+    },
+    "workspace-setup-where": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Where would you like to start?",
+      "zh-CN": "想从哪里开始？"
+    },
+    "workspace-setup-workspace-step": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "2 / 2   Workspace",
+      "zh-CN": "2 / 2   工作区"
+    },
+    "workspace-setup-write": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Start with a blank document",
+      "zh-CN": "从空白文稿开始"
+    },
     "workspace-show-in-finder": {
       "args": [],
       "domain": "workspace",
       "en-US": "Show in Finder",
-      "zh-CN": "在 Finder 中显示"
-    },
-    "workspace-sidebar-documents": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Documents",
-      "zh-CN": "文档"
+      "zh-CN": "在访达中显示"
     },
     "workspace-sidebar-files": {
       "args": [],
@@ -19158,7 +19930,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "No Folder Open",
-      "zh-CN": "未打开目录"
+      "zh-CN": "未打开文件夹"
     },
     "workspace-sidebar-pinned": {
       "args": [],
@@ -19182,7 +19954,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "New Document",
-      "zh-CN": "新建文稿"
+      "zh-CN": "新建文档"
     },
     "workspace-start-open-folder": {
       "args": [],
@@ -19436,13 +20208,13 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Recover Documents",
-      "zh-CN": "找回文稿"
+      "zh-CN": "恢复文档"
     },
     "workspace-status-reopen-encoding": {
       "args": [],
       "domain": "workspace",
       "en-US": "Reopen with Encoding",
-      "zh-CN": "按编码重新打开"
+      "zh-CN": "用指定编码重新打开"
     },
     "workspace-status-save-backed-up": {
       "args": [],
@@ -19466,7 +20238,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Save with Encoding",
-      "zh-CN": "按编码保存"
+      "zh-CN": "用指定编码保存"
     },
     "workspace-status-save-saved-title": {
       "args": [],
@@ -19738,7 +20510,7 @@
       ],
       "domain": "workspace",
       "en-US": "Could not create templates folder: { $error }",
-      "zh-CN": "无法创建模板目录：{ $error }"
+      "zh-CN": "无法创建模板文件夹：{ $error }"
     },
     "workspace-template-folder-created": {
       "args": [
@@ -19746,7 +20518,7 @@
       ],
       "domain": "workspace",
       "en-US": "Created templates folder: { $path }",
-      "zh-CN": "已创建模板目录：{ $path }"
+      "zh-CN": "已创建模板文件夹：{ $path }"
     },
     "workspace-template-folder-not-dir": {
       "args": [
@@ -19760,7 +20532,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Templates folder resolves outside the workspace.",
-      "zh-CN": "模板目录指向了工作区之外。"
+      "zh-CN": "模板文件夹指向了工作区之外。"
     },
     "workspace-template-folder-ready": {
       "args": [
@@ -19768,7 +20540,13 @@
       ],
       "domain": "workspace",
       "en-US": "Templates folder is ready: { $path }",
-      "zh-CN": "模板目录已就绪：{ $path }"
+      "zh-CN": "模板文件夹已就绪：{ $path }"
+    },
+    "workspace-template-invalid-position": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Place the cursor in the note body or a single table cell before inserting a template.",
+      "zh-CN": "请将光标放在正文或单个表格单元格中再插入模板。"
     },
     "workspace-template-merge-failed": {
       "args": [],
@@ -19782,11 +20560,17 @@
       "en-US": "Open a note before inserting a template.",
       "zh-CN": "请先打开一篇可编辑的笔记再插入模板。"
     },
+    "workspace-template-no-change": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "The template has no text or new properties to insert. The note is unchanged.",
+      "zh-CN": "模板没有可插入的正文或新的文档属性，笔记未更改。"
+    },
     "workspace-template-no-workspace": {
       "args": [],
       "domain": "workspace",
       "en-US": "Open a workspace folder to use templates.",
-      "zh-CN": "请先打开一个工作区目录以使用模板。"
+      "zh-CN": "请先打开一个工作区文件夹以使用模板。"
     },
     "workspace-template-read-failed": {
       "args": [
@@ -19830,7 +20614,7 @@
       ],
       "domain": "workspace",
       "en-US": "Could not read templates folder: { $error }",
-      "zh-CN": "无法读取模板目录：{ $error }"
+      "zh-CN": "无法读取模板文件夹：{ $error }"
     },
     "workspace-template-scan-incomplete": {
       "args": [
@@ -19866,11 +20650,29 @@
       "en-US": "Terminal",
       "zh-CN": "终端"
     },
+    "workspace-tip-add-view": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Add View",
+      "zh-CN": "新建视图"
+    },
     "workspace-tip-all-tabs": {
       "args": [],
       "domain": "workspace",
       "en-US": "All Tabs",
       "zh-CN": "全部标签"
+    },
+    "workspace-tip-clear": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Clear",
+      "zh-CN": "清除"
+    },
+    "workspace-tip-close-tab": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Close Tab",
+      "zh-CN": "关闭标签页"
     },
     "workspace-tip-collapse": {
       "args": [],
@@ -19878,17 +20680,17 @@
       "en-US": "Collapse",
       "zh-CN": "收起"
     },
-    "workspace-tip-collapse-all": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Collapse All",
-      "zh-CN": "全部收起"
-    },
     "workspace-tip-collapse-unchanged": {
       "args": [],
       "domain": "workspace",
       "en-US": "Collapse",
       "zh-CN": "收起"
+    },
+    "workspace-tip-copy-path": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Copy Path",
+      "zh-CN": "复制路径"
     },
     "workspace-tip-diff-inline": {
       "args": [],
@@ -19908,23 +20710,17 @@
       "en-US": "Expand",
       "zh-CN": "展开"
     },
-    "workspace-tip-expand-all": {
-      "args": [],
-      "domain": "workspace",
-      "en-US": "Expand All",
-      "zh-CN": "全部展开"
-    },
     "workspace-tip-expand-unchanged": {
       "args": [],
       "domain": "workspace",
       "en-US": "Expand",
       "zh-CN": "展开"
     },
-    "workspace-tip-files": {
+    "workspace-tip-filter-toggle": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Files",
-      "zh-CN": "文件"
+      "en-US": "Toggle Filters",
+      "zh-CN": "切换筛选栏"
     },
     "workspace-tip-flat": {
       "args": [],
@@ -19932,11 +20728,35 @@
       "en-US": "Flat",
       "zh-CN": "平铺"
     },
+    "workspace-tip-forget-recent": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Remove from Recent",
+      "zh-CN": "从最近列表中移除"
+    },
     "workspace-tip-hide-replace": {
       "args": [],
       "domain": "workspace",
       "en-US": "Hide Replace",
       "zh-CN": "收起替换"
+    },
+    "workspace-tip-link-copy": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Copy Link",
+      "zh-CN": "复制链接"
+    },
+    "workspace-tip-link-edit": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Edit Link",
+      "zh-CN": "编辑链接"
+    },
+    "workspace-tip-link-unlink": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Unlink",
+      "zh-CN": "取消链接"
     },
     "workspace-tip-maximize": {
       "args": [],
@@ -19956,11 +20776,11 @@
       "en-US": "More",
       "zh-CN": "更多"
     },
-    "workspace-tip-new-folder": {
+    "workspace-tip-new-menu": {
       "args": [],
       "domain": "workspace",
-      "en-US": "New Folder",
-      "zh-CN": "新建文件夹"
+      "en-US": "New…",
+      "zh-CN": "新建…"
     },
     "workspace-tip-new-note": {
       "args": [],
@@ -19974,17 +20794,35 @@
       "en-US": "Next",
       "zh-CN": "下一处"
     },
+    "workspace-tip-open-file": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Open File",
+      "zh-CN": "打开文件"
+    },
+    "workspace-tip-pdf-thumbnails": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Thumbnails",
+      "zh-CN": "缩略图"
+    },
     "workspace-tip-previous-change": {
       "args": [],
       "domain": "workspace",
       "en-US": "Previous",
       "zh-CN": "上一处"
     },
+    "workspace-tip-quick-preview": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Toggle Preview",
+      "zh-CN": "切换预览"
+    },
     "workspace-tip-readonly": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Read-Only",
-      "zh-CN": "只读"
+      "en-US": "Document is read-only and protected from edits",
+      "zh-CN": "当前文档处于只读保护，不可直接编辑"
     },
     "workspace-tip-replace": {
       "args": [],
@@ -19997,6 +20835,18 @@
       "domain": "workspace",
       "en-US": "Restore",
       "zh-CN": "还原"
+    },
+    "workspace-tip-right-sidebar-hide": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Hide Right Sidebar",
+      "zh-CN": "收起右侧边栏"
+    },
+    "workspace-tip-right-sidebar-show": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Show Right Sidebar",
+      "zh-CN": "展开右侧边栏"
     },
     "workspace-tip-search": {
       "args": [],
@@ -20033,6 +20883,30 @@
       "domain": "workspace",
       "en-US": "Tree",
       "zh-CN": "树形"
+    },
+    "workspace-tip-viewer-fit": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Fit to Window",
+      "zh-CN": "适应窗口"
+    },
+    "workspace-tip-viewer-next": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Next Image",
+      "zh-CN": "下一张"
+    },
+    "workspace-tip-viewer-prev": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Previous Image",
+      "zh-CN": "上一张"
+    },
+    "workspace-tip-zoom-reset": {
+      "args": [],
+      "domain": "workspace",
+      "en-US": "Reset Zoom",
+      "zh-CN": "重置缩放"
     },
     "workspace-tree-cannot-copy": {
       "args": [],
@@ -20079,8 +20953,8 @@
         "path"
       ],
       "domain": "workspace",
-      "en-US": "Copy published at { $path }. Could not finish moving the original to trash. Check both locations. { $error }",
-      "zh-CN": "跨卷副本已写入 { $path }，未完成原件回收。请检查两处文件。{ $error }"
+      "en-US": "Copied to { $path }, but couldn’t move the original to the { common-trash }. Both copies remain—check both before removing either. { $error }",
+      "zh-CN": "已复制到 { $path }，但未能将原文件移到{ common-trash }。两处文件均已保留，删除前请先核对。{ $error }"
     },
     "workspace-tree-copying-file": {
       "args": [
@@ -20105,7 +20979,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Name (use / to create subfolders)",
-      "zh-CN": "名称，可用 / 创建子目录"
+      "zh-CN": "名称，可用 / 创建子文件夹"
     },
     "workspace-tree-created-order": {
       "args": [],
@@ -20139,7 +21013,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "This folder is empty",
-      "zh-CN": "目录为空"
+      "zh-CN": "文件夹为空"
     },
     "workspace-tree-empty-hint": {
       "args": [],
@@ -20153,7 +21027,7 @@
       ],
       "domain": "workspace",
       "en-US": "Too many folders. Only the first { $count } were expanded.",
-      "zh-CN": "目录过多，仅展开前 { $count } 个"
+      "zh-CN": "文件夹过多，仅展开前 { $count } 个"
     },
     "workspace-tree-hide-code-config": {
       "args": [],
@@ -20242,7 +21116,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "Open a folder",
-      "zh-CN": "打开目录"
+      "zh-CN": "打开文件夹"
     },
     "workspace-tree-open-folder-hint-key": {
       "args": [
@@ -20250,13 +21124,13 @@
       ],
       "domain": "workspace",
       "en-US": "{ $key } to open a folder",
-      "zh-CN": "{ $key } 打开目录"
+      "zh-CN": "{ $key } 打开文件夹"
     },
     "workspace-tree-open-hint": {
       "args": [],
       "domain": "workspace",
       "en-US": "Open a file or folder",
-      "zh-CN": "打开文件或目录"
+      "zh-CN": "打开文件或文件夹"
     },
     "workspace-tree-open-hint-key": {
       "args": [
@@ -20264,7 +21138,7 @@
       ],
       "domain": "workspace",
       "en-US": "{ $key } to open a file or folder",
-      "zh-CN": "{ $key } 打开文件或目录"
+      "zh-CN": "{ $key } 打开文件或文件夹"
     },
     "workspace-tree-rename-button": {
       "args": [],
@@ -20312,7 +21186,7 @@
       "args": [],
       "domain": "workspace",
       "en-US": "The destination isn’t in the current folder",
-      "zh-CN": "目标不在当前目录中"
+      "zh-CN": "目标不在当前文件夹中"
     },
     "workspace-tree-tool-collapse-all": {
       "args": [],
@@ -20390,9 +21264,9 @@
       ],
       "domain": "workspace",
       "en-US": "“{ $name }” has too many folders to watch live and updates when you return to the window; raise fs.inotify.max_user_watches in the distribution",
-      "zh-CN": "「{ $name }」中的目录过多，无法实时监视，切换回窗口时更新；可提高发行版的 fs.inotify.max_user_watches"
+      "zh-CN": "「{ $name }」中的文件夹过多，无法实时监视，切换回窗口时更新；可提高发行版的 fs.inotify.max_user_watches"
     }
   },
-  "plinth": "0.1.3",
+  "plinth": "0.1.5",
   "schema": 1
 }
