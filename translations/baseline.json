@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3421,
+  "hostTotal": 3441,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -451,6 +451,12 @@
       "en-US": "Installed { $version }",
       "zh-CN": "已安装 { $version }"
     },
+    "catalog-address-blocked": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "A GitHub host resolved to a non-public address. Plinth stopped the download. Check your proxy’s Fake IP or DNS settings. You can also import a ZIP file from Extensions → Add Extension.",
+      "zh-CN": "GitHub 域名解析到了非公网地址，Plinth 已停止下载。请检查代理的 Fake IP 或 DNS 设置。也可以在「扩展」中选择「添加扩展」导入 ZIP 压缩包。"
+    },
     "catalog-all": {
       "args": [],
       "domain": "plugins",
@@ -463,11 +469,11 @@
       "en-US": "All matching extensions are installed",
       "zh-CN": "符合条件的扩展均已安装"
     },
-    "catalog-backups": {
+    "catalog-categories": {
       "args": [],
       "domain": "plugins",
-      "en-US": "Removed Backups",
-      "zh-CN": "已移除的备份"
+      "en-US": "All categories",
+      "zh-CN": "全部分类"
     },
     "catalog-community": {
       "args": [],
@@ -481,11 +487,11 @@
       "en-US": "No updates available",
       "zh-CN": "暂无可用更新"
     },
-    "catalog-disable-extensions": {
+    "catalog-details": {
       "args": [],
       "domain": "plugins",
-      "en-US": "Disable Extensions",
-      "zh-CN": "停用扩展功能"
+      "en-US": "Details",
+      "zh-CN": "详情"
     },
     "catalog-discover": {
       "args": [],
@@ -496,8 +502,8 @@
     "catalog-discover-tab": {
       "args": [],
       "domain": "plugins",
-      "en-US": "Discover",
-      "zh-CN": "发现"
+      "en-US": "Browse",
+      "zh-CN": "浏览"
     },
     "catalog-empty": {
       "args": [],
@@ -586,6 +592,30 @@
       "en-US": "Unavailable on this operating system",
       "zh-CN": "此扩展不支持当前操作系统"
     },
+    "catalog-preview": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Preview",
+      "zh-CN": "预览"
+    },
+    "catalog-readme": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "README",
+      "zh-CN": "仓库说明"
+    },
+    "catalog-readme-error": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Could not load the repository README. Check your connection or try again later.",
+      "zh-CN": "无法读取该仓库的 README。请检查网络，或稍后重试。"
+    },
+    "catalog-readme-loading": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Loading README…",
+      "zh-CN": "正在读取仓库说明…"
+    },
     "catalog-refresh": {
       "args": [],
       "domain": "plugins",
@@ -611,12 +641,6 @@
       "domain": "plugins",
       "en-US": "Catalog from DEEIX-AI on GitHub. Searches stay on this device.",
       "zh-CN": "目录由 DEEIX-AI 在 GitHub 上维护。搜索仅在本机进行。"
-    },
-    "catalog-store": {
-      "args": [],
-      "domain": "plugins",
-      "en-US": "Extension Store",
-      "zh-CN": "扩展商店"
     },
     "catalog-templates": {
       "args": [],
@@ -1556,12 +1580,6 @@
       "domain": "commands",
       "en-US": "Table: Format & Align",
       "zh-CN": "表格：格式化并对齐"
-    },
-    "cmd-markdown-toggle-task": {
-      "args": [],
-      "domain": "commands",
-      "en-US": "Task List",
-      "zh-CN": "任务列表"
     },
     "cmd-markdown-typewriter-mode": {
       "args": [],
@@ -5635,11 +5653,41 @@
       "en-US": "Another upload is running. The newly inserted images remain local.",
       "zh-CN": "正在上传其他图片，本次插入的图片已保留在本地。"
     },
+    "host-insert-format": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Unsupported format. Try PNG or JPEG.",
+      "zh-CN": "不支持此图片格式。请使用 PNG 或 JPEG 等格式。"
+    },
+    "host-insert-ignored": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Image excluded. Check ignore rules.",
+      "zh-CN": "图片被忽略或排除。请检查文件排除规则。"
+    },
     "host-insert-kept": {
       "args": [],
       "domain": "settings",
-      "en-US": "Inserted images are not eligible for upload and remain local.",
-      "zh-CN": "新插入的图片不符合上传条件，已保留在本地。"
+      "en-US": "No uploadable image link found.",
+      "zh-CN": "没有可上传的图片链接。请检查插入的内容。"
+    },
+    "host-insert-outside": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Out of scope. Copy the image beside the note.",
+      "zh-CN": "图片超出上传范围，请先复制到文档所在文件夹。"
+    },
+    "host-insert-size": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Image over 20 MiB. Try a smaller file.",
+      "zh-CN": "单张图片不能超过 20 MiB。请压缩后重试。"
+    },
+    "host-insert-unavailable": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Image unreadable. Check the local file.",
+      "zh-CN": "无法读取图片。请确认文件仍在本地且可访问。"
     },
     "host-manifest": {
       "args": [],
@@ -7672,6 +7720,12 @@
       "en-US": "Active",
       "zh-CN": "使用中"
     },
+    "plugin-add": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Add Extension",
+      "zh-CN": "添加扩展"
+    },
     "plugin-already-installed": {
       "args": [
         "id"
@@ -7713,8 +7767,8 @@
     "plugin-choose-install": {
       "args": [],
       "domain": "plugins",
-      "en-US": "Install Manually…",
-      "zh-CN": "手动安装…"
+      "en-US": "Add Extension…",
+      "zh-CN": "添加扩展…"
     },
     "plugin-choose-update": {
       "args": [],
@@ -8599,6 +8653,18 @@
       "en-US": "Image zoom { $zoom }%",
       "zh-CN": "图片缩放 { $zoom }%"
     },
+    "preview-remote-image-address": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Address blocked",
+      "zh-CN": "图片地址被拦截"
+    },
+    "preview-remote-image-denied": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Access denied",
+      "zh-CN": "无访问权限"
+    },
     "preview-remote-image-failed": {
       "args": [],
       "domain": "preview",
@@ -8611,11 +8677,23 @@
       "en-US": "Loading image…",
       "zh-CN": "正在加载图片…"
     },
+    "preview-remote-image-missing": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Image not found",
+      "zh-CN": "图片不存在"
+    },
     "preview-remote-image-off": {
       "args": [],
       "domain": "preview",
       "en-US": "Remote images off",
       "zh-CN": "网络图片已关闭"
+    },
+    "preview-remote-image-proxy": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Check proxy",
+      "zh-CN": "请检查代理设置"
     },
     "preview-remote-image-retry": {
       "args": [],
@@ -8628,6 +8706,12 @@
       "domain": "preview",
       "en-US": "Settings",
       "zh-CN": "设置"
+    },
+    "preview-remote-image-size": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Over 20 MB",
+      "zh-CN": "图片超过 20 MB"
     },
     "preview-slash-bullet": {
       "args": [],
@@ -8924,8 +9008,8 @@
     "preview-table-delete-row": {
       "args": [],
       "domain": "preview",
-      "en-US": "Delete row",
-      "zh-CN": "删除行"
+      "en-US": "Delete table row",
+      "zh-CN": "删除表格行"
     },
     "preview-table-empty": {
       "args": [],
@@ -10894,12 +10978,6 @@
       "en-US": "Icon Theme",
       "zh-CN": "图标主题"
     },
-    "settings-file-icons-desc": {
-      "args": [],
-      "domain": "settings",
-      "en-US": "Missing icons use the built-in Plinth style.",
-      "zh-CN": "图标包未提供的图标使用 Plinth 默认样式。"
-    },
     "settings-file-icons-plinth": {
       "args": [],
       "domain": "settings",
@@ -12125,8 +12203,8 @@
     "settings-image-upload-keep-local-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Keep attachment copies created on paste or drop after automatic upload succeeds. Existing source files and failed uploads are always kept.",
-      "zh-CN": "自动上传成功后仍保留粘贴或拖入生成的附件副本。已有原件和上传失败的文件始终保留。"
+      "en-US": "Keep new copies after automatic upload. Originals, failed uploads and copies outside the workspace always stay local.",
+      "zh-CN": "自动上传成功后保留新建的附件副本。原件、上传失败的图片和工作区外的副本始终保留。"
     },
     "settings-image-upload-port": {
       "args": [],
@@ -15970,6 +16048,12 @@
       "en-US": "Toggle Focus Mode together with Typewriter Mode",
       "zh-CN": "切换打字机模式时同步开关专注模式"
     },
+    "settings-typography-entry": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Typography and other fonts",
+      "zh-CN": "排版与其他字体"
+    },
     "settings-typography-reset": {
       "args": [],
       "domain": "settings",
@@ -17394,6 +17478,30 @@
       "en-US": "Include “{ $name }”?",
       "zh-CN": "包含「{ $name }」吗？"
     },
+    "upload-image-insert-credential": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Credentials unavailable",
+      "zh-CN": "无法读取图床凭证"
+    },
+    "upload-image-insert-rejected": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Upload rejected",
+      "zh-CN": "图床拒绝上传"
+    },
+    "upload-image-insert-transport": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Check your connection",
+      "zh-CN": "图片上传失败，请检查网络"
+    },
+    "upload-image-insert-unavailable": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Uploader unavailable",
+      "zh-CN": "上传服务未连接"
+    },
     "upload-image-invalid": {
       "args": [],
       "domain": "editor",
@@ -17441,6 +17549,12 @@
       "domain": "editor",
       "en-US": "Remote image previews are off.",
       "zh-CN": "网络图片预览已关闭。"
+    },
+    "upload-image-progress": {
+      "args": [],
+      "domain": "editor",
+      "en-US": "Uploading…",
+      "zh-CN": "上传中…"
     },
     "upload-image-rejected": {
       "args": [],
@@ -17490,13 +17604,15 @@
     },
     "upload-image-skipped": {
       "args": [
+        "ignored",
+        "outside",
         "oversized",
         "unavailable",
         "unsupported"
       ],
       "domain": "editor",
-      "en-US": "Skipped { $unavailable ->\n        [one] 1 unavailable or out-of-scope reference\n       *[other] { $unavailable } unavailable or out-of-scope references\n    }, { $unsupported ->\n        [one] 1 unsupported format\n       *[other] { $unsupported } unsupported formats\n    } and { $oversized ->\n        [one] 1 file over 20 MiB\n       *[other] { $oversized } files over 20 MiB\n    }.",
-      "zh-CN": "已跳过路径不可用或越界的引用 { $unavailable } 处、格式不支持的引用 { $unsupported } 处、超过 20 MiB 的引用 { $oversized } 处。"
+      "en-US": "Skipped image references include { $outside } outside the folder, { $ignored } excluded, { $unavailable } unavailable, { $unsupported } unsupported and { $oversized } over 20 MiB.",
+      "zh-CN": "已跳过的图片引用中，{ $outside } 处超出范围，{ $ignored } 处被排除，{ $unavailable } 处不可读，{ $unsupported } 处格式不支持，{ $oversized } 处超过 20 MiB。"
     },
     "upload-image-source": {
       "args": [],
@@ -19158,16 +19274,25 @@
       "zh-CN": "，其中 { $opened } 个已打开的文件尚未保存"
     },
     "workspace-replace-all-warning": {
+      "args": [
+        "closed",
+        "opened"
+      ],
+      "domain": "workspace",
+      "en-US": "{ $opened ->\n        [one] { $opened } open file will stay unsaved.\n       *[other] { $opened } open files will stay unsaved.\n    } Undo applies to each open file separately. { $closed ->\n        [one] { $closed } closed file will be saved directly to disk.\n       *[other] { $closed } closed files will be saved directly to disk.\n    } Restore closed files from Local Version History.",
+      "zh-CN": "{ $opened } 个已打开的文件暂不保存，可逐个撤销。其余 { $closed } 个文件将直接写入磁盘，需从本地版本历史恢复。"
+    },
+    "workspace-replace-all-warning-closed": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Open files stay unsaved and can be undone. Closed files are updated on disk after saving a Local Version History snapshot.",
-      "zh-CN": "已打开的文件不会保存，可在编辑器内撤销。未打开的文件将直接写入磁盘，写入前会保存本地版本历史快照。"
+      "en-US": "Changes will be saved directly to disk after a Local Version History snapshot. Editor Undo cannot reverse these changes.",
+      "zh-CN": "这些文件将直接写入磁盘，无法在编辑器中撤销。写入前会保存本地版本历史快照。"
     },
     "workspace-replace-all-warning-open": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Open files stay unsaved and can be undone.",
-      "zh-CN": "这些文件已打开，替换后不会自动保存，可在编辑器内撤销。"
+      "en-US": "Changes will stay unsaved. Use Undo in each open file separately.",
+      "zh-CN": "这些文件已打开，替换后需逐个撤销。更改不会立即写入磁盘。"
     },
     "workspace-replace-failed": {
       "args": [
@@ -21267,6 +21392,6 @@
       "zh-CN": "「{ $name }」中的文件夹过多，无法实时监视，切换回窗口时更新；可提高发行版的 fs.inotify.max_user_watches"
     }
   },
-  "plinth": "0.1.5",
+  "plinth": "0.1.6",
   "schema": 1
 }
