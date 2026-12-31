@@ -22,6 +22,7 @@
 - [listing.schema.json](../../schemas/listing.schema.json) — 官方目录信息 `official/<目录>/listing.json`
 - [index.schema.json](../../schemas/index.schema.json) — 自动发布的 `index.json`
 - [plugin.schema.json](../../schemas/plugin.schema.json) — `plugin.json` 扩展清单（同步自 `DEEIX-AI/plinth`）
+- [icon-theme-v1.schema.json](../../schemas/icon-theme-v1.schema.json) — 文件和界面图标映射。
 - [theme-v1.schema.json](../../schemas/theme-v1.schema.json) — `theme.toml` v1 主题清单（同步自 `DEEIX-AI/plinth`）
 
 ## 打包与归档约束
@@ -40,7 +41,7 @@
 | --- | --- |
 | 官方语言包（`localizations`） | `official/language-<BCP47>/` 内严格只包含 `plugin.json`、`listing.json`、`ui/main.ftl`。ID 须为 `plinth.locale-<tag_lower>`，仅声明单个 `localizations` 贡献且不含权限声明。 |
 | 主题包（`themes`、`styleOverlays`） | 应包含 `theme.toml`（或 JSONC 主题 / 样式覆盖层 TOML）、`README.md` 与 `LICENSE`（保留上游配色/字体许可证），建议附带 `cover.webp`。提供 `frame`、`card`、`text`、`text_muted`/`textMuted`、`accent`、`selection` 六个纯 RGB 十六进制色时，目录会自动生成 `themePreview`。 |
-| 文件图标主题（`iconThemes`） | 应包含 `README.md`、`LICENSE`、图标映射 JSON 以及清单引用的全部 PNG/SVG 资源文件。 |
+| 图标主题（`iconThemes`） | 应包含 `README.md`、`LICENSE`、图标映射 JSON 以及清单引用的全部 PNG/SVG 资源文件。 |
 
 `official/<目录>/listing.json` 不会被打入发行 ZIP。
 
@@ -50,6 +51,7 @@
 - `plinth.*` 前缀与仓库 `DEEIX-AI/plinth-extensions` 保留给官方扩展。
 - 语言包之外的官方扩展采用严格三段式 SemVer（`MAJOR.MINOR.PATCH`）。只要包内容字节发生变化就必须递增版本；禁止版本回退或覆盖已发布的 GitHub Release 附件。
 - `minPlinth`（默认 `0.1.0-beta.5`）声明最低兼容 Plinth 版本。模板与面板须显式填写 `minPlinth`，选择经过试装并支持该功能的正式版本，且须为 0.1.5 或更高版本。
+- 提供界面图标时，用 `--min-plinth` 指定已验证的 0.1.5 或更高版本。在 `defaults`、`light` 或 `dark` 内加入 `"uiIcons": { "search": "search.svg" }` 即可替换搜索图标，将 SVG 放在映射文件旁。仅提供文件图标的包保留原有兼容范围。
 - 目录最多收录 1,000 个扩展，ID 必须唯一。分类由清单 `contributes` 自动推导：`themes` / `styleOverlays` → `themes`、`iconThemes` → `icons`、`localizations` → `languages`、`templates` / `panels` → `templates`。
 
 ## 安全与纯资源策略

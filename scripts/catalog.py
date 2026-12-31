@@ -189,6 +189,41 @@ def example_id(key):
     return local.startswith("example.")
 
 
+# Built-in panel icons from the pinned Plinth manifest schema.
+PANEL_GROUP_ICONS = frozenset("""
+align-left bookmark box braces calendar check-circle clipboard code compose-new database
+file-code file-plus file-spreadsheet file-text files folder git-branch globe hash heading-1
+highlighter history image info link list list-ordered list-tree markdown notebook package
+palette paperclip pencil pin plus puzzle quote search sigma sliders square-check table teacup
+terminal workflow
+""".split())
+
+
+def check_panel_actions(panel, ids, check_title):
+    def validate(actions):
+        require(isinstance(actions, list) and 1 <= len(actions) <= len(ids)
+                and all(isinstance(a, str) and a in ids for a in actions)
+                and len(set(actions)) == len(actions), "expected distinct local template IDs in actions")
+
+    if "actions" in panel or "groups" not in panel:
+        validate(panel.get("actions"))
+    if "groups" not in panel:
+        return
+    groups = panel["groups"]
+    require(isinstance(groups, list) and 1 <= len(groups) <= 32, "expected 1 to 32 panel groups")
+    grouped = set()
+    for group in groups:
+        require(isinstance(group, dict) and {"title", "actions"} <= group.keys()
+                <= {"title", "actions", "icon"}, "invalid panel group fields")
+        check_title(group["title"])
+        if "icon" in group:
+            require(isinstance(group["icon"], str) and group["icon"] in PANEL_GROUP_ICONS,
+                    "invalid panel group icon")
+        validate(group["actions"])
+        require(grouped.isdisjoint(group["actions"]), "template appears in multiple groups")
+        grouped.update(group["actions"])
+
+
 def check_templates(data, manifest):
     """Check both the declared commands and the Markdown bytes in the actual package."""
     items = manifest["contributes"]
@@ -249,23 +284,20 @@ def check_templates(data, manifest):
             panels = items["panels"]
             require(isinstance(panels, list) and len(panels) == 1, "expected exactly one panel")
             panel = panels[0]
-            require(isinstance(panel, dict) and {"id", "title", "actions"} <= panel.keys()
-                    <= {"id", "title", "actions", "description"}, "invalid panel fields")
+            require(isinstance(panel, dict) and {"id", "title"} <= panel.keys()
+                    <= {"id", "title", "actions", "groups", "description"}, "invalid panel fields")
             matches("[a-z0-9_-]+", panel["id"])
             label(panel["title"])
             label(panel.get("description", ""), 240, required=False)
-            actions = panel["actions"]
-            require(isinstance(actions, list) and 1 <= len(actions) <= len(ids)
-                    and all(isinstance(a, str) and a in ids for a in actions)
-                    and len(actions) == len(set(actions)), "expected distinct local template IDs in actions")
+            check_panel_actions(panel, ids, label)
         return name
 
 
-def check_minimum(value, groups):
+def check_minimum(value, groups, *, ui_icons=False):
     matches(MINIMUM, value)
-    if "templates" in groups:
+    if ui_icons or "templates" in groups:
         require(pack_version(value.split("-")[0])[:3] >= (0, 1, 5),
-                "minPlinth must be 0.1.5 or later and support templates")
+                "minPlinth must be 0.1.5 or later for templates or interface icons")
     return value
 
 
@@ -320,10 +352,10 @@ def entry(data, listing):
     require(groups, "no supported contributions")
     check_docs(data, groups)
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        check_assets(archive, manifest["contributes"])
+        ui_icons = check_assets(archive, manifest["contributes"])
     if language:
         require("minPlinth" in listing, f"{key}: official language packs must specify minPlinth")
-    minimum = check_minimum(listing.get("minPlinth", "0.1.0-beta.5"), groups)
+    minimum = check_minimum(listing.get("minPlinth", "0.1.0-beta.5"), groups, ui_icons=ui_icons)
     if language:
         require(key.startswith("plinth.locale-") and "winc" not in manifest,
                 f"{key}: expected a current official language manifest")

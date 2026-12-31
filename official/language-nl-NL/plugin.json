@@ -1,7 +1,7 @@
 {
   "id": "plinth.locale-nl-nl",
   "name": "Nederlands",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "contributes": {
     "localizations": [
       {

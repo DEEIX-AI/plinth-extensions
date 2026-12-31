@@ -45,7 +45,7 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-          PLINTH_REV: '02577ee2253df4345cbd6f48e029d67fc1a2dbcd'
+          PLINTH_REV: 'bad82a2243c6268bf41e25ad838af2a288e32e91'
         run: |
           # Fetch the blob as base64 so CLI output filtering cannot rewrite regex escapes.
           gh api "repos/DEEIX-AI/plinth/contents/docs/schemas/plugin.schema.json?ref=$PLINTH_REV" --jq .content |

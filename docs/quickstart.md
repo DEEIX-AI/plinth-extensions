@@ -62,7 +62,7 @@ Observation {{cursor}}
 
 - Each template creates an insertion command. Declare 1–256 templates with unique IDs made of lowercase ASCII letters, digits, hyphens or underscores. Use relative paths to UTF-8 `.md` or `.markdown` files of up to 1 MiB each. Avoid links, hidden paths and NUL bytes.
 - Include text or document properties in every template. The checker rejects templates containing only whitespace or `{{cursor}}` markers.
-- Omit `panels` for a palette-only extension. A package can declare one native panel. Its `actions` list contains one or more distinct template IDs from the same package in display order. The catalog groups both contributions under `templates`.
+- Omit `panels` for palette-only commands. A package can declare one native panel with `actions`, `groups`, or both. Use 1–32 groups to organize commands. For example, `"groups": [{ "title": "Field notes", "icon": "quote", "actions": ["entry"] }]` places the example command in a named group. Each template can belong to only one group. Ungrouped actions appear first.
 - Titles are single lines of 1–80 characters. The optional plain-text panel description takes at most 240 characters on one line. To localize a title, use `%insert%` and define `{"insert": "Insert field note"}` in `locales/en-US.json` and its translation in `locales/zh-CN.json`. Plinth looks up each key in the interface language and related variants, then in English, then in the remaining language files sorted by language tag. English translations are recommended.
 
 From this tools repository, point the checker at your folder. Write the ZIP outside that folder.

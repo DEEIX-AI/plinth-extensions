@@ -21,6 +21,11 @@
       "type": "string",
       "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-(?:(?:0|[1-9][0-9]*)|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:(?:0|[1-9][0-9]*)|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
     },
+    "file_icon_theme": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]*[a-z0-9_-]:[a-z0-9_-]+$",
+      "description": "Installed icon pack (plugin:theme) used when following this theme. Missing packs fall back to Plinth."
+    },
     "author": {
       "type": "string"
     },
@@ -268,6 +273,34 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 24
+        },
+        "selection_toolbar_radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "selection_toolbar_padding": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "selection_toolbar_gap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "selection_toolbar_button_size": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 40
+        },
+        "selection_toolbar_icon_size": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 28
+        },
+        "selection_toolbar_shadow": {
+          "type": "boolean"
         },
         "selection_radius": {
           "type": "integer",
@@ -894,6 +927,21 @@
           "$ref": "#/$defs/color"
         },
         "sidebar_hover": {
+          "$ref": "#/$defs/color"
+        },
+        "selection_toolbar_bg": {
+          "$ref": "#/$defs/color"
+        },
+        "selection_toolbar_border": {
+          "$ref": "#/$defs/color"
+        },
+        "selection_toolbar_icon": {
+          "$ref": "#/$defs/color"
+        },
+        "selection_toolbar_icon_hover": {
+          "$ref": "#/$defs/color"
+        },
+        "selection_toolbar_icon_active": {
           "$ref": "#/$defs/color"
         },
         "tree_selected_bg": {
@@ -2556,7 +2604,43 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "style": {
+              "enum": [
+                "button",
+                "pill",
+                "text"
+              ]
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 128
+            },
+            "border_width": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 2.0
+            },
+            "padding_x": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.5
+            },
+            "padding_y": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
             "color": {
+              "$ref": "#/$defs/color"
+            },
+            "bg": {
+              "$ref": "#/$defs/color"
+            },
+            "border": {
+              "$ref": "#/$defs/color"
+            },
+            "hover_bg": {
               "$ref": "#/$defs/color"
             }
           }
@@ -3195,6 +3279,15 @@
           "additionalProperties": false,
           "properties": {
             "color": {
+              "$ref": "#/$defs/color"
+            },
+            "bg": {
+              "$ref": "#/$defs/color"
+            },
+            "border": {
+              "$ref": "#/$defs/color"
+            },
+            "hover_bg": {
               "$ref": "#/$defs/color"
             }
           }

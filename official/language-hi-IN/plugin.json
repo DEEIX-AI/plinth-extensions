@@ -1,7 +1,7 @@
 {
   "id": "plinth.locale-hi-in",
   "name": "हिन्दी",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "contributes": {
     "localizations": [
       {

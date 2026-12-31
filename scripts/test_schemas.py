@@ -89,6 +89,7 @@ class SchemaTests(unittest.TestCase):
             "listing.schema.json",
             "index.schema.json",
             "plugin.schema.json",
+            "icon-theme-v1.schema.json",
             "theme-v1.schema.json",
         )
         for name in names:

@@ -29,6 +29,12 @@ LISTING = {"en": "Paper", "zh": "纸"}
 
 
 class CatalogTests(unittest.TestCase):
+    def test_group_icons_match_the_desktop_schema(self):
+        definitions = json.loads(Path("schemas/plugin.schema.json").read_bytes())["$defs"]
+        panels = definitions["contributes"]["properties"]["panels"]
+        groups = panels["items"]["properties"]["groups"]
+        self.assertEqual(catalog.PANEL_GROUP_ICONS, set(groups["items"]["properties"]["icon"]["enum"]))
+
     def test_release_checker_uses_host_format_and_requires_activation(self):
         with TemporaryDirectory() as folder, chdir(folder):
             path = Path("dist/paper.zip")
