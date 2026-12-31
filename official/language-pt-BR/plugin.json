@@ -1,7 +1,7 @@
 {
   "id": "plinth.locale-pt-br",
   "name": "Português (Brasil)",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "contributes": {
     "localizations": [
       {

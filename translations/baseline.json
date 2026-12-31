@@ -20393,6 +20393,6 @@
       "zh-CN": "「{ $name }」中的目录过多，无法实时监视，切换回窗口时更新；可提高发行版的 fs.inotify.max_user_watches"
     }
   },
-  "plinth": "0.1.3",
+  "plinth": "0.1.4",
   "schema": 1
 }
