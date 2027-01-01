@@ -1,4 +1,4 @@
-# Plinth 主题清单 v1
+# Plinth 主题清单
 
 以下 `cargo xtask` 命令从 [Plinth 源码目录](https://github.com/DEEIX-AI/plinth)运行。示例路径假定 `plinth` 与 `plinth-extensions` 位于同一父目录下。
 
@@ -47,7 +47,40 @@ Plinth 提供 Default 和「文人书房」系列的四个主题。五个主题�
 从外观设置可以安装随应用提供的示例，或选择已解包的主题清单进行安装。导入同 ID 主题包时，界面会询问是否替换现有包；取消则保留原包，确认后会先校验新包再原子替换。更新文件后，桌面应用重新检查目录。已加载的主题在清单编辑出错时继续使用最近一次有效版本，
 并在状态栏提示。安装目录中缺少所选主题时使用当前外观的默认内置主题。
 
-## 清单字段
+## V2 组件样式
+
+已有主题可以继续用 V1。要在多个组件之间共享圆角、边框或界面字号，使用 [V2 清单](../../schemas/theme-v2.schema.json)。V2 引用 [V1 清单](../../schemas/theme-v1.schema.json) 中的通用定义，请把两份文件放在一起。
+
+将顶层的 `schema_version` 改成 `2`，然后在主题末尾添加需要的声明。例如下面让普通控件使用 6 像素圆角，让文件树选中项保留直角，并让设置侧栏随明暗配色自动换色。
+
+```toml
+[shape]
+radius = 6
+
+[components.file_tree.selected]
+radius = 0
+
+[components.settings.sidebar]
+bg = "$card"
+
+[typography.ui]
+size = 14
+```
+
+状态优先于组件，组件优先于全局。省略属性时继续继承，显式的 `0` 会覆盖上级。界面字号范围是 12 至 16，独立于正文字号。切换到 V2 时，将已迁移的旧属性移到下列位置，同一清单内不要混用。选项组和选项也不能写旧路径。
+
+| V1 | V2 |
+| --- | --- |
+| `layout.surface_radius`、`layout.sidebar_radius` | `components.editor.radius`、`components.sidebar.radius` |
+| `layout.tree_radius` | `components.file_tree.selected.radius` |
+| `layout.control_radius`、`popup_radius`、`tab_radius`、`selection_radius`、`scrollbar_radius` | 对应组件的 `radius`，例如 `components.control.radius` |
+| `layout.surface_border_style` | `border.style` |
+| `layout.card_border_width`、`layout.sidebar_border_width` | `components.editor.border_width`、`components.sidebar.border_width`，也可用 `border.width` 统一指定 |
+| `elements` 中的 `inline_code`、`code_block`、`table`、`checkbox`、`mark` 的 `radius` | `components` 中同名条目的 `radius` |
+
+运行 `python3 scripts/check.py <目录>` 做打包前的基础检查。在配套的 Plinth 源码目录中运行 `cargo xtask theme check <目录> --json` 检查完整清单、颜色引用和对比度。
+
+## V1 清单字段
 
 [JSON Schema](../../schemas/theme-v1.schema.json) 定义字段、枚举和数值范围。
 [Han](../../examples/themes/plinth.han/theme.toml) 展示中文单模式排版，

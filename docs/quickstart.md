@@ -29,6 +29,7 @@ my-theme/
 - Adaptive themes use `color_scheme = "auto"` with `[light.palette]` and `[dark.palette]` (do **not** define a top-level `[palette]`).
 - `[typography].paragraph_gap` is in `em` (`0.3`–`2.5`).
 - See [themes.md](zh-CN/themes.md) and [theme-v1.schema.json](../schemas/theme-v1.schema.json) for full fields (`chrome`, `syntax`, `elements`, `backdrop`, `colorways`, `rhythms`, `fonts`).
+- For component inheritance, set `schema_version = 2` and use the [V2 schema](../schemas/theme-v2.schema.json) alongside V1. Use `shape.radius` for a shared radius and `components.control.radius` for a local override. Remove an override to inherit again. The Python checker verifies the component fields. Run `cargo xtask theme check DIR --json` in Plinth for full validation.
 
 ## Writing templates and an optional right sidebar
 

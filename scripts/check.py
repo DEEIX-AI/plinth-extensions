@@ -11,6 +11,7 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from assets import check_assets  # noqa: E402
 import catalog  # noqa: E402
+from theme_components import check_components  # noqa: E402
 
 THEME_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*(?:\.[a-z0-9][a-z0-9-]*)+$")
 HEX_OR_RGBA_RE = re.compile(
@@ -34,15 +35,16 @@ def _check_palette(palette, where):
 
 
 def check_theme_toml(source: bytes, label: str, expected_id: str | None = None):
-    """Validate core theme.toml v1 rules (pure stdlib tomllib)."""
+    """Validate core theme.toml V1 and V2 rules (pure stdlib tomllib)."""
     try:
         theme = tomllib.loads(source.decode("utf-8"))
     except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
         raise ValueError(f"{label}: invalid TOML ({error})") from error
 
     schema_version = theme.get("schema_version")
-    catalog.require(type(schema_version) is int and schema_version == 1,
-                    f"{label}: schema_version must be integer 1")
+    catalog.require(type(schema_version) is int and schema_version in (1, 2),
+                    f"{label}: schema_version must be integer 1 or 2")
+    check_components(theme, label)
     tid = theme.get("id")
     catalog.require(isinstance(tid, str) and len(tid) <= 64 and bool(THEME_ID_RE.fullmatch(tid)),
                     f"{label}: invalid theme id {tid!r}")

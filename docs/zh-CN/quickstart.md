@@ -29,6 +29,7 @@ my-theme/
 - 自适应主题使用 `color_scheme = "auto"`，分别写 `[light.palette]` 与 `[dark.palette]`（**不要**再写顶层 `[palette]`）。
 - `[typography].paragraph_gap` 单位为 `em`（合法范围 `0.3–2.5`）。
 - 完整字段（`chrome`、`syntax`、`elements`、`backdrop`、`colorways`、`rhythms`、`fonts`）见[主题清单 v1](themes.md) 和 [theme-v1.schema.json](../../schemas/theme-v1.schema.json)。
+- 需要全局圆角、组件覆盖和设置侧栏配色时，使用 [V2 组件样式](themes.md#v2-组件样式) 和 [V2 清单](../../schemas/theme-v2.schema.json)。
 
 ## 写作模板与可选的右侧栏
 

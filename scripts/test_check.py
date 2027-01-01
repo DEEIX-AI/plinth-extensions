@@ -58,6 +58,42 @@ class CheckToolTests(unittest.TestCase):
                 self.assertFalse(out.exists())
                 path.unlink()
 
+    def test_v2_components_pack_and_reject_mixed_or_invalid_declarations(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "sample"
+            shutil.copytree("examples/plugins/warm-paper", folder)
+            path = folder / "theme.toml"
+            original = path.read_text()
+            v2 = original.replace("schema_version = 1", "schema_version = 2")
+            path.write_text(v2 + """
+[shape]
+radius = 0
+[components.editor]
+border_width = 0.5
+[components.settings.sidebar]
+text = "$text"
+[components.file_tree.selected]
+radius = 2
+[typography.ui]
+size = 14
+""")
+            _, _, data, _ = check.check_extension(folder)
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                self.assertEqual(archive.read("theme.toml"), path.read_bytes())
+            for reason, extra in (
+                ("radius", "[shape]\nradius = true"),
+                ("radius", "[components.control]\nradius = 17"),
+                ("size", "[typography.ui]\nsize = 10"),
+                ("text", "[components.settings.sidebar]\ntext = 'bad'"),
+                ("unknown", "[components.unknown]\nradius = 0"),
+                ("tree_radius", "[layout]\ntree_radius = 0"),
+                ("radius", "[[option_groups]]\n[[option_groups.choices]]\n[option_groups.choices.elements.table]\nradius = 2"),
+            ):
+                with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, reason):
+                    check.check_theme_toml((v2 + "\n" + extra).encode(), "theme")
+            with self.assertRaisesRegex(ValueError, "schema_version"):
+                check.check_theme_toml((original + "\n[shape]\nradius = 2").encode(), "theme")
+
     def test_valid_standalone_themes(self):
         for name in ("plinth.ash", "plinth.han"):
             folder = Path("examples/themes") / name
