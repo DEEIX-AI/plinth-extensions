@@ -44,7 +44,6 @@ def check_theme_toml(source: bytes, label: str, expected_id: str | None = None):
     schema_version = theme.get("schema_version")
     catalog.require(type(schema_version) is int and schema_version in (1, 2),
                     f"{label}: schema_version must be integer 1 or 2")
-    check_components(theme, label)
     tid = theme.get("id")
     catalog.require(isinstance(tid, str) and len(tid) <= 64 and bool(THEME_ID_RE.fullmatch(tid)),
                     f"{label}: invalid theme id {tid!r}")
@@ -72,6 +71,7 @@ def check_theme_toml(source: bytes, label: str, expected_id: str | None = None):
     else:
         _check_palette(theme.get("palette"), f"{label}: palette")
 
+    check_components(theme, label)
     typo = theme.get("typography")
     if isinstance(typo, dict) and "paragraph_gap" in typo:
         gap = typo["paragraph_gap"]

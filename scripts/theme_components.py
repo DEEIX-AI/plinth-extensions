@@ -6,6 +6,26 @@ import re
 from catalog import require
 
 
+def _palettes(theme, label):
+    """Components use each active palette independently, including alternate colorways."""
+    scheme = theme["color_scheme"]
+    modes = ("light", "dark") if scheme == "auto" else (scheme,)
+    for mode in modes:
+        if scheme == "auto":
+            yield f"{label}.{mode}.palette", theme[mode]["palette"]
+        else:
+            yield f"{label}.palette", theme["palette"]
+    colorways = theme.get("colorways", [])
+    require(isinstance(colorways, list), f"{label}.colorways: expected array")
+    for i, choice in enumerate(colorways):
+        path = f"{label}.colorways[{i}]"
+        require(isinstance(choice, dict), f"{path}: expected table")
+        for mode in modes:
+            palette = choice.get(mode)
+            require(isinstance(palette, dict), f"{path}.{mode}: expected palette")
+            yield f"{path}.{mode}", palette
+
+
 def check_components(theme, label):
     typography = theme.get("typography", {})
     require(isinstance(typography, dict), f"{label}.typography: expected table")
@@ -32,6 +52,14 @@ def check_components(theme, label):
             patterns = [r.get("pattern", shared["literal"]["pattern"]) for r in shared["color"]["anyOf"]]
             require(isinstance(value, str) and any(re.fullmatch(p, value) for p in patterns),
                     f"{path}: invalid color or reference")
+            if value.startswith("$ink."):
+                ink = value.removeprefix("$ink.")
+                for where, palette in _palettes(theme, label):
+                    inks = palette.get("inks", {})
+                    require(isinstance(inks, dict) and ink in inks,
+                            f"{path}: unknown palette ink {value} in {where}")
+                    require(isinstance(inks[ink], str) and re.fullmatch(shared["literal"]["pattern"], inks[ink]),
+                            f"{where}.inks.{ink}: expected color literal")
         else:
             types = (int,) if rule["type"] == "integer" else (int, float)
             require(type(value) in types and rule["minimum"] <= value <= rule["maximum"],

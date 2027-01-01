@@ -85,6 +85,7 @@ size = 14
                 ("radius", "[components.control]\nradius = 17"),
                 ("size", "[typography.ui]\nsize = 10"),
                 ("text", "[components.settings.sidebar]\ntext = 'bad'"),
+                ("unknown palette ink", "[components.settings.sidebar]\nbg = '$ink.missing'"),
                 ("unknown", "[components.unknown]\nradius = 0"),
                 ("tree_radius", "[layout]\ntree_radius = 0"),
                 ("radius", "[[option_groups]]\n[[option_groups.choices]]\n[option_groups.choices.elements.table]\nradius = 2"),
@@ -93,6 +94,18 @@ size = 14
                     check.check_theme_toml((v2 + "\n" + extra).encode(), "theme")
             with self.assertRaisesRegex(ValueError, "schema_version"):
                 check.check_theme_toml((original + "\n[shape]\nradius = 2").encode(), "theme")
+
+    def test_v2_component_ink_must_resolve_in_each_palette(self):
+        source = Path("examples/themes/plinth.ash/theme.toml").read_text().replace(
+            "schema_version = 1", "schema_version = 2")
+        source += "\n[components.settings.sidebar]\nbg = '$ink.paper'\n[light.palette.inks]\npaper = '#fafafa'\n"
+        with self.assertRaisesRegex(ValueError, "dark.palette"):
+            check.check_theme_toml(source.encode(), "theme")
+        source += "[dark.palette.inks]\npaper = '#161616'\n"
+        check.check_theme_toml(source.encode(), "theme")
+        source += "[[colorways]]\nid = 'quiet'\nname = 'Quiet'\n[colorways.light]\n"
+        with self.assertRaisesRegex(ValueError, r"colorways\[0\].light"):
+            check.check_theme_toml(source.encode(), "theme")
 
     def test_valid_standalone_themes(self):
         for name in ("plinth.ash", "plinth.han"):
