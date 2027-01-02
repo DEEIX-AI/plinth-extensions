@@ -293,11 +293,28 @@ def check_templates(data, manifest):
         return name
 
 
-def check_minimum(value, groups, *, ui_icons=False):
+def toml_themes(manifest):
+    return [path for path in manifest["contributes"].get("themes", [])
+            if isinstance(path, str) and Path(path).suffix == ".toml"]
+
+
+def read_theme_toml(source, label):
+    try:
+        theme = tomllib.loads(source.decode("utf-8"))
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
+        raise ValueError(f"{label}: invalid TOML ({error})") from error
+
+    schema_version = theme.get("schema_version")
+    require(type(schema_version) is int and schema_version == 2,
+            f"{label}: schema_version must be integer 2")
+    return theme
+
+
+def check_minimum(value, groups, *, ui_icons=False, native_theme=False):
     matches(MINIMUM, value)
-    if ui_icons or "templates" in groups:
+    if ui_icons or native_theme or "templates" in groups:
         require(pack_version(value.split("-")[0])[:3] >= (0, 1, 5),
-                "minPlinth must be 0.1.5 or later for templates or interface icons")
+                "minPlinth must be 0.1.5 or later for TOML themes, templates or interface icons")
     return value
 
 
@@ -353,9 +370,15 @@ def entry(data, listing):
     check_docs(data, groups)
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         ui_icons = check_assets(archive, manifest["contributes"])
+        themes = toml_themes(manifest)
+        for path in themes:
+            name = path.removeprefix("./")
+            require(name in archive.namelist(), f"missing theme file: {name}")
+            read_theme_toml(archive.read(name), name)
     if language:
         require("minPlinth" in listing, f"{key}: official language packs must specify minPlinth")
-    minimum = check_minimum(listing.get("minPlinth", "0.1.0-beta.5"), groups, ui_icons=ui_icons)
+    minimum = check_minimum(listing.get("minPlinth", "0.1.0-beta.5"), groups,
+                            ui_icons=ui_icons, native_theme=bool(themes))
     if language:
         require(key.startswith("plinth.locale-") and "winc" not in manifest,
                 f"{key}: expected a current official language manifest")

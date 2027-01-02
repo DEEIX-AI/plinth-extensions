@@ -1,11 +1,11 @@
-# Plinth 主题清单 v1
+# Plinth 主题清单
 
 以下 `cargo xtask` 命令从 [Plinth 源码目录](https://github.com/DEEIX-AI/plinth)运行。示例路径假定 `plinth` 与 `plinth-extensions` 位于同一父目录下。
 
 Plinth 用 `theme.toml` 声明窗口配色、Markdown 排版和字体。桌面程序与 `cargo xtask` 共用
 `plinth-theme` 的清单解析和对比度校验。网页版本使用同一组内置主题。
 
-从[可编辑示例](../../examples/themes)开始，对照 [主题 Schema](../../schemas/theme-v1.schema.json)（同步自 `DEEIX-AI/plinth`）检查字段。运行 `python3 scripts/check.py examples/themes/plinth.ash` 即可免编译检查基础字段；若本机有 Plinth 源码，也可用 `cargo xtask theme check ../plinth-extensions/examples/themes/plinth.ash --json` 做完整对比度校验。
+从[可编辑示例](../../examples/themes)开始，对照 [主题 Schema](../../schemas/theme-v2.schema.json)（同步自 `DEEIX-AI/plinth`）检查字段。运行 `python3 scripts/check.py examples/themes/plinth.ash` 即可免编译检查基础字段；若本机有 Plinth 源码，也可用 `cargo xtask theme check ../plinth-extensions/examples/themes/plinth.ash --json` 做完整对比度校验。
 
 ## 内置主题
 
@@ -47,13 +47,46 @@ Plinth 提供 Default 和「文人书房」系列的四个主题。五个主题�
 从外观设置可以安装随应用提供的示例，或选择已解包的主题清单进行安装。导入同 ID 主题包时，界面会询问是否替换现有包；取消则保留原包，确认后会先校验新包再原子替换。更新文件后，桌面应用重新检查目录。已加载的主题在清单编辑出错时继续使用最近一次有效版本，
 并在状态栏提示。安装目录中缺少所选主题时使用当前外观的默认内置主题。
 
+## V2 组件样式
+
+主题清单统一使用 [V2](../../schemas/theme-v2.schema.json)。旧主题可以在 Plinth 源码目录运行 `cargo xtask theme migrate old.toml new.toml`。命令会校验转换结果，只写入新文件，保留原文件。转换会重新排版 TOML 并移除注释。选项组里使用旧圆角或边框字段时，请先手动整理。旧主题如果只设置过 `tree_radius`，请检查选中条的留白、背景和阴影。
+
+顶层填写 `schema_version = 2`。下面的声明让普通控件使用 6 像素圆角，让文件树选中项保留直角，并让设置侧栏随明暗配色自动换色。
+
+```toml
+[shape]
+radius = 6
+
+[components.file_tree.selected]
+radius = 0
+
+[components.settings.sidebar]
+bg = "$card"
+
+[typography.ui]
+size = 14
+```
+
+状态优先于组件，组件优先于全局。省略属性时继续继承，显式的 `0` 会覆盖上级。界面字号范围是 12 至 16，独立于正文字号。手动迁移时，按下表移动旧属性。选项组和选项也不能写旧路径。
+
+| V1 | V2 |
+| --- | --- |
+| `layout.surface_radius`、`layout.sidebar_radius` | `components.editor.radius`、`components.sidebar.radius` |
+| `layout.tree_radius` | `components.file_tree.selected.radius` |
+| `layout.control_radius`、`popup_radius`、`tab_radius`、`selection_radius`、`scrollbar_radius` | 对应组件的 `radius`，例如 `components.control.radius` |
+| `layout.surface_border_style` | `border.style` |
+| `layout.card_border_width`、`layout.sidebar_border_width` | `components.editor.border_width`、`components.sidebar.border_width`，也可用 `border.width` 统一指定 |
+| `elements` 中的 `inline_code`、`code_block`、`table`、`checkbox`、`mark` 的 `radius` | `components` 中同名条目的 `radius` |
+
+运行 `python3 scripts/check.py <目录>` 做打包前的基础检查。在配套的 Plinth 源码目录中运行 `cargo xtask theme check <目录> --json` 检查完整清单、颜色引用和对比度。
+
 ## 清单字段
 
-[JSON Schema](../../schemas/theme-v1.schema.json) 定义字段、枚举和数值范围。
+[JSON Schema](../../schemas/theme-v2.schema.json) 定义字段、枚举和数值范围。
 [Han](../../examples/themes/plinth.han/theme.toml) 展示中文单模式排版，
 [Ash](../../examples/themes/plinth.ash/theme.toml) 展示共享排版和明暗颜色覆盖。
 
-- 顶层必填 `schema_version = 1`、`id`、`name`、SemVer `version` 和
+- 顶层必填 `schema_version = 2`、`id`、`name`、SemVer `version` 和
   `color_scheme`。`author`、`description` 可选。
 - `light` 和 `dark` 在顶层使用 `[palette]`，`auto` 使用 `[light.palette]`
   与 `[dark.palette]`。每个配色表必填 `frame`、`card`、`text`、
@@ -102,26 +135,22 @@ Plinth 提供 Default 和「文人书房」系列的四个主题。五个主题�
 
 | 字段 | 可用值 | Cloud 的设置 |
 | --- | --- | --- |
-| `surface_inset`、`surface_radius`、`surface_gap` | 各 0–32 | 编辑卡片距窗口边缘 8，圆角 8，距侧栏 8 |
+| `surface_inset`、`surface_gap` | 各 0–32 | 编辑卡片距窗口边缘 8，距侧栏 8 |
 | `tabs_inside` | 布尔值 | 标签置于卡片内，用户指定的标签样式优先 |
-| `sidebar_inset`、`sidebar_radius` | 各 0–32 | Cloud 的侧栏融入背景。Study 的固定文件侧栏内收 8，圆角 14 |
+| `sidebar_inset` | 0–32 | Cloud 的侧栏融入背景。Study 的固定文件侧栏内收 8 |
 | `tree_icons` | 布尔值 | 工作区的文件和文件夹显示图标 |
-| `tree_radius` | 0–20 | 选中行圆角 10，0 表示直角 |
 | `tree_selection_inset` | 0–32 | 当前文档选中条左右各留 8，0 表示铺满行宽 |
 | `tree_selection_shadow` | 布尔值 | 当前文档选中条显示阴影 |
 | `tree_row_height` | 24–48 | 写作文件树行高 34，紧凑密度优先 |
 | `page_padding` | 0–100 | 文稿单侧内边距 48，最大为当前宽度的 12% |
-| `control_radius`、`tab_radius`、`popup_radius`、`selection_radius` | 0–16 / 0–16 / 0–24 / 0–10 | 控件、标签、弹层与选中态圆角 |
 | `density` | `"compact"` / `"comfortable"` / `"spacious"` | 界面控件与面板留白密度 |
 | `status_height` | 20–40 | 底部状态栏高度 |
 | `card_shadow` | `"none"` / `"subtle"` / `"elevated"` / `{ x, y, blur, color? }` | 卡片阴影层级，或自定义偏移/硬阴影（如 `{ x = 4, y = 4, blur = 0, color = "#000000" }`） |
-| `card_border_width` | 0–6 | 卡片边框线宽（配合 `[chrome].card_border` 在直角卡片上也生效） |
-| `surface_border_style` | `"solid"` / `"double"` / `"dashed"` / `"bevel_raised"` / `"bevel_sunken"` | 卡片与侧栏边框风格（支持 Win97 斜角立体框） |
 | `window_frame` | `"islands"` / `"docked"` / `"classic"` | 窗框结构：浮起卡片 / 贴边无边距停靠 / 经典整窗壳（外置顶栏 + 通栏底栏） |
 | `surface_insets` | `[top, right, bottom, left]`（各 0–32） | 四边独立外边距，覆盖对称的 `surface_inset` |
-| `sidebar_border_width` / `sidebar_shadow` / `pane_divider_width` | 0–6 / 同 `card_shadow` / 0–6 | 侧栏卡片独立描边/阴影与分栏分隔线宽 |
+| `sidebar_shadow` / `pane_divider_width` | 同 `card_shadow` / 0–6 | 侧栏卡片阴影与分栏分隔线宽 |
 | `window_controls` | `"macos"` / `"monochrome"` / `"classic"` / `"hidden"` | 窗口控制按钮风格（彩色圆点 / 单色圆点 / 经典方形斜角 / 隐藏） |
-| `scrollbar_radius` / `scrollbar_width` | 0–12 / 2–16 | 滚动条滑块圆角与宽度 |
+| `scrollbar_width` | 2–16 | 滚动条滑块宽度 |
 | `outline_minimap` | `"auto"` / `"hidden"` | 左侧浮动大纲刻度栏显隐 |
 | `surface_pattern` / `surface_pattern_opacity` / `surface_pattern_scale` | `"none"` / `"dots"` / `"grid"` / `"ruled"` / `"grain"` / `"scanlines"` | 纸面程序化底纹（可配 `[chrome].surface_pattern_color`） |
 | `tab_style` | `"joined"` / `"pill"` | 主题默认标签栏风格（用户显式设置优先） |
@@ -134,7 +163,7 @@ Plinth 提供 Default 和「文人书房」系列的四个主题。五个主题�
 
 - **主按钮**以实际的 `accent_fill` 为 OKLCH 相对色阶的 500 档。一般情况下，浅字配深底时，悬停取 550，按下取 600。深字配浅底时取 450 和 400。接近黑白端点时反向调整，超出 sRGB 色域时收缩彩度。这里的刻度表示明度变化幅度，透明度由颜色末尾的两位十六进制数控制。
 - **中性按钮、图标按钮、标签和侧栏**先在各自的底板上合成悬停层。若悬停前后背景的对比度低于 1.08∶1，引擎尝试用正文和强调色调出更容易分辨的涂层。这是区分状态的经验值。标签里的关闭按钮还会考虑标签本身已经高亮。
-- **状态优先级**为禁用、按下、悬停、常态。选中项保留选中底色。设置窗口的导航侧栏使用默认主题对应明暗外观的中性色。
+- **状态优先级**为禁用、按下、悬停、常态。选中项保留选中底色。设置分类栏默认继承工作区侧栏样式，可用 `components.settings.sidebar` 单独覆盖。
 - **文字可读性**按合成后的颜色和 8 位取整结果检查。可用控件的文字目标为 4.5∶1。必要时调整前景色，禁用态保留弱化效果。系统毛玻璃或渐变上的对比度以主题底色为参考，实际像素随背景变化。
 
 需要保留特殊风格时，可在对应变体的 `chrome` 内覆盖以下字段。想让主按钮始终随用户强调色变化时，省略 `primary_hover` 和 `primary_pressed`。
@@ -159,13 +188,15 @@ sidebar_hover = "#316BC525"
 
 ### 单独设置文件树
 
-文件树可以单独指定当前文档的底色 `tree_selected_bg` 和文字颜色 `tree_selected_text`。工作区优先采用显式指定的 `sidebar_bg`，未指定时使用写作窗口的底色。设置分类栏的配色独立，编辑卡片的 `surface_inset` 只决定卡片位置。
+文件树可以单独指定当前文档的底色 `tree_selected_bg` 和文字颜色 `tree_selected_text`。工作区优先采用显式指定的 `sidebar_bg`，未指定时使用写作窗口的底色。设置分类栏可单独配色，编辑卡片的 `surface_inset` 只决定卡片位置。
 
 例如，下面的自适应主题使用直角选中条，两侧各留 8 个逻辑像素。只改 `tree_selection_inset` 就能改变行宽，切换渐变背景也不会给选中条增加阴影。
 
 ```toml
+[components.file_tree.selected]
+radius = 0
+
 [layout]
-tree_radius = 0
 tree_selection_inset = 8
 tree_selection_shadow = false
 
@@ -178,7 +209,7 @@ tree_selected_bg = "#344965"
 tree_selected_text = "#f2f6fb"
 ```
 
-新清单未覆盖这些样式时，选中条默认圆角 5、左右各留 8、无阴影，底色由强调色和侧栏底色生成。仅指定 `tree_radius` 且省略上述两个布局字段与 `tree_selected_bg` 时沿用早期 v1 行为。此时选中条采用 `chrome.selected`，直角铺满行宽，有渐变时带阴影。
+未覆盖样式时，选中条默认圆角 5、左右各留 8、无阴影，底色由侧栏底色生成。
 
 ### 组件样式与布局的代码入口
 
@@ -283,7 +314,7 @@ content_width = 792
 
 `cargo xtask theme init DIR --id ID --name NAME --scheme auto` 生成可编辑清单。
 `cargo xtask theme list --json` 列出内置主题和已安装包的校验状态。内置主题的配色保留各自的设计，内置预设也可提供
-字族和排版默认值。列表会标出低于外部主题 v1 对比度门槛的颜色组合。
+字族和排版默认值。列表会标出低于外部主题对比度门槛的颜色组合。
 源码环境可运行 `cargo xtask theme-preview DIR --out preview.png [--sample document.md]`。
 自适应主题会在同一张样张中并排渲染明暗变体。目录和内置主题都支持用 ID 指定配色与节奏。
 省略参数使用主题默认值，传入不存在的 ID 会报错。

@@ -90,7 +90,7 @@ class SchemaTests(unittest.TestCase):
             "index.schema.json",
             "plugin.schema.json",
             "icon-theme-v1.schema.json",
-            "theme-v1.schema.json",
+            "theme-v2.schema.json",
         )
         for name in names:
             with self.subTest(schema=name):

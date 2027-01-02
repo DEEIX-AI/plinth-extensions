@@ -20,7 +20,7 @@ Copy `examples/plugins/warm-paper/` to your own repository (for example `my-them
 ```text
 my-theme/
 ├── plugin.json     # Extension manifest (uses schemas/plugin.schema.json)
-├── theme.toml      # Colors & typography (uses schemas/theme-v1.schema.json)
+├── theme.toml      # Colors & typography (uses schemas/theme-v2.schema.json)
 ├── README.md       # Short description, preview note, and supported modes
 └── LICENSE         # License text (preserve upstream palette/font licenses)
 ```
@@ -28,7 +28,8 @@ my-theme/
 - Single-mode themes use `color_scheme = "light"` or `"dark"` with a top-level `[palette]`.
 - Adaptive themes use `color_scheme = "auto"` with `[light.palette]` and `[dark.palette]` (do **not** define a top-level `[palette]`).
 - `[typography].paragraph_gap` is in `em` (`0.3`–`2.5`).
-- See [themes.md](zh-CN/themes.md) and [theme-v1.schema.json](../schemas/theme-v1.schema.json) for full fields (`chrome`, `syntax`, `elements`, `backdrop`, `colorways`, `rhythms`, `fonts`).
+- See [themes.md](zh-CN/themes.md) and [theme-v2.schema.json](../schemas/theme-v2.schema.json) for full fields (`chrome`, `syntax`, `elements`, `backdrop`, `colorways`, `rhythms`, `fonts`).
+- For all TOML themes, set `schema_version = 2` and use the [V2 schema](../schemas/theme-v2.schema.json). Use `shape.radius` for a shared radius and `components.control.radius` for a local override. Remove an override to inherit again. To convert an old manifest, run `cargo xtask theme migrate old.toml new.toml` in Plinth. The output must be a new file. Review the converted theme before packaging. The Python checker verifies the component fields. Run `cargo xtask theme check DIR --json` in Plinth for full validation.
 
 ## Writing templates and an optional right sidebar
 
@@ -85,7 +86,9 @@ Using Python 3.11+ inside a checkout of this repository:
 python3 scripts/check.py /path/to/my-theme --pack /path/to/my-theme.zip
 ```
 
-This checks archive safety, strict JSON, `README` and `LICENSE`, resource-only policy, referenced files, and core `theme.toml` v1 fields, writes a reproducible ZIP, prints its SHA-256 digest, and prints a starter `registry/<id>.json` snippet for eligible packages.
+For TOML themes, add `--min-plinth VERSION` to generate a registration draft. Use the oldest tested Plinth release that supports the theme, at least 0.1.5.
+
+This checks archive safety, strict JSON, `README` and `LICENSE`, resource-only policy, referenced files, and core `theme.toml` v2 fields, writes a reproducible ZIP, prints its SHA-256 digest, and prints a starter `registry/<id>.json` snippet for eligible packages.
 
 To test locally in Plinth desktop: open **Settings → Extensions**, click **Install Manually…**, choose `my-theme.zip`, then pick the theme under **Settings → Appearance**.
 

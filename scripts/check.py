@@ -5,12 +5,12 @@ import json
 from pathlib import Path
 import re
 import sys
-import tomllib
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from assets import check_assets  # noqa: E402
 import catalog  # noqa: E402
+from theme_components import check_components  # noqa: E402
 
 THEME_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*(?:\.[a-z0-9][a-z0-9-]*)+$")
 HEX_OR_RGBA_RE = re.compile(
@@ -34,15 +34,8 @@ def _check_palette(palette, where):
 
 
 def check_theme_toml(source: bytes, label: str, expected_id: str | None = None):
-    """Validate core theme.toml v1 rules (pure stdlib tomllib)."""
-    try:
-        theme = tomllib.loads(source.decode("utf-8"))
-    except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
-        raise ValueError(f"{label}: invalid TOML ({error})") from error
-
-    schema_version = theme.get("schema_version")
-    catalog.require(type(schema_version) is int and schema_version == 1,
-                    f"{label}: schema_version must be integer 1")
+    """Validate core theme.toml V2 rules (pure stdlib tomllib)."""
+    theme = catalog.read_theme_toml(source, label)
     tid = theme.get("id")
     catalog.require(isinstance(tid, str) and len(tid) <= 64 and bool(THEME_ID_RE.fullmatch(tid)),
                     f"{label}: invalid theme id {tid!r}")
@@ -70,6 +63,7 @@ def check_theme_toml(source: bytes, label: str, expected_id: str | None = None):
     else:
         _check_palette(theme.get("palette"), f"{label}: palette")
 
+    check_components(theme, label)
     typo = theme.get("typography")
     if isinstance(typo, dict) and "paragraph_gap" in typo:
         gap = typo["paragraph_gap"]
@@ -134,8 +128,9 @@ def check_folder(folder: Path, pack_out: Path | None = None, min_plinth: str | N
     catalog.require(folder.is_dir() and not folder.is_symlink(), f"not a directory: {folder}")
     if (folder / "plugin.json").is_file():
         manifest, groups, data, ui_icons = check_extension(folder)
+        native_theme = bool(catalog.toml_themes(manifest))
         if min_plinth is not None:
-            catalog.check_minimum(min_plinth, groups, ui_icons=ui_icons)
+            catalog.check_minimum(min_plinth, groups, ui_icons=ui_icons, native_theme=native_theme)
         sha = catalog.digest(data)
         print(f"OK extension {manifest['id']} v{manifest['version']} [{', '.join(groups)}] ({len(data)} bytes)")
         if pack_out is not None:
@@ -150,7 +145,7 @@ def check_folder(folder: Path, pack_out: Path | None = None, min_plinth: str | N
             if catalog.example_id(key):
                 print("Local example only. Choose your own ID and content before submission.")
                 return
-            if (ui_icons or "templates" in groups) and not min_plinth:
+            if (ui_icons or native_theme or "templates" in groups) and not min_plinth:
                 print("Local package only. For registration pass --min-plinth with a tested release (0.1.5 or later).")
                 return
             if not key.startswith("plinth."):

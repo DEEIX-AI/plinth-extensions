@@ -20,7 +20,7 @@
 ```text
 my-theme/
 ├── plugin.json     # 扩展清单（对应 schemas/plugin.schema.json）
-├── theme.toml      # 配色与排版（对应 schemas/theme-v1.schema.json）
+├── theme.toml      # 配色与排版（对应 schemas/theme-v2.schema.json）
 ├── README.md       # 简介、支持的明暗模式与说明
 └── LICENSE         # 许可证文本（须保留上游配色/字体许可证）
 ```
@@ -28,7 +28,8 @@ my-theme/
 - 单模式主题使用 `color_scheme = "light"` 或 `"dark"`，在顶层写 `[palette]`。
 - 自适应主题使用 `color_scheme = "auto"`，分别写 `[light.palette]` 与 `[dark.palette]`（**不要**再写顶层 `[palette]`）。
 - `[typography].paragraph_gap` 单位为 `em`（合法范围 `0.3–2.5`）。
-- 完整字段（`chrome`、`syntax`、`elements`、`backdrop`、`colorways`、`rhythms`、`fonts`）见[主题清单 v1](themes.md) 和 [theme-v1.schema.json](../../schemas/theme-v1.schema.json)。
+- 完整字段（`chrome`、`syntax`、`elements`、`backdrop`、`colorways`、`rhythms`、`fonts`）见[主题清单 v2](themes.md) 和 [theme-v2.schema.json](../../schemas/theme-v2.schema.json)。
+- 所有 TOML 主题使用 `schema_version = 2`，详见 [V2 组件样式](themes.md#v2-组件样式) 和 [V2 清单](../../schemas/theme-v2.schema.json)。
 
 ## 写作模板与可选的右侧栏
 
@@ -84,6 +85,8 @@ python3 scripts/check.py /path/to/notes --pack /path/to/notes.zip
 ```sh
 python3 scripts/check.py /path/to/my-theme --pack /path/to/my-theme.zip
 ```
+
+TOML 主题打包时，添加 `--min-plinth VERSION` 才会生成投稿模板。填写实际试装通过的最低 Plinth 版本，至少为 0.1.5。
 
 该脚本会检查归档安全性、严格 JSON、`README` 与 `LICENSE`、纯资源准入规则、引用文件以及 `theme.toml` 核心规则，生成可复现的 ZIP 包，并输出 SHA-256 摘要。满足投稿条件的包还会输出 `registry/<id>.json` 模板。
 
