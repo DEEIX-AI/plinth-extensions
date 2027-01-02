@@ -1,13 +1,13 @@
 {
   "id": "plinth.book",
   "name": "Book",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "official": true,
   "repository": "DEEIX-AI/plinth-extensions",
-  "tag": "plinth.book-v1.0.0",
-  "asset": "plinth.book-v1.0.0.zip",
-  "sha256": "21b832a740fa8161992f91cc4c0f217b1a11afdc05038fb92776beca89e90ba2",
-  "minPlinth": "0.1.3",
+  "tag": "plinth.book-v1.0.1",
+  "asset": "plinth.book-v1.0.1.zip",
+  "sha256": "f6bbde693053862af9f989d526150dbddb9e652d1fb1223b6df2957bf20685f8",
+  "minPlinth": "0.1.5",
   "summary": {
     "en": "A light theme with warm paper, serif text, indented paragraphs and three horizontal rules per table.",
     "zh": "暖白纸面，宋体正文，段首缩进两字。表格只保留顶线、表头分隔线和底线。"
