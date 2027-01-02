@@ -1,0 +1,19 @@
+{
+  "id": "plinth.callouts",
+  "name": "Markdown Callouts",
+  "version": "1.0.0",
+  "official": true,
+  "repository": "DEEIX-AI/plinth-extensions",
+  "tag": "plinth.callouts-v1.0.0",
+  "asset": "plinth.callouts-v1.0.0.zip",
+  "sha256": "a7ebd06ffb1010c057a7843b1aa568d72d6727be6bcf32b435b21d1f01c5efb2",
+  "minPlinth": "0.1.5",
+  "summary": {
+    "en": "Insert Note, Tip, Important, Warning and Caution blocks from the sidebar or command palette.",
+    "zh": "从右栏或命令面板插入备注、提示、重要、警告和注意五种 Markdown 提示块。"
+  },
+  "categories": [
+    "templates"
+  ],
+  "permissions": []
+}

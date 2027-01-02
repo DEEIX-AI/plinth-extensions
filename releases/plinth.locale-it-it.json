@@ -1,0 +1,33 @@
+{
+  "id": "plinth.locale-it-it",
+  "name": "Italiano",
+  "version": "0.1.6",
+  "official": true,
+  "repository": "DEEIX-AI/plinth-extensions",
+  "tag": "plinth.locale-it-it-plinth-v0.1.6",
+  "asset": "plinth.locale-it-it-plinth-v0.1.6.zip",
+  "sha256": "3f853eef00e5daa19bd4f49934f117235cc87dd9ea44b11170db7fb12c5a2bff",
+  "minPlinth": "0.1.6",
+  "summary": {
+    "en": "Italian interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+    "zh": "Plinth 意大利语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+  },
+  "categories": [
+    "languages"
+  ],
+  "permissions": [],
+  "languageHistory": [
+    {
+      "version": "0.1.3",
+      "sha256": "6689ee7e8f1600983db5f1e1e833076a820f6c4dc13cf94bff620ec019d84072"
+    },
+    {
+      "version": "0.1.4",
+      "sha256": "823a4c8a4acb27cee9f79b92d389d8203bea18f5692acc04648769b4e45e6cab"
+    },
+    {
+      "version": "0.1.5",
+      "sha256": "ff47a514aa413d7193a495acc03cfe408d02f0243c37306ff8645e43b92e146b"
+    }
+  ]
+}

@@ -12,12 +12,12 @@ on:
         type: string
 permissions:
   contents: read
-  pull-requests: read
 jobs:
   resolve:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.resolve.outputs.tag }}
+      languages: ${{ steps.resolve.outputs.languages }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         if: github.event_name == 'schedule'
@@ -31,6 +31,11 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
             RELEASE_TAG=$(PYTHONPATH=scripts python3 -c 'from language_release import pending_release; print(pending_release())')
           fi
+          if [[ -n "$RELEASE_TAG" ]]; then
+            echo "languages=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == push || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            RELEASE_TAG=$(gh api repos/DEEIX-AI/plinth/releases/latest --jq .tag_name)
+          fi
           [[ -z "$RELEASE_TAG" || "$RELEASE_TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]] || exit 1
           echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
   validate:
@@ -41,16 +46,19 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Check the plugin schema against the pinned Plinth source
+          fetch-depth: 2
+      - name: Check plugin schemas against the pinned Plinth source
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-          PLINTH_REV: 'bad82a2243c6268bf41e25ad838af2a288e32e91'
+          PLINTH_REV: '5a24c99e4daf5e168b534ab20b7e95cb8e5d627b'
         run: |
-          # Fetch the blob as base64 so CLI output filtering cannot rewrite regex escapes.
-          gh api "repos/DEEIX-AI/plinth/contents/docs/schemas/plugin.schema.json?ref=$PLINTH_REV" --jq .content |
-            base64 --decode > "$RUNNER_TEMP/plugin.schema.json"
-          cmp "$RUNNER_TEMP/plugin.schema.json" schemas/plugin.schema.json
+          for schema in plugin icon-theme-v1 theme-v2; do
+            file="$schema.schema.json"
+            gh api "repos/DEEIX-AI/plinth/contents/docs/schemas/$file?ref=$PLINTH_REV" --jq .content |
+              base64 --decode > "$RUNNER_TEMP/$file"
+            cmp "$RUNNER_TEMP/$file" "schemas/$file"
+          done
       - name: Verify stable Plinth release
         if: needs.resolve.outputs.tag != ''
         env:
@@ -65,7 +73,7 @@ jobs:
           path: .host
           persist-credentials: false
       - name: Compare all public messages with the released desktop
-        if: needs.resolve.outputs.tag != ''
+        if: needs.resolve.outputs.languages == 'true'
         env:
           RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
         run: |
@@ -80,23 +88,30 @@ jobs:
       - name: Build the catalog and check eligible packages with the released desktop
         env:
           RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
+          MODE: ${{ needs.resolve.outputs.languages == 'true' && '--release-tag' || '--resources-for' }}
         run: |
           if [[ -n "$RELEASE_TAG" ]]; then
             (cd .host && cargo build --locked -p xtask)
-            python3 scripts/catalog.py --release-tag "$RELEASE_TAG" --check-with .host/target/debug/xtask
+            python3 scripts/catalog.py "$MODE" "$RELEASE_TAG" --check-with .host/target/debug/xtask
           else
             python3 scripts/catalog.py
           fi
-      - name: Keep the published index generated
+      - name: Protect generated release records
         if: github.event_name == 'pull_request'
         run: |
-          if gh api "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.pull_request.number }}/files" --paginate --jq '.[].filename' > /tmp/files; then
-            ! grep -Fx index.json /tmp/files || exit 1
+          if git cat-file -e HEAD^1:index.json 2>/dev/null; then
+            git show HEAD^1:index.json > "$RUNNER_TEMP/previous.json"
+            PYTHONPATH=scripts python3 - "$RUNNER_TEMP/previous.json" <<'PY'
+          from catalog import published_rows, read_json, require
+          from pathlib import Path
+          import sys
+          previous = read_json(Path(sys.argv[1]).read_bytes())["extensions"]
+          require(list(published_rows().values()) == previous, "release records must match the published packages")
+          PY
           else
-            exit 1
+            git diff --exit-code HEAD^1 HEAD -- releases
           fi
-        env:
-          GH_TOKEN: ${{ github.token }}
+
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [resolve, validate]
@@ -110,18 +125,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
+          MODE: ${{ needs.resolve.outputs.languages == 'true' && '--release-tag' || '--resources-for' }}
         run: |
-          if [[ -n "$RELEASE_TAG" ]]; then
-            python3 scripts/language_release.py "$RELEASE_TAG" --verify-release
+          python3 scripts/language_release.py "$RELEASE_TAG" --verify-release
+          if [[ "$MODE" == "--release-tag" ]]; then
+            python3 scripts/language_release.py "$RELEASE_TAG"
           fi
-          python3 scripts/catalog.py --publish --release-tag "$RELEASE_TAG"
-      - name: Expose the index after all packages are available
+          python3 scripts/catalog.py --publish "$MODE" "$RELEASE_TAG"
+      - name: Commit verified release records
         run: |
-          cp dist/index.json index.json
-          git add index.json translations/baseline.json official/language-*/{plugin,listing}.json
+          git add releases
+          if [[ "${{ needs.resolve.outputs.languages }}" == true ]]; then
+            git add translations/baseline.json plugins/language-*/{plugin,listing}.json
+          fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'chore: refresh extension catalog'
+            git commit -m 'chore: record verified extension releases'
             git push origin HEAD:main
           fi

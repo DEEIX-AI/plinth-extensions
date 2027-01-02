@@ -1,0 +1,33 @@
+{
+  "id": "plinth.locale-pt-br",
+  "name": "Português (Brasil)",
+  "version": "0.1.6",
+  "official": true,
+  "repository": "DEEIX-AI/plinth-extensions",
+  "tag": "plinth.locale-pt-br-plinth-v0.1.6",
+  "asset": "plinth.locale-pt-br-plinth-v0.1.6.zip",
+  "sha256": "ee6dd85357a24490f9dee9587f813c67a88438453da4259b686df47fb66c7083",
+  "minPlinth": "0.1.6",
+  "summary": {
+    "en": "Brazilian Portuguese interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+    "zh": "Plinth 巴西葡萄牙语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+  },
+  "categories": [
+    "languages"
+  ],
+  "permissions": [],
+  "languageHistory": [
+    {
+      "version": "0.1.3",
+      "sha256": "b62ce9f4b56aae947ca8a74af88e213bf2c37b7df066cf72fb543a37706a4582"
+    },
+    {
+      "version": "0.1.4",
+      "sha256": "05badffc94b5301f3b45be09ee34846095622744952ce8d42674d5a9cedd2f48"
+    },
+    {
+      "version": "0.1.5",
+      "sha256": "5944cb6f78b35984f4c2ee367b7b285d486daafb9629fb4a6931230e3b99a7e5"
+    }
+  ]
+}

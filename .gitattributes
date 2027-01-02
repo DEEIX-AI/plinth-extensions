@@ -1,2 +1,2 @@
-official/language-*/** text eol=lf
+plugins/language-*/** text eol=lf
 translations/baseline.json text eol=lf linguist-generated=true

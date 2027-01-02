@@ -1,4 +1,4 @@
-"""Build the official release index without importing or executing extension code."""
+"""Package official extensions without importing or executing extension code."""
 import argparse
 import hashlib
 import io
@@ -7,7 +7,6 @@ from pathlib import Path
 import re
 import stat
 import subprocess
-from tempfile import TemporaryDirectory
 import time
 import tomllib
 import zipfile
@@ -36,7 +35,6 @@ PACK_VERSION = VERSION + r"(?:\+rev\.[1-9]\d{0,8})?"
 OFFICIAL_LOCALES = ("de-DE", "es-ES", "fr-FR", "hi-IN", "it-IT", "ja-JP",
                     "ko-KR", "nl-NL", "pl-PL", "pt-BR", "sv-SE", "zh-TW")
 OFFICIAL_RESOURCES = {"book": "themes", "callouts": "templates"}
-LEGACY_LANGUAGES = {"plinth.locale-" + tag for tag in ("de-de", "fr-fr", "ja-jp", "ko-kr")}
 README_NAMES = {"readme", "readme.md", "readme.txt"}
 LICENSE_NAMES = {"license", "license.md", "license.txt", "copying", "copying.md", "copying.txt"}
 
@@ -417,13 +415,13 @@ def build():
                 for p in Path("registry").glob("*")),
             "submit community registrations to DEEIX-AI/plinth-registry")
     rows = []
-    require(not Path("official").is_symlink(), "official must be a local directory")
+    require(not Path("plugins").is_symlink(), "plugins must be a local directory")
     dist = Path("dist")
     require(not dist.is_symlink(), "dist must be a local directory")
     dist.mkdir(exist_ok=True)
     for path in dist.iterdir():
         require(path.is_file() and not path.is_symlink(), f"unexpected directory or link: {path}")
-    folders = {p.name: p for p in Path("official").iterdir()
+    folders = {p.name: p for p in Path("plugins").iterdir()
                if not (p.name == ".DS_Store" and p.is_file() and not p.is_symlink())}
     expected = {"language-" + tag for tag in OFFICIAL_LOCALES}
     expected.update(OFFICIAL_RESOURCES)
@@ -441,7 +439,7 @@ def build():
         (dist / row["asset"]).write_bytes(data)
         rows.append(row)
     # Release assets come only from official packages. Leave stale files untouched for inspection.
-    allowed = {"index.json", ".DS_Store"} | {r["asset"] for r in rows}
+    allowed = {".DS_Store"} | {r["asset"] for r in rows}
     for path in dist.iterdir():
         require(path.name in allowed, f"unlisted file {path}: use a clean dist directory")
     validate(rows)
@@ -464,12 +462,7 @@ def validate(rows):
         prev = old.get(row["id"])
         if prev:
             require(prev["repository"] == row["repository"], "publisher changed")
-            # Only the first switch from the four independently numbered packs may go backwards.
-            legacy = (official_language(row) and row["id"] in LEGACY_LANGUAGES
-                      and official_language(prev) and "languageHistory" not in prev
-                      and prev["version"] in {"0.3.0", "0.3.1", "0.3.2"}
-                      and prev["tag"] == f'{row["id"]}-v{prev["version"]}')
-            require(legacy or pack_version(prev["version"]) <= pack_version(row["version"]),
+            require(pack_version(prev["version"]) <= pack_version(row["version"]),
                     "version rollback")
             if prev["version"] == row["version"]:
                 require(prev["sha256"] == row["sha256"], "increment the version for changed bytes")
@@ -483,10 +476,13 @@ def validate(rows):
 
 
 def published_rows():
-    path = Path("index.json")
-    if not path.exists():
-        return {}
-    return {r["id"]: r for r in read_json(path.read_bytes())["extensions"]}
+    rows = {}
+    for path in sorted(Path("releases").glob("*.json")):
+        row = read_json(path.read_bytes())
+        require(not path.is_symlink() and row["id"] == path.stem and approved(row),
+                f"invalid release record: {path}")
+        rows[path.stem] = row
+    return rows
 
 
 def approved_resource(row):
@@ -502,12 +498,14 @@ def approved(row):
     return approved_resource(row)
 
 
-def publication(rows, release_tag):
-    # A regular merge keeps the entire last verified index, including resources.
+def publication(rows, release_tag, resources_for=None):
+    # Merging a resource update never advances the desktop translation baseline.
     previous = list(published_rows().values())
     require(all(approved(r) for r in previous), "unapproved language or resource in the public catalog")
-    if not release_tag:
-        return previous
+    if resources_for:
+        target = pack_version(matches("v" + VERSION, resources_for)[1:])
+        return [r for r in rows if approved_resource(r) and pack_version(r["minPlinth"]) <= target]
+    require(release_tag, "missing release tag")
     packs = [r for r in rows if official_language(r)]
     require(packs and all("v" + r["minPlinth"] == release_tag for r in packs),
             "official language pack target does not match the released tag")
@@ -521,21 +519,10 @@ def publication(rows, release_tag):
 def check_release(row, release_tag, xtask):
     path = Path("dist") / row["asset"]
 
-    def check(source):
-        result = read_json(subprocess.check_output([xtask, "plugin", "check", str(source)]))
-        require(result["id"] == row["id"] and result["version"] == row["version"]
-                and result["compatible"] and result["canActivate"],
-                f"{path}: cannot activate on {release_tag}: {result.get('resourceIssue')}")
-
-    if pack_version(release_tag[1:])[:3] >= (0, 1, 5):
-        check(path)
-    else:
-        # Earlier desktop checkers only accept directories. Use the verified package contents.
-        data = path.read_bytes()
-        inspect(data)
-        with TemporaryDirectory() as folder, zipfile.ZipFile(io.BytesIO(data)) as archive:
-            archive.extractall(folder)
-            check(folder)
+    result = read_json(subprocess.check_output([xtask, "plugin", "check", str(path)]))
+    require(result["id"] == row["id"] and result["version"] == row["version"]
+            and result["compatible"] and result["canActivate"],
+            f"{path}: cannot activate on {release_tag}: {result.get('resourceIssue')}")
 
 
 def publish(row):
@@ -553,26 +540,36 @@ def publish(row):
     require(digest(download_published(REPO, tag, asset)) == row["sha256"], "published ZIP mismatch")
 
 
+def publish_changes(rows):
+    previous = published_rows()
+    changed = [row for row in rows if previous.get(row["id"]) != row]
+    for row in changed:
+        publish(row)
+    for row in changed:
+        record = Path("releases", row["id"] + ".json")
+        record.write_text(json.dumps(row, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--publish", action="store_true", help="maintainers on main only")
+    parser.add_argument("--resources-for", help="publish only resources supported by this stable desktop tag")
     parser.add_argument("--release-tag", help="verified stable Plinth release for official languages")
     parser.add_argument("--check-with", help="validate release packages with the matching desktop xtask")
     args = parser.parse_args()
-    if args.check_with and not args.release_tag:
-        parser.error("--check-with requires --release-tag")
+    target = args.release_tag or args.resources_for
+    if args.release_tag and args.resources_for:
+        parser.error("select one publication mode")
+    if (args.publish or args.check_with) and not target:
+        parser.error("provide --release-tag or --resources-for")
     extensions = build()
-    if args.publish or args.release_tag:
-        extensions = publication(extensions, args.release_tag)
+    if target:
+        extensions = publication(extensions, args.release_tag, args.resources_for)
     require(len(extensions) <= 1000 and len({r["id"] for r in extensions}) == len(extensions),
             "duplicate or excessive IDs")
-    index = json.dumps(dict(schema=1, extensions=extensions), indent=2, ensure_ascii=False) + "\n"
-    require(len(index.encode()) <= 2 * 1024 * 1024, "catalog too large")
     if args.check_with:
         for item in extensions:
-            check_release(item, args.release_tag, args.check_with)
-    if args.publish and args.release_tag:
-        for item in extensions:
-            publish(item)
-    Path("dist/index.json").write_text(index, encoding="utf-8")
+            check_release(item, target, args.check_with)
+    if args.publish:
+        publish_changes(extensions)
     print(f"{len(extensions)} extensions")

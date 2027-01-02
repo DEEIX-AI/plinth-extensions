@@ -162,7 +162,7 @@ def check_folder(folder: Path, pack_out: Path | None = None, min_plinth: str | N
                         "zh": "简短中文说明。",
                     },
                 }
-                print(f"\nSubmit registry/{manifest['id']}.json to DEEIX-AI/plinth-registry")
+                print(f"\nSubmit plugins/{manifest['id']}.json to DEEIX-AI/plinth-registry")
                 print(json.dumps(snippet, indent=2, ensure_ascii=False))
         return
     if (folder / "theme.toml").is_file():

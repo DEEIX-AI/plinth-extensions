@@ -5,7 +5,7 @@ import unittest
 from unittest import mock
 
 import catalog
-from language_release import align, pending_release, verify_release
+from language_release import align, main, pending_release, verify_release
 from test_schemas import check_value, load_schema
 
 
@@ -19,24 +19,11 @@ def pack(version="0.1.3", key="plinth.locale-fr-fr"):
 
 class ReleaseTests(unittest.TestCase):
     @mock.patch("catalog.published_rows")
-    def test_only_four_published_series_can_reset_once(self, published):
-        for key in catalog.LEGACY_LANGUAGES:
-            for v in ("0.3.0", "0.3.1", "0.3.2"):
-                previous = pack(v, key)
-                previous["tag"] = f"{key}-v{v}"
-                published.return_value = {key: previous}
-                row = pack(key=key)
-                catalog.validate([row])
-                self.assertEqual(row["languageHistory"], [])
-                previous["languageHistory"] = []
-                with self.assertRaisesRegex(ValueError, "rollback"):
-                    catalog.validate([row])
-        for key, version in (("plinth.locale-it-it", "0.3.2"), ("plinth.locale-de-de", "0.3.3")):
-            previous = pack(version, key)
-            previous["tag"] = f"{key}-v{version}"
-            published.return_value = {key: previous}
-            with self.assertRaisesRegex(ValueError, "rollback"):
-                catalog.validate([pack(key=key)])
+    def test_no_language_pack_can_roll_back(self, published):
+        previous = pack("0.3.2")
+        published.return_value = {previous["id"]: previous}
+        with self.assertRaisesRegex(ValueError, "rollback"):
+            catalog.validate([pack()])
 
     @mock.patch("catalog.published_rows")
     def test_latest_revision_retained_for_each_previous_host(self, published):
@@ -47,7 +34,7 @@ class ReleaseTests(unittest.TestCase):
             published.return_value = {row["id"]: row}
         self.assertEqual([old["version"] for old in row["languageHistory"]], ["0.1.3+rev.10", "0.1.4"])
         self.assertEqual(row["tag"], "plinth.locale-fr-fr-plinth-v0.3.2")
-        check_value({"schema": 1, "extensions": [row]}, load_schema("index.schema.json"))
+        check_value(row, load_schema("release.schema.json"))
         with self.assertRaisesRegex(ValueError, "increment"):
             catalog.validate([dict(row, sha256="b" * 64)])
 
@@ -56,7 +43,7 @@ class ReleaseTests(unittest.TestCase):
         old, new = pack(), pack("0.1.4")
         published.return_value = {old["id"]: old}
         theme = dict(id="plinth.paper", official=True, categories=["themes"])
-        self.assertEqual(catalog.publication([new, theme], ""), [old])
+        self.assertEqual(catalog.publication([new, theme], None, "v0.1.4"), [])
         self.assertEqual(catalog.publication([new, theme], "v0.1.4"), [new])
         with self.assertRaises(ValueError):
             catalog.publication([new], "v0.1.3")
@@ -69,6 +56,15 @@ class ReleaseTests(unittest.TestCase):
         published.return_value = {previous["id"]: previous}
         with self.assertRaisesRegex(ValueError, "unapproved"):
             catalog.publication([pack()], "")
+
+    @mock.patch("language_release.align")
+    @mock.patch("language_release.verify_release")
+    def test_resource_verification_does_not_roll_back_staged_languages(self, verify, align_packs):
+        main(["v0.1.6", "--verify-release"])
+        verify.assert_called_once_with("v0.1.6")
+        align_packs.assert_not_called()
+        main(["v0.1.7"])
+        align_packs.assert_called_once_with("v0.1.7", None, None)
 
     @mock.patch("language_release.subprocess.check_output")
     def test_only_published_stable_tags(self, api):
@@ -99,7 +95,7 @@ class ReleaseTests(unittest.TestCase):
     def test_align_matches_export_and_preserves_same_host_revisions(self):
         from contextlib import chdir
         with TemporaryDirectory() as tmp, chdir(tmp):
-            folder = Path("official/language-fr-FR")
+            folder = Path("plugins/language-fr-FR")
             folder.mkdir(parents=True)
             manifest = folder / "plugin.json"
             listing = folder / "listing.json"

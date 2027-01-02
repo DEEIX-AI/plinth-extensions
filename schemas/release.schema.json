@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verified official extension release",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "version",
+    "official",
+    "repository",
+    "tag",
+    "asset",
+    "sha256",
+    "minPlinth",
+    "summary",
+    "categories",
+    "permissions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^plinth\\.(?:locale-[a-z0-9]+(?:-[a-z0-9]+)*|book|callouts)$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "not": {
+        "pattern": "[\\u0000-\\u001f\\u007f]"
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,8})(?:\\.(?:0|[1-9][0-9]{0,8})){2}(?:\\+rev\\.[1-9][0-9]{0,8})?$"
+    },
+    "languageHistory": {
+      "type": "array",
+      "description": "Previous official language packs, one per stable Plinth version.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "sha256"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,8})(?:\\.(?:0|[1-9][0-9]{0,8})){2}(?:\\+rev\\.[1-9][0-9]{0,8})?$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "official": {
+      "const": true
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}/[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}$"
+    },
+    "tag": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}$"
+    },
+    "asset": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}\\.zip$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "minPlinth": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,8})(?:\\.(?:0|[1-9][0-9]{0,8})){2}(?:-(?:alpha|beta|rc)\\.(?:0|[1-9][0-9]{0,8}))?$"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "zh"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "not": {
+            "pattern": "[\\u0000-\\u001f\\u007f]"
+          }
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "not": {
+            "pattern": "[\\u0000-\\u001f\\u007f]"
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "enum": [
+          "languages",
+          "themes",
+          "icons",
+          "templates"
+        ]
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "macos",
+          "linux",
+          "windows"
+        ]
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "themePreview": {
+      "description": "Six plain RGB hex swatches extracted from a theme package for catalog preview. / 从主题包提取的六个 RGB 预览色值。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame",
+        "card",
+        "text",
+        "textMuted",
+        "accent",
+        "selection"
+      ],
+      "properties": {
+        "frame": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "card": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "textMuted": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "selection": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      }
+    }
+  }
+}
