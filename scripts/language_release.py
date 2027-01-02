@@ -58,13 +58,20 @@ def align(tag, exported=None, revision=None):
         path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tag")
-    parser.add_argument("--verify-release", action="store_true")
+    parser.add_argument("--verify-release", action="store_true", help="verify a stable tag without changing language files")
     parser.add_argument("--exported", type=Path, help="baseline from the tagged Plinth checkout")
     parser.add_argument("--revision", type=int, help="translation-only revision for the same release")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.verify_release:
+        if args.exported or args.revision is not None:
+            parser.error("--verify-release cannot update translations")
         verify_release(args.tag)
+        return
     align(args.tag, args.exported, args.revision)
+
+
+if __name__ == "__main__":
+    main()

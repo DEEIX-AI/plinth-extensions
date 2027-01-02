@@ -5,7 +5,7 @@ import unittest
 from unittest import mock
 
 import catalog
-from language_release import align, pending_release, verify_release
+from language_release import align, main, pending_release, verify_release
 from test_schemas import check_value, load_schema
 
 
@@ -56,6 +56,15 @@ class ReleaseTests(unittest.TestCase):
         published.return_value = {previous["id"]: previous}
         with self.assertRaisesRegex(ValueError, "unapproved"):
             catalog.publication([pack()], "")
+
+    @mock.patch("language_release.align")
+    @mock.patch("language_release.verify_release")
+    def test_resource_verification_does_not_roll_back_staged_languages(self, verify, align_packs):
+        main(["v0.1.6", "--verify-release"])
+        verify.assert_called_once_with("v0.1.6")
+        align_packs.assert_not_called()
+        main(["v0.1.7"])
+        align_packs.assert_called_once_with("v0.1.7", None, None)
 
     @mock.patch("language_release.subprocess.check_output")
     def test_only_published_stable_tags(self, api):

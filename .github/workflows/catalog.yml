@@ -128,10 +128,16 @@ jobs:
           MODE: ${{ needs.resolve.outputs.languages == 'true' && '--release-tag' || '--resources-for' }}
         run: |
           python3 scripts/language_release.py "$RELEASE_TAG" --verify-release
+          if [[ "$MODE" == "--release-tag" ]]; then
+            python3 scripts/language_release.py "$RELEASE_TAG"
+          fi
           python3 scripts/catalog.py --publish "$MODE" "$RELEASE_TAG"
       - name: Commit verified release records
         run: |
-          git add releases translations/baseline.json plugins/language-*/{plugin,listing}.json
+          git add releases
+          if [[ "${{ needs.resolve.outputs.languages }}" == true ]]; then
+            git add translations/baseline.json plugins/language-*/{plugin,listing}.json
+          fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
