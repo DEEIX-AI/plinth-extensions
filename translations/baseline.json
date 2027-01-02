@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3441,
+  "hostTotal": 3461,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -2244,14 +2244,14 @@
     "cmd-toggle-read-only": {
       "args": [],
       "domain": "commands",
-      "en-US": "Toggle Read-Only",
-      "zh-CN": "切换只读"
+      "en-US": "Toggle Read-Only for This File",
+      "zh-CN": "切换当前文件的只读状态"
     },
     "cmd-toggle-read-only-all": {
       "args": [],
       "domain": "commands",
-      "en-US": "Toggle Read-Only for All Files",
-      "zh-CN": "切换全部只读"
+      "en-US": "Toggle Read-Only Mode",
+      "zh-CN": "切换只读模式"
     },
     "cmd-toggle-regex": {
       "args": [],
@@ -6465,14 +6465,14 @@
     "menu-clear-read-only": {
       "args": [],
       "domain": "menu",
-      "en-US": "Clear Read-Only",
-      "zh-CN": "取消只读"
+      "en-US": "Clear Read-Only for This File",
+      "zh-CN": "取消此文件的只读设置"
     },
     "menu-clear-read-only-all": {
       "args": [],
       "domain": "menu",
-      "en-US": "Clear Read-Only for All",
-      "zh-CN": "全部取消只读"
+      "en-US": "Exit Read-Only Mode",
+      "zh-CN": "退出只读模式"
     },
     "menu-close-saved-tabs": {
       "args": [],
@@ -7021,8 +7021,8 @@
     "menu-read-only": {
       "args": [],
       "domain": "menu",
-      "en-US": "Read-Only",
-      "zh-CN": "只读"
+      "en-US": "Read-Only Mode",
+      "zh-CN": "只读模式"
     },
     "menu-recent-group": {
       "args": [],
@@ -7105,14 +7105,14 @@
     "menu-set-read-only": {
       "args": [],
       "domain": "menu",
-      "en-US": "Set Read-Only",
-      "zh-CN": "设为只读"
+      "en-US": "Make This File Read-Only",
+      "zh-CN": "将此文件设为只读"
     },
     "menu-set-read-only-all": {
       "args": [],
       "domain": "menu",
-      "en-US": "Set All Read-Only",
-      "zh-CN": "全部设为只读"
+      "en-US": "Enter Read-Only Mode",
+      "zh-CN": "进入只读模式"
     },
     "menu-settings": {
       "args": [],
@@ -7611,6 +7611,29 @@
       "domain": "common",
       "en-US": "The connection timed out",
       "zh-CN": "连接超时"
+    },
+    "net-tls": {
+      "args": [],
+      "domain": "common",
+      "en-US": "TLS handshake failed (curl 35)",
+      "zh-CN": "TLS 握手失败（curl 35）"
+    },
+    "net-tool-exit": {
+      "args": [
+        "code",
+        "tool"
+      ],
+      "domain": "common",
+      "en-US": "{ $tool } request failed (code { $code })",
+      "zh-CN": "{ $tool } 请求失败（错误码 { $code }）"
+    },
+    "net-tool-start": {
+      "args": [
+        "code"
+      ],
+      "domain": "common",
+      "en-US": "Can’t run downloader (error { $code })",
+      "zh-CN": "无法运行下载工具（系统错误 { $code }）"
     },
     "performance-active": {
       "args": [],
@@ -8505,6 +8528,18 @@
       "domain": "preview",
       "en-US": "H{ $level } · { $count ->\n        [one] 1 block\n       *[other] { $count } blocks\n    }",
       "zh-CN": "H{ $level } · { $count } 块"
+    },
+    "preview-markdown-toc-pin": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Pin Outline",
+      "zh-CN": "钉住大纲"
+    },
+    "preview-markdown-toc-unpin": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Unpin Outline",
+      "zh-CN": "取消钉住大纲"
     },
     "preview-mermaid-error-empty": {
       "args": [],
@@ -11188,6 +11223,12 @@
       "en-US": "First-line Paragraph Indent",
       "zh-CN": "段落首行缩进"
     },
+    "settings-first-line-indent-four": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "4 chars",
+      "zh-CN": "4 字符"
+    },
     "settings-first-line-indent-off": {
       "args": [],
       "domain": "settings",
@@ -12997,6 +13038,18 @@
       "en-US": "Preview Mermaid code blocks as flowcharts, sequence diagrams, C4 context diagrams and more",
       "zh-CN": "预览 Mermaid 代码块，支持流程图、时序图、C4 上下文图等"
     },
+    "settings-markdown-outline": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Page Outline",
+      "zh-CN": "页内标题大纲"
+    },
+    "settings-markdown-outline-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show heading ticks in the left margin; hover to expand, click to jump, or pin beside the page",
+      "zh-CN": "在预览左侧显示标题指示条，鼠标悬停展开大纲，点击跳转并可钉住常驻"
+    },
     "settings-markdown-preserve-line-breaks": {
       "args": [],
       "domain": "settings",
@@ -13254,6 +13307,18 @@
       "domain": "settings",
       "en-US": "Use macOS system menus for context menus and dropdowns; turn off to use themed in-app menus",
       "zh-CN": "右键菜单与下拉选项使用 macOS 系统菜单；关闭后改用跟随主题的应用内菜单"
+    },
+    "settings-native-title-bar": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Use system title bar",
+      "zh-CN": "使用系统标题栏"
+    },
+    "settings-native-title-bar-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show the system title bar and window buttons above the tabs",
+      "zh-CN": "在标签栏上方显示系统标题栏和窗口按钮"
     },
     "settings-network-proxy": {
       "args": [],
@@ -15916,6 +15981,18 @@
       "en-US": "Settings",
       "zh-CN": "设置"
     },
+    "settings-title-menu-bar": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show menu bar in title bar",
+      "zh-CN": "在标题栏显示菜单栏"
+    },
+    "settings-title-menu-bar-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Put File, Edit and other menus beside the window buttons using the custom title bar",
+      "zh-CN": "将文件、编辑等菜单与窗口按钮放在同一行，使用自定义标题栏"
+    },
     "settings-trash-dest-permanent": {
       "args": [],
       "domain": "settings",
@@ -16256,6 +16333,56 @@
       "domain": "settings",
       "en-US": "Not checked yet",
       "zh-CN": "尚未检查更新"
+    },
+    "settings-updates-install-exit": {
+      "args": [
+        "code"
+      ],
+      "domain": "settings",
+      "en-US": "Installation failed (code { $code }).",
+      "zh-CN": "安装失败（错误码 { $code }），请重新检查更新。"
+    },
+    "settings-updates-install-failed": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Installation failed. Try again.",
+      "zh-CN": "安装未完成，请重新检查更新。"
+    },
+    "settings-updates-install-locked": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Files in use. Quit Plinth and retry.",
+      "zh-CN": "文件被占用，请退出其他 Plinth 进程后重试。"
+    },
+    "settings-updates-install-package": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Installer check failed. Retry.",
+      "zh-CN": "安装前无法核验更新包，请重新下载。"
+    },
+    "settings-updates-install-reboot": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Restart Windows to finish.",
+      "zh-CN": "请重启 Windows 以完成更新。"
+    },
+    "settings-updates-install-relaunch": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Plinth couldn’t restart.",
+      "zh-CN": "安装后未能自动重启 Plinth，请核对版本。"
+    },
+    "settings-updates-install-start": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Updater failed to start. Try again.",
+      "zh-CN": "未能启动更新程序，请重新检查更新。"
+    },
+    "settings-updates-install-version": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Update didn’t take effect. Retry.",
+      "zh-CN": "更新未生效，请重新检查更新。"
     },
     "settings-updates-latest": {
       "args": [],
@@ -16676,8 +16803,8 @@
         "name"
       ],
       "domain": "workspace",
-      "en-US": "{ $name } · Right-click to customize",
-      "zh-CN": "{ $name } · 右键调整工具栏"
+      "en-US": "{ $name } · Drag to reorder or right-click to customize",
+      "zh-CN": "{ $name } · 拖动排序，右键调整工具栏"
     },
     "sidebar-tools-unsupported": {
       "args": [],
@@ -20513,8 +20640,8 @@
     "workspace-status-toggle-readonly": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Read-Only",
-      "zh-CN": "切换只读模式"
+      "en-US": "Read-Only Mode",
+      "zh-CN": "只读模式"
     },
     "workspace-status-typewriter-tip": {
       "args": [],
@@ -21392,6 +21519,6 @@
       "zh-CN": "「{ $name }」中的文件夹过多，无法实时监视，切换回窗口时更新；可提高发行版的 fs.inotify.max_user_watches"
     }
   },
-  "plinth": "0.1.6",
+  "plinth": "0.1.7",
   "schema": 1
 }
