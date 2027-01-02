@@ -1,4 +1,4 @@
-schema_version = 1
+schema_version = 2
 id = "dracula-theme.theme-dracula"
 name = "Dracula"
 version = "2.25.1"
@@ -117,13 +117,11 @@ radius = 4
 color = "#50fa7b"
 bg = "#343746"
 border = "#44475a"
-radius = 4
 
 [elements.code_block]
 style = "outline"
 bg = "#21222c"
 border = "#44475a"
-radius = 6
 
 [elements.table]
 style = "grid_striped"
@@ -133,7 +131,6 @@ stripe_bg = "#2d303e"
 border = "#44475a"
 line = "#383b4c"
 scale = 0.9
-radius = 6
 
 [elements.list]
 bullet = "disc"
@@ -165,3 +162,12 @@ tip = "#50fa7b"
 important = "#bd93f9"
 warning = "#ffb86c"
 caution = "#ff5555"
+
+[components.inline_code]
+radius = 4
+
+[components.code_block]
+radius = 6
+
+[components.table]
+radius = 6

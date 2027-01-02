@@ -63,10 +63,10 @@ class CatalogTests(unittest.TestCase):
                 for folder in sorted(Path("official").iterdir()) if folder.is_dir()]
         official = [r for r in rows if not catalog.official_language(r)]
         self.assertEqual([r["id"] for r in official], ["plinth.book", "plinth.callouts"])
-        self.assertEqual([r["minPlinth"] for r in official], ["0.1.3", "0.1.5"])
+        self.assertEqual([r["minPlinth"] for r in official], ["0.1.5", "0.1.5"])
         lang = next(r for r in rows if catalog.official_language(r))
         with mock.patch.object(catalog, "published_rows", return_value={}):
-            for target, expected in [("0.1.3", official[:1]), ("0.1.4", official[:1]), ("0.1.5", official)]:
+            for target, expected in [("0.1.3", []), ("0.1.4", []), ("0.1.5", official)]:
                 pack = dict(lang, minPlinth=target)
                 self.assertEqual(catalog.publication([pack, *official], "v" + target), [pack, *expected])
         with mock.patch.object(catalog, "published_rows", return_value={r["id"]: r for r in rows}):
@@ -193,9 +193,11 @@ selection = "#44475a"
                     catalog.entry(data, LISTING)
 
         legacy = sample_zip({"themes": ["theme.toml"]},
-                            {"theme.toml": "", "README.md": "Theme", "LICENSE": "MIT"},
+                            {"theme.toml": "schema_version = 2", "README.md": "Theme", "LICENSE": "MIT"},
                             permissions=[], winc=">=0.3.0")
-        row = catalog.entry(legacy, LISTING)
+        with self.assertRaisesRegex(ValueError, "minPlinth"):
+            catalog.entry(legacy, LISTING)
+        row = catalog.entry(legacy, dict(LISTING, minPlinth="0.1.5"))
         self.assertEqual(row["categories"], ["themes"])
         self.assertEqual(row["permissions"], [])
 

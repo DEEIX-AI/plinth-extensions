@@ -1,7 +1,7 @@
-schema_version = 1
+schema_version = 2
 id = "plinth.book"
 name = "Book"
-version = "1.0.0"
+version = "1.0.1"
 author = "Plinth"
 description = "米白纸、宋体正文与三线表。适合长文和技术随笔。"
 color_scheme = "light"
@@ -50,7 +50,6 @@ rule = "none"
 [elements.table]
 style = "horizontal"
 frame = false
-radius = 0
 header_bg = "#FBF8F1"
 header_color = "#28211D"
 header_weight = 700
@@ -77,9 +76,14 @@ indent = 24
 [elements.link]
 underline = "hover"
 
-[elements.inline_code]
-radius = 1
-
 [elements.code_block]
 style = "flat"
+
+[components.table]
+radius = 0
+
+[components.inline_code]
+radius = 1
+
+[components.code_block]
 radius = 2

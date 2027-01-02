@@ -23,7 +23,7 @@ Catalog schemas:
 - [index.schema.json](../schemas/index.schema.json) — published `index.json`
 - [plugin.schema.json](../schemas/plugin.schema.json) — `plugin.json` manifest (synced from `DEEIX-AI/plinth`)
 - [icon-theme-v1.schema.json](../schemas/icon-theme-v1.schema.json) — File and interface icon mappings.
-- [theme-v1.schema.json](../schemas/theme-v1.schema.json) — `theme.toml` v1 manifest (synced from `DEEIX-AI/plinth`)
+- [theme-v2.schema.json](../schemas/theme-v2.schema.json) — `theme.toml` v2 manifest (synced from `DEEIX-AI/plinth`)
 
 ## Package and archive constraints
 

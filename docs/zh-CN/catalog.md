@@ -23,7 +23,7 @@
 - [index.schema.json](../../schemas/index.schema.json) — 自动发布的 `index.json`
 - [plugin.schema.json](../../schemas/plugin.schema.json) — `plugin.json` 扩展清单（同步自 `DEEIX-AI/plinth`）
 - [icon-theme-v1.schema.json](../../schemas/icon-theme-v1.schema.json) — 文件和界面图标映射。
-- [theme-v1.schema.json](../../schemas/theme-v1.schema.json) — `theme.toml` v1 主题清单（同步自 `DEEIX-AI/plinth`）
+- [theme-v2.schema.json](../../schemas/theme-v2.schema.json) — `theme.toml` v2 主题清单（同步自 `DEEIX-AI/plinth`）
 
 ## 打包与归档约束
 

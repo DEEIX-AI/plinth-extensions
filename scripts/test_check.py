@@ -44,6 +44,12 @@ class CheckToolTests(unittest.TestCase):
         self.assertEqual(manifest["id"], "plinth.locale-fr-fr")
         self.assertEqual(groups, ["languages"])
 
+    def test_all_shipped_toml_themes_use_the_current_schema(self):
+        for root in ("official", "examples"):
+            for path in Path(root).rglob("theme.toml"):
+                with self.subTest(path=path):
+                    check.check_theme_toml(path.read_bytes(), str(path))
+
     def test_check_blocks_bundled_examples_before_packing(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp) / "extension"
@@ -63,8 +69,7 @@ class CheckToolTests(unittest.TestCase):
             folder = Path(tmp) / "sample"
             shutil.copytree("examples/plugins/warm-paper", folder)
             path = folder / "theme.toml"
-            original = path.read_text()
-            v2 = original.replace("schema_version = 1", "schema_version = 2")
+            v2 = path.read_text()
             path.write_text(v2 + """
 [shape]
 radius = 0
@@ -93,11 +98,10 @@ size = 14
                 with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, reason):
                     check.check_theme_toml((v2 + "\n" + extra).encode(), "theme")
             with self.assertRaisesRegex(ValueError, "schema_version"):
-                check.check_theme_toml((original + "\n[shape]\nradius = 2").encode(), "theme")
+                check.check_theme_toml(v2.replace("schema_version = 2", "schema_version = 1").encode(), "theme")
 
     def test_v2_component_ink_must_resolve_in_each_palette(self):
-        source = Path("examples/themes/plinth.ash/theme.toml").read_text().replace(
-            "schema_version = 1", "schema_version = 2")
+        source = Path("examples/themes/plinth.ash/theme.toml").read_text()
         source += "\n[components.settings.sidebar]\nbg = '$ink.paper'\n[light.palette.inks]\npaper = '#fafafa'\n"
         with self.assertRaisesRegex(ValueError, "dark.palette"):
             check.check_theme_toml(source.encode(), "theme")
@@ -152,7 +156,7 @@ size = 14
                 check.check_extension(ext2)
 
     def test_rejects_invalid_theme_toml(self):
-        base = '''schema_version = 1
+        base = '''schema_version = 2
 id = "acme.test"
 name = "Test"
 version = "1.0.0"
@@ -207,6 +211,15 @@ class TemplateToolTests(unittest.TestCase):
             self.panel["groups"] = groups
             with self.subTest(groups=groups), self.assertRaises(ValueError):
                 self.output("0.1.5")
+
+    def test_toml_theme_registration_needs_a_compatible_desktop(self):
+        self.items.clear()
+        self.items["themes"] = ["theme.toml"]
+        shutil.copyfile("examples/plugins/warm-paper/theme.toml", self.folder / "theme.toml")
+        self.assertNotIn("Submit registry/", self.output())
+        with self.assertRaisesRegex(ValueError, "minPlinth"):
+            self.output("0.1.4")
+        self.assertIn("Submit registry/", self.output("0.1.5"))
 
     def test_interface_icons_require_a_compatible_host_and_valid_names(self):
         self.items.clear()

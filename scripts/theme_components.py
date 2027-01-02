@@ -30,15 +30,9 @@ def check_components(theme, label):
     typography = theme.get("typography", {})
     require(isinstance(typography, dict), f"{label}.typography: expected table")
     keys = ("shape", "components", "border")
-    if theme["schema_version"] == 1:
-        for key in keys:
-            require(key not in theme, f"{label}.{key} requires schema_version = 2")
-        require("ui" not in typography, f"{label}.typography.ui requires schema_version = 2")
-        return
-
-    schemas = Path(__file__).resolve().parents[1] / "schemas"
-    shared = json.loads((schemas / "theme-v1.schema.json").read_bytes())["$defs"]
-    v2 = json.loads((schemas / "theme-v2.schema.json").read_bytes())
+    schema = Path(__file__).resolve().parents[1] / "schemas/theme-v2.schema.json"
+    v2 = json.loads(schema.read_bytes())
+    shared = v2["$defs"]
 
     def check(value, rule, path):
         if rule.get("type") == "object":
@@ -46,9 +40,9 @@ def check_components(theme, label):
             for name, child in value.items():
                 require(name in rule["properties"], f"{path}.{name}: unknown component field")
                 check(child, rule["properties"][name], f"{path}.{name}")
-        elif rule.get("$ref") == "theme-v1.schema.json#/$defs/border_style":
+        elif rule.get("$ref") == "#/$defs/border_style":
             require(value in shared["border_style"]["enum"], f"{path}: invalid border style")
-        elif rule.get("$ref") == "theme-v1.schema.json#/$defs/color":
+        elif rule.get("$ref") == "#/$defs/color":
             patterns = [r.get("pattern", shared["literal"]["pattern"]) for r in shared["color"]["anyOf"]]
             require(isinstance(value, str) and any(re.fullmatch(p, value) for p in patterns),
                     f"{path}: invalid color or reference")
@@ -71,20 +65,24 @@ def check_components(theme, label):
     if "ui" in typography:
         check(typography["ui"], v2["$defs"]["ui"], f"{label}.typography.ui")
 
-    # A preset may still adjust layout and elements, but cannot revive V1 geometry.
-    legacy = v2["$defs"]["shared"]["properties"]
-
     def check_geometry(table, path):
         require(isinstance(table, dict), f"{path}: expected table")
-        for section, rule in legacy.items():
-            fields = table.get(section, {})
-            require(isinstance(fields, dict), f"{path}.{section}: expected table")
-            for name in fields.keys() & rule["properties"].keys():
-                key = f"{path}.{section}.{name}"
-                if section == "layout":
-                    raise ValueError(f"{key}: use V2 component declarations")
-                require(isinstance(fields[name], dict), f"{key}: expected table")
-                require("radius" not in fields[name], f"{key}.radius: use components.{name}.radius")
+        layout = table.get("layout", {})
+        require(isinstance(layout, dict), f"{path}.layout: expected table")
+        for field in layout:
+            require(field in v2["properties"]["layout"]["properties"],
+                    f"{path}.layout.{field}: unknown layout field")
+        elements = table.get("elements", {})
+        require(isinstance(elements, dict), f"{path}.elements: expected table")
+        for name, fields in elements.items():
+            require(isinstance(fields, dict), f"{path}.elements.{name}: expected table")
+            if name in v2["properties"]["components"]["properties"]:
+                require("radius" not in fields, f"{path}.elements.{name}.radius: use components.{name}.radius")
+        if table is not theme:
+            typo = table.get("typography", {})
+            require(isinstance(typo, dict) and "ui" not in typo, f"{path}.typography: invalid preset")
+            for key in keys:
+                require(key not in table, f"{path}.{key}: only allowed at theme root")
 
     check_geometry(theme, label)
     groups = theme.get("option_groups", [])
