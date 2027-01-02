@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3448,
+  "hostTotal": 3464,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -2954,6 +2954,12 @@
       "domain": "plugins",
       "en-US": "the string has no closing quote",
       "zh-CN": "字符串没有结束引号"
+    },
+    "config-label-auto-save-delay": {
+      "args": [],
+      "domain": "config",
+      "en-US": "auto save delay",
+      "zh-CN": "自动保存延迟"
     },
     "config-label-content-width": {
       "args": [],
@@ -7791,6 +7797,42 @@
       "en-US": "Update…",
       "zh-CN": "更新…"
     },
+    "plugin-create": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "New Extension Project",
+      "zh-CN": "新建扩展工程"
+    },
+    "plugin-create-icons": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "File Icons…",
+      "zh-CN": "文件图标…"
+    },
+    "plugin-create-id": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Name the new folder with an extension ID such as writer.paper. Use lowercase letters, digits and hyphens, with a dot between the author and name.",
+      "zh-CN": "请用扩展 ID 命名新文件夹，例如 writer.paper。使用小写英文字母、数字和连字符，以点分隔作者和名称。"
+    },
+    "plugin-create-overlay": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Style Overlay…",
+      "zh-CN": "样式覆盖层…"
+    },
+    "plugin-create-templates": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Writing Templates…",
+      "zh-CN": "写作模板…"
+    },
+    "plugin-create-theme": {
+      "args": [],
+      "domain": "plugins",
+      "en-US": "Color Theme…",
+      "zh-CN": "配色主题…"
+    },
     "plugin-directory-mismatch": {
       "args": [
         "id"
@@ -9659,11 +9701,45 @@
       "en-US": "Auto Save",
       "zh-CN": "自动保存"
     },
+    "settings-auto-save-delay": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Save Delay",
+      "zh-CN": "保存延迟"
+    },
+    "settings-auto-save-delay-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Shorter delays save more often",
+      "zh-CN": "延迟越短，写入磁盘越频繁"
+    },
     "settings-auto-save-desc": {
       "args": [],
       "domain": "settings",
-      "en-US": "Save to the original file after 15 seconds of inactivity",
-      "zh-CN": "停止输入 15 秒后保存到原文件"
+      "en-US": "Save the original file when you stop typing",
+      "zh-CN": "停止输入后保存到原文件"
+    },
+    "settings-auto-save-instant": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Immediately",
+      "zh-CN": "即时保存"
+    },
+    "settings-auto-save-milliseconds": {
+      "args": [
+        "count"
+      ],
+      "domain": "settings",
+      "en-US": "{ $count } ms",
+      "zh-CN": "{ $count } 毫秒"
+    },
+    "settings-auto-save-seconds": {
+      "args": [
+        "count"
+      ],
+      "domain": "settings",
+      "en-US": "{ $count } s",
+      "zh-CN": "{ $count } 秒"
     },
     "settings-auto-space-cjk": {
       "args": [],
@@ -13545,6 +13621,30 @@
       "domain": "settings",
       "en-US": "Convert pasted web pages and rich text into Markdown",
       "zh-CN": "粘贴网页或富文本时自动转为 Markdown 语法"
+    },
+    "settings-prose-tab": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Paragraph Tab Indent",
+      "zh-CN": "正文 Tab 缩进"
+    },
+    "settings-prose-tab-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Insert two spaces at the start of a paragraph or block quote.",
+      "zh-CN": "在正文或引用段首按 Tab 时插入两个空格"
+    },
+    "settings-prose-tab-full": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Full-width",
+      "zh-CN": "全角"
+    },
+    "settings-prose-tab-half": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Half-width",
+      "zh-CN": "半角"
     },
     "settings-quick-look": {
       "args": [],
