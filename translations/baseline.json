@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3446,
+  "hostTotal": 3457,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -7611,6 +7611,29 @@
       "domain": "common",
       "en-US": "The connection timed out",
       "zh-CN": "连接超时"
+    },
+    "net-tls": {
+      "args": [],
+      "domain": "common",
+      "en-US": "TLS handshake failed (curl 35)",
+      "zh-CN": "TLS 握手失败（curl 35）"
+    },
+    "net-tool-exit": {
+      "args": [
+        "code",
+        "tool"
+      ],
+      "domain": "common",
+      "en-US": "{ $tool } request failed (code { $code })",
+      "zh-CN": "{ $tool } 请求失败（错误码 { $code }）"
+    },
+    "net-tool-start": {
+      "args": [
+        "code"
+      ],
+      "domain": "common",
+      "en-US": "Can’t run downloader (error { $code })",
+      "zh-CN": "无法运行下载工具（系统错误 { $code }）"
     },
     "performance-active": {
       "args": [],
@@ -16286,6 +16309,56 @@
       "domain": "settings",
       "en-US": "Not checked yet",
       "zh-CN": "尚未检查更新"
+    },
+    "settings-updates-install-exit": {
+      "args": [
+        "code"
+      ],
+      "domain": "settings",
+      "en-US": "Installation failed (code { $code }).",
+      "zh-CN": "安装失败（错误码 { $code }），请重新检查更新。"
+    },
+    "settings-updates-install-failed": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Installation failed. Try again.",
+      "zh-CN": "安装未完成，请重新检查更新。"
+    },
+    "settings-updates-install-locked": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Files in use. Quit Plinth and retry.",
+      "zh-CN": "文件被占用，请退出其他 Plinth 进程后重试。"
+    },
+    "settings-updates-install-package": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Installer check failed. Retry.",
+      "zh-CN": "安装前无法核验更新包，请重新下载。"
+    },
+    "settings-updates-install-reboot": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Restart Windows to finish.",
+      "zh-CN": "请重启 Windows 以完成更新。"
+    },
+    "settings-updates-install-relaunch": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Plinth couldn’t restart.",
+      "zh-CN": "安装后未能自动重启 Plinth，请核对版本。"
+    },
+    "settings-updates-install-start": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Updater failed to start. Try again.",
+      "zh-CN": "未能启动更新程序，请重新检查更新。"
+    },
+    "settings-updates-install-version": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Update didn’t take effect. Retry.",
+      "zh-CN": "更新未生效，请重新检查更新。"
     },
     "settings-updates-latest": {
       "args": [],
