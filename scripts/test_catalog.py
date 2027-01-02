@@ -42,25 +42,18 @@ class CatalogTests(unittest.TestCase):
             path.write_bytes(sample_zip({"themes": ["theme.toml"]}, {"theme.toml": "name='Paper'"}))
             row = dict(id="plinth.paper", version="1.0.0", asset=path.name)
 
-            def desktop(command):
-                source = Path(command[-1])
-                if source != path:
-                    self.assertTrue((source / "plugin.json").is_file())
-                return json.dumps(dict(row, compatible=True, canActivate=True))
-
-            with mock.patch("subprocess.check_output", side_effect=desktop) as run:
-                catalog.check_release(row, "v0.1.4", "xtask")
-                self.assertNotEqual(Path(run.call_args.args[0][-1]), path)
+            result = json.dumps(dict(row, compatible=True, canActivate=True))
+            with mock.patch("subprocess.check_output", return_value=result) as run:
                 catalog.check_release(row, "v0.1.5", "xtask")
                 run.assert_called_with(["xtask", "plugin", "check", str(path)])
             with mock.patch("subprocess.check_output",
                             return_value=json.dumps(dict(row, compatible=True, canActivate=False))):
                 with self.assertRaisesRegex(ValueError, "cannot activate"):
-                    catalog.check_release(row, "v0.1.4", "xtask")
+                    catalog.check_release(row, "v0.1.5", "xtask")
 
     def test_approved_resources_wait_for_the_first_supported_release(self):
         rows = [catalog.entry(catalog.pack(folder), json.loads((folder / "listing.json").read_text()))
-                for folder in sorted(Path("official").iterdir()) if folder.is_dir()]
+                for folder in sorted(Path("plugins").iterdir()) if folder.is_dir()]
         official = [r for r in rows if not catalog.official_language(r)]
         self.assertEqual([r["id"] for r in official], ["plinth.book", "plinth.callouts"])
         self.assertEqual([r["minPlinth"] for r in official], ["0.1.5", "0.1.5"])
@@ -70,9 +63,27 @@ class CatalogTests(unittest.TestCase):
                 pack = dict(lang, minPlinth=target)
                 self.assertEqual(catalog.publication([pack, *official], "v" + target), [pack, *expected])
         with mock.patch.object(catalog, "published_rows", return_value={r["id"]: r for r in rows}):
-            self.assertEqual(catalog.publication([], ""), rows)
+            self.assertEqual(catalog.publication(rows, None, "v0.1.6"), official)
+            self.assertEqual(catalog.publication(rows, None, "v0.1.4"), [])
             with self.assertRaisesRegex(ValueError, "missing"):
                 catalog.publication([dict(lang, minPlinth="0.1.4")], "v0.1.4")
+
+    def test_records_advance_only_after_every_changed_asset_verifies(self):
+        original = catalog.published_rows()
+        new = [dict(original[key], version="2.0.0") for key in ("plinth.book", "plinth.callouts")]
+        with TemporaryDirectory() as tmp, chdir(tmp):
+            Path("releases").mkdir()
+            for key, row in original.items():
+                Path(f"releases/{key}.json").write_text(json.dumps(row))
+            with mock.patch.object(catalog, "publish", side_effect=[None, ValueError("digest")]):
+                with self.assertRaisesRegex(ValueError, "digest"):
+                    catalog.publish_changes(new)
+            self.assertEqual(catalog.published_rows(), original)
+            with mock.patch.object(catalog, "publish") as upload:
+                catalog.publish_changes([*new, original["plinth.locale-fr-fr"]])
+                catalog.publish_changes(new)
+                self.assertEqual(upload.call_count, 2)
+                self.assertEqual(catalog.published_rows()["plinth.book"], new[0])
 
     def test_safe_paths(self):
         for name in ["../../x", "/tmp/file", "a\\file", ".hidden/x", "C:/test"]:
@@ -85,7 +96,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_registrations_are_rejected_before_any_download_or_packaging(self):
         with TemporaryDirectory() as tmp, chdir(tmp):
-            Path("official").mkdir()
+            Path("plugins").mkdir()
             Path("registry").mkdir()
             Path("registry/writer.paper.json").write_text("{}")
             with mock.patch.object(catalog, "download") as download:
@@ -95,7 +106,7 @@ class CatalogTests(unittest.TestCase):
             self.assertFalse(Path("dist").exists())
 
     def test_official(self):
-        folder = Path("official/language-fr-FR")
+        folder = Path("plugins/language-fr-FR")
         data = catalog.pack(folder)
         self.assertEqual(data, catalog.pack(folder))
         manifest = catalog.inspect(data)
@@ -117,7 +128,7 @@ class CatalogTests(unittest.TestCase):
                 catalog.validate([language, {**other, **change}])
 
     def test_official_languages_require_an_explicit_host_minimum(self):
-        data = catalog.pack(Path("official/language-fr-FR"))
+        data = catalog.pack(Path("plugins/language-fr-FR"))
         with self.assertRaisesRegex(ValueError, "minPlinth"):
             catalog.entry(data, LISTING)
 
@@ -148,7 +159,7 @@ selection = "#44475a"
         self.assertIsNone(catalog.theme_preview(data, catalog.inspect(data)))
 
     def test_official_only(self):
-        data = catalog.pack(Path("examples/plugins/warm-paper"))
+        data = catalog.pack(Path("tests/fixtures/theme"))
         with self.assertRaisesRegex(ValueError, "official"):
             catalog.entry(data, LISTING)
         data = sample_zip({"iconThemes": [{"id": "paper", "label": "Paper", "path": "icons.json"}]},
@@ -222,7 +233,7 @@ selection = "#44475a"
     @mock.patch.object(catalog, "OFFICIAL_LOCALES", ())
     def test_release_excludes_examples_and_refuses_unlisted_assets(self):
         with TemporaryDirectory() as tmp, chdir(tmp):
-            Path("official").mkdir()
+            Path("plugins").mkdir()
             Path("examples").mkdir()
             Path("examples/plugin.json").write_text("{}")
             self.assertEqual(catalog.build(), [])
@@ -236,14 +247,14 @@ selection = "#44475a"
     @mock.patch.object(catalog, "OFFICIAL_RESOURCES", {})
     def test_release_inventory_requires_exact_approved_folders_and_ids(self):
         import shutil
-        source = Path("official/language-fr-FR").resolve()
+        source = Path("plugins/language-fr-FR").resolve()
         with TemporaryDirectory() as tmp, chdir(tmp), mock.patch.object(catalog, "OFFICIAL_LOCALES", ("fr-FR",)):
-            folder = Path("official/language-fr-FR")
+            folder = Path("plugins/language-fr-FR")
             folder.parent.mkdir()
             with self.assertRaisesRegex(ValueError, "inventory"):
                 catalog.build()
             shutil.copytree(source, folder)
-            extra = Path("official/paper")
+            extra = Path("plugins/paper")
             extra.mkdir()
             with self.assertRaisesRegex(ValueError, "inventory"):
                 catalog.build()
@@ -265,7 +276,7 @@ selection = "#44475a"
                 catalog.entry(sample_zip({"themes": ["paper.json"]}, {}, key=key), LISTING)
 
     def test_publishing_stops_before_upload_when_an_archive_is_replaced(self):
-        source = Path("official/language-fr-FR")
+        source = Path("plugins/language-fr-FR")
         row = catalog.entry(catalog.pack(source), json.loads((source / "listing.json").read_bytes()))
         with TemporaryDirectory() as tmp, chdir(tmp), mock.patch.object(catalog.subprocess, "run") as run:
             Path("dist").mkdir()

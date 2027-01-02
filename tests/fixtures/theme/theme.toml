@@ -1,0 +1,12 @@
+schema_version = 2
+id = "example.fixture"
+name = "Fixture"
+version = "1.0.0"
+color_scheme = "light"
+
+[palette]
+frame = "#ffffff"
+card = "#ffffff"
+text = "#121212"
+text_muted = "#454545"
+accent = "#234567"

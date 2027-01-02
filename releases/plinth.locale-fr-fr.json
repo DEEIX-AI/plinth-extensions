@@ -1,0 +1,33 @@
+{
+  "id": "plinth.locale-fr-fr",
+  "name": "Français",
+  "version": "0.1.6",
+  "official": true,
+  "repository": "DEEIX-AI/plinth-extensions",
+  "tag": "plinth.locale-fr-fr-plinth-v0.1.6",
+  "asset": "plinth.locale-fr-fr-plinth-v0.1.6.zip",
+  "sha256": "b63d6004cd7c2c908ceae21ab9ffcd8d1e090a78b3b7c3a7fd26a516c69e281f",
+  "minPlinth": "0.1.6",
+  "summary": {
+    "en": "French interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+    "zh": "Plinth 法语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+  },
+  "categories": [
+    "languages"
+  ],
+  "permissions": [],
+  "languageHistory": [
+    {
+      "version": "0.1.3",
+      "sha256": "ffb9781688537429261a62f7e34a9329ab4c3d0e116fbc0009846de232d38c61"
+    },
+    {
+      "version": "0.1.4",
+      "sha256": "e6e3c669f105b351fe76239fe9fb0b045977cbd28d211658a79e41128975e98f"
+    },
+    {
+      "version": "0.1.5",
+      "sha256": "7e0875a56e27e976cbfeb22e581938566cf0e38f1517ea00a560b43ad607b747"
+    }
+  ]
+}

@@ -130,7 +130,7 @@ def main():
             require(args.locale, "--missing requires --locale")
             domains = sorted({row["domain"] for row in messages.values()})
             require(args.missing in domains, "choose a domain from " + ", ".join(domains))
-        folders = sorted((ROOT / "official").glob("language-*"))
+        folders = sorted((ROOT / "plugins").glob("language-*"))
         if args.locale:
             folders = [p for p in folders if p.name == "language-" + args.locale]
         require(folders, "no matching official language packs")

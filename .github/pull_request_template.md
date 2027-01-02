@@ -8,5 +8,5 @@
 
 ## Checks · 校验结果
 
-<!-- List the checks you ran and their results. CI manages index.json.
-请列出执行的检查及结果。index.json 由 CI 维护。 -->
+<!-- List the checks you ran and their results. CI manages releases/.
+请列出执行的检查及结果。releases/ 由 CI 维护。 -->

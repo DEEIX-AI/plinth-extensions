@@ -1,29 +1,10 @@
-# Plinth official extension releases
+# Official extension releases
 
-English · [简体中文](zh-CN/catalog.md)
+Each [package](../plugins/) carries a `listing.json` with both summaries and the minimum host. [Release records](../releases/) describe published ZIPs verified by downloading the assets again. The desktop reads [plinth-registry](https://github.com/DEEIX-AI/plinth-registry).
 
-This repository publishes official packages and the `index.json` used by older clients. [DEEIX-AI/plinth-registry](https://github.com/DEEIX-AI/plinth-registry) imports this verified index and handles community submissions, updates and withdrawals.
-
-The official index includes approved languages and the resources in `OFFICIAL_RESOURCES`. Additions must also pass the registry inventory and the index schema. A verified desktop release must meet the minimum version before publication. New locales require an explicit change to `OFFICIAL_LOCALES` in `scripts/catalog.py`. IDs under `example.*` and `plinth.example.*` are for local use only.
-
-## Repository layout and schemas
-
-| Path | Purpose |
-| --- | --- |
-| `official/` | Official Plinth packages built and published from this repository |
-| `registry/` | Link to the community registry |
-| `schemas/` | Draft 2020-12 JSON Schemas for catalog metadata and the generated index |
-| `translations/` | Public Fluent message baseline (`baseline.json`) and validation dependencies |
-| `examples/` | Editable reference themes and plugins (excluded from the catalog) |
-| `index.json` | Generated machine-readable catalog index — never edit manually |
-
-Catalog schemas:
-
-- [listing.schema.json](../schemas/listing.schema.json) — official catalog metadata at `official/<folder>/listing.json`
-- [index.schema.json](../schemas/index.schema.json) — published `index.json`
-- [plugin.schema.json](../schemas/plugin.schema.json) — `plugin.json` manifest (synced from `DEEIX-AI/plinth`)
-- [icon-theme-v1.schema.json](../schemas/icon-theme-v1.schema.json) — File and interface icon mappings.
-- [theme-v2.schema.json](../schemas/theme-v2.schema.json) — `theme.toml` v2 manifest (synced from `DEEIX-AI/plinth`)
+- Bump the version for changed bytes. Keep release records generated and published assets immutable.
+- Ordinary merges publish eligible resource changes after validation against the latest stable desktop. Language updates follow verified stable tags.
+- The registry reads one commit of records hourly and verifies changed assets. A failed download keeps the previous catalog intact. Fix the cause and retry the corresponding workflow.
 
 ## Package and archive constraints
 
@@ -39,11 +20,11 @@ Package layout by contribution type:
 
 | Type | Required layout and notes |
 | --- | --- |
-| Official language packs (`localizations`) | `official/language-<BCP47>/` contains strictly `plugin.json`, `listing.json`, and `ui/main.ftl`. ID must be `plinth.locale-<tag_lower>` with a single `localizations` contribution and no permissions. |
+| Official language packs (`localizations`) | `plugins/language-<BCP47>/` contains strictly `plugin.json`, `listing.json`, and `ui/main.ftl`. ID must be `plinth.locale-<tag_lower>` with a single `localizations` contribution and no permissions. |
 | Themes (`themes`, `styleOverlays`) | Include `theme.toml` (or JSONC theme / overlay TOML), `README.md`, and `LICENSE` (preserving upstream palette/font licenses). `cover.webp` is recommended. Six plain RGB hex colors (`frame`, `card`, `text`, `text_muted`/`textMuted`, `accent`, `selection`) automatically produce `themePreview`. |
 | Icon themes (`iconThemes`) | Include `README.md`, `LICENSE`, icon mapping JSON, and all referenced PNG/SVG assets inside the package. |
 
-`official/<folder>/listing.json` is excluded from the packaged ZIP.
+`plugins/<folder>/listing.json` is excluded from the packaged ZIP.
 
 ## Identity, versioning, and compatibility
 
@@ -64,27 +45,6 @@ Plinth extensions are strictly **declarative resource packages** (`themes`, `sty
 
 Passing automated checks (`catalog.py`, `translations.py`, `unittest`) verifies structure and digests only. It does not establish license validity.
 
-## Maintainer operations and release runbook
-
-CI compares `schemas/plugin.schema.json` with the Plinth commit pinned by `PLINTH_REV` in `.github/workflows/catalog.yml`. Update the file and commit reference together when syncing a new manifest schema.
-
-### Official packages
-
-Only production packages under `official/` are eligible. Keep examples, test data and local ZIPs outside release directories. Official packages containing `examples/`, `testdata/`, nested manifests or ZIPs fail validation. If `dist/` contains unrelated files, the build stops and leaves those files intact. Inspect and move them before retrying.
-
-1. Edit files under `official/<folder>/`, keep `listing.json` concise in both `en` and `zh` (1–240 printable characters), and increment `plugin.json`’s `version` whenever packaged bytes change.
-2. Run local checks:
-
-```sh
-.venv/bin/python scripts/translations.py --coverage
-.venv/bin/python -m unittest discover -s scripts
-.venv/bin/python scripts/catalog.py
-```
-
-3. Inspect `dist/index.json` locally. Never commit `index.json` in a PR — CI rejects PRs that modify it.
-4. Merges to `main` retain all previously verified packages. Only a verified stable release tag can publish new ZIPs. The workflow verifies the downloaded bytes against the generated hashes before updating `index.json`.
-5. If `publish` hits a transient 404 right after creating a GitHub Release asset (CDN propagation delay), rerun the failed job in GitHub Actions — `publish()` is idempotent and verifies every digest.
-
 ### Translation baseline synchronization
 
 When Plinth adds, removes, or changes built-in Fluent messages or variable lists:
@@ -103,10 +63,8 @@ git show HEAD:translations/baseline.json > .venv/previous.json
 
 2. Check for variable changes and host-only key changes — update assertions in `scripts/test_translations.py` when a key moves between host-only and public.
 3. Update the translations and verify zero unknown keys and zero variable mismatches against the built-in `en-US` catalog.
-4. Starting with Plinth `0.1.3`, keep every official language pack ID unchanged. Run `python3 scripts/language_release.py v0.1.3` with the target stable tag. This sets every manifest version, the baseline version and each listing’s `minPlinth` to the same desktop release.
+4. Starting with Plinth `0.1.3`, keep every official language pack ID unchanged. Run `python3 scripts/language_release.py v0.1.6` with the target stable tag. This sets every manifest version, the baseline version and each listing’s `minPlinth` to the same desktop release.
 5. Merge the translations before desktop publication. Ordinary merges retain the last published language entries. Plinth dispatches Catalog with `release_tag` after verification. An hourly check also picks up a missing latest stable release. When the public messages match, the workflow can advance the versions itself. Changes to text or arguments stop publication until the baseline and translations are ready.
-6. For a translation-only fix on the current release, run `python3 scripts/language_release.py v0.1.3 --revision 1` to produce `0.1.3+rev.1`. Increment the revision for later fixes. Merge and run Catalog on `main` with the same published tag. Retry a failed release the same way. The workflow checks ZIP hashes before updating the index.
+6. For a translation-only fix on the current release, run `python3 scripts/language_release.py v0.1.6 --revision 1` to produce `0.1.6+rev.1`. Increment the revision for later fixes. Merge and run Catalog on `main` with the same published tag. Retry a failed release the same way. The workflow checks ZIP hashes before writing release records.
 
 The catalog keeps one row per ID. `languageHistory` holds the latest version and SHA-256 for each previous stable desktop since 0.1.3. Plinth selects its exact release, including when installing for the first time. Older clients retain installed packs and can use historical ZIPs. Direct ZIP installation bypasses catalog selection.
-
-German, French, Japanese and Korean previously used `0.3.0` through `0.3.2`. Only their original WinC manifests qualify for migration. New tags use `<id>-plinth-v0.1.3` or `<id>-plinth-v0.1.3-r1`. Leave historical tags and assets intact.

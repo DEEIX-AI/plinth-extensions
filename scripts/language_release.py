@@ -40,7 +40,7 @@ def align(tag, exported=None, revision=None):
         require(data == read_json(exported.read_bytes()),
                 "Plinth messages changed: update the baseline and translations first")
     updates = {baseline: data}
-    for folder in sorted(Path("official").glob("language-*")):
+    for folder in sorted(Path("plugins").glob("language-*")):
         manifest = folder / "plugin.json"
         listing = folder / "listing.json"
         plugin = read_json(manifest.read_bytes())

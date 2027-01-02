@@ -1,0 +1,33 @@
+{
+  "id": "plinth.locale-ko-kr",
+  "name": "한국어",
+  "version": "0.1.6",
+  "official": true,
+  "repository": "DEEIX-AI/plinth-extensions",
+  "tag": "plinth.locale-ko-kr-plinth-v0.1.6",
+  "asset": "plinth.locale-ko-kr-plinth-v0.1.6.zip",
+  "sha256": "5b8a3d149bdac6982619f29c20ee222249e8cadd1ba2e601d75a1edea4d4e94f",
+  "minPlinth": "0.1.6",
+  "summary": {
+    "en": "Korean interface translation for Plinth. Covers menus, commands, editor, workspace, preview, terminal, Git, extensions, and settings.",
+    "zh": "Plinth 韩语界面完整翻译，覆盖菜单、命令、编辑器、工作区、预览、终端、Git、扩展与设置。"
+  },
+  "categories": [
+    "languages"
+  ],
+  "permissions": [],
+  "languageHistory": [
+    {
+      "version": "0.1.3",
+      "sha256": "7ba0a2eff9a79cca656deeb0a68f5e2a5778844739f546be5aa8871bfe8d9338"
+    },
+    {
+      "version": "0.1.4",
+      "sha256": "c72107541bd0336db04a92bf626c8287ca7493fe5430700d01ab3f11b5664181"
+    },
+    {
+      "version": "0.1.5",
+      "sha256": "4ae3d6696c3f2f47ee697e559e478a1548415ce4ff373a3dd1d0c70c329c569d"
+    }
+  ]
+}

@@ -1,9 +1,0 @@
-{
-  "$schema": "../../../schemas/plugin.schema.json",
-  "id": "example.notebook",
-  "name": "Notebook",
-  "version": "1.0.0",
-  "contributes": {
-    "themes": ["lake.json"]
-  }
-}

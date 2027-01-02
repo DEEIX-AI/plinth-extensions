@@ -57,7 +57,7 @@ class TranslationTests(unittest.TestCase):
     def test_finder_metadata_does_not_change_the_validated_package(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp) / "language-fr-FR"
-            shutil.copytree(ROOT / "official" / folder.name, folder, ignore=shutil.ignore_patterns(".DS_Store"))
+            shutil.copytree(ROOT / "plugins" / folder.name, folder, ignore=shutil.ignore_patterns(".DS_Store"))
             keys = check_folder(folder, self.messages)
             data = pack(folder)
             (folder / ".DS_Store").write_bytes(b"metadata")

@@ -87,7 +87,7 @@ class SchemaTests(unittest.TestCase):
     def test_all_schemas_parse_and_compile_patterns(self):
         names = (
             "listing.schema.json",
-            "index.schema.json",
+            "release.schema.json",
             "plugin.schema.json",
             "icon-theme-v1.schema.json",
             "theme-v2.schema.json",
@@ -106,25 +106,25 @@ class SchemaTests(unittest.TestCase):
 
     def test_official_listings_match_schema(self):
         schema = load_schema("listing.schema.json")
-        listings = sorted(Path("official").glob("*/listing.json"))
+        listings = sorted(Path("plugins").glob("*/listing.json"))
         self.assertTrue(listings)
         for path in listings:
             with self.subTest(listing=str(path)):
                 check_value(catalog.read_json(path.read_bytes()), schema, str(path))
 
-    def test_index_only_accepts_approved_official_releases(self):
-        schema = load_schema("index.schema.json")["properties"]["extensions"]["items"]
-        row = catalog.read_json(Path("index.json").read_bytes())["extensions"][0]
+    def test_release_only_accepts_approved_official_releases(self):
+        schema = load_schema("release.schema.json")
+        row = catalog.published_rows()["plinth.book"]
         for change in (dict(id="plinth.example.notes"),
                        dict(official=False), dict(categories=["scripts"]), dict(id="plinth.paper")):
             with self.subTest(change=change), self.assertRaises(AssertionError):
                 check_value(dict(row, **change), schema)
 
-    def test_index_matches_schema(self):
-        schema = load_schema("index.schema.json")
-        data = catalog.read_json(Path("index.json").read_bytes())
-        check_value(data, schema, "index.json")
+    def test_releases_match_schema(self):
+        schema = load_schema("release.schema.json")
+        for key, row in catalog.published_rows().items():
+            check_value(row, schema, key)
         for name in catalog.OFFICIAL_RESOURCES:
-            folder = Path("official") / name
+            folder = Path("plugins") / name
             row = catalog.entry(catalog.pack(folder), json.loads((folder / "listing.json").read_text()))
-            check_value(row, schema["properties"]["extensions"]["items"], name)
+            check_value(row, schema, name)

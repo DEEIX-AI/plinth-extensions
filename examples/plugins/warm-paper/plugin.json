@@ -1,9 +1,0 @@
-{
-  "$schema": "../../../schemas/plugin.schema.json",
-  "id": "example.warm-paper",
-  "name": "Warm Paper",
-  "version": "1.0.0",
-  "contributes": {
-    "themes": ["theme.toml"]
-  }
-}

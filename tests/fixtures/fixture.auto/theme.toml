@@ -1,0 +1,18 @@
+schema_version = 2
+id = "fixture.auto"
+name = "Fixture"
+version = "1.0.0"
+color_scheme = "auto"
+
+[light.palette]
+frame = "#ffffff"
+card = "#ffffff"
+text = "#121212"
+text_muted = "#454545"
+accent = "#234567"
+[dark.palette]
+frame = "#ffffff"
+card = "#ffffff"
+text = "#121212"
+text_muted = "#454545"
+accent = "#234567"
