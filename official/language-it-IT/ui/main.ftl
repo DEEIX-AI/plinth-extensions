@@ -1259,6 +1259,8 @@ preview-markdown-link-ambiguous = Esiste più di una nota con questo nome. Inclu
 preview-markdown-link-file-not-found = Il file collegato non è stato trovato
 preview-markdown-link-hint = { $key }+clic sul link, oppure fai clic qui per aprire
 preview-markdown-link-open-failed = Impossibile aprire il link: { $error }
+preview-markdown-toc-pin = Fissa struttura
+preview-markdown-toc-unpin = Sgancia struttura
 preview-markdown-section-badge = H{ $level } · { $count ->
         [one] { $count } blocco
        *[other] { $count } blocchi
@@ -2062,6 +2064,8 @@ settings-markdown-math-single-dollar = Formule con singolo dollaro ($x$)
 settings-markdown-math-single-dollar-desc = Interpreta i delimitatori $ singoli come matematica in linea (disattiva per evitare conflitti con le valute)
 settings-markdown-mermaid-enabled = Diagrammi Mermaid
 settings-markdown-mermaid-enabled-desc = Visualizza l’anteprima dei blocchi di codice Mermaid come diagrammi di flusso, diagrammi di sequenza, diagrammi di contesto C4 e altro
+settings-markdown-outline = Struttura della pagina
+settings-markdown-outline-desc = Mostra i riferimenti ai titoli nel margine sinistro. Passa il puntatore per espandere la struttura, fai clic per raggiungere un titolo o fissa la struttura accanto alla pagina.
 settings-markdown-preserve-line-breaks = Mantieni interruzioni di riga
 settings-markdown-preserve-line-breaks-desc = Mostra i singoli a capo come interruzioni di riga; se disattivato li unisce secondo CommonMark
 settings-markdown-shortcuts = Scorciatoie modalità sorgente

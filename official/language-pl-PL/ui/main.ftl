@@ -1313,6 +1313,8 @@ preview-markdown-link-ambiguous = Więcej niż jedna notatka ma taką nazwę. Uw
 preview-markdown-link-file-not-found = Nie znaleziono pliku wskazanego przez link
 preview-markdown-link-hint = Kliknij link z klawiszem { $key } lub kliknij tutaj, aby otworzyć
 preview-markdown-link-open-failed = Nie udało się otworzyć linku: { $error }
+preview-markdown-toc-pin = Przypnij konspekt
+preview-markdown-toc-unpin = Odepnij konspekt
 preview-markdown-section-badge = H{ $level } · { $count ->
         [one] { $count } blok
         [few] { $count } bloki
@@ -2140,6 +2142,8 @@ settings-markdown-math-single-dollar = Wzory z pojedynczym $ ($x$)
 settings-markdown-math-single-dollar-desc = Interpretuj pojedyncze znaki $ jako wzory w tekście (wyłącz, aby uniknąć kolizji z cenami)
 settings-markdown-mermaid-enabled = Diagramy Mermaid
 settings-markdown-mermaid-enabled-desc = Wyświetlaj podgląd bloków kodu Mermaid jako schematy blokowe, diagramy sekwencji, diagramy kontekstu C4 i inne
+settings-markdown-outline = Konspekt strony
+settings-markdown-outline-desc = Pokaż znaczniki nagłówków na lewym marginesie. Najedź na nie, aby rozwinąć konspekt, kliknij, aby przejść do nagłówka, lub przypnij konspekt obok strony.
 settings-markdown-preserve-line-breaks = Zachowuj podziały wierszy
 settings-markdown-preserve-line-breaks-desc = Wyświetlaj pojedyncze znaki nowego wiersza jako podziały wiersza; po wyłączeniu łącz je zgodnie z CommonMark
 settings-markdown-shortcuts = Skróty w trybie źródłowym

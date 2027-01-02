@@ -1264,6 +1264,8 @@ preview-markdown-link-ambiguous = Er zijn meerdere notities met deze naam. Neem 
 preview-markdown-link-file-not-found = Het gekoppelde bestand is niet gevonden
 preview-markdown-link-hint = Klik met { $key } op de link of klik hier om te openen
 preview-markdown-link-open-failed = Kan de link niet openen: { $error }
+preview-markdown-toc-pin = Inhoudsopgave vastmaken
+preview-markdown-toc-unpin = Inhoudsopgave losmaken
 preview-markdown-section-badge = H{ $level } · { $count ->
         [one] { $count } blok
        *[other] { $count } blokken
@@ -2068,6 +2070,8 @@ settings-markdown-math-single-dollar = Formules met enkel dollarteken ($x$)
 settings-markdown-math-single-dollar-desc = Verwerk enkele $-scheidingstekens als inline wiskunde (uit voorkomt conflicten met valuta)
 settings-markdown-mermaid-enabled = Mermaid-diagrammen
 settings-markdown-mermaid-enabled-desc = Geef Mermaid-codeblokken weer als stroomdiagrammen, sequentiediagrammen, C4-contextdiagrammen en meer
+settings-markdown-outline = Inhoudsopgave van de pagina
+settings-markdown-outline-desc = Toon markeringen voor koppen in de linkermarge. Beweeg de muis erover om de inhoudsopgave uit te klappen, klik om naar een kop te springen of zet de inhoudsopgave vast naast de pagina.
 settings-markdown-preserve-line-breaks = Regeleinden behouden
 settings-markdown-preserve-line-breaks-desc = Toon enkele regeleinden als regelafbrekingen; uit voegt ze samen volgens CommonMark
 settings-markdown-shortcuts = Sneltoetsen in bronmodus

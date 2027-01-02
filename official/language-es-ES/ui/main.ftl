@@ -1271,6 +1271,8 @@ preview-markdown-link-ambiguous = Más de una nota tiene este nombre. Incluye la
 preview-markdown-link-file-not-found = No se encontró el archivo enlazado
 preview-markdown-link-hint = Mantén { $key } y haz clic en el enlace, o haz clic aquí para abrirlo
 preview-markdown-link-open-failed = No se pudo abrir el enlace: { $error }
+preview-markdown-toc-pin = Fijar esquema
+preview-markdown-toc-unpin = Desfijar esquema
 preview-markdown-section-badge = H{ $level } · { $count ->
         [one] { $count } bloque
        *[other] { $count } bloques
@@ -2084,6 +2086,8 @@ settings-markdown-math-single-dollar = Fórmulas con un dólar ($x$)
 settings-markdown-math-single-dollar-desc = Interpreta los delimitadores $ simples como fórmulas en línea (desactívalo para evitar conflictos con precios)
 settings-markdown-mermaid-enabled = Diagramas Mermaid
 settings-markdown-mermaid-enabled-desc = Previsualiza los bloques de código Mermaid como diagramas de flujo, de secuencia, de contexto C4 y más
+settings-markdown-outline = Esquema de la página
+settings-markdown-outline-desc = Muestra marcas de los títulos en el margen izquierdo. Pasa el cursor para ver el esquema, haz clic para saltar a un título o fija el esquema junto a la página.
 settings-markdown-preserve-line-breaks = Conservar saltos de línea
 settings-markdown-preserve-line-breaks-desc = Muestra los saltos de línea simples como tales; al desactivarlo, los agrupa según CommonMark
 settings-markdown-shortcuts = Atajos del modo de código fuente

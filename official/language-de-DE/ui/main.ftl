@@ -1259,6 +1259,8 @@ preview-markdown-link-ambiguous = Mehrere Notizen haben diesen Namen. Geben Sie 
 preview-markdown-link-file-not-found = Die verlinkte Datei wurde nicht gefunden
 preview-markdown-link-hint = Zum Öffnen { $key }-Klick auf den Link oder hier klicken
 preview-markdown-link-open-failed = Link konnte nicht geöffnet werden: { $error }
+preview-markdown-toc-pin = Gliederung anheften
+preview-markdown-toc-unpin = Gliederung lösen
 preview-markdown-section-badge = H{ $level } · { $count ->
         [one] { $count } Block
        *[other] { $count } Blöcke
@@ -2060,6 +2062,8 @@ settings-markdown-math-single-dollar = Einzelnes Dollarzeichen ($x$)
 settings-markdown-math-single-dollar-desc = Einzelne $-Trennzeichen als Inline-Formel interpretieren (deaktivieren, um Konflikte mit Währungsangaben zu vermeiden)
 settings-markdown-mermaid-enabled = Mermaid-Diagramme
 settings-markdown-mermaid-enabled-desc = Mermaid-Codeblöcke als Flussdiagramme, Sequenzdiagramme, C4-Kontextdiagramme und mehr in der Vorschau anzeigen
+settings-markdown-outline = Seitengliederung
+settings-markdown-outline-desc = Markierungen für Überschriften am linken Rand anzeigen. Zum Aufklappen den Mauszeiger darüber bewegen, zum Springen klicken oder die Gliederung neben der Seite anheften.
 settings-markdown-preserve-line-breaks = Zeilenumbrüche beibehalten
 settings-markdown-preserve-line-breaks-desc = Einzelne Zeilenumbrüche direkt anzeigen; deaktiviert werden sie gemäß CommonMark zusammengeführt
 settings-markdown-shortcuts = Kurzbefehle im Quelltextmodus

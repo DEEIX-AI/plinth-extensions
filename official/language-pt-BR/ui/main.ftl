@@ -1266,6 +1266,8 @@ preview-markdown-link-ambiguous = Mais de uma nota tem este nome. Inclua a pasta
 preview-markdown-link-file-not-found = O arquivo vinculado não foi encontrado
 preview-markdown-link-hint = Segure { $key } e clique no link, ou clique aqui para abrir
 preview-markdown-link-open-failed = Não foi possível abrir o link: { $error }
+preview-markdown-toc-pin = Fixar sumário
+preview-markdown-toc-unpin = Desafixar sumário
 preview-markdown-section-badge = H{ $level } · { $count ->
         [one] { $count } bloco
        *[other] { $count } blocos
@@ -2075,6 +2077,8 @@ settings-markdown-math-single-dollar = Matemática com cifrão único ($x$)
 settings-markdown-math-single-dollar-desc = Interpretar delimitadores $ únicos como matemática em linha (desative para evitar conflitos com valores monetários)
 settings-markdown-mermaid-enabled = Diagramas Mermaid
 settings-markdown-mermaid-enabled-desc = Pré-visualizar blocos de código Mermaid como fluxogramas, diagramas de sequência, diagramas de contexto C4 e mais
+settings-markdown-outline = Sumário da página
+settings-markdown-outline-desc = Mostra marcadores de títulos na margem esquerda. Passe o mouse para expandir o sumário, clique para ir a um título ou fixe o sumário ao lado da página.
 settings-markdown-preserve-line-breaks = Preservar quebras de linha
 settings-markdown-preserve-line-breaks-desc = Exibir quebras de linha simples como novas linhas; desativado, agrupa conforme o CommonMark
 settings-markdown-shortcuts = Atalhos do modo código-fonte

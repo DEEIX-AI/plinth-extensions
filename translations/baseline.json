@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3457,
+  "hostTotal": 3461,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -8529,6 +8529,18 @@
       "en-US": "H{ $level } · { $count ->\n        [one] 1 block\n       *[other] { $count } blocks\n    }",
       "zh-CN": "H{ $level } · { $count } 块"
     },
+    "preview-markdown-toc-pin": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Pin Outline",
+      "zh-CN": "钉住大纲"
+    },
+    "preview-markdown-toc-unpin": {
+      "args": [],
+      "domain": "preview",
+      "en-US": "Unpin Outline",
+      "zh-CN": "取消钉住大纲"
+    },
     "preview-mermaid-error-empty": {
       "args": [],
       "domain": "preview",
@@ -13025,6 +13037,18 @@
       "domain": "settings",
       "en-US": "Preview Mermaid code blocks as flowcharts, sequence diagrams, C4 context diagrams and more",
       "zh-CN": "预览 Mermaid 代码块，支持流程图、时序图、C4 上下文图等"
+    },
+    "settings-markdown-outline": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Page Outline",
+      "zh-CN": "页内标题大纲"
+    },
+    "settings-markdown-outline-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show heading ticks in the left margin; hover to expand, click to jump, or pin beside the page",
+      "zh-CN": "在预览左侧显示标题指示条，鼠标悬停展开大纲，点击跳转并可钉住常驻"
     },
     "settings-markdown-preserve-line-breaks": {
       "args": [],
