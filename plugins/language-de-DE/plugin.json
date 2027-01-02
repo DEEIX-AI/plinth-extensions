@@ -1,7 +1,7 @@
 {
   "id": "plinth.locale-de-de",
   "name": "Deutsch",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "contributes": {
     "localizations": [
       {
