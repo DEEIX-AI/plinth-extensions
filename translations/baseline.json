@@ -1,5 +1,5 @@
 {
-  "hostTotal": 3441,
+  "hostTotal": 3446,
   "messages": {
     "app-move-button": {
       "args": [],
@@ -2244,14 +2244,14 @@
     "cmd-toggle-read-only": {
       "args": [],
       "domain": "commands",
-      "en-US": "Toggle Read-Only",
-      "zh-CN": "切换只读"
+      "en-US": "Toggle Read-Only for This File",
+      "zh-CN": "切换当前文件的只读状态"
     },
     "cmd-toggle-read-only-all": {
       "args": [],
       "domain": "commands",
-      "en-US": "Toggle Read-Only for All Files",
-      "zh-CN": "切换全部只读"
+      "en-US": "Toggle Read-Only Mode",
+      "zh-CN": "切换只读模式"
     },
     "cmd-toggle-regex": {
       "args": [],
@@ -6465,14 +6465,14 @@
     "menu-clear-read-only": {
       "args": [],
       "domain": "menu",
-      "en-US": "Clear Read-Only",
-      "zh-CN": "取消只读"
+      "en-US": "Clear Read-Only for This File",
+      "zh-CN": "取消此文件的只读设置"
     },
     "menu-clear-read-only-all": {
       "args": [],
       "domain": "menu",
-      "en-US": "Clear Read-Only for All",
-      "zh-CN": "全部取消只读"
+      "en-US": "Exit Read-Only Mode",
+      "zh-CN": "退出只读模式"
     },
     "menu-close-saved-tabs": {
       "args": [],
@@ -7021,8 +7021,8 @@
     "menu-read-only": {
       "args": [],
       "domain": "menu",
-      "en-US": "Read-Only",
-      "zh-CN": "只读"
+      "en-US": "Read-Only Mode",
+      "zh-CN": "只读模式"
     },
     "menu-recent-group": {
       "args": [],
@@ -7105,14 +7105,14 @@
     "menu-set-read-only": {
       "args": [],
       "domain": "menu",
-      "en-US": "Set Read-Only",
-      "zh-CN": "设为只读"
+      "en-US": "Make This File Read-Only",
+      "zh-CN": "将此文件设为只读"
     },
     "menu-set-read-only-all": {
       "args": [],
       "domain": "menu",
-      "en-US": "Set All Read-Only",
-      "zh-CN": "全部设为只读"
+      "en-US": "Enter Read-Only Mode",
+      "zh-CN": "进入只读模式"
     },
     "menu-settings": {
       "args": [],
@@ -11188,6 +11188,12 @@
       "en-US": "First-line Paragraph Indent",
       "zh-CN": "段落首行缩进"
     },
+    "settings-first-line-indent-four": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "4 chars",
+      "zh-CN": "4 字符"
+    },
     "settings-first-line-indent-off": {
       "args": [],
       "domain": "settings",
@@ -13254,6 +13260,18 @@
       "domain": "settings",
       "en-US": "Use macOS system menus for context menus and dropdowns; turn off to use themed in-app menus",
       "zh-CN": "右键菜单与下拉选项使用 macOS 系统菜单；关闭后改用跟随主题的应用内菜单"
+    },
+    "settings-native-title-bar": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Use system title bar",
+      "zh-CN": "使用系统标题栏"
+    },
+    "settings-native-title-bar-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show the system title bar and window buttons above the tabs",
+      "zh-CN": "在标签栏上方显示系统标题栏和窗口按钮"
     },
     "settings-network-proxy": {
       "args": [],
@@ -15916,6 +15934,18 @@
       "en-US": "Settings",
       "zh-CN": "设置"
     },
+    "settings-title-menu-bar": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Show menu bar in title bar",
+      "zh-CN": "在标题栏显示菜单栏"
+    },
+    "settings-title-menu-bar-desc": {
+      "args": [],
+      "domain": "settings",
+      "en-US": "Put File, Edit and other menus beside the window buttons using the custom title bar",
+      "zh-CN": "将文件、编辑等菜单与窗口按钮放在同一行，使用自定义标题栏"
+    },
     "settings-trash-dest-permanent": {
       "args": [],
       "domain": "settings",
@@ -16676,8 +16706,8 @@
         "name"
       ],
       "domain": "workspace",
-      "en-US": "{ $name } · Right-click to customize",
-      "zh-CN": "{ $name } · 右键调整工具栏"
+      "en-US": "{ $name } · Drag to reorder or right-click to customize",
+      "zh-CN": "{ $name } · 拖动排序，右键调整工具栏"
     },
     "sidebar-tools-unsupported": {
       "args": [],
@@ -20513,8 +20543,8 @@
     "workspace-status-toggle-readonly": {
       "args": [],
       "domain": "workspace",
-      "en-US": "Read-Only",
-      "zh-CN": "切换只读模式"
+      "en-US": "Read-Only Mode",
+      "zh-CN": "只读模式"
     },
     "workspace-status-typewriter-tip": {
       "args": [],
@@ -21392,6 +21422,6 @@
       "zh-CN": "「{ $name }」中的文件夹过多，无法实时监视，切换回窗口时更新；可提高发行版的 fs.inotify.max_user_watches"
     }
   },
-  "plinth": "0.1.6",
+  "plinth": "0.1.7",
   "schema": 1
 }
